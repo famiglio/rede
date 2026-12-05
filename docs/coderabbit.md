@@ -21,7 +21,7 @@ The [CodeRabbit CLI](https://docs.coderabbit.ai/cli) reviews the changes on your
 
 ## Dependencies
 
-- CodeRabbit CLI 0.9 or later, installed with `curl -fsSL https://cli.coderabbit.ai/install.sh | sh`
+- CodeRabbit CLI 0.9.1 or later, installed with `curl -fsSL https://cli.coderabbit.ai/install.sh | sh`
 
 ---
 
@@ -32,10 +32,10 @@ The [CodeRabbit CLI](https://docs.coderabbit.ai/cli) reviews the changes on your
 Review the whole branch against `main`, before you mark the pull request as ready:
 
 ```bash
-coderabbit review --base main
+coderabbit review --base main --gate major
 ```
 
-Wait for it to finish: it takes 2 to 15 minutes.
+`--gate` reviews the whole branch again, even if you reviewed part of it before. It exits with `0` when nothing serious is found, `2` for a `major` or `critical` finding, and `1` when the review failed or is incomplete. Wait for it to finish: it takes 2 to 15 minutes.
 
 ### Bad way
 
@@ -46,12 +46,13 @@ Wait for it to finish: it takes 2 to 15 minutes.
 
 ### Correct way
 
-Fix the `critical` and `major` findings, after you check that they are right. Run the review once more, and list the findings you did not fix in the pull request.
+Fix the `critical` and `major` findings, after you check that they are right. Run the review once more without `--gate`: it then reviews only your fixes. List the findings you did not fix in the pull request.
 
 ### Bad way
 
 - Applying every suggestion without reading it.
 - Running the review again and again until nothing is left.
+- Calling a review clean when it exited with `1`, or when it says `reused: true`.
 
 ---
 
@@ -62,8 +63,6 @@ For an agent, add `--agent`, which prints one JSON object per line:
 ```bash
 coderabbit review --agent --base main
 ```
-
-To stop a script on serious findings, add `--gate major`. It exits with code 2.
 
 To set up the reviews of the repository, run `coderabbit config`. It creates `.coderabbit.yaml`.
 
@@ -80,12 +79,12 @@ You are signed in, and reviews are left for this period.
 
 ## Troubleshooting
 
-| Problem                               | Solution                                                                |
-| ------------------------------------- | ----------------------------------------------------------------------- |
-| `Not logged in`                       | Run `coderabbit auth login`.                                            |
-| The CLI asks for `--use-credits`      | The free reviews are used up. Add the flag only if you accept the cost. |
-| The review ends with `review_skipped` | No review ran. Check the scope, such as `--base main`.                  |
-| Something else fails                  | Run `coderabbit doctor`.                                                |
+| Problem                               | Solution                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------- |
+| `Not logged in`                       | Run `coderabbit auth login`.                                                |
+| The CLI asks for `--use-credits`      | The included reviews are used up. Add the flag only if you accept the cost. |
+| The review ends with `review_skipped` | No review ran. Check the scope, such as `--base main`.                      |
+| Something else fails                  | Run `coderabbit doctor`.                                                    |
 
 ## Related
 
