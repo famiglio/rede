@@ -1,5 +1,5 @@
 {
-  "name": "famiglio",
+  "name": "rede",
   "version": "0.1.0",
   "description": "Skills and rules for AI agents.",
   "author": {
@@ -10,6 +10,6 @@
   "repository": "https://github.com/famiglio/rede",
   "license": "MIT",
   "keywords": ["skills", "rules"],
-  "displayName": "Famiglio",
+  "displayName": "Famiglio's Rede",
   "icon": "./assets/icon.png"
 }
