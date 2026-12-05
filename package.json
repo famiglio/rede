@@ -10,7 +10,10 @@
     "lint:check": "eslint --no-warn-ignored . && pnpm run format:check && pnpm run lint:spelling",
     "lint:fix": "eslint --no-warn-ignored --fix . && pnpm run format:fix",
     "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "validate:plugin": "pnpm run \"/^validate:plugin:/\"",
+    "validate:plugin:agy": "agy plugin validate .",
+    "validate:plugin:claude": "claude plugin validate ."
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:",
