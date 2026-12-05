@@ -1,8 +1,8 @@
 ---
 name: securing-dependencies
-description: Protect a pnpm project from malicious or vulnerable dependencies - frozen lock files, allowBuilds, release delays, pnpm audit, fewer dependencies, no committed binaries, and provenance for releases. Use when adding or reviewing dependencies, changing pnpm-workspace.yaml or .npmrc, or setting up CI for a package.
+description: Protect a pnpm or uv project from malicious or vulnerable dependencies - frozen lock files, allowBuilds, release delays, audits, checked publishers, pinned git sources, fewer dependencies, no committed binaries, and provenance for releases. Use when adding or reviewing dependencies, changing pnpm-workspace.yaml, .npmrc, or pyproject.toml, or setting up CI for a package.
 license: MIT
-compatibility: Requires pnpm >= 10.
+compatibility: Requires pnpm 10 or later, or uv 0.9 or later for Python.
 metadata:
   author: famiglio
   category: security
@@ -45,12 +45,24 @@ Every dependency runs with your permissions. Install only what you checked, in t
 
 6. **Publish with provenance** (see the `publishing-to-npm` skill), and keep a `SECURITY.md` in public repositories.
 
+7. **Apply the same steps to Python dependencies managed with uv** (see the `configuring-uv` skill):
+
+   | Step                  | uv                                                          |
+   | --------------------- | ----------------------------------------------------------- |
+   | Install from the lock | `uv sync --locked` in CI                                    |
+   | Wait for new versions | `exclude-newer = '3 days'` in `[tool.uv]`                   |
+   | Audit                 | `uv audit --locked`, still experimental, or `uvx pip-audit` |
+   | Review the tree       | `uv tree` shows what each package brings                    |
+   - **Check who publishes a package** before you add it. A PyPI or npm package with the right name can come from another author than the project. Install from the official repository, pinned to a commit, when the official package is not on the registry.
+   - **Prefer wheels.** A package without a wheel runs its build code on install. `uv sync --locked --no-build` lists the packages that would build from source.
+
 ## Verification
 
 ```bash
 git ls-files | grep -E '\.(exe|dll|so|dylib|node|jar|class|pyc|o|a)$' || echo "No binaries tracked."
 pnpm install --frozen-lockfile --offline > /dev/null && echo "Lock file matches."
 pnpm audit --audit-level=high
+uv audit --locked # in a project with uv.lock
 ```
 
-The audit exits with code 0.
+The audits exit with code 0.
