@@ -21,13 +21,17 @@ These characters often arrive with copied text, and can cause errors that you ca
 ## Dependencies
 
 - `eslint` 10
-- `@famiglio/eslint-plugin-vuoto`
+- `@famiglio/eslint-plugin-vuoto`, or `@famiglio/eslint-plugin`, which includes it
 
 ---
 
 ## Turn it on
 
 ### Correct way
+
+If you use `@famiglio/eslint-plugin`, it is already on: its configurations include it.
+
+Otherwise, install it and add its preset:
 
 ```bash
 pnpm add -D @famiglio/eslint-plugin-vuoto
@@ -37,18 +41,15 @@ pnpm add -D @famiglio/eslint-plugin-vuoto
 
 ```js
 import { defineConfig } from 'eslint/config';
-import famiglio from '@famiglio/eslint-plugin';
 import vuoto from '@famiglio/eslint-plugin-vuoto';
 
-export default defineConfig([
-  famiglio.configs.recommended,
-  vuoto.configs.recommended,
-]);
+export default defineConfig([vuoto.configs.recommended]);
 ```
 
 ### Bad way
 
-Expecting it to check Markdown or YAML. It checks only the code that ESLint reads.
+- Adding the preset after `famiglio.configs.recommended`, which already has it.
+- Expecting it to check Markdown or YAML. It checks only JavaScript and TypeScript.
 
 ## Keep some on purpose
 

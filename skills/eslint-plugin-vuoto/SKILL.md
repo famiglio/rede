@@ -18,23 +18,19 @@ metadata:
 
 ## Procedure
 
-1. **Install:**
+1. **Check whether it is already on.** The `recommended` and `nextjs` configurations of `@famiglio/eslint-plugin` already include `vuoto.configs.recommended`. In that case, skip to step 3: never add the preset a second time.
+
+2. **Otherwise, install it and add the `recommended` preset**, after any other configuration:
 
    ```bash
    pnpm add -D @famiglio/eslint-plugin-vuoto
    ```
 
-2. **Add the `recommended` preset**, after any other configuration:
-
    ```js
    import { defineConfig } from 'eslint/config';
-   import famiglio from '@famiglio/eslint-plugin';
    import vuoto from '@famiglio/eslint-plugin-vuoto';
 
-   export default defineConfig([
-     famiglio.configs.recommended,
-     vuoto.configs.recommended,
-   ]);
+   export default defineConfig([vuoto.configs.recommended]);
    ```
 
    `recommended` sets all 13 rules to `error`. `strict` and `all` are the same today. `off` turns them all off.
