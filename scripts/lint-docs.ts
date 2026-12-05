@@ -65,6 +65,35 @@ function readText(frontmatter: string, key: string): string {
 }
 
 /**
+ * Removes fenced examples without changing the boundaries of prose lines.
+ *
+ * @param text - The Markdown content.
+ * @returns The lines outside fenced code blocks.
+ */
+function withoutFencedCode(text: string): string {
+  const prose: string[] = [];
+  let fence = '';
+  for (const line of text.split(/\r?\n/)) {
+    const [, marker = '', rest = ''] =
+      /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line) ?? [];
+    if (fence) {
+      if (
+        marker[0] === fence[0] &&
+        marker.length >= fence.length &&
+        /^[ \t]*$/.test(rest)
+      ) {
+        fence = '';
+      }
+    } else if (marker && (marker.startsWith('~') || !rest.includes('`'))) {
+      fence = marker;
+    } else {
+      prose.push(line);
+    }
+  }
+  return prose.join('\n');
+}
+
+/**
  * Checks a skill against templates/SKILL.md.
  *
  * @param name - The name of the skill's folder.
@@ -111,8 +140,8 @@ function checkSkill(name: string): void {
       errors.push(`${file}: link to ${relative}, or remove it.`);
     }
     const text = readFileSync(reference, 'utf8');
-    const titles = text.replaceAll(/^(`{3,})[\s\S]*?^\1$/gm, '').match(/^# /gm);
-    if (!/^# .+\n/.test(text) || titles?.length !== 1) {
+    const titles = withoutFencedCode(text).match(/^# /gm);
+    if (!/^# .+\r?\n/.test(text) || titles?.length !== 1) {
       errors.push(
         `${reference}: start with one "# " title, with no frontmatter.`,
       );
@@ -130,7 +159,7 @@ function checkSkill(name: string): void {
  * @param text - The content of the file.
  */
 function checkLinks(file: string, text: string): void {
-  const prose = text.replaceAll(/^(`{3,})[\s\S]*?^\1$/gm, '');
+  const prose = withoutFencedCode(text);
   for (const [, link = ''] of prose.matchAll(/\]\(([^)#\s]+)/g)) {
     if (/^[a-z]+:/.test(link)) continue;
     if (!existsSync(path.join(path.dirname(file), link))) {
