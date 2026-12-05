@@ -114,4 +114,4 @@ pnpm exec prettier --check .
 
 ## Related
 
-- [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use.
+- [Git attributes](./create-gitattributes.md): Store every text file with the same line endings, whatever system people use.

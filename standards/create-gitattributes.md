@@ -1,5 +1,5 @@
 ---
-id: write-gitattributes
+id: create-gitattributes
 description: 'Store every text file with the same line endings, whatever system people use.'
 labels: [tooling, git]
 ---
@@ -116,5 +116,5 @@ The command prints nothing when every text file is stored with LF.
 
 - [Git settings](./configure-git.md): Set up Git once on each computer, so it works the same way everywhere.
 - [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.
-- [Ignored files](./write-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
+- [Ignored files](./create-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
 - [EditorConfig](./configure-editorconfig.md): Give everyone the same indentation and line endings in any editor.

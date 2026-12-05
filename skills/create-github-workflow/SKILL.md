@@ -1,5 +1,5 @@
 ---
-name: write-github-workflow
+name: create-github-workflow
 description: Write GitHub Actions workflows that check every pull request - precise triggers, canceled stale runs, pinned actions, least-privilege permissions, frozen installs, one step per check, and time limits. Use when creating or changing a workflow in .github/workflows/, or when a CI check behaves unexpectedly.
 license: MIT
 compatibility: Optional - actionlint, to check workflow files.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Write GitHub Workflow
+# Create GitHub Workflow
 
 Run the project's checks on every pull request and every push to `main`, fast and the same way each time.
 

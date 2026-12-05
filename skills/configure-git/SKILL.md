@@ -23,7 +23,7 @@ Give Git an identity and the same defaults on every computer, so commits have th
 2. **First branch (`init.defaultBranch = main`):** New repositories start on `main`.
 3. **Rebase on pull (`pull.rebase = true`):** Local commits go on top of the fetched ones, without merge commits.
 4. **Prune on fetch (`fetch.prune = true`):** Fetching removes branches that were deleted on the server.
-5. **Line endings (`core.autocrlf = input`):** Git stores `LF` line endings. Also commit a `.gitattributes` file, so the repository does not depend on each person's settings. See the `write-gitattributes` skill.
+5. **Line endings (`core.autocrlf = input`):** Git stores `LF` line endings. Also commit a `.gitattributes` file, so the repository does not depend on each person's settings. See the `create-gitattributes` skill.
 
 Do not change `core.ignorecase`. Git sets it when it creates or clones a repository, based on the file system, and changing it can create duplicate files. To change only the capital letters of a file name, use `git mv`.
 

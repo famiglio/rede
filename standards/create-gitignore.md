@@ -1,5 +1,5 @@
 ---
-id: write-gitignore
+id: create-gitignore
 description: 'Keep dependencies, build output, secrets, and logs out of the repository.'
 labels: [tooling, git]
 ---
@@ -114,5 +114,5 @@ The command prints nothing. Otherwise, it lists files that are in Git although a
 
 ## Related
 
-- [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use.
+- [Git attributes](./create-gitattributes.md): Store every text file with the same line endings, whatever system people use.
 - [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.

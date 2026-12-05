@@ -1,5 +1,5 @@
 ---
-name: write-standard
+name: create-standard
 description: Write and review a Famiglio standard - the page that explains one convention to people, with fixed sections, correct and bad ways, a working example, labels, and an entry in the index - and keep it in step with its skill and rule. Use when creating or changing a file in standards/, or when a skill or rule changes what it explains.
 license: MIT
 metadata:
@@ -7,13 +7,13 @@ metadata:
   category: workflow
 ---
 
-# Write Standard
+# Create Standard
 
 Write a standard that tells people what the convention is, why it exists, and how to check it, in the same words that agents follow.
 
 ## Prerequisites
 
-- The skill of the same topic exists, or you write it in the same change (see the `write-agent-skill` skill).
+- The skill of the same topic exists, or you write it in the same change (see the `create-agent-skill` skill).
 
 ## Procedure
 

@@ -84,11 +84,11 @@ A new Python project starts with a lock file, a pinned Python version, and the c
 
    See the `configure-lefthook` skill for the options.
 
-6. **Add the shared files** with their skills: `.gitignore` (`.venv/`, `__pycache__/`, `dist/`) with `write-gitignore`, `.gitattributes` with `write-gitattributes`, `.editorconfig` with `configure-editorconfig`, and the README and license with `audit-repository`.
+6. **Add the shared files** with their skills: `.gitignore` (`.venv/`, `__pycache__/`, `dist/`) with `create-gitignore`, `.gitattributes` with `create-gitattributes`, `.editorconfig` with `configure-editorconfig`, and the README and license with `audit-repository`.
 
 7. **Set up releases** with the `version-with-commitizen` skill, with `version_provider = 'uv'` and `version_scheme = 'pep440'`.
 
-8. **Add CI** with the `write-github-workflow` skill: one job that runs `uv sync --locked` and then each check of step 4 as its own step.
+8. **Add CI** with the `create-github-workflow` skill: one job that runs `uv sync --locked` and then each check of step 4 as its own step.
 
 9. **Protect the default branch** with the `configure-branch-ruleset` skill, after the first push and the first pull request with passing checks.
 

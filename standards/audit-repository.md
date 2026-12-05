@@ -32,8 +32,8 @@ A new person can clone the repository, install it, and run its checks from the R
 | ---------------- | ------------------------------------------- |
 | `README.md`      | Purpose, setup, and checks                  |
 | `LICENSE`        |                                             |
-| `.gitignore`     | [Ignored files](./write-gitignore.md)       |
-| `.gitattributes` | [Git attributes](./write-gitattributes.md)  |
+| `.gitignore`     | [Ignored files](./create-gitignore.md)      |
+| `.gitattributes` | [Git attributes](./create-gitattributes.md) |
 | `.editorconfig`  | [EditorConfig](./configure-editorconfig.md) |
 
 Pin the Node.js and pnpm versions with `.nvmrc`, `engines`, and `packageManager`.
@@ -87,6 +87,6 @@ git ls-files | grep -E '(^|/)(node_modules|dist|coverage)/|\.log$' || echo "Clea
 ## Related
 
 - [The .config folder](./use-dot-config.md): Put tool configuration in one folder, so the root of the repository stays short.
-- [Ignored files](./write-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
-- [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use.
+- [Ignored files](./create-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
+- [Git attributes](./create-gitattributes.md): Store every text file with the same line endings, whatever system people use.
 - [EditorConfig](./configure-editorconfig.md): Give everyone the same indentation and line endings in any editor.
