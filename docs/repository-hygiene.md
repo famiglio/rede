@@ -46,7 +46,7 @@ A README that says "install the dependencies", without the commands or the versi
 
 ### Correct way
 
-Put tool configuration in `.config/` when the tool reads it from there.
+Put tool configuration in `.config/` when the tool reads it from there (see [The .config folder](./dot-config.md)).
 
 ### Bad way
 
@@ -86,6 +86,7 @@ git ls-files | grep -E '(^|/)(node_modules|dist|coverage)/|\.log$' || echo "Clea
 
 ## Related
 
+- [The .config folder](./dot-config.md): Put tool configuration in one folder, so the root of the repository stays short.
 - [Ignored files](./gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
 - [Git attributes](./gitattributes.md): Store every text file with the same line endings, whatever system people use.
 - [EditorConfig](./editorconfig.md): Give everyone the same indentation and line endings in any editor.

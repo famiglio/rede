@@ -28,7 +28,7 @@ Find spelling mistakes in code and documentation, and keep the project dictionar
      mkdir -p .config/cspell && touch .config/cspell/project-words.txt
      ```
 
-     `.config/cspell.yaml`. Paths in it are relative to `.config/`:
+     `.config/cspell.yaml`. The dictionary paths in it are relative to `.config/`, but the `ignorePaths` globs are relative to the root:
 
      ```yaml
      $schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json
@@ -46,7 +46,7 @@ Find spelling mistakes in code and documentation, and keep the project dictionar
        - project-words
 
      ignorePaths:
-       - './cspell/**'
+       - '.config/cspell/**'
      ```
 
    - Without the Famiglio package, install `cspell` and keep the same file without the `import`.
