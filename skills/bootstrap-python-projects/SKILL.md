@@ -90,6 +90,8 @@ A new Python project starts with a lock file, a pinned Python version, and the c
 
 8. **Add CI** with the `write-github-workflows` skill: one job that runs `uv sync --locked` and then each check of step 4 as its own step.
 
+9. **Protect the default branch** with the `configure-branch-rulesets` skill, after the first push and the first pull request with passing checks.
+
 ## Verification
 
 ```bash
