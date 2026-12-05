@@ -1,6 +1,6 @@
 ---
 name: writing-typescript-modules
-description: Write TypeScript ES modules that work with modern Node.js and strict compiler options - .js extensions on relative imports, node: built-ins, import type, explicit types on exports, no enum or CommonJS. Use when writing or reviewing imports, exports, or types in TypeScript files.
+description: Write TypeScript ES modules that work with modern Node.js and strict compiler options - .js extensions on relative imports, the node protocol for built-ins, import type, explicit types on exports, no enum or CommonJS. Use when writing or reviewing imports, exports, or types in TypeScript files.
 license: MIT
 metadata:
   author: famiglio
