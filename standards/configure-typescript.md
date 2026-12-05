@@ -20,7 +20,7 @@ Strict settings find mistakes while you write. Separate configurations keep test
 
 ## Dependencies
 
-- `typescript` 5.5 or later. Use a version earlier than 6.1 if the project uses ESLint.
+- `typescript` 5.5 or later. With ESLint, `typescript` must be earlier than 6.1: install TypeScript 7 as `@typescript/native` (`npm:typescript@7.1.0-beta`), and TypeScript 6 as `typescript` (`npm:@typescript/typescript6@^6.0.2`).
 - `@types/node`, for Node.js projects
 - Optional: `@famiglio/typescript-config`
 
