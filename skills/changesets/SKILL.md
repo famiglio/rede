@@ -36,7 +36,7 @@ Each pull request that changes a published package adds a small file with the ve
 
 1. **Add a changeset only when a published package changes for its users.** Skip it for changes to tests, CI, or internal documentation.
 
-2. **Choose the level** with the `semver-and-changelog` skill: `major` for a breaking change, `minor` for a new feature, `patch` for a fix.
+2. **Choose the level** with the `semver-and-changelog` skill: `major` for a breaking change, `minor` for a new feature, `patch` for a fix. Before `1.0.0`, write `minor` for a breaking change: a `major` changeset on `0.4.2` releases `1.0.0`.
 
 3. **Write the file yourself**, never with the interactive prompt. Name it `.changeset/<kebab-case-summary>.md`:
 
