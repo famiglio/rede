@@ -20,7 +20,10 @@ When every message has the same shape, people can scan the history, and tools ca
 
 ## Dependencies
 
-- None. Commitlint checks the format, and czg writes the message for you with `pnpm exec czg`.
+These packages, installed as development dependencies and configured in the project:
+
+- `@commitlint/cli` and `@commitlint/config-conventional`, configured in `commitlint.config.*`. Commitlint checks the format of each message.
+- `czg`, configured in `cz.config.*`. It asks a few questions and writes the message for you, with `pnpm exec czg`.
 
 ---
 
