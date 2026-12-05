@@ -87,5 +87,6 @@ Every check passes.
 
 ## Related
 
+- [New Node.js projects](./bootstrapping-node-projects.md): Start every Node.js project with the same tools and checks.
 - [uv](./configuring-uv.md): Install the same Python and the same packages on every computer and in CI.
 - [commitizen](./versioning-with-commitizen.md): Let the commit messages decide the next version, and update every file that holds it.
