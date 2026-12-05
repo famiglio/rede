@@ -15,7 +15,7 @@ metadata:
 ## Prerequisites
 
 - uv is installed: `uv --version`. If it is not, ask the person to install it from the [uv documentation](https://docs.astral.sh/uv/getting-started/installation/).
-- Read `pyproject.toml`, `uv.lock`, and `.python-version` if they exist. Never mix uv with `requirements.txt`, Poetry, or pip installs in the same project. In a Node.js repository that needs only a few Python tools, pnpm can install them instead: see the `manage-python-with-pnpm` skill.
+- Read `pyproject.toml`, `uv.lock`, and `.python-version` if they exist. Never mix uv with `requirements.txt`, Poetry, or pip installs in the same project. In a Node.js repository that needs only a few Python tools, pnpm can install them instead: see the `managing-python-dependencies-with-pnpm` skill.
 
 ## Procedure
 

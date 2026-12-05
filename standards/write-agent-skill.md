@@ -106,4 +106,4 @@ All pass. `validate:skills` runs skills-ref, the reference validator of the Agen
 
 - [Standards](./write-standard.md): Write a standard that explains a convention to people.
 - [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session.
-- [File names](./name-file.md): Name files in lowercase, with hyphens between words.
+- [File names](./naming-files.md): Name files in lowercase, with hyphens between words.

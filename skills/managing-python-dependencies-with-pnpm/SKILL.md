@@ -1,5 +1,5 @@
 ---
-name: manage-python-with-pnpm
+name: managing-python-dependencies-with-pnpm
 description: Install the Python dependencies of a project with pnpm 12 next to its npm packages - python.enabled, pnpm add pypi:, pylock.toml, allowBuilds approvals with pkg:pypi/ keys, the interpreter and .python-version, pnpm exec, dependency groups and shared environments - and work around its limits, such as no release delay for Python packages. Use when a Node.js repository needs Python tools, or when pnpm install reports a Python error.
 license: MIT
 compatibility: Requires pnpm 12.5 or later. Experimental in pnpm 12. Tested with pnpm 12.26.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Manage Python with pnpm
+# Managing Python Dependencies with pnpm
 
 From pnpm 12.4, one `pnpm install` can also install the Python dependencies of `pyproject.toml`: it resolves them into `pylock.toml`, keeps the wheels in the pnpm store, and links `.venv` to the environment. A Node.js repository that needs a few Python tools then needs no second package manager.
 

@@ -10,7 +10,7 @@ metadata:
 
 # Configure Commitlint
 
-Reject commit messages that do not follow the project's format, before they enter the history. For the format itself, use the `write-commit-message` skill.
+Reject commit messages that do not follow the project's format, before they enter the history. For the format itself, use the `writing-commit-messages` skill.
 
 ## Prerequisites
 

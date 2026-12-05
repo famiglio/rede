@@ -69,7 +69,7 @@ pnpm outdated
 pnpm update --latest pypi:commitizen
 ```
 
-See [Python with pnpm](./manage-python-with-pnpm.md).
+See [Python with pnpm](./managing-python-dependencies-with-pnpm.md).
 
 ---
 
@@ -87,4 +87,4 @@ Run the checks and the tests. `pnpm audit` must not report new problems.
 ## Related
 
 - [Renovate](./configure-renovate.md): Get a pull request when one of your dependencies has an update.
-- [pnpm](./manage-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
+- [pnpm](./managing-dependencies-with-pnpm.md): Install JavaScript packages, and manage projects that contain several packages.

@@ -38,7 +38,7 @@ Write a rule that every agent applies in the right sessions, and that points to 
 
 4. **Write short, checkable rules** under `## Rules`, as a numbered list. Each one says what to do or never do, without the commands.
 
-5. **End with the skill that holds the commands:** "Use the `write-commit-message` skill for the commands." Claude Code does not load `rules/`, so the skill must carry the same policy.
+5. **End with the skill that holds the commands:** "Use the `writing-commit-messages` skill for the commands." Claude Code does not load `rules/`, so the skill must carry the same policy.
 
 6. **Apply it in GitHub Copilot.** Without `globs`, add a line to `.github/copilot-instructions.md`, under the section for its trigger. With `globs`, add `.github/instructions/<topic>.instructions.md`, with `applyTo` set to the globs without spaces:
 

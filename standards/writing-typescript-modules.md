@@ -1,5 +1,5 @@
 ---
-id: write-typescript-module
+id: writing-typescript-modules
 description: 'Write imports and types that work with modern Node.js.'
 labels: [code, typescript]
 ---

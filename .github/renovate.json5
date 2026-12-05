@@ -32,7 +32,7 @@
   // pnpm installs the Python tools of pyproject.toml into pylock.toml, which
   // Renovate cannot regenerate (it supports only uv, pdm, and pixi lock files).
   // Its pull requests would fail pnpm install --frozen-lockfile, so update the
-  // Python tools by hand: see skills/manage-python-with-pnpm/SKILL.md.
+  // Python tools by hand: see skills/managing-python-dependencies-with-pnpm/SKILL.md.
   pep621: {
     enabled: false,
   },

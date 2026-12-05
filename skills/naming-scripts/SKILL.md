@@ -1,5 +1,5 @@
 ---
-name: name-script
+name: naming-scripts
 description: Name package.json scripts as action:target:modifier (lint:check, format:fix, lint:spelling), keep them sorted, and name files under scripts/ in kebab-case, so people, agents, and CI can guess every command. Use when adding, renaming, or reviewing package.json scripts or files in scripts/.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Name Script
+# Naming Scripts
 
 With one naming pattern, anyone can guess the command: `pnpm lint:check` reads, `pnpm lint:fix` writes.
 

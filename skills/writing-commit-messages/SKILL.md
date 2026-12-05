@@ -1,5 +1,5 @@
 ---
-name: write-commit-message
+name: writing-commit-messages
 description: Write a commit message in the Conventional Commits format that the repository's Commitlint and czg configuration accept. Use before every commit, when a commit message is rejected, or when choosing a commit type, scope, or emoji.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Write Commit Message
+# Writing Commit Messages
 
 Write commit messages that follow the repository's rules, so Commitlint accepts them and tools can build changelogs from them.
 

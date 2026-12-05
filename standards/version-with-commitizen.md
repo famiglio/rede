@@ -16,7 +16,7 @@ labels: [release, python, workflow]
 
 ## Prerequisites
 
-- The commits on `main` follow [Conventional commits](./write-commit-message.md).
+- The commits on `main` follow [Conventional commits](./writing-commit-messages.md).
 - The Python tools are managed with [uv](./configure-uv.md).
 
 ## Dependencies

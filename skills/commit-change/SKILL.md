@@ -14,7 +14,7 @@ Execute clean, atomic, reversible Git commits that isolate single logical change
 
 ## Prerequisites
 
-- Write the message with the `write-commit-message` skill, which reads the repository's Commitlint and czg configuration.
+- Write the message with the `writing-commit-messages` skill, which reads the repository's Commitlint and czg configuration.
 
 ## Execution Steps
 

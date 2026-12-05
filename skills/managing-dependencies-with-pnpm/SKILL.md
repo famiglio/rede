@@ -1,5 +1,5 @@
 ---
-name: manage-pnpm-dependencies
+name: managing-dependencies-with-pnpm
 description: Manage Node.js dependencies with pnpm - workspaces, catalogs, workspace protocols, build-script approval with allowBuilds, hoisting, and frozen installs in CI. Use when editing package.json dependencies or pnpm-workspace.yaml, adding or removing packages, or fixing an install error.
 license: MIT
 compatibility: Requires pnpm 10 or later, pinned in packageManager. Tested with pnpm 12.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Manage pnpm Dependencies
+# Managing Dependencies with pnpm
 
 Install packages fast, and keep the versions of a project, or of every package of a monorepo, consistent.
 

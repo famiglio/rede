@@ -35,7 +35,7 @@ Write a standard that tells people what the convention is, why it exists, and ho
 7. **List it in `standards/README.md`,** under the right section, with its description and links to its skill and rule:
 
    ```markdown
-   - [File names](./name-file.md): Name files in lowercase, with hyphens between words. ([skill](../skills/name-file/SKILL.md), [rule](../rules/file-names.md))
+   - [File names](./naming-files.md): Name files in lowercase, with hyphens between words. ([skill](../skills/naming-files/SKILL.md), [rule](../rules/file-names.md))
    ```
 
 8. **Update it with its skill and rule.** When a pull request changes a skill or a rule but not its standard, CI warns you.

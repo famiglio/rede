@@ -88,6 +88,6 @@ It reports no slow types.
 
 ## Related
 
-- [TypeScript modules](./write-typescript-module.md): Write imports and types that work with modern Node.js.
+- [TypeScript modules](./writing-typescript-modules.md): Write imports and types that work with modern Node.js.
 - [Releasing to npm](./publish-to-npm.md): Check an npm package before you publish it, and publish it safely.
 - [Code comments with JSDoc](./write-jsdoc.md): Document the code you export, so people can read it in their editor.
