@@ -15,4 +15,4 @@ trigger: model_decision
 6. Redact credentials, authorization headers, cookies, and personal data in the logger configuration.
 7. Never log full request or response bodies, or large arrays, at `info` on hot paths.
 
-Use `skills/writing-structured-logs/SKILL.md` for a configuration and the checks.
+Use `skills/write-structured-logs/SKILL.md` for a configuration and the checks.

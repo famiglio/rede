@@ -13,4 +13,4 @@ trigger: model_decision
 4. Never give a secret a default. Defaults are fine for harmless settings, such as `PORT=3000` or `LOG_LEVEL=info`.
 5. Use numbers and booleans for flags, not strings such as `"yes"`.
 
-Use `skills/configuring-twelve-factor-apps/SKILL.md` for an example and the checks.
+Use `skills/configure-twelve-factor-apps/SKILL.md` for an example and the checks.

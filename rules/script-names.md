@@ -16,4 +16,4 @@ globs: '**/package.json, **/scripts/**'
 6. Name files under `scripts/` in lowercase kebab-case with a lowercase extension: `build-registry.ts`. No `:`, `_`, spaces, or uppercase letters.
 7. Never change what an existing script does just to rename it. Update the workflows, hooks, and documents that call it.
 
-Use `skills/naming-scripts/SKILL.md` for the checks.
+Use `skills/name-scripts/SKILL.md` for the checks.

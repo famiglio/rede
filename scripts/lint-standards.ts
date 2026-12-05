@@ -1,7 +1,7 @@
 /**
  * @file Checks the standards in standards/, the skills in skills/, and the rules in
- * rules/ against their templates, in the assets/ of the writing-agent-skills,
- * writing-agent-rules, and writing-standards skills.
+ * rules/ against their templates, in the assets/ of the write-agent-skills,
+ * write-agent-rules, and write-standards skills.
  *
  * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
@@ -25,6 +25,30 @@ const skills = globSync('skills/*/').map((folder) =>
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
 const index = readFileSync('standards/README.md', 'utf8');
 const errors: string[] = [];
+// The verbs that start a skill name, in the imperative. Add one when a new skill needs it.
+const verbs = new Set([
+  'audit',
+  'bootstrap',
+  'build',
+  'commit',
+  'configure',
+  'encrypt',
+  'handle',
+  'manage',
+  'name',
+  'plan',
+  'publish',
+  'review',
+  'run',
+  'secure',
+  'structure',
+  'test',
+  'update',
+  'use',
+  'validate',
+  'version',
+  'write',
+]);
 /**
 The skills that each rule names, by rule name.
 */
@@ -101,7 +125,7 @@ function withoutFencedCode(text: string): string {
 }
 
 /**
- * Checks a skill against skills/writing-agent-skills/assets/skill.template.md.
+ * Checks a skill against skills/write-agent-skills/assets/skill.template.md.
  *
  * @param name - The name of the skill's folder.
  * @see https://agentskills.io/specification
@@ -120,7 +144,7 @@ function checkSkill(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/writing-agent-skills/assets/skill.template.md.`,
+      `${file}: the frontmatter does not match skills/write-agent-skills/assets/skill.template.md.`,
     );
   }
   if (readText(frontmatter, 'name') !== name) {
@@ -129,9 +153,12 @@ function checkSkill(name: string): void {
   if (name.length > 64 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
     errors.push(`${file}: the name must be kebab-case, up to 64 characters.`);
   }
-  if (!/^[a-z]+ing-/.test(name) || /\b(?:anthropic|claude)\b/.test(name)) {
+  if (
+    !verbs.has(name.split('-', 1)[0] ?? '') ||
+    /\b(?:anthropic|claude)\b/.test(name)
+  ) {
     errors.push(
-      `${file}: start the name with a gerund, such as configuring-eslint, and do not use "anthropic" or "claude".`,
+      `${file}: start the name with a verb in the imperative from the list in scripts/lint-standards.ts, such as configure-eslint, and do not use "anthropic" or "claude".`,
     );
   }
   if (readText(frontmatter, 'description').length > 1024) {
@@ -151,7 +178,7 @@ function checkSkill(name: string): void {
     name.replaceAll('-', '')
   ) {
     errors.push(
-      `${file}: the title must be the name in title case, such as "# Configuring ESLint" for configuring-eslint.`,
+      `${file}: the title must be the name in title case, such as "# Configure ESLint" for configure-eslint.`,
     );
   }
 
@@ -203,7 +230,7 @@ function checkSkill(name: string): void {
 /**
  * Checks that the relative links of a skill file point to existing files.
  *
- * @param file - The path of the file, such as `skills/writing-adrs/SKILL.md`.
+ * @param file - The path of the file, such as `skills/write-adrs/SKILL.md`.
  * @param text - The content of the file.
  */
 function checkLinks(file: string, text: string): void {
@@ -217,7 +244,7 @@ function checkLinks(file: string, text: string): void {
 }
 
 /**
- * Checks a rule against skills/writing-agent-rules/assets/rule.template.md.
+ * Checks a rule against skills/write-agent-rules/assets/rule.template.md.
  *
  * @param name - The name of the rule's file, without `.md`.
  */
@@ -229,7 +256,7 @@ function checkRule(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/writing-agent-rules/assets/rule.template.md.`,
+      `${file}: the frontmatter does not match skills/write-agent-rules/assets/rule.template.md.`,
     );
   }
   const text = readFileSync(file, 'utf8');
@@ -245,7 +272,7 @@ function checkRule(name: string): void {
   ruleSkills.set(name, named);
   if (named.length === 0) {
     errors.push(
-      `${file}: name its skill, such as "Use the \`committing-changes\` skill", because Claude Code does not load rules.`,
+      `${file}: name its skill, such as "Use the \`commit-changes\` skill", because Claude Code does not load rules.`,
     );
   }
   for (const skill of named) {
@@ -272,9 +299,9 @@ function checkRule(name: string): void {
 }
 
 /**
- * Checks a standard against skills/writing-standards/assets/standard.template.md.
+ * Checks a standard against skills/write-standards/assets/standard.template.md.
  *
- * @param file - A path such as `standards/writing-adrs.md`.
+ * @param file - A path such as `standards/write-adrs.md`.
  */
 function checkStandard(file: string): void {
   const name = path.basename(file, '.md');
@@ -323,7 +350,7 @@ function checkStandard(file: string): void {
     /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
   if (!order.test(headings ?? '')) {
     errors.push(
-      `${file}: the sections do not match skills/writing-standards/assets/standard.template.md.`,
+      `${file}: the sections do not match skills/write-standards/assets/standard.template.md.`,
     );
   }
 }

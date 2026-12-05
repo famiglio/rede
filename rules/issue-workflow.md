@@ -18,4 +18,4 @@ Keep the plan and the progress of every request on GitHub. A session can stop at
 7. Never create, edit, or close milestones.
 8. When every issue is closed and the checks pass, mark the pull request as ready and tell the user. Never merge it: a person squash-merges it.
 
-Use `skills/planning-work-in-issues/SKILL.md` for the commands.
+Use `skills/plan-work-in-issues/SKILL.md` for the commands.
