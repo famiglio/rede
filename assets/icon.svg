@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rede">
-  <rect width="512" height="512" rx="114" fill="#C2410C"/>
-  <path fill="#FFFFFF" fill-rule="evenodd" d="M157.54 86L200.04 86L362.96 183.75L226.86 265.41L362.96 426L307.25 426L200.04 299.49L200.04 426L157.54 426ZM200.04 135.56L200.04 231.94L280.35 183.75Z"/>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  role="img"
+  aria-label="Rede"
+>
+  <rect width="512" height="512" rx="114" fill="#C2410C" />
+  <path
+    fill="#FFFFFF"
+    fill-rule="evenodd"
+    d="M157.54 86L200.04 86L362.96 183.75L226.86 265.41L362.96 426L307.25 426L200.04 299.49L200.04 426L157.54 426ZM200.04 135.56L200.04 231.94L280.35 183.75Z"
+  />
 </svg>
