@@ -102,11 +102,11 @@ pnpm exec lefthook run pre-commit
 
 ## Troubleshooting
 
-| Problem                              | Solution                                                     |
-| ------------------------------------ | ------------------------------------------------------------ |
-| The hooks do not run                 | Run `pnpm exec lefthook install`.                            |
-| pnpm does not run `lefthook install` | Allow its build in `pnpm-workspace.yaml` with `allowBuilds`. |
-| A hook is slow                       | Check only the staged files, and move slow checks to CI.     |
+| Problem                              | Solution                                                        |
+| ------------------------------------ | --------------------------------------------------------------- |
+| The hooks do not run                 | Run `pnpm exec lefthook install`.                               |
+| pnpm skipped the build of `lefthook` | Add `lefthook: true` to `allowBuilds` in `pnpm-workspace.yaml`. |
+| A hook is slow                       | Check only the staged files, and move slow checks to CI.        |
 
 ## Related
 
