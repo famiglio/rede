@@ -61,7 +61,8 @@ export default definePrompt({
 
 ### Bad way
 
-Different types or limits in czg and in [Commitlint](./configuring-commitlint.md). czg then writes messages that Commitlint rejects.
+- Different types or limits in czg and in [Commitlint](./configuring-commitlint.md). czg then writes messages that Commitlint rejects.
+- Installing the npm `commitizen` package (cz-cli) next to czg. It adds a second prompt and a `cz` command, the same name as the release tool [commitizen on PyPI](./versioning-with-commitizen.md).
 
 ## Write a message
 
@@ -101,11 +102,12 @@ Then make a commit with `pnpm commit`, and check that Commitlint accepts the mes
 
 ## Troubleshooting
 
-| Problem                                  | Solution                                              |
-| ---------------------------------------- | ----------------------------------------------------- |
-| czg says that there is nothing to commit | Stage your changes first.                             |
-| Commitlint rejects the scope             | Choose a scope from the list, or leave it empty.      |
-| Commitlint rejects the message           | Use the same types and limits in both configurations. |
+| Problem                                  | Solution                                                                                        |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| czg says that there is nothing to commit | Stage your changes first.                                                                       |
+| Commitlint rejects the scope             | Choose a scope from the list, or leave it empty.                                                |
+| Commitlint rejects the message           | Use the same types and limits in both configurations.                                           |
+| `cz` runs the wrong commitizen           | npm and PyPI both install `cz`. Run `pnpm commit` for the prompt, and `uv run cz` for releases. |
 
 ## Related
 
