@@ -29,7 +29,7 @@ Create `skills/<name>/SKILL.md`. The `name` in its frontmatter must match the fo
 claude --plugin-dir .
 ```
 
-Then run `/rede:example-skill`.
+Then run `/rede:git-commit`.
 
 ## Install
 
