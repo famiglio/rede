@@ -47,6 +47,7 @@ These standards explain the conventions in Rede to people. The links after each 
 
 ## Tools
 
+- [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configuring-spellbook/SKILL.md))
 - [CodeRabbit](./reviewing-with-coderabbit.md): Get an AI review of your branch before a person reviews it. ([skill](../skills/reviewing-with-coderabbit/SKILL.md))
 - [Commitlint](./configuring-commitlint.md): "Reject commit messages that do not follow the project's format." ([skill](../skills/configuring-commitlint/SKILL.md))
 - [CSpell](./configuring-cspell.md): Find spelling mistakes in code and documentation. ([skill](../skills/configuring-cspell/SKILL.md))
