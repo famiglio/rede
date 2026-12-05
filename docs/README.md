@@ -42,6 +42,7 @@ These guides explain the conventions in Rede to people. The links after each one
 - [CSpell](./cspell.md): Find spelling mistakes in code and documentation. ([skill](../skills/cspell/SKILL.md))
 - [czg](./czg.md): Answer a few questions and get a commit message in the right format. ([skill](../skills/czg/SKILL.md))
 - [Docker](./docker.md): Build container images that are small, repeatable, and do not run as root. ([skill](../skills/docker/SKILL.md))
+- [The .config folder](./dot-config.md): Put tool configuration in one folder, so the root of the repository stays short. ([skill](../skills/dot-config/SKILL.md))
 - [dotenvx](./dotenvx.md): Encrypt `.env` files, so you can commit them and share them with your team. ([skill](../skills/dotenvx/SKILL.md))
 - [EditorConfig](./editorconfig.md): Give everyone the same indentation and line endings in any editor. ([skill](../skills/editorconfig/SKILL.md))
 - [ESLint](./eslint.md): Find likely bugs and inconsistent code. ([skill](../skills/eslint/SKILL.md))
