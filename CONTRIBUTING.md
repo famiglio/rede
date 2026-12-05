@@ -25,13 +25,13 @@ You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/
 
 ## Where to edit
 
-Each topic has up to three files, with the same kebab-case name:
+Each topic has a guide and a skill with the same kebab-case name, and optionally a rule named after its topic:
 
 | File                     | For                                         | Template                                     |
 | ------------------------ | ------------------------------------------- | -------------------------------------------- |
 | `guides/<name>.md`       | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
 | `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
-| `rules/<name>.md`        | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
+| `rules/<topic>.md`       | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
 
 Keep a skill's supporting files in its folder, and link to them with relative paths:
 
@@ -88,7 +88,9 @@ globs: '**/*.ts, **/*.tsx'
 
 Write `globs` as one comma-separated string. Antigravity skips rules that use a YAML list.
 
-Every rule needs a skill with the same name, because Claude Code does not load `rules/`.
+Name a rule after the topic it constrains, with a noun in kebab-case, such as `commit-messages` or `supply-chain`. This is the form of the [Claude Code](https://code.claude.com/docs/en/memory) and [Antigravity](https://antigravity.google/docs/rules) docs. Never use a gerund: that form is for skills.
+
+End the rule with the skill that holds its commands, such as "Use the `writing-commit-messages` skill for the commands." Every rule needs one, because Claude Code does not load `rules/`.
 
 ## Update the guide
 

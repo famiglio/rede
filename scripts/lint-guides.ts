@@ -22,6 +22,10 @@ const skills = globSync('skills/*/').map((folder) =>
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
 const index = readFileSync('guides/README.md', 'utf8');
 const errors: string[] = [];
+/**
+The skills that each rule names, by rule name.
+*/
+const ruleSkills = new Map<string, string[]>();
 
 /**
  * Reads the frontmatter of a Markdown file.
@@ -187,10 +191,26 @@ function checkRule(name: string): void {
   ) {
     errors.push(`${file}: the frontmatter does not match templates/RULE.md.`);
   }
-  if (!skills.includes(name)) {
-    errors.push(
-      `${file}: add the skill skills/${name}/SKILL.md, because Claude Code does not load rules.`,
+  const text = readFileSync(file, 'utf8');
+  const paths = text
+    .matchAll(/skills\/([a-z0-9-]+)\/SKILL\.md/g)
+    .map((match) => match[1] ?? '');
+  const mentions = text
+    .matchAll(/((?:`[a-z0-9-]+`(?:,? (?:and |or )?)?)+) skills?\b/g)
+    .flatMap((match) =>
+      (match[1] ?? '').matchAll(/`([a-z0-9-]+)`/g).map((item) => item[1] ?? ''),
     );
+  const named = [...paths, ...mentions];
+  ruleSkills.set(name, named);
+  if (named.length === 0) {
+    errors.push(
+      `${file}: name its skill, such as "Use the \`committing-changes\` skill", because Claude Code does not load rules.`,
+    );
+  }
+  for (const skill of named) {
+    if (!skills.includes(skill)) {
+      errors.push(`${file}: the skill ${skill} does not exist.`);
+    }
   }
 
   const copilot = readFileSync('.github/copilot-instructions.md', 'utf8');
@@ -276,7 +296,11 @@ if (baseIndex !== -1) {
     const name = path.basename(file, '.md');
     const updated = changed.filter(
       (item) =>
-        item.startsWith(`skills/${name}/`) || item === `rules/${name}.md`,
+        item.startsWith(`skills/${name}/`) ||
+        [...ruleSkills].some(
+          ([rule, named]) =>
+            item === `rules/${rule}.md` && named.includes(name),
+        ),
     );
     if (updated.length > 0 && !changed.includes(file)) {
       console.log(

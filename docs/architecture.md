@@ -4,16 +4,16 @@ rede is a plugin of skills and rules for AI agents, with a guide for people on e
 
 ## Topics
 
-The unit of rede is a **topic**, such as `configuring-eslint` or `writing-commit-messages`. One topic has up to four files, all with the same name:
+The unit of rede is a **topic**, such as `configuring-eslint` or `writing-commit-messages`. One topic has a skill and a guide with the same name, and optionally a rule and a Copilot file named after the policy:
 
-| File                                          | Reader  | Role                                        | Required                |
-| --------------------------------------------- | ------- | ------------------------------------------- | ----------------------- |
-| `skills/<name>/SKILL.md`                      | Agents  | The steps of a task                         | Yes                     |
-| `guides/<name>.md`                            | People  | The same topic, with correct and bad ways   | Yes                     |
-| `rules/<name>.md`                             | Agents  | A policy that applies while the agent works | No                      |
-| `.github/instructions/<name>.instructions.md` | Copilot | Applies a rule with globs to matching files | When the rule has globs |
+| File                                           | Reader  | Role                                        | Required                |
+| ---------------------------------------------- | ------- | ------------------------------------------- | ----------------------- |
+| `skills/<name>/SKILL.md`                       | Agents  | The steps of a task                         | Yes                     |
+| `guides/<name>.md`                             | People  | The same topic, with correct and bad ways   | Yes                     |
+| `rules/<topic>.md`                             | Agents  | A policy that applies while the agent works | No                      |
+| `.github/instructions/<topic>.instructions.md` | Copilot | Applies a rule with globs to matching files | When the rule has globs |
 
-A skill holds the procedure. A rule holds only the policy, and points to its skill for the commands, because Claude Code does not load `rules/`.
+A skill holds the procedure. A rule holds only the policy, and names its skill for the commands, such as "Use the `writing-commit-messages` skill", because Claude Code does not load `rules/`.
 
 ## Folders
 
@@ -49,9 +49,11 @@ A skill name is kebab-case, up to 64 characters, and equal to its folder. It sta
 - `writing-<thing>` writes code or files, such as `writing-dockerfiles`.
 - Other verbs fit other tasks, such as `securing-github-actions`, `testing-with-vitest`, or `publishing-to-npm`.
 
-Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The rule, the guide, and the Copilot file of a topic use the same name.
+Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The guide of a topic uses the same name.
 
 ## Rules
+
+A rule is named after the topic it constrains, with a noun in kebab-case, such as `commit-messages`, `supply-chain`, or `file-names`. This is the form of the Claude Code docs ("a descriptive filename like `testing.md` or `api-design.md`"), and of the Antigravity docs. Its Copilot file, if any, has the same name.
 
 A rule has a frontmatter with `description` and `trigger`:
 
@@ -79,7 +81,7 @@ A rule has a frontmatter with `description` and `trigger`:
 | `pnpm lint:guides`     | Each skill, reference, rule, and guide against its template: frontmatter, names, links, sections, index, and Copilot files |
 | `pnpm validate:plugin` | The plugin, with the Antigravity and Claude Code validators                                                                |
 
-`lint:guides` also enforces the links between the files of a topic: every skill has a guide, every rule has a skill and a Copilot entry, every reference is linked from its `SKILL.md`, and every guide is in `guides/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its guide did not.
+`lint:guides` also enforces the links between the files of a topic: every skill has a guide, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, and every guide is in `guides/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its guide did not.
 
 Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and a person squash-merges each pull request into `main`.
 
