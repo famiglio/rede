@@ -36,7 +36,17 @@ The feature is experimental: its settings and files may change. For a project th
    pnpm remove pypi:ruff
    ```
 
-3. **Pin every Python package to an exact version.** pnpm applies neither `minimumReleaseAge` nor uv's `exclude-newer` to Python packages: without a pin, an install takes a release published minutes ago. Let Renovate propose updates with a delay (see the `configuring-renovate` skill).
+3. **Pin every Python package to an exact version.** pnpm applies neither `minimumReleaseAge` nor uv's `exclude-newer` to Python packages: without a pin, an install takes a release published minutes ago.
+
+   Renovate cannot help: it updates `pyproject.toml` but cannot regenerate `pylock.toml`, so its pull requests fail `pnpm install --frozen-lockfile`. Turn off its `pep621` manager, and update the Python packages by hand, in a pull request of their own:
+
+   ```bash
+   pnpm outdated
+   curl -s https://pypi.org/pypi/<name>/<version>/json | python3 -c "import json, sys; print(json.load(sys.stdin)['urls'][0]['upload_time'])"
+   pnpm update --latest pypi:<name>
+   ```
+
+   Take a version only when it is at least 3 days old. `pnpm update --latest` writes the new pin in `pyproject.toml` and the new lock in `pylock.toml`.
 
 4. **Approve builds one by one** in `allowBuilds`, with Package URL keys. pnpm refuses build backends, git sources, and source distributions that are not listed, and names the key to add:
 

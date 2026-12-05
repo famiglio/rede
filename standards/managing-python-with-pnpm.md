@@ -33,7 +33,18 @@ Run `pnpm add -D pypi:<name>@<version>`, which pins the exact version, and appro
 
 ### Bad way
 
-A Python package without a pin. pnpm has no release delay for Python, so it installs whatever was published last.
+- A Python package without a pin. pnpm has no release delay for Python, so it installs whatever was published last.
+- Letting Renovate update `pyproject.toml`. It cannot update `pylock.toml`, and the frozen install fails.
+
+## Update Python packages
+
+### Correct way
+
+Run `pnpm outdated`, check that each new version is at least 3 days old on PyPI, then run `pnpm update --latest pypi:<name>`.
+
+### Bad way
+
+Editing the pin in `pyproject.toml` by hand, without updating `pylock.toml`.
 
 ## Keep the files clean
 
