@@ -72,7 +72,7 @@ Find likely bugs and inconsistent code with [ESLint](https://eslint.org/) flat c
    },
    ```
 
-5. **In a monorepo**, put one `eslint.config.*` at the root. Add one to a package only when it needs another configuration, such as `nextjs` in `apps/web`.
+5. **In a monorepo**, put one `eslint.config.*` at the root. Add one to a package only when it needs another configuration, such as `nextjs` in `apps/web`. ESLint 10 uses the nearest configuration of each file, and it replaces the root one instead of extending it, so the package configuration must hold everything that package needs. `nextjs` already includes the rules of `recommended`.
 
 6. **Follow the rules of `recommended` in the code you write:** kebab-case file names, a JSDoc comment with a description on each function, method, and class, sorted imports, and `_` at the start of unused arguments.
 
