@@ -27,6 +27,8 @@ version_scheme = 'semver2'
 tag_format = 'rede--v$version'
 major_version_zero = true
 update_changelog_on_bump = true
+# Add each release to CHANGELOG.md, and keep the edits made by hand.
+changelog_incremental = true
 version_files = [
   'plugin.json:"version"',
   '.claude-plugin/plugin.json:"version"',

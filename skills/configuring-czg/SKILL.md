@@ -16,6 +16,14 @@ metadata:
 
 - The project has a `package.json`.
 - Read any existing `cz.config.*`, `.czrc`, or `config.commitizen` field in `package.json`. Change it instead of adding a second configuration.
+- Know the two tools named commitizen. Both install a `cz` command:
+
+  | Package              | What it is                                                                            |
+  | -------------------- | ------------------------------------------------------------------------------------- |
+  | `commitizen` on npm  | [cz-cli](https://github.com/commitizen/cz-cli), a commit prompt that loads an adapter |
+  | `commitizen` on PyPI | A release tool that bumps versions: see the `versioning-with-commitizen` skill        |
+
+  czg replaces cz-cli and its adapter: it is one package with no adapter. When a project already runs cz-cli, with `config.commitizen.path` in `package.json`, keep cz-cli and set the path to `node_modules/cz-git`, the czg prompt as an adapter, instead of adding czg next to it.
 
 ## Procedure
 

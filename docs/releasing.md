@@ -19,7 +19,7 @@ Renaming a skill or a rule is a breaking change: add `!`. The `feat`, `fix`, and
 1. On a branch from an up-to-date `main`, bump the versions and write the changelog:
 
    ```bash
-   uv run cz bump --files-only --dry-run
+   uv run cz bump --version-files-only --dry-run
    pnpm release:version
    ```
 

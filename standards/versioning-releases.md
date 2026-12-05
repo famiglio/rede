@@ -31,7 +31,7 @@ The version number shows the risk of an update. The changelog shows what people 
 | Change                            | From `1.4.2` | From `0.4.2` |
 | --------------------------------- | ------------ | ------------ |
 | A breaking change                 | `2.0.0`      | `0.5.0`      |
-| A new feature that breaks nothing | `1.5.0`      | `0.4.3`      |
+| A new feature that breaks nothing | `1.5.0`      | `0.5.0`      |
 | A bug fix                         | `1.4.3`      | `0.4.3`      |
 
 Start Git tags with `v`, as in `v1.4.0`.
