@@ -43,7 +43,7 @@ pnpm run validate:skills
 pnpm run validate:plugin
 ```
 
-`lint:check` runs ESLint, Prettier, CSpell, and `lint:standards`, which checks every skill, rule, and standard against its template. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
+`lint:check` runs ESLint, Prettier, CSpell, TypeScript on `scripts/`, and `lint:standards`, which checks every skill, rule, and standard against its template. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
 
 `validate:skills` checks every skill with [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref), the reference validator of the Agent Skills specification. uv installs it from `uv.lock` the first time.
 

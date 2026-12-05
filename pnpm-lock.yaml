@@ -210,6 +210,12 @@ catalogs:
     '@famiglio/prettier-config':
       specifier: ^2.0.0
       version: 2.0.0
+    '@famiglio/typescript-config':
+      specifier: ^2.0.0
+      version: 2.0.0
+    '@types/node':
+      specifier: ^26.0.0
+      version: 26.6.11
     '@typescript/native':
       specifier: npm:typescript@7.1.0-beta
       version: 7.1.0-beta
@@ -263,6 +269,12 @@ importers:
       '@famiglio/prettier-config':
         specifier: 'catalog:'
         version: 2.0.0(prettier@3.10.1)
+      '@famiglio/typescript-config':
+        specifier: 'catalog:'
+        version: 2.0.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
       '@typescript/native':
         specifier: 'catalog:'
         version: typescript@7.1.0-beta
@@ -917,6 +929,9 @@ packages:
   '@famiglio/shared-spells@2.0.0':
     resolution: {integrity: sha512-SewDiwBuvOlshPO774EFKmjaiUZa/7JxmRy/TLuwRo+EcOxb+sORRWc/Ssot8ljtws7mwnRA+SZ3so0huz+RHg==}
 
+  '@famiglio/typescript-config@2.0.0':
+    resolution: {integrity: sha512-T+yYezT3So+8CYfW3JrXOfuDZ5aHUyO+hHZlRaU8SoD4Xn8Gq0onHtAOeL/5yMXb6UYLLQ8gjBlX/SIHRLNXXw==}
+
   '@famiglio/vuoto@2.0.0':
     resolution: {integrity: sha512-221dXaDR14acza9tYKPjM1YJzdziveg+wPO/ezNShwrErpOz6M4XOZr2yBF8IjckZpu9Hz1axjKv76xTOShFLg==}
     hasBin: true
@@ -1226,6 +1241,9 @@ packages:
 
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
+
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -2709,6 +2727,9 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
   undici@7.30.3:
     resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
     engines: {node: '>=20.18.1'}
@@ -3567,6 +3588,8 @@ snapshots:
 
   '@famiglio/shared-spells@2.0.0': {}
 
+  '@famiglio/typescript-config@2.0.0': {}
+
   '@famiglio/vuoto@2.0.0':
     dependencies:
       chalk: 6.0.1
@@ -3780,6 +3803,10 @@ snapshots:
       '@types/unist': 3.0.3
 
   '@types/ms@2.1.0': {}
+
+  '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
 
   '@types/unist@3.0.3': {}
 
@@ -5469,6 +5496,8 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.1.0-beta
       '@typescript/typescript-win32-arm64': 7.1.0-beta
       '@typescript/typescript-win32-x64': 7.1.0-beta
+
+  undici-types@8.9.0: {}
 
   undici@7.30.3: {}
 

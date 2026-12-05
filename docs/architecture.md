@@ -71,7 +71,7 @@ A rule has a frontmatter with `description` and `trigger`:
 
 | Command                | What it checks                                                                                                                |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm lint:check`      | ESLint, Prettier, CSpell, and `lint:standards`                                                                                |
+| `pnpm lint:check`      | ESLint, Prettier, CSpell, the types of `scripts/` (`lint:types`), `lint:standards`, and the plugin versions (`lint:versions`) |
 | `pnpm lint:standards`  | Each skill, reference, rule, and standard against its template: frontmatter, names, links, sections, index, and Copilot files |
 | `pnpm validate:skills` | Each skill with skills-ref, the reference validator of the Agent Skills specification, installed by uv from `uv.lock`         |
 | `pnpm validate:plugin` | The plugin, with the Antigravity and Claude Code validators                                                                   |
