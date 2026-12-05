@@ -20,7 +20,7 @@ Give every editor the same whitespace rules, so files do not change when someone
 1. **Read the existing `.editorconfig`.** Keep its values, and add only what is missing.
 2. **Add the file.**
    - In a project that uses the spellbook configs, run `pnpm dlx @famiglio/sbx init editorconfig`. It installs `@famiglio/editorconfig` and copies its file, or merges it into an existing one.
-   - Otherwise, copy the file in `references/famiglio-editorconfig.md` to `.editorconfig` at the root of the repository, and remove the sections for languages that the project does not use.
+   - Otherwise, copy the file in [`references/famiglio-editorconfig.md`](references/famiglio-editorconfig.md) to `.editorconfig` at the root of the repository, and remove the sections for languages that the project does not use.
 3. **Keep these rules:**
    - `root=true` at the top, so editors do not read `.editorconfig` files in parent folders.
    - `charset=utf-8`, `end_of_line=lf`, `insert_final_newline=true`, and `trim_trailing_whitespace=true` for all files.

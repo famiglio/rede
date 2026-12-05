@@ -100,6 +100,43 @@ function checkSkill(name: string): void {
   if (!existsSync(`docs/${name}.md`)) {
     errors.push(`${file}: add the guide docs/${name}.md.`);
   }
+
+  const references = globSync(`skills/${name}/references/*.md`).map((item) =>
+    item.replaceAll('\\', '/'),
+  );
+  const skillText = readFileSync(file, 'utf8');
+  for (const reference of references) {
+    const relative = reference.slice(`skills/${name}/`.length);
+    if (!skillText.includes(`](${relative})`)) {
+      errors.push(`${file}: link to ${relative}, or remove it.`);
+    }
+    const text = readFileSync(reference, 'utf8');
+    const titles = text.replaceAll(/^(`{3,})[\s\S]*?^\1$/gm, '').match(/^# /gm);
+    if (!/^# .+\n/.test(text) || titles?.length !== 1) {
+      errors.push(
+        `${reference}: start with one "# " title, with no frontmatter.`,
+      );
+    }
+  }
+  for (const item of [file, ...references]) {
+    checkLinks(item, readFileSync(item, 'utf8'));
+  }
+}
+
+/**
+ * Checks that the relative links of a skill file point to existing files.
+ *
+ * @param file - The path of the file, such as `skills/adr/SKILL.md`.
+ * @param text - The content of the file.
+ */
+function checkLinks(file: string, text: string): void {
+  const prose = text.replaceAll(/^(`{3,})[\s\S]*?^\1$/gm, '');
+  for (const [, link = ''] of prose.matchAll(/\]\(([^)#\s]+)/g)) {
+    if (/^[a-z]+:/.test(link)) continue;
+    if (!existsSync(path.join(path.dirname(file), link))) {
+      errors.push(`${file}: ${link} does not exist.`);
+    }
+  }
 }
 
 /**
