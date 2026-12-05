@@ -41,6 +41,8 @@ The same name for the plugin and the marketplace. A second plugin in the marketp
 
 The same name, version, and description in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`, changed in one commit.
 
+With Changesets, copy the version of `package.json` into the manifests after `changeset version`, and check that they match in CI.
+
 ### Bad way
 
 Updating the version of one agent only. People with different agents get different plugins under the same version.
