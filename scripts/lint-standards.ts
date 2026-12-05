@@ -155,6 +155,23 @@ function checkSkill(name: string): void {
     );
   }
 
+  const skillLines = readFileSync(file, 'utf8').split('\n').length;
+  const skillBody = readFileSync(file, 'utf8').replace(
+    /^---\n[\s\S]*?\n---\n/,
+    '',
+  );
+  // The Agent Skills specification: under 500 lines, and under about 5000
+  // tokens of instructions. A token is about 4 characters of English.
+  if (skillLines > 500) {
+    errors.push(
+      `${file}: ${skillLines} lines, more than 500. Move tasks to references/.`,
+    );
+  }
+  if (skillBody.length / 4 > 5000) {
+    errors.push(
+      `${file}: about ${Math.round(skillBody.length / 4)} tokens, more than 5000. Move tasks to references/.`,
+    );
+  }
   if (globSync(`skills/${name}/assets/**/SKILL.md`).length > 0) {
     errors.push(
       `skills/${name}/assets: rename SKILL.md to skill.template.md, or agents load it as a skill.`,
