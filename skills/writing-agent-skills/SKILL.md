@@ -1,0 +1,50 @@
+---
+name: writing-agent-skills
+description: Write and review Agent Skills that agents find and follow - a gerund name that matches the folder, a description that says what and when, a short SKILL.md with numbered steps, references for long or separate tasks, and assets for files to copy. Use when creating, renaming, splitting, or reviewing a skill or its SKILL.md.
+license: MIT
+metadata:
+  author: famiglio
+  category: workflow
+---
+
+# Writing Agent Skills
+
+Write a skill that an agent chooses at the right moment, and follows without guessing.
+
+## Prerequisites
+
+- Read the repository's own rules for skills, such as `CONTRIBUTING.md` or `docs/naming.md`, and follow them where they differ from this skill.
+
+## Procedure
+
+1. **Check that it is a skill.** A skill holds the steps of a task, and agents load it only when the task needs it. A limit that applies in every session is a rule (see the `writing-agent-rules` skill). An explanation for people is a standard (see the `writing-standards` skill).
+
+2. **Name it with a gerund and what it acts on,** in lowercase kebab-case, up to 64 characters: `configuring-eslint`, `writing-dockerfiles`, `securing-github-actions`. The folder has the same name. Never use `anthropic` or `claude`, and never use a vague name such as `helper` or `utils`.
+
+3. **Copy [the skill template](assets/skill.template.md)** to `skills/<name>/SKILL.md`, and fill in the frontmatter:
+   - `name`: the folder name.
+   - `description`: what the skill does, then `Use when` and the tasks, files, or errors that need it, up to 1024 characters. Agents read only the name and the description to choose a skill, so name the tools and files.
+   - `license`, optional `compatibility` with the required tools and versions (up to 500 characters), and `metadata`.
+
+   Quote a value that contains `: `, or some validators fail.
+
+4. **Write the title and the goal.** The `# ` title is the name in title case, with the usual spelling of product names: `# Configuring ESLint`. One sentence under it says what the agent achieves.
+
+5. **Write numbered steps.** Start each with a bold action, and give the exact commands. Add `## Prerequisites` before the steps and `## Verification` after them, with a command that proves the result.
+
+6. **Name other skills by their name,** such as "the `managing-secrets` skill". Never link to a rule: some agents, such as Claude Code, do not load rules.
+
+7. **Keep `SKILL.md` short.** Agents load all of it when they choose the skill. When the skill has several independent tasks, or a long procedure, follow [references](references/references.md).
+
+8. **Put files to copy in `assets/`,** named `<name>.template.<ext>` or with their final name. Never name an asset `SKILL.md`: an agent would load it as a skill.
+
+## Verification
+
+In rede:
+
+```bash
+pnpm lint:standards
+pnpm validate:plugin
+```
+
+Elsewhere, check the frontmatter with `skills-ref validate skills/<name>` from the [Agent Skills specification](https://agentskills.io/specification).

@@ -1,6 +1,6 @@
-# Guides
+# Standards
 
-These guides explain the conventions in Rede to people. The links after each one open the skill and the rule that agents follow.
+These standards explain the conventions in Rede to people. The links after each one open the skill and the rule that agents follow.
 
 ## Workflow
 
@@ -15,6 +15,15 @@ These guides explain the conventions in Rede to people. The links after each one
 - [Changesets](./versioning-with-changesets.md): Write release notes in each pull request, and let Changesets update the versions. ([skill](../skills/versioning-with-changesets/SKILL.md))
 - [Releasing to npm](./publishing-to-npm.md): Check an npm package before you publish it, and publish it safely. ([skill](../skills/publishing-to-npm/SKILL.md))
 - [Dependency updates](./updating-dependencies.md): Update dependencies in small, regular steps. ([skill](../skills/updating-dependencies/SKILL.md))
+
+## Agents and documentation
+
+- [Agent skills](./writing-agent-skills.md): Write skills that agents choose at the right moment and follow without guessing. ([skill](../skills/writing-agent-skills/SKILL.md))
+- [Agent rules](./writing-agent-rules.md): Write rules that agents follow in every matching session. ([skill](../skills/writing-agent-rules/SKILL.md))
+- [Standards](./writing-standards.md): Write a standard that explains a convention to people. ([skill](../skills/writing-standards/SKILL.md))
+- [Project docs](./writing-docs.md): Document a project in docs/, and record how it applies the standards. ([skill](../skills/writing-docs/SKILL.md))
+- [Agent plugins](./writing-agent-plugins.md): Package skills and rules as one plugin for every agent. ([skill](../skills/writing-agent-plugins/SKILL.md))
+- [AGENTS.md](./writing-agents-md.md): Give every coding agent one short entry point to the project. ([skill](../skills/writing-agents-md/SKILL.md))
 
 ## Code
 
@@ -57,6 +66,7 @@ These guides explain the conventions in Rede to people. The links after each one
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages. ([skill](../skills/managing-pnpm-dependencies/SKILL.md))
 - [Prettier](./configuring-prettier.md): Format your files automatically. ([skill](../skills/configuring-prettier/SKILL.md))
 - [Renovate](./configuring-renovate.md): Get a pull request when one of your dependencies has an update. ([skill](../skills/configuring-renovate/SKILL.md))
+- [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configuring-spellbook/SKILL.md))
 - [Turborepo](./configuring-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done. ([skill](../skills/configuring-turborepo/SKILL.md))
 - [TypeScript](./configuring-typescript.md): Use strict settings, and separate checking, building, and testing. ([skill](../skills/configuring-typescript/SKILL.md))
 - [Vitest](./testing-with-vitest.md): Run fast tests for your TypeScript code. ([skill](../skills/testing-with-vitest/SKILL.md))

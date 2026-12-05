@@ -1,8 +1,9 @@
 /**
- * @file Checks the guides in guides/, the skills in skills/, and the rules in
- * rules/ against the files in templates/.
+ * @file Checks the standards in standards/, the skills in skills/, and the rules in
+ * rules/ against their templates, in the assets/ of the writing-agent-skills,
+ * writing-agent-rules, and writing-standards skills.
  *
- * With `--base <ref>`, it also warns about guides that may be out of date,
+ * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
  */
 
@@ -11,16 +12,18 @@ import { existsSync, globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const labels = new Set(
-  readFileSync('templates/labels.txt', 'utf8').split(/\r?\n/).filter(Boolean),
+  readFileSync('.config/standards/labels.txt', 'utf8')
+    .split(/\r?\n/)
+    .filter(Boolean),
 );
-const guides = globSync('guides/*.md')
+const standards = globSync('standards/*.md')
   .map((file) => file.replaceAll('\\', '/'))
   .filter((file) => path.basename(file) !== 'README.md');
 const skills = globSync('skills/*/').map((folder) =>
   path.basename(folder.replaceAll('\\', '/')),
 );
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
-const index = readFileSync('guides/README.md', 'utf8');
+const index = readFileSync('standards/README.md', 'utf8');
 const errors: string[] = [];
 /**
 The skills that each rule names, by rule name.
@@ -98,7 +101,7 @@ function withoutFencedCode(text: string): string {
 }
 
 /**
- * Checks a skill against templates/SKILL.md.
+ * Checks a skill against skills/writing-agent-skills/assets/skill.template.md.
  *
  * @param name - The name of the skill's folder.
  * @see https://agentskills.io/specification
@@ -116,7 +119,9 @@ function checkSkill(name: string): void {
       frontmatter,
     )
   ) {
-    errors.push(`${file}: the frontmatter does not match templates/SKILL.md.`);
+    errors.push(
+      `${file}: the frontmatter does not match skills/writing-agent-skills/assets/skill.template.md.`,
+    );
   }
   if (readText(frontmatter, 'name') !== name) {
     errors.push(`${file}: "name" must match the folder name.`);
@@ -135,8 +140,8 @@ function checkSkill(name: string): void {
   if (readText(frontmatter, 'compatibility').length > 500) {
     errors.push(`${file}: "compatibility" is longer than 500 characters.`);
   }
-  if (!existsSync(`guides/${name}.md`)) {
-    errors.push(`${file}: add the guide guides/${name}.md.`);
+  if (!existsSync(`standards/${name}.md`)) {
+    errors.push(`${file}: add the standard standards/${name}.md.`);
   }
 
   const title =
@@ -147,6 +152,12 @@ function checkSkill(name: string): void {
   ) {
     errors.push(
       `${file}: the title must be the name in title case, such as "# Configuring ESLint" for configuring-eslint.`,
+    );
+  }
+
+  if (globSync(`skills/${name}/assets/**/SKILL.md`).length > 0) {
+    errors.push(
+      `skills/${name}/assets: rename SKILL.md to skill.template.md, or agents load it as a skill.`,
     );
   }
 
@@ -189,7 +200,7 @@ function checkLinks(file: string, text: string): void {
 }
 
 /**
- * Checks a rule against templates/RULE.md.
+ * Checks a rule against skills/writing-agent-rules/assets/rule.template.md.
  *
  * @param name - The name of the rule's file, without `.md`.
  */
@@ -200,7 +211,9 @@ function checkRule(name: string): void {
       readFrontmatter(file),
     )
   ) {
-    errors.push(`${file}: the frontmatter does not match templates/RULE.md.`);
+    errors.push(
+      `${file}: the frontmatter does not match skills/writing-agent-rules/assets/rule.template.md.`,
+    );
   }
   const text = readFileSync(file, 'utf8');
   const paths = text
@@ -242,19 +255,19 @@ function checkRule(name: string): void {
 }
 
 /**
- * Checks a guide against templates/GUIDE.md.
+ * Checks a standard against skills/writing-standards/assets/standard.template.md.
  *
- * @param file - A path such as `guides/writing-adrs.md`.
+ * @param file - A path such as `standards/writing-adrs.md`.
  */
-function checkGuide(file: string): void {
+function checkStandard(file: string): void {
   const name = path.basename(file, '.md');
   const text = readFileSync(file, 'utf8');
   const frontmatter = readFrontmatter(file);
-  const guideLabels = readList(frontmatter, 'labels');
+  const standardLabels = readList(frontmatter, 'labels');
   const description = readText(frontmatter, 'description');
 
   if (!index.includes(`](./${name}.md)`)) {
-    errors.push(`${file}: list the guide in guides/README.md.`);
+    errors.push(`${file}: list the standard in standards/README.md.`);
   }
   if (readText(frontmatter, 'id') !== name) {
     errors.push(`${file}: "id" must match the file name.`);
@@ -262,10 +275,13 @@ function checkGuide(file: string): void {
   if (!description || !text.includes(`\n> ${description}\n`)) {
     errors.push(`${file}: "description" must match the text under the title.`);
   }
-  if (guideLabels.length === 0) errors.push(`${file}: add at least one label.`);
-  for (const label of guideLabels) {
+  if (standardLabels.length === 0)
+    errors.push(`${file}: add at least one label.`);
+  for (const label of standardLabels) {
     if (!labels.has(label)) {
-      errors.push(`${file}: "${label}" is not in templates/labels.txt.`);
+      errors.push(
+        `${file}: "${label}" is not in .config/standards/labels.txt.`,
+      );
     }
   }
   for (const [, link = ''] of text.matchAll(/\]\((\.{1,2}\/[^)#]+)/g)) {
@@ -277,7 +293,7 @@ function checkGuide(file: string): void {
       errors.push(
         `${file}: include the example instead of linking to ${link}.`,
       );
-    } else if (!existsSync(path.join('guides', link))) {
+    } else if (!existsSync(path.join('standards', link))) {
       errors.push(`${file}: ${link} does not exist.`);
     }
   }
@@ -289,13 +305,15 @@ function checkGuide(file: string): void {
   const order =
     /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
   if (!order.test(headings ?? '')) {
-    errors.push(`${file}: the sections do not match templates/GUIDE.md.`);
+    errors.push(
+      `${file}: the sections do not match skills/writing-standards/assets/standard.template.md.`,
+    );
   }
 }
 
 for (const name of skills) checkSkill(name);
 for (const name of rules) checkRule(name);
-for (const file of guides) checkGuide(file);
+for (const file of standards) checkStandard(file);
 
 const baseIndex = process.argv.indexOf('--base');
 if (baseIndex !== -1) {
@@ -303,7 +321,7 @@ if (baseIndex !== -1) {
   const changed = execFileSync('git', ['diff', '--name-only', range], {
     encoding: 'utf8',
   }).split('\n');
-  for (const file of guides) {
+  for (const file of standards) {
     const name = path.basename(file, '.md');
     const updated = changed.filter(
       (item) =>
@@ -315,7 +333,7 @@ if (baseIndex !== -1) {
     );
     if (updated.length > 0 && !changed.includes(file)) {
       console.log(
-        `::warning file=${file}::${updated.join(', ')} changed. Check if this guide needs an update.`,
+        `::warning file=${file}::${updated.join(', ')} changed. Check if this standard needs an update.`,
       );
     }
   }
@@ -326,6 +344,6 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `Checked ${guides.length} guides, ${skills.length} skills, and ${rules.length} rules.`,
+    `Checked ${standards.length} standards, ${skills.length} skills, and ${rules.length} rules.`,
   );
 }
