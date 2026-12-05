@@ -31,7 +31,14 @@ Each topic has up to three files, with the same kebab-case name:
 | `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
 | `rules/<name>.md`        | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
 
-Keep a skill's supporting files in its folder, such as `skills/<name>/assets/`, and link to them with relative paths.
+Keep a skill's supporting files in its folder, and link to them with relative paths:
+
+| Folder        | Content                                                               |
+| ------------- | --------------------------------------------------------------------- |
+| `references/` | One procedure or reference per file, read only when the task needs it |
+| `assets/`     | Templates and files to copy                                           |
+
+Agents load the whole `SKILL.md` when they choose a skill. Keep in it what the agent must always know, and the choice between tasks. Move each independent task, or a long procedure, to `references/<task>.md`, starting from [`templates/REFERENCE.md`](./templates/REFERENCE.md). A reference starts with one `# ` title and has no frontmatter.
 
 ## Add or change a skill
 
