@@ -14,7 +14,7 @@ Run the project's checks on every pull request and every push to `main`, fast an
 
 ## Prerequisites
 
-- Follow `rules/github-actions-security.md` and `rules/github-actions-naming-conventions.md`.
+- Follow the `github-actions-security` and `github-actions-naming-conventions` skills.
 - Read `package.json`, the lock file, and `.nvmrc` or `engines`, to find the package manager, the scripts, and the Node.js version. Never invent a command that the project does not have.
 
 ## Procedure
