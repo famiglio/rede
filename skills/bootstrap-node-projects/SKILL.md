@@ -71,6 +71,8 @@ A new Node.js project starts with a pinned runtime, a lock file, and the checks 
 
 9. **Add CI** with the `write-github-workflows` skill: `pnpm install --frozen-lockfile`, then `pnpm lint:check`, `pnpm test`, and `pnpm build`, each as its own step.
 
+10. **Protect the default branch** with the `configure-branch-rulesets` skill, after the first push and the first pull request with passing checks.
+
 ## Verification
 
 ```bash
