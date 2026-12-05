@@ -27,7 +27,7 @@ Each topic has up to three files, with the same kebab-case name:
 
 | File                     | For                                         | Template                                     |
 | ------------------------ | ------------------------------------------- | -------------------------------------------- |
-| `docs/<name>.md`         | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
+| `guides/<name>.md`       | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
 | `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
 | `rules/<name>.md`        | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
 
@@ -84,7 +84,7 @@ Every rule needs a skill with the same name, because Claude Code does not load `
 
 ## Update the guide
 
-Update the guide when you change what it explains. For a new topic, list the guide in [`docs/README.md`](./docs/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
+Update the guide when you change what it explains. For a new topic, list the guide in [`guides/README.md`](./guides/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
 
 `pnpm run lint:docs` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
 

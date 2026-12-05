@@ -1,5 +1,5 @@
 /**
- * @file Checks the guides in docs/, the skills in skills/, and the rules in
+ * @file Checks the guides in guides/, the skills in skills/, and the rules in
  * rules/ against the files in templates/.
  *
  * With `--base <ref>`, it also warns about guides that may be out of date,
@@ -13,14 +13,14 @@ import path from 'node:path';
 const labels = new Set(
   readFileSync('templates/labels.txt', 'utf8').split(/\r?\n/).filter(Boolean),
 );
-const guides = globSync('docs/*.md')
+const guides = globSync('guides/*.md')
   .map((file) => file.replaceAll('\\', '/'))
   .filter((file) => path.basename(file) !== 'README.md');
 const skills = globSync('skills/*/').map((folder) =>
   path.basename(folder.replaceAll('\\', '/')),
 );
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
-const index = readFileSync('docs/README.md', 'utf8');
+const index = readFileSync('guides/README.md', 'utf8');
 const errors: string[] = [];
 
 /**
@@ -126,8 +126,8 @@ function checkSkill(name: string): void {
   if (readText(frontmatter, 'compatibility').length > 500) {
     errors.push(`${file}: "compatibility" is longer than 500 characters.`);
   }
-  if (!existsSync(`docs/${name}.md`)) {
-    errors.push(`${file}: add the guide docs/${name}.md.`);
+  if (!existsSync(`guides/${name}.md`)) {
+    errors.push(`${file}: add the guide guides/${name}.md.`);
   }
 
   const references = globSync(`skills/${name}/references/*.md`).map((item) =>
@@ -208,7 +208,7 @@ function checkRule(name: string): void {
 /**
  * Checks a guide against templates/GUIDE.md.
  *
- * @param file - A path such as `docs/adr.md`.
+ * @param file - A path such as `guides/adr.md`.
  */
 function checkGuide(file: string): void {
   const name = path.basename(file, '.md');
@@ -218,7 +218,7 @@ function checkGuide(file: string): void {
   const description = readText(frontmatter, 'description');
 
   if (!index.includes(`](./${name}.md)`)) {
-    errors.push(`${file}: list the guide in docs/README.md.`);
+    errors.push(`${file}: list the guide in guides/README.md.`);
   }
   if (readText(frontmatter, 'id') !== name) {
     errors.push(`${file}: "id" must match the file name.`);
@@ -241,7 +241,7 @@ function checkGuide(file: string): void {
       errors.push(
         `${file}: include the example instead of linking to ${link}.`,
       );
-    } else if (!existsSync(path.join('docs', link))) {
+    } else if (!existsSync(path.join('guides', link))) {
       errors.push(`${file}: ${link} does not exist.`);
     }
   }

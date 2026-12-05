@@ -4,7 +4,7 @@ Copy these files to add a topic. Each topic has a guide for people, and a skill 
 
 | Template                         | Copy it to                           |
 | -------------------------------- | ------------------------------------ |
-| [`GUIDE.md`](./GUIDE.md)         | `docs/<name>.md`                     |
+| [`GUIDE.md`](./GUIDE.md)         | `guides/<name>.md`                   |
 | [`SKILL.md`](./SKILL.md)         | `skills/<name>/SKILL.md`             |
 | [`RULE.md`](./RULE.md)           | `rules/<name>.md`                    |
 | [`REFERENCE.md`](./REFERENCE.md) | `skills/<name>/references/<task>.md` |

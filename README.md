@@ -10,7 +10,7 @@ The name **Rede** comes from the Old English _rǣd_, "counsel". Rede keeps guida
 
 ## Structure
 
-- `docs/<name>.md`: guides for people. Start from the [index](./docs/README.md).
+- `guides/<name>.md`: guides for people. Start from the [index](./guides/README.md).
 - `skills/<name>/SKILL.md`: skills in the [Agent Skills](https://agentskills.io/specification) format.
 - `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard. Copilot reads them through [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) and [`.github/instructions/`](./.github/instructions/).
 - `templates/`: the files to copy for a new topic.
