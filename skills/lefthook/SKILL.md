@@ -27,7 +27,7 @@ Run quick checks on the staged files at every commit, so small problems never re
      pnpm add -D lefthook
      ```
 
-     Add `"prepare": "lefthook install"` to the scripts, so `pnpm install` installs the hooks. With pnpm, allow the package's install script in `pnpm-workspace.yaml`:
+     Add `"prepare": "lefthook install"` to the scripts, so `pnpm install` installs the hooks. With pnpm, also allow the package's own install script, which sets up the `lefthook` binary, in `pnpm-workspace.yaml`:
 
      ```yaml
      allowBuilds:
