@@ -81,5 +81,5 @@ Both pass.
 
 ## Related
 
-- [Agent skills](./write-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
+- [Agent skills](./create-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
 - [Versions and changelogs](./version-release.md): Choose version numbers and write changelogs that tell people if an update is safe.

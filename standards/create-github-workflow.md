@@ -1,5 +1,5 @@
 ---
-id: write-github-workflow
+id: create-github-workflow
 description: 'Check every pull request automatically.'
 labels: [ci, github, quality]
 ---

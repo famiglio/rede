@@ -22,7 +22,7 @@ Protect the default branch of a GitHub repository with a ruleset, so that every 
 
   `viewerPermission` is `ADMIN`. If not, give the user the ruleset to apply, and stop.
 
-- CI runs on every pull request (see the `write-github-workflow` skill).
+- CI runs on every pull request (see the `create-github-workflow` skill).
 
 ## Procedure
 

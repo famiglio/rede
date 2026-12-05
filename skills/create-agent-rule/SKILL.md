@@ -1,5 +1,5 @@
 ---
-name: write-agent-rule
+name: create-agent-rule
 description: Write and review agent rules - short, checkable policies named after their topic, with the trigger that says when they apply, the skill that holds their commands, and the GitHub Copilot instructions that apply them. Use when creating, renaming, or reviewing a file in rules/, .github/copilot-instructions.md, or .github/instructions/.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Write Agent Rule
+# Create Agent Rule
 
 Write a rule that every agent applies in the right sessions, and that points to the skill with the commands.
 
@@ -17,7 +17,7 @@ Write a rule that every agent applies in the right sessions, and that points to 
 
 ## Procedure
 
-1. **Check that it is a rule.** A rule is a limit or an invariant that applies while the agent works, such as "never commit a secret". Steps and commands belong in a skill (see the `write-agent-skill` skill). Write a rule only when agents must follow it in every matching session.
+1. **Check that it is a rule.** A rule is a limit or an invariant that applies while the agent works, such as "never commit a secret". Steps and commands belong in a skill (see the `create-agent-skill` skill). Write a rule only when agents must follow it in every matching session.
 
 2. **Name it after the topic it constrains,** with a noun in lowercase kebab-case: `commit-messages`, `supply-chain`, `file-names`. Never start with a verb: that form is for skills.
 
@@ -54,7 +54,7 @@ Write a rule that every agent applies in the right sessions, and that points to 
    Follow the [<topic> rule](../../rules/<topic>.md) in matching files. Read and apply the whole rule.
    ```
 
-7. **List the rules that always apply in `AGENTS.md`,** for agents that read only that file (see the `write-agents-md` skill).
+7. **List the rules that always apply in `AGENTS.md`,** for agents that read only that file (see the `create-agents-md` skill).
 
 ## Verification
 

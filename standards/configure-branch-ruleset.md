@@ -73,5 +73,5 @@ The output lists `deletion`, `non_fast_forward`, `pull_request`, and `required_s
 
 ## Related
 
-- [GitHub Actions](./write-github-workflow.md): Check every pull request automatically.
+- [GitHub Actions](./create-github-workflow.md): Check every pull request automatically.
 - [Pull requests and reviews](./review-pull-request.md): Open small pull requests, and review them with clear, labeled comments.
