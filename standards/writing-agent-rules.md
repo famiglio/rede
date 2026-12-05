@@ -97,5 +97,6 @@ It passes. The rule names an existing skill, and GitHub Copilot applies it throu
 
 ## Related
 
+- [Standards](./writing-standards.md): Write a standard that explains a convention to people.
 - [Agent skills](./writing-agent-skills.md): Write skills that agents choose at the right moment and follow without guessing.
 - [File names](./naming-files.md): Name files in lowercase, with hyphens between words.

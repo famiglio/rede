@@ -1,5 +1,5 @@
 ---
-id: <file name without .md>
+id: <file name without .md, the same name as the skill>
 description: '<What the reader achieves, in one sentence.>'
 labels: [<labels from .config/standards/labels.txt>]
 ---

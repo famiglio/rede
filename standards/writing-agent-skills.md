@@ -101,5 +101,6 @@ Both pass. The title of `SKILL.md` is the name in title case, and every file in 
 
 ## Related
 
+- [Standards](./writing-standards.md): Write a standard that explains a convention to people.
 - [Agent rules](./writing-agent-rules.md): Write rules that agents follow in every matching session.
 - [File names](./naming-files.md): Name files in lowercase, with hyphens between words.
