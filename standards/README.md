@@ -47,7 +47,6 @@ These standards explain the conventions in Rede to people. The links after each 
 
 ## Tools
 
-- [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configuring-spellbook/SKILL.md))
 - [CodeRabbit](./reviewing-with-coderabbit.md): Get an AI review of your branch before a person reviews it. ([skill](../skills/reviewing-with-coderabbit/SKILL.md))
 - [Commitlint](./configuring-commitlint.md): "Reject commit messages that do not follow the project's format." ([skill](../skills/configuring-commitlint/SKILL.md))
 - [CSpell](./configuring-cspell.md): Find spelling mistakes in code and documentation. ([skill](../skills/configuring-cspell/SKILL.md))
@@ -67,6 +66,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages. ([skill](../skills/managing-pnpm-dependencies/SKILL.md))
 - [Prettier](./configuring-prettier.md): Format your files automatically. ([skill](../skills/configuring-prettier/SKILL.md))
 - [Renovate](./configuring-renovate.md): Get a pull request when one of your dependencies has an update. ([skill](../skills/configuring-renovate/SKILL.md))
+- [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configuring-spellbook/SKILL.md))
 - [Turborepo](./configuring-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done. ([skill](../skills/configuring-turborepo/SKILL.md))
 - [TypeScript](./configuring-typescript.md): Use strict settings, and separate checking, building, and testing. ([skill](../skills/configuring-typescript/SKILL.md))
 - [Vitest](./testing-with-vitest.md): Run fast tests for your TypeScript code. ([skill](../skills/testing-with-vitest/SKILL.md))
