@@ -69,5 +69,6 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configuring-spellbook/SKILL.md))
 - [Turborepo](./configuring-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done. ([skill](../skills/configuring-turborepo/SKILL.md))
 - [TypeScript](./configuring-typescript.md): Use strict settings, and separate checking, building, and testing. ([skill](../skills/configuring-typescript/SKILL.md))
+- [uv](./configuring-uv.md): Install the same Python and the same packages on every computer and in CI. ([skill](../skills/configuring-uv/SKILL.md))
 - [Vitest](./testing-with-vitest.md): Run fast tests for your TypeScript code. ([skill](../skills/testing-with-vitest/SKILL.md))
 - [VS Code](./configuring-vscode.md): Share the same editor settings with everyone on the project. ([skill](../skills/configuring-vscode/SKILL.md))
