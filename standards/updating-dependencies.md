@@ -62,6 +62,15 @@ pnpm install --frozen-lockfile
 pnpm audit --audit-level=high
 ```
 
+Python packages installed by pnpm, which Renovate cannot update:
+
+```bash
+pnpm outdated
+pnpm update --latest pypi:commitizen
+```
+
+See [Python with pnpm](./managing-python-with-pnpm.md).
+
 ---
 
 ## Verification

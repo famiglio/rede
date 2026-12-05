@@ -36,7 +36,9 @@ Update dependencies in small, regular steps, so each change is easy to check and
 
 4. **Keep shared versions in one place**, such as the catalog in `pnpm-workspace.yaml`, instead of different versions in each `package.json`.
 
-5. **Write down every version you hold back**, with the reason and when to remove it: in the Renovate rule's `description`, or in an issue.
+5. **Update the Python packages that pnpm installs by hand.** Renovate cannot update `pylock.toml`. Follow the `managing-python-with-pnpm` skill: `pnpm outdated`, a release at least 3 days old, then `pnpm update --latest pypi:<name>`.
+
+6. **Write down every version you hold back**, with the reason and when to remove it: in the Renovate rule's `description`, or in an issue.
 
 ## Verification
 
