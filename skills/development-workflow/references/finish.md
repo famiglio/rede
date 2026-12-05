@@ -3,9 +3,10 @@
 Read this when every issue of the plan is closed.
 
 1. When every issue of the plan is closed, run all the checks of the project.
-2. Mark the pull request as ready, and wait for the checks on GitHub:
+2. Wait for the checks on GitHub. Mark the pull request as ready only when they pass, then watch again, because marking it ready can start more checks, such as an AI review:
 
    ```bash
+   gh pr checks --watch
    gh pr ready
    gh pr checks --watch
    ```

@@ -29,4 +29,12 @@ Read this for each open issue of the plan, from the lowest number.
 
 If you find more work, create a new issue, and add `Closes #N` for it to the pull request.
 
-Then check the plan again with `gh issue list --state open`. If an issue of the plan is still open, continue with the lowest-numbered one. If none is open, follow [finish](finish.md).
+Then list the open issues of the plan, without those labeled `blocked`. The plan is the issues that the pull request closes:
+
+```bash
+plan=$(gh pr view --json closingIssuesReferences --jq '[.closingIssuesReferences[].number]')
+gh issue list --state open --limit 1000 --json number,labels \
+  --jq "[.[] | select(.number as \$n | $plan | index(\$n)) | select(all(.labels[]; .name != \"blocked\")) | .number] | sort"
+```
+
+If the list is not empty, continue with its first issue. If it is empty, follow [finish](finish.md).
