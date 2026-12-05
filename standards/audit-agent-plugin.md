@@ -1,12 +1,12 @@
 ---
-id: write-agent-plugin
-description: 'Package skills and rules as one plugin for every agent.'
+id: audit-agent-plugin
+description: 'Check that a plugin gives every agent the same skills and rules, under one name and version.'
 labels: [agents, release]
 ---
 
 # Agent plugins
 
-> Package skills and rules as one plugin for every agent.
+> Check that a plugin gives every agent the same skills and rules, under one name and version.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-id: name-script
+id: naming-scripts
 description: 'Name scripts in one pattern, so people can guess them.'
 labels: [code, naming, npm]
 ---
@@ -92,4 +92,4 @@ The list is easy to scan, and related scripts start with the same word.
 ## Related
 
 - [Quality checks](./run-quality-checks.md): Run the same checks on your machine that CI runs.
-- [File names](./name-file.md): Name files in lowercase, with hyphens between words.
+- [File names](./naming-files.md): Name files in lowercase, with hyphens between words.

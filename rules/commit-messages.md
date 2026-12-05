@@ -16,4 +16,4 @@ Write every commit message in the format that the repository's Commitlint and cz
 5. Mark breaking changes with `!` and a `BREAKING CHANGE:` footer.
 6. Never bypass the `commit-msg` hook with `--no-verify`.
 
-Use `skills/write-commit-message/SKILL.md` for the types, emoji, and verification commands.
+Use `skills/writing-commit-messages/SKILL.md` for the types, emoji, and verification commands.

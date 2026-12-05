@@ -1,5 +1,5 @@
 ---
-id: write-commit-message
+id: writing-commit-messages
 description: 'Write commit messages in one format that people and tools can read.'
 labels: [workflow, git]
 ---

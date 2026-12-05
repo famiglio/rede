@@ -60,7 +60,7 @@ Changing only the skill. People and agents then follow two different conventions
 
 ```markdown
 ---
-id: name-file
+id: naming-files
 description: 'Name files in lowercase, with hyphens between words.'
 labels: [code, naming]
 ---

@@ -53,7 +53,7 @@ Work survives interruptions when the plan and the progress are on GitHub, instea
 ### Correct way
 
 1. Work on one issue at a time. Commit, push, then close the issue with a comment that names the commit.
-2. After the first push, open a draft pull request with `Closes #N` for each issue. Its title becomes the commit message on `main`, so write it in the [Conventional Commits](./write-commit-message.md) format.
+2. After the first push, open a draft pull request with `Closes #N` for each issue. Its title becomes the commit message on `main`, so write it in the [Conventional Commits](./writing-commit-messages.md) format.
 3. When every issue is closed, mark the pull request as ready and wait for the checks.
 4. Review it, and merge it with squash.
 
@@ -102,4 +102,4 @@ During the work, the open issues are the work left. At the end, no issue of the 
 ## Related
 
 - [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.
-- [Conventional commits](./write-commit-message.md): Write commit messages in one format that people and tools can read.
+- [Conventional commits](./writing-commit-messages.md): Write commit messages in one format that people and tools can read.

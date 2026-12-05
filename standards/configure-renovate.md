@@ -103,4 +103,4 @@ After the next run, the repository has an issue called "Dependency Dashboard".
 ## Related
 
 - [Dependency updates](./update-dependencies.md): Update dependencies in small, regular steps.
-- [pnpm](./manage-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
+- [pnpm](./managing-dependencies-with-pnpm.md): Install JavaScript packages, and manage projects that contain several packages.

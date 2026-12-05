@@ -1,5 +1,5 @@
 ---
-id: manage-pnpm-dependencies
+id: managing-dependencies-with-pnpm
 description: 'Install JavaScript packages, and manage projects that contain several packages.'
 labels: [tooling, dependencies, monorepo]
 ---

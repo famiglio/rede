@@ -17,7 +17,7 @@ When a commit contains one change, you can understand it quickly and undo it wit
 ## Prerequisites
 
 - Your changes are in a Git repository.
-- You know the project's [message format](./write-commit-message.md).
+- You know the project's [message format](./writing-commit-messages.md).
 
 ## Dependencies
 
@@ -84,7 +84,7 @@ The commit lists only the files for this change.
 
 ## Related
 
-- [Conventional commits](./write-commit-message.md): Write commit messages in one format that people and tools can read.
+- [Conventional commits](./writing-commit-messages.md): Write commit messages in one format that people and tools can read.
 - [Skill](../skills/commit-change/SKILL.md): The steps that agents follow.
 - [Rule](../rules/atomic-commits.md): The policy that agents follow.
 - [Development workflow](./plan-work-in-issues.md): Plan work as GitHub issues and pull requests, so anyone can resume it.

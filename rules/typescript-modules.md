@@ -19,4 +19,4 @@ globs: '**/*.ts, **/*.tsx, **/*.mts, **/*.cts'
 9. Never use `any`. Use `unknown` and narrow it.
 10. Follow the project's `tsconfig`. Never change compiler options outside the task.
 
-Use the `write-typescript-module` and `configure-typescript` skills for the details.
+Use the `writing-typescript-modules` and `configure-typescript` skills for the details.

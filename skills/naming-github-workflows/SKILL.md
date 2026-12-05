@@ -1,5 +1,5 @@
 ---
-name: name-github-workflow
+name: naming-github-workflows
 description: Name GitHub Actions workflow files after what they do - kebab-case, starting with a verb, .yml - and rename them safely. Use when creating or renaming a file in .github/workflows/.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: naming
 ---
 
-# Name GitHub Workflow
+# Naming GitHub Workflows
 
 People find the right workflow from its file name, without opening each file.
 

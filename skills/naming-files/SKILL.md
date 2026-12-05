@@ -1,5 +1,5 @@
 ---
-name: name-file
+name: naming-files
 description: Name files and folders in lowercase kebab-case, keep standard and tool-required names, and rename safely with git mv, including case-only renames. Use when creating, renaming, or reviewing file and folder names.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Name File
+# Naming Files
 
 Predictable names work the same on Linux, macOS, and Windows, and are easy to find.
 

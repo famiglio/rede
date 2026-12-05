@@ -1,5 +1,5 @@
 ---
-id: manage-python-with-pnpm
+id: managing-python-dependencies-with-pnpm
 description: 'Install the Python tools of a Node.js repository with the same pnpm install.'
 labels: [python, dependencies, tooling]
 ---
@@ -16,7 +16,7 @@ When a Node.js repository needs a few Python tools, pnpm 12 can install them wit
 
 ## Prerequisites
 
-- The repository uses [pnpm](./manage-pnpm-dependencies.md) 12.5 or later.
+- The repository uses [pnpm](./managing-dependencies-with-pnpm.md) 12.5 or later.
 - The Python dependencies are in `pyproject.toml`.
 
 ## Dependencies
@@ -96,6 +96,6 @@ Both pass, with the Python version of `.python-version`.
 
 ## Related
 
-- [pnpm](./manage-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
+- [pnpm](./managing-dependencies-with-pnpm.md): Install JavaScript packages, and manage projects that contain several packages.
 - [uv](./configure-uv.md): Install the same Python and the same packages on every computer and in CI.
 - [Supply chain security](./secure-dependencies.md): Reduce the risk that comes from the packages you install.

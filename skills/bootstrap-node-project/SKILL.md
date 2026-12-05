@@ -55,7 +55,7 @@ A new Node.js project starts with a pinned runtime, a lock file, and the checks 
 
 5. **Add tests** with the `test-with-vitest` skill, and write the first test in `tests/`.
 
-6. **Name the scripts** with the `name-script` skill, and check them with the `run-quality-checks` skill:
+6. **Name the scripts** with the `naming-scripts` skill, and check them with the `run-quality-checks` skill:
 
    | Script       | Runs                                                  |
    | ------------ | ----------------------------------------------------- |
@@ -65,7 +65,7 @@ A new Node.js project starts with a pinned runtime, a lock file, and the checks 
    | `test`       | `vitest run`                                          |
    | `build`      | The build, for a library or an app                    |
 
-7. **Add the shared files** with their skills: `.gitignore` with `write-gitignore`, `.gitattributes` with `write-gitattributes`, and the README and license with `audit-repository`. Add dependencies with the `manage-pnpm-dependencies` and `secure-dependencies` skills.
+7. **Add the shared files** with their skills: `.gitignore` with `write-gitignore`, `.gitattributes` with `write-gitattributes`, and the README and license with `audit-repository`. Add dependencies with the `managing-dependencies-with-pnpm` and `secure-dependencies` skills.
 
 8. **Set up releases** for a published package: Changesets with the `version-with-changesets` skill, or commitizen with the `version-with-commitizen` skill and `version_provider = 'npm'`.
 

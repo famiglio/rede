@@ -16,7 +16,7 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
 
 ## Prerequisites
 
-- The commits on `main` follow Conventional Commits (see the `write-commit-message` skill). With squash merges, the pull request titles become those commits, so check the titles in CI.
+- The commits on `main` follow Conventional Commits (see the `writing-commit-messages` skill). With squash merges, the pull request titles become those commits, so check the titles in CI.
 - uv manages the Python tools (see the `configure-uv` skill).
 
 ## Procedure

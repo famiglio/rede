@@ -100,5 +100,5 @@ Hover over the function in your editor, and read the text that appears. If the p
 ## Related
 
 - [ESLint](./configure-eslint.md): Find likely bugs and inconsistent code.
-- [TypeScript modules](./write-typescript-module.md): Write imports and types that work with modern Node.js.
+- [TypeScript modules](./writing-typescript-modules.md): Write imports and types that work with modern Node.js.
 - [Publishing to JSR](./publish-to-jsr.md): Write exports that JSR can publish without slow type checks.

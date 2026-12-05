@@ -63,7 +63,7 @@ Writing the docs once, after the release. They describe a project that no longer
 
 This project applies every standard of rede without changes, except:
 
-- Script names, in `name-script.local.md`: the `build` scripts keep the names that Turborepo needs.
+- Script names, in `naming-scripts.local.md`: the `build` scripts keep the names that Turborepo needs.
 ```
 
 ---

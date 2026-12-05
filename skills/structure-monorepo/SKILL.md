@@ -28,7 +28,7 @@ A monorepo keeps several packages in one repository, so a change that touches th
 
    Name each folder after its package without the scope: `packages/ui` holds `@acme/ui`. Avoid deep nesting, and a `shared` or `common` package that collects unrelated code.
 
-2. **List the folders in `pnpm-workspace.yaml`,** with one catalog for the versions every package shares (see the `manage-pnpm-dependencies` skill):
+2. **List the folders in `pnpm-workspace.yaml`,** with one catalog for the versions every package shares (see the `managing-dependencies-with-pnpm` skill):
 
    ```yaml
    packages:
@@ -50,7 +50,7 @@ A monorepo keeps several packages in one repository, so a change that touches th
 
    An app may depend on packages, and a package on other packages. Never let a package depend on an app, and never create a cycle.
 
-5. **Give every package the same scripts:** `build`, `lint:types`, and `test`, with the `name-script` skill. Root scripts run them in every package through Turborepo, set up with the `configure-turborepo` skill:
+5. **Give every package the same scripts:** `build`, `lint:types`, and `test`, with the `naming-scripts` skill. Root scripts run them in every package through Turborepo, set up with the `configure-turborepo` skill:
 
    ```json
    "scripts": {
@@ -65,7 +65,7 @@ A monorepo keeps several packages in one repository, so a change that touches th
 7. **Version the published packages together or apart:**
 
    - Changesets, with `fixed` for packages that always share a version and `linked` for packages that move together: see the `version-with-changesets` skill.
-   - Use the package names as commit scopes, so the history shows which package changed (see the `write-commit-message` skill).
+   - Use the package names as commit scopes, so the history shows which package changed (see the `writing-commit-messages` skill).
 
 ## Verification
 

@@ -14,4 +14,4 @@ globs: '.github/workflows/*.yml, .github/workflows/*.yaml'
 4. Write the `name:` inside the file for people, in title case: `Check Code Quality`.
 5. Rename with `git mv`, in a commit that changes nothing else. Keep the job names: the branch ruleset requires checks by job name.
 
-Use `skills/name-github-workflow/SKILL.md` for the checks.
+Use `skills/naming-github-workflows/SKILL.md` for the checks.

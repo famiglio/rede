@@ -16,7 +16,7 @@ A monorepo lets one pull request change an app and the packages it uses together
 
 ## Prerequisites
 
-- The repository uses [pnpm](./manage-pnpm-dependencies.md).
+- The repository uses [pnpm](./managing-dependencies-with-pnpm.md).
 
 ## Dependencies
 
@@ -91,6 +91,6 @@ Every task passes from the root.
 
 ## Related
 
-- [pnpm](./manage-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
+- [pnpm](./managing-dependencies-with-pnpm.md): Install JavaScript packages, and manage projects that contain several packages.
 - [Turborepo](./configure-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done.
 - [New Node.js projects](./bootstrap-node-project.md): Start every Node.js project with the same tools and checks.

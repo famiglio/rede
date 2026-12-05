@@ -1,5 +1,5 @@
 ---
-id: name-github-workflow
+id: naming-github-workflows
 description: 'Name a GitHub Actions workflow after what it does.'
 labels: [ci, github, naming]
 ---

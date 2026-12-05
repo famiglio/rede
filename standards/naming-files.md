@@ -1,5 +1,5 @@
 ---
-id: name-file
+id: naming-files
 description: 'Name files in lowercase, with hyphens between words.'
 labels: [code, naming]
 ---
@@ -78,5 +78,5 @@ The list contains only names that tools or conventions need.
 
 ## Related
 
-- [Script names](./name-script.md): Name scripts in one pattern, so people can guess them.
+- [Script names](./naming-scripts.md): Name scripts in one pattern, so people can guess them.
 - [Git settings](./configure-git.md): Set up Git to avoid common problems between computers.

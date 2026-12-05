@@ -32,7 +32,7 @@ Name the topic it constrains, with a noun: `commit-messages`, `supply-chain`, `f
 
 ### Bad way
 
-- `write-commit-message`: a verb names a skill, a task with steps.
+- `writing-commit-messages`: a verb names a skill, a task with steps.
 - `rules-1` or `misc`: an agent cannot tell what it covers.
 
 ## Choose when it applies
@@ -99,4 +99,4 @@ It passes. The rule names an existing skill, and GitHub Copilot applies it throu
 
 - [Standards](./write-standard.md): Write a standard that explains a convention to people.
 - [Agent skills](./write-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
-- [File names](./name-file.md): Name files in lowercase, with hyphens between words.
+- [File names](./naming-files.md): Name files in lowercase, with hyphens between words.
