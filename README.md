@@ -10,18 +10,19 @@ The name **Rede** comes from the Old English _rǣd_, "counsel". Rede keeps guida
 
 ## Structure
 
-- `plugin.json`: portable Agent Plugins manifest.
+- `docs/<name>.md`: guides for people. Start from the [index](./docs/README.md).
 - `skills/<name>/SKILL.md`: skills in the [Agent Skills](https://agentskills.io/specification) format.
-- `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard.
-- `docs/<name>.md`: guides for people. Use the same name as the matching skill or rule.
+- `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard. Copilot reads them through [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) and [`.github/instructions/`](./.github/instructions/).
+- `templates/`: the files to copy for a new topic.
+- `plugin.json`: portable Agent Plugins manifest.
 - `.claude-plugin/`: Claude Code manifest and marketplace.
 - `.antigravity-plugin/`: Antigravity manifest.
 
 Keep `name` and `version` identical in the three `plugin.json` files.
 
-## Add a skill
+## Contribute
 
-Create `skills/<name>/SKILL.md`. The `name` in its frontmatter must match the folder name, and the `description` must say what the skill does and when to use it.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a guide, a skill, or a rule.
 
 ## Try it locally
 

@@ -20,6 +20,7 @@ const skills = globSync('skills/*/').map((folder) =>
   path.basename(folder.replaceAll('\\', '/')),
 );
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
+const index = readFileSync('docs/README.md', 'utf8');
 const errors: string[] = [];
 
 /**
@@ -150,6 +151,9 @@ function checkGuide(file: string): void {
   const guideLabels = readList(frontmatter, 'labels');
   const description = readText(frontmatter, 'description');
 
+  if (!index.includes(`](./${name}.md)`)) {
+    errors.push(`${file}: list the guide in docs/README.md.`);
+  }
   if (readText(frontmatter, 'id') !== name) {
     errors.push(`${file}: "id" must match the file name.`);
   }
