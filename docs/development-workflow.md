@@ -12,7 +12,7 @@ labels: [workflow, github]
 
 ## Purpose
 
-Work survives interruptions when the plan and the progress are on GitHub, instead of in one session's memory. If an agent runs out of credits, another agent, or you, can read the issue and the branch and continue where it stopped. Agents that use Rede follow this workflow, so this guide also tells you what to expect from them.
+Work survives interruptions when the plan and the progress are on GitHub, instead of in one session's memory. If an agent runs out of credits, another agent, or you, can read the open issues and the branch and continue where it stopped. Agents that use Rede follow this workflow, so this guide also tells you what to expect from them.
 
 ## Prerequisites
 
@@ -27,69 +27,56 @@ Work survives interruptions when the plan and the progress are on GitHub, instea
 
 ---
 
-## Plan the work
+## Plan the request
 
 ### Correct way
 
-1. Check the open issues and pull requests, and continue any work in progress.
-2. Create one issue for each change that can be merged on its own. Write the goal, the steps as a checklist, and how to verify the result.
-3. Create a branch from `main`, such as `feat/dark-theme`.
+1. Check the open issues. If some are open, finish them first: a new request waits until the current plan is done.
+2. Split the request into atomic changes, and create one issue for each. Group changes in one issue only when they cannot work apart.
+3. Create one branch for the plan from `main`, such as `feat/dark-theme`.
 4. Reuse the labels that exist. Add `blocked` to an issue that agents should leave alone.
 
-| Where        | What it holds                                        |
-| ------------ | ---------------------------------------------------- |
-| Issue        | The goal, the steps as a checklist, and verification |
-| Branch       | The commits, pushed after each step                  |
-| Pull request | The checks, and the link that closes the issue       |
+| Where        | What it holds                                              |
+| ------------ | ---------------------------------------------------------- |
+| Issues       | The plan: one issue for each change, with its verification |
+| Branch       | The commits, pushed after each issue                       |
+| Pull request | The whole plan: `Closes #N` for each issue, and the checks |
 
 ### Bad way
 
-- Starting to edit before the work is in an issue.
+- Starting to edit before the plan is in issues.
 - One issue called "Improve the app", which nobody else can pick up.
+- Starting a new request while issues of the last one are still open.
 
-## Deliver the work
+## Deliver the plan
 
 ### Correct way
 
-1. After each step, commit, push, and check the step in the issue.
-2. After the first push, open a draft pull request with `Closes #N` in its description. Its title becomes the commit message on `main`, so write it in the [Conventional Commits](./conventional-commit.md) format.
-3. When every step is checked, mark the pull request as ready and wait for the checks.
-4. Review it, and merge it with squash. The issue closes by itself.
+1. Work on one issue at a time. Commit, push, then close the issue with a comment that names the commit.
+2. After the first push, open a draft pull request with `Closes #N` for each issue. Its title becomes the commit message on `main`, so write it in the [Conventional Commits](./conventional-commit.md) format.
+3. When every issue is closed, mark the pull request as ready and wait for the checks.
+4. Review it, and merge it with squash.
 
-Agents push without asking, but they never merge: you do.
+Agents push and close issues without asking, but they never merge: you do. An issue is closed when its change is pushed, even if the pull request is not merged yet.
 
 ### Bad way
 
 - Commits that stay on one computer: they are lost if the session stops.
-- Waiting until the end to update the issue: the next session cannot tell what is done.
+- Closing every issue at the end: the next session cannot tell what is done.
 
 ---
 
 ## Examples
 
 ```bash
-gh issue create --title "Add a dark theme" --label enhancement --body-file issue.md
+gh issue create --title "Add the theme colors" --label enhancement --body-file colors.md
+gh issue create --title "Add the theme switch to the settings" --label enhancement --body-file switch.md
 git switch -c feat/dark-theme
+
 git commit -m "feat: add the theme colors"
 git push -u origin HEAD
-gh pr create --draft --title "feat: add a dark theme" --body "Closes #12"
-```
-
-`issue.md`:
-
-```markdown
-## Goal
-
-Let people switch to a dark theme.
-
-## Steps
-
-- [x] Add the theme colors
-- [ ] Add the switch to the settings page
-
-## Verification
-
-- `pnpm test` passes.
+gh pr create --draft --title "feat: add a dark theme" --body $'Closes #12\nCloses #13'
+gh issue close 12 --comment "Done in $(git rev-parse --short HEAD)."
 ```
 
 ---
@@ -98,19 +85,19 @@ Let people switch to a dark theme.
 
 ```bash
 git status --short
-gh pr list --state open
 gh issue list --state open
+gh pr list --state open
 ```
 
-During the work, the issue shows the next unchecked step. At the end, the pull request is ready, its checks pass, and nothing is left uncommitted.
+During the work, the open issues are the work left. At the end, no issue of the plan is open, the pull request is ready, its checks pass, and nothing is left uncommitted.
 
 ## Troubleshooting
 
-| Problem                             | Solution                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------ |
-| An agent works on the wrong issue   | Add the `blocked` label to that issue.                                         |
-| An agent cannot create issues       | Sign in with `gh auth login`, and check that you can write to the repository.  |
-| A new session starts the work again | Check that the issue has the steps as a checklist, with the done ones checked. |
+| Problem                                  | Solution                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------- |
+| An agent will not start your new request | Issues of the last plan are open. Let it finish, or close or block them.      |
+| An agent works on the wrong issue        | Add the `blocked` label to that issue.                                        |
+| An agent cannot create issues            | Sign in with `gh auth login`, and check that you can write to the repository. |
 
 ## Related
 
