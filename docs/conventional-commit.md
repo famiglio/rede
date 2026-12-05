@@ -121,4 +121,5 @@ pnpm exec commitlint --last --verbose
 
 ## Related
 
+- [Commitlint](./commitlint.md): Reject commit messages that do not follow the project's format.
 - [Git commits](./git-commit.md): Make commits that hold one logical change and are easy to review and revert.
