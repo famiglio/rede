@@ -93,4 +93,5 @@ Both pass without changing files.
 
 ## Related
 
+- [New Python projects](./bootstrapping-python-projects.md): Start every Python project with the same tools and checks.
 - [Supply chain security](./securing-dependencies.md): Reduce the risk that comes from the packages you install.

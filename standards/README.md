@@ -62,6 +62,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [GitHub Actions](./writing-github-workflows.md): Check every pull request automatically. ([skill](../skills/writing-github-workflows/SKILL.md))
 - [Workflow names](./naming-github-workflows.md): Name a GitHub Actions workflow after what it does. ([skill](../skills/naming-github-workflows/SKILL.md), [rule](../rules/workflow-names.md))
 - [Ignored files](./writing-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository. ([skill](../skills/writing-gitignore/SKILL.md))
+- [New Python projects](./bootstrapping-python-projects.md): Start every Python project with the same tools and checks. ([skill](../skills/bootstrapping-python-projects/SKILL.md))
 - [Lefthook](./configuring-lefthook.md): Run checks automatically when you commit. ([skill](../skills/configuring-lefthook/SKILL.md))
 - [Playwright](./testing-with-playwright.md): Test your application in a real browser, the way a person uses it. ([skill](../skills/testing-with-playwright/SKILL.md))
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages. ([skill](../skills/managing-pnpm-dependencies/SKILL.md))
