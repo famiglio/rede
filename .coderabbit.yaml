@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
 # CodeRabbit configuration for rede.
 # Docs: https://docs.coderabbit.ai/reference/configuration-v3
 # The organization defaults apply first. They read the rules from
