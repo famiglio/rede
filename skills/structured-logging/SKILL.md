@@ -36,7 +36,7 @@ Write logs as JSON, so you can search and filter them, and follow one request ac
    logger.info({ orderId, durationMs }, 'order created');
    ```
 
-   Never build the message from values: `logger.info(`order ${id} created`)` cannot be grouped or searched.
+   Never build the message from values: ``logger.info(`order ${id} created`)`` cannot be grouped or searched.
 
 3. **Log errors as objects,** under `err`, so the type, message, and stack are kept:
 
