@@ -1,6 +1,6 @@
 # Architecture
 
-rede is a plugin of skills and rules for AI agents, with a guide for people on each topic. This document explains how the repository is organized, how each agent loads it, and what the checks enforce.
+rede is the repository of the `famiglio` plugin: skills and rules for AI agents, with a guide for people on each topic. This document explains how the repository is organized, how each agent loads it, and what the checks enforce.
 
 ## Topics
 
@@ -49,7 +49,7 @@ A skill name is kebab-case, up to 64 characters, and equal to its folder. It sta
 - `writing-<thing>` writes code or files, such as `writing-dockerfiles`.
 - Other verbs fit other tasks, such as `securing-github-actions`, `testing-with-vitest`, or `publishing-to-npm`.
 
-The `# ` title of `SKILL.md` is the name in title case, such as `# Configuring ESLint`. Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The guide of a topic uses the same name.
+The `# ` title of `SKILL.md` is the name in title case, such as `# Configuring ESLint`. Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/famiglio:<name>`. The guide of a topic uses the same name.
 
 ## Rules
 
@@ -64,7 +64,7 @@ A rule has a frontmatter with `description` and `trigger`:
 | `model_decision` | When the agent decides that it is relevant |
 | `manual`         | Only when a person asks for it             |
 
-## How agents load rede
+## How agents load the plugin
 
 | Agent          | What it loads                                                                                                                     |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
