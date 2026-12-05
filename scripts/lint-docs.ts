@@ -120,6 +120,22 @@ function checkRule(name: string): void {
       `${file}: add the skill skills/${name}/SKILL.md, because Claude Code does not load rules.`,
     );
   }
+
+  const copilot = readFileSync('.github/copilot-instructions.md', 'utf8');
+  const globs = readText(readFrontmatter(file), 'globs').replaceAll(' ', '');
+  const instructions = `.github/instructions/${name}.instructions.md`;
+  if (globs) {
+    if (
+      !existsSync(instructions) ||
+      readText(readFrontmatter(instructions), 'applyTo') !== globs
+    ) {
+      errors.push(
+        `${file}: add ${instructions} with "applyTo" set to '${globs}'.`,
+      );
+    }
+  } else if (!copilot.includes(`(../rules/${name}.md)`)) {
+    errors.push(`${file}: list the rule in .github/copilot-instructions.md.`);
+  }
 }
 
 /**
