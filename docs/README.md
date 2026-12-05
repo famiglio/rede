@@ -45,7 +45,6 @@ These guides explain the conventions in Rede to people. The links after each one
 - [dotenvx](./dotenvx.md): Encrypt `.env` files, so you can commit them and share them with your team. ([skill](../skills/dotenvx/SKILL.md))
 - [EditorConfig](./editorconfig.md): Give everyone the same indentation and line endings in any editor. ([skill](../skills/editorconfig/SKILL.md))
 - [ESLint](./eslint.md): Find likely bugs and inconsistent code. ([skill](../skills/eslint/SKILL.md))
-- [@famiglio/eslint-plugin-vuoto](./eslint-plugin-vuoto.md): Find invisible and unusual spaces in your code. ([skill](../skills/eslint-plugin-vuoto/SKILL.md))
 - [Git settings](./git-config.md): Set up Git once on each computer, so it works the same way everywhere. ([skill](../skills/git-config/SKILL.md))
 - [Git attributes](./gitattributes.md): Store every text file with the same line endings, whatever system people use. ([skill](../skills/gitattributes/SKILL.md))
 - [GitHub Actions](./github-action.md): Check every pull request automatically. ([skill](../skills/github-action/SKILL.md))

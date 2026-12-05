@@ -72,6 +72,15 @@ Find likely bugs and inconsistent code with [ESLint](https://eslint.org/) flat c
    },
    ```
 
+   The `recommended` and `nextjs` configurations include the rules of `@famiglio/eslint-plugin-vuoto`, which find invisible and unusual spaces in JavaScript and TypeScript, such as `U+200B` and `U+00A0`. Never add the vuoto preset a second time. Where a file needs these characters, such as translations or test data, turn the rule off for that folder only:
+
+   ```js
+   {
+     files: ['**/locales/**/*.ts'],
+     rules: { 'vuoto/non-breaking-space': 'off' },
+   },
+   ```
+
 5. **In a monorepo**, put one `eslint.config.*` at the root. Add one to a package only when it needs another configuration, such as `nextjs` in `apps/web`. ESLint 10 uses the nearest configuration of each file, and it replaces the root one instead of extending it, so the package configuration must hold everything that package needs. `nextjs` already includes the rules of `recommended`.
 
 6. **Follow the rules of `recommended` in the code you write:** kebab-case file names, a JSDoc comment with a description on each function, method, and class, sorted imports, and `_` at the start of unused arguments.

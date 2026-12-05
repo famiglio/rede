@@ -73,9 +73,19 @@ export default defineConfig([
 ]);
 ```
 
+The Famiglio configurations also find invisible and unusual spaces, such as zero-width or non-breaking spaces. If some files need them, such as translations, turn the rule off for that folder only:
+
+```js
+{
+  files: ['**/locales/**/*.ts'],
+  rules: { 'vuoto/non-breaking-space': 'off' },
+},
+```
+
 ### Bad way
 
-Putting your changes first. The configuration then overrides them.
+- Putting your changes first. The configuration then overrides them.
+- Turning a rule off for the whole project because one folder needs it.
 
 ## Handle a problem
 
