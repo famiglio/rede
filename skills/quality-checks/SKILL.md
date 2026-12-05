@@ -40,7 +40,7 @@ Run on your computer the same checks that CI runs, so problems are found before 
 
 ## Script names
 
-The spellbook configs (`sbx init`) create these scripts. Use the same names in new projects, so people and CI can guess them:
+`sbx init` creates the `lint:*` and `format:*` scripts below. Add `lint:types` and `test` with the same names, so people and CI can guess them:
 
 | Script          | What it does                                       | Changes files? |
 | --------------- | -------------------------------------------------- | -------------- |
