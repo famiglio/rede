@@ -17,10 +17,12 @@ labels: [release, npm, workflow]
 ## Prerequisites
 
 - The repository has a `.changeset/config.json` file. `pnpm exec changeset init` creates it, after a few questions.
+- A `GITHUB_TOKEN` is set when you run `changeset version`, for the GitHub changelog.
 
 ## Dependencies
 
 - `@changesets/cli`
+- `@changesets/changelog-github`, which links each changelog entry to its pull request and author
 
 ---
 
@@ -48,6 +50,22 @@ Running `changeset publish` without reading the new versions.
 ---
 
 ## Examples
+
+`.changeset/config.json`:
+
+```json
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "changelog": ["@changesets/changelog-github", { "repo": "owner/repo" }],
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}
+```
 
 `.changeset/add-dry-run.md`:
 
@@ -77,10 +95,10 @@ It lists the right packages and levels.
 
 ## Troubleshooting
 
-| Problem                                 | Solution                                                                    |
-| --------------------------------------- | --------------------------------------------------------------------------- |
-| `changeset status` finds no changesets  | Add one, or check that `baseBranch` in `.changeset/config.json` is correct. |
-| The changelog has no pull request links | Use `@changesets/changelog-github`, and set `GITHUB_TOKEN`.                 |
+| Problem                                        | Solution                                                                    |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| `changeset status` finds no changesets         | Add one, or check that `baseBranch` in `.changeset/config.json` is correct. |
+| `Please create a GitHub personal access token` | Set `GITHUB_TOKEN`, for example with `GITHUB_TOKEN=$(gh auth token)`.       |
 
 ## Related
 
