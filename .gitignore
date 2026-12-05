@@ -156,5 +156,5 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# uv
-.venv/
+# Python environments, made by pnpm or uv (a link with pnpm, so no trailing slash)
+.venv

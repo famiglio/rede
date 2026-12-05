@@ -162,7 +162,7 @@
     "tsconfig.json": "tsconfig.*.json",
     "next.config.*": "next-env.d.ts",
     "Cargo.toml": "Cargo.lock, rust-toolchain.toml, rustfmt.toml, clippy.toml",
-    "pyproject.toml": "uv.lock, poetry.lock, requirements*.txt, .python-version"
+    "pyproject.toml": "pylock.toml, uv.lock, poetry.lock, requirements*.txt, .python-version"
   },
 
   // Hide Python bytecode caches

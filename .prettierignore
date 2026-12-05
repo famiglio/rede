@@ -39,6 +39,9 @@
 **/yarn.lock
 **/bun.lockb
 **/bun.lock
+**/pylock.toml
+**/pylock.*.toml
+**/uv.lock
 **/target/**
 **/.cargo/**
 **/Cargo.lock

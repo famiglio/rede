@@ -91,4 +91,5 @@ Every command finishes without an error. Run the uv commands in projects with `u
 - [Dependency updates](./updating-dependencies.md): Update dependencies in small, regular steps.
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
 - [GitHub Actions security](./securing-github-actions.md): Give workflows only the access they need.
+- [Python with pnpm](./managing-python-with-pnpm.md): Install the Python tools of a Node.js repository with the same pnpm install.
 - [uv](./configuring-uv.md): Install the same Python and the same packages on every computer and in CI.

@@ -3,6 +3,9 @@ allowedDeprecatedVersions:
 
 allowBuilds:
   lefthook: true
+  # Python build backends and git sources, as Package URLs.
+  'pkg:pypi/hatchling': true
+  'pkg:pypi/skills-ref': true
 
 catalog:
   '@commitlint/cli': ^21.3.0
@@ -25,3 +28,8 @@ catalog:
 publicHoistPattern:
   - '*prettier-plugin-*'
   - '@prettier/plugin-*'
+
+# Install the Python tools of pyproject.toml into .venv, locked in pylock.toml.
+# Experimental in pnpm 12, and with no release delay: keep exact pins.
+python:
+  enabled: true

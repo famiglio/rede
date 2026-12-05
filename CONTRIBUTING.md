@@ -12,7 +12,7 @@ Read the [architecture](./docs/architecture.md) to see how topics, skills, rules
 
 ## Set up the repository
 
-You need the Node.js version in [`.nvmrc`](./.nvmrc), [pnpm](https://pnpm.io/installation), and [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the skill validator with the Python version in [`.python-version`](./.python-version).
+You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/installation). pnpm also installs the Python tools of `pyproject.toml`, and the Python version in [`.python-version`](./.python-version) if your computer does not have it.
 
 1. Fork the repository and clone your fork.
 2. Install the dependencies, which also installs the Git hooks:
@@ -45,7 +45,7 @@ pnpm run validate:plugin
 
 `lint:check` runs ESLint, Prettier, CSpell, TypeScript on `scripts/`, and `lint:standards`, which checks every skill, rule, and standard against its template. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
 
-`validate:skills` checks every skill with [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref), the reference validator of the Agent Skills specification. uv installs it from `uv.lock` the first time.
+`validate:skills` checks every skill with [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref), the reference validator of the Agent Skills specification. `pnpm install` installs it from `pylock.toml`.
 
 `validate:plugin` needs Claude Code and Antigravity. You can ignore the warnings about `AGENTS.md` and the root `plugin.json`.
 
