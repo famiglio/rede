@@ -17,6 +17,7 @@ The [CodeRabbit CLI](https://docs.coderabbit.ai/cli) reviews the changes on your
 ## Prerequisites
 
 - You signed in with `coderabbit auth login`.
+- `coderabbit usage` shows that reviews are left, or you accept the cost.
 - Your branch has commits, and the project's checks pass.
 
 ## Dependencies
@@ -46,7 +47,7 @@ coderabbit review --base main --gate major
 
 ### Correct way
 
-Fix the `critical` and `major` findings, after you check that they are right. Run the review once more without `--gate`: it then reviews only your fixes. List the findings you did not fix in the pull request.
+Fix the `critical` and `major` findings, after you check that they are right. Commit the fixes, and run the review once more without `--gate`: it then reviews only your fixes. List the findings you did not fix in the pull request.
 
 ### Bad way
 

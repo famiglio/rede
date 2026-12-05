@@ -32,7 +32,7 @@ Small pull requests get better reviews. Labeled comments show the author what mu
 
 - Keep it to one plan, with fewer than about 400 changed lines, not counting lock files and snapshots.
 - Read your own diff first with `git diff origin/main...HEAD`.
-- If you use [CodeRabbit](./coderabbit.md), run `coderabbit review --base main`, and fix the serious findings.
+- If you use [CodeRabbit](./coderabbit.md), run `coderabbit review --base main --gate major`, and fix the serious findings.
 - Explain why the change is needed. List the checks you ran, and the ones you did not.
 
 ### Bad way
