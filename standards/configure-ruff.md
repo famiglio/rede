@@ -88,4 +88,4 @@ Both pass.
 ## Related
 
 - [ESLint](./configure-eslint.md): Find likely bugs and inconsistent code.
-- [New Python projects](./bootstrap-python-projects.md): Start every Python project with the same tools and checks.
+- [New Python projects](./bootstrap-python-project.md): Start every Python project with the same tools and checks.

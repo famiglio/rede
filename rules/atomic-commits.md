@@ -20,4 +20,4 @@ Commit one logical, verified change at a time, and follow
    `release/*` without explicit maintainer approval.
 5. Preserve Git hooks; do not use `--no-verify` unless explicitly approved.
 
-Use `skills/commit-changes/SKILL.md` for the step-by-step staging and verification sequence.
+Use `skills/commit-change/SKILL.md` for the step-by-step staging and verification sequence.

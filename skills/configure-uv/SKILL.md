@@ -19,7 +19,7 @@ metadata:
 
 ## Procedure
 
-1. **Create the project** with the `bootstrap-python-projects` skill. For a repository that only needs Python tools, such as a Node.js project with a Python linter, write a `pyproject.toml` with no package:
+1. **Create the project** with the `bootstrap-python-project` skill. For a repository that only needs Python tools, such as a Node.js project with a Python linter, write a `pyproject.toml` with no package:
 
    ```toml
    [project]

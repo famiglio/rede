@@ -63,7 +63,7 @@ Writing the docs once, after the release. They describe a project that no longer
 
 This project applies every standard of rede without changes, except:
 
-- Script names, in `name-scripts.local.md`: the `build` scripts keep the names that Turborepo needs.
+- Script names, in `name-script.local.md`: the `build` scripts keep the names that Turborepo needs.
 ```
 
 ---
@@ -85,5 +85,5 @@ Every document is listed in `docs/README.md`.
 
 ## Related
 
-- [Architecture decision records](./write-adrs.md): Record why you made an important technical choice.
-- [Standards](./write-standards.md): Write a standard that explains a convention to people.
+- [Architecture decision records](./write-adr.md): Record why you made an important technical choice.
+- [Standards](./write-standard.md): Write a standard that explains a convention to people.

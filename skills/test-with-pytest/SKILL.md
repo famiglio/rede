@@ -14,7 +14,7 @@ metadata:
 
 ## Prerequisites
 
-- The project uses uv and the src layout (see the `bootstrap-python-projects` skill). Read `[tool.pytest]` or `[tool.pytest.ini_options]` in `pyproject.toml`, and `conftest.py`, if they exist.
+- The project uses uv and the src layout (see the `bootstrap-python-project` skill). Read `[tool.pytest]` or `[tool.pytest.ini_options]` in `pyproject.toml`, and `conftest.py`, if they exist.
 
 ## Procedure
 

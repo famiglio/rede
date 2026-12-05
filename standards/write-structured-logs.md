@@ -101,6 +101,6 @@ The command finishes without an error.
 
 ## Related
 
-- [Errors in TypeScript](./handle-typescript-errors.md): Handle errors without losing their original cause.
+- [Errors in TypeScript](./handle-typescript-error.md): Handle errors without losing their original cause.
 - [Secrets](./manage-secrets.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.
-- [API errors](./handle-api-errors.md): Return every API error in the same format.
+- [API errors](./handle-api-error.md): Return every API error in the same format.

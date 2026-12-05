@@ -11,9 +11,9 @@ The names that `pnpm lint:standards` checks, and the ones it does not.
 | Rule                 | A noun for the topic it constrains                 | `rules/commit-messages.md`                                 |
 | Copilot instructions | The rule name                                      | `.github/instructions/jsdoc.instructions.md`               |
 | Reference            | The task, kebab-case                               | `skills/review-with-coderabbit/references/local-review.md` |
-| Template             | `<name>.template.<ext>`, in a skill's assets       | `skills/write-standards/assets/standard.template.md`       |
-| Plugin               | `rede`, in the `famiglio` marketplace              | `/rede:commit-changes`                                     |
+| Template             | `<name>.template.<ext>`, in a skill's assets       | `skills/write-standard/assets/standard.template.md`        |
+| Plugin               | `rede`, in the `famiglio` marketplace              | `/rede:commit-change`                                      |
 
-Skill names start with a verb in the imperative, so that they read as the command that calls them, and never contain `anthropic` or `claude`. Rule names follow the Claude Code and Antigravity docs, which name rules after their topic. The `write-agent-skills`, `write-agent-rules`, and `write-standards` skills explain each form.
+Skill names start with a verb in the imperative, so that they read as the command that calls them, name their object in the singular unless it is a set or a name, and never contain `anthropic` or `claude`. Rule names follow the Claude Code and Antigravity docs, which name rules after their topic. The `write-agent-skill`, `write-agent-rule`, and `write-standard` skills explain each form.
 
 The reasons are in the [decisions](./adr/README.md).

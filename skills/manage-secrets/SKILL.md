@@ -10,7 +10,7 @@ metadata:
 
 # Manage Secrets
 
-A secret in Git, in a log, or in the browser is public. Keep secrets in the environment, or encrypted with dotenvx (see the `encrypt-env-files` skill).
+A secret in Git, in a log, or in the browser is public. Keep secrets in the environment, or encrypted with dotenvx (see the `encrypt-env-file` skill).
 
 ## Procedure
 
@@ -34,7 +34,7 @@ A secret in Git, in a log, or in the browser is public. Keep secrets in the envi
    API_KEY=
    ```
 
-3. **Check the variables at startup,** in one module (see the `configure-twelve-factor-apps` skill). The error names the key, never the value.
+3. **Check the variables at startup,** in one module (see the `configure-twelve-factor-app` skill). The error names the key, never the value.
 
 4. **Keep secrets out of the browser.** A variable named `NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`, or `REACT_APP_*` ends up in the bundle.
 

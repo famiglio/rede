@@ -106,5 +106,5 @@ zizmor .github/workflows/
 
 ## Related
 
-- [GitHub Actions](./write-github-workflows.md): Check every pull request automatically.
+- [GitHub Actions](./write-github-workflow.md): Check every pull request automatically.
 - [Renovate](./configure-renovate.md): Get a pull request when one of your dependencies has an update.

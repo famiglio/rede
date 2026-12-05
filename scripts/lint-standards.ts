@@ -1,7 +1,7 @@
 /**
  * @file Checks the standards in standards/, the skills in skills/, and the rules in
- * rules/ against their templates, in the assets/ of the write-agent-skills,
- * write-agent-rules, and write-standards skills.
+ * rules/ against their templates, in the assets/ of the write-agent-skill,
+ * write-agent-rule, and write-standard skills.
  *
  * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
@@ -126,7 +126,7 @@ function withoutFencedCode(text: string): string {
 }
 
 /**
- * Checks a skill against skills/write-agent-skills/assets/skill.template.md.
+ * Checks a skill against skills/write-agent-skill/assets/skill.template.md.
  *
  * @param name - The name of the skill's folder.
  * @see https://agentskills.io/specification
@@ -145,7 +145,7 @@ function checkSkill(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/write-agent-skills/assets/skill.template.md.`,
+      `${file}: the frontmatter does not match skills/write-agent-skill/assets/skill.template.md.`,
     );
   }
   if (readText(frontmatter, 'name') !== name) {
@@ -231,7 +231,7 @@ function checkSkill(name: string): void {
 /**
  * Checks that the relative links of a skill file point to existing files.
  *
- * @param file - The path of the file, such as `skills/write-adrs/SKILL.md`.
+ * @param file - The path of the file, such as `skills/write-adr/SKILL.md`.
  * @param text - The content of the file.
  */
 function checkLinks(file: string, text: string): void {
@@ -245,7 +245,7 @@ function checkLinks(file: string, text: string): void {
 }
 
 /**
- * Checks a rule against skills/write-agent-rules/assets/rule.template.md.
+ * Checks a rule against skills/write-agent-rule/assets/rule.template.md.
  *
  * @param name - The name of the rule's file, without `.md`.
  */
@@ -257,7 +257,7 @@ function checkRule(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/write-agent-rules/assets/rule.template.md.`,
+      `${file}: the frontmatter does not match skills/write-agent-rule/assets/rule.template.md.`,
     );
   }
   const text = readFileSync(file, 'utf8');
@@ -273,7 +273,7 @@ function checkRule(name: string): void {
   ruleSkills.set(name, named);
   if (named.length === 0) {
     errors.push(
-      `${file}: name its skill, such as "Use the \`commit-changes\` skill", because Claude Code does not load rules.`,
+      `${file}: name its skill, such as "Use the \`commit-change\` skill", because Claude Code does not load rules.`,
     );
   }
   for (const skill of named) {
@@ -300,9 +300,9 @@ function checkRule(name: string): void {
 }
 
 /**
- * Checks a standard against skills/write-standards/assets/standard.template.md.
+ * Checks a standard against skills/write-standard/assets/standard.template.md.
  *
- * @param file - A path such as `standards/write-adrs.md`.
+ * @param file - A path such as `standards/write-adr.md`.
  */
 function checkStandard(file: string): void {
   const name = path.basename(file, '.md');
@@ -351,7 +351,7 @@ function checkStandard(file: string): void {
     /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
   if (!order.test(headings ?? '')) {
     errors.push(
-      `${file}: the sections do not match skills/write-standards/assets/standard.template.md.`,
+      `${file}: the sections do not match skills/write-standard/assets/standard.template.md.`,
     );
   }
 }

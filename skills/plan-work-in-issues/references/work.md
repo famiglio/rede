@@ -4,7 +4,7 @@ Read this for each open issue of the plan, from the lowest number.
 
 1. Make only the change of that issue.
 2. Run the checks of the project, such as `pnpm lint:check`.
-3. Commit with the `commit-changes` and `write-commit-messages` skills, and push right away:
+3. Commit with the `commit-change` and `write-commit-message` skills, and push right away:
 
    ```bash
    git push -u origin HEAD

@@ -15,4 +15,4 @@ globs: '**/*.ts, **/*.tsx, **/*.mts, **/*.cts'
 5. Return a discriminated union for outcomes the caller must handle, such as "not found". Throw for bugs and failures of the infrastructure.
 6. In a CLI, catch the top-level rejection, write a clear message to `stderr`, and set `process.exitCode = 1` instead of calling `process.exit(1)`.
 
-Use `skills/handle-typescript-errors/SKILL.md` for examples and the checks.
+Use `skills/handle-typescript-error/SKILL.md` for examples and the checks.

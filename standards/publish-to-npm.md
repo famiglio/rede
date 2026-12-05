@@ -92,4 +92,4 @@ npm view my-package dist-tags
 ## Related
 
 - [Changesets](./version-with-changesets.md): Write release notes in each pull request, and let Changesets update the versions.
-- [Versions and changelogs](./version-releases.md): Choose version numbers and write changelogs that tell people if an update is safe.
+- [Versions and changelogs](./version-release.md): Choose version numbers and write changelogs that tell people if an update is safe.

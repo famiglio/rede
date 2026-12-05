@@ -10,7 +10,7 @@ metadata:
 
 # Configure czg
 
-[czg](https://cz-git.qbb.sh/cli/) asks a few questions and writes a Conventional Commits message. Its configuration must match Commitlint, or it writes messages that Commitlint rejects. Use the `configure-commitlint` skill for the checks, and the `write-commit-messages` skill for the format.
+[czg](https://cz-git.qbb.sh/cli/) asks a few questions and writes a Conventional Commits message. Its configuration must match Commitlint, or it writes messages that Commitlint rejects. Use the `configure-commitlint` skill for the checks, and the `write-commit-message` skill for the format.
 
 ## Prerequisites
 
@@ -71,7 +71,7 @@ metadata:
    "commit": "czg"
    ```
 
-4. **Never run czg from an agent or in CI.** It waits for answers. An agent writes the message itself with the `write-commit-messages` skill, and runs `git commit`.
+4. **Never run czg from an agent or in CI.** It waits for answers. An agent writes the message itself with the `write-commit-message` skill, and runs `git commit`.
 
 ## Verification
 

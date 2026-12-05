@@ -14,4 +14,4 @@ trigger: always_on
 5. Keep agent entry files, such as `AGENTS.md` and `CLAUDE.md`, short, and link to the rules instead of copying them.
 6. Do not create, move, or delete files outside the task. Report missing baseline files to the user instead.
 
-Use `skills/audit-repositories/SKILL.md` for the audit.
+Use `skills/audit-repository/SKILL.md` for the audit.

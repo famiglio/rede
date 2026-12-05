@@ -101,6 +101,6 @@ You are signed in, and reviews are left for this period.
 ## Related
 
 - [CodeRabbit configuration](./configure-coderabbit.md): Let CodeRabbit review ready pull requests against the rules of your project.
-- [Pull requests and reviews](./review-pull-requests.md): Open small pull requests, and review them with clear, labeled comments.
+- [Pull requests and reviews](./review-pull-request.md): Open small pull requests, and review them with clear, labeled comments.
 - [Quality checks](./run-quality-checks.md): Run the same checks on your machine that CI runs.
 - [Secrets](./manage-secrets.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.

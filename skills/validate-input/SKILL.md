@@ -31,7 +31,7 @@ Check data once, where it enters the system, so the rest of the code can trust i
    const { fileName } = uploadSchema.parse(input);
    ```
 
-   `strictObject` rejects unknown fields, such as `admin: true`. Return the errors as a `422` (see the `handle-api-errors` skill).
+   `strictObject` rejects unknown fields, such as `admin: true`. Return the errors as a `422` (see the `handle-api-error` skill).
 
 3. **Limit sizes** in the framework too: body size, upload size, and the largest page a client can ask for.
 

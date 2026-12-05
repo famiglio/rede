@@ -21,7 +21,7 @@ A secret that reaches one of those places is no longer secret.
 ## Dependencies
 
 - Optional: [Gitleaks](https://github.com/gitleaks/gitleaks), which looks for secrets in a repository
-- Optional: [dotenvx](./encrypt-env-files.md), which encrypts `.env` files
+- Optional: [dotenvx](./encrypt-env-file.md), which encrypts `.env` files
 
 ---
 
@@ -90,6 +90,6 @@ The first command lists only example files and encrypted ones. The second finds 
 
 ## Related
 
-- [dotenvx](./encrypt-env-files.md): Encrypt `.env` files, so you can commit them and share them with your team.
-- [Application configuration](./configure-twelve-factor-apps.md): Keep settings that change between environments outside the code.
+- [dotenvx](./encrypt-env-file.md): Encrypt `.env` files, so you can commit them and share them with your team.
+- [Application configuration](./configure-twelve-factor-app.md): Keep settings that change between environments outside the code.
 - [GitHub Actions security](./secure-github-actions.md): Give workflows only the access they need.

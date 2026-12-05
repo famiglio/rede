@@ -31,7 +31,7 @@ Give every agent the same short entry point, so it starts each session the same 
 
 4. **Give the project's commands:** install, fix, check, and test, taken from `package.json` and the workflows. Never invent one.
 
-5. **Keep it short,** about a page. Move procedures to skills (see the `write-agent-skills` skill) and limits to rules (see the `write-agent-rules` skill).
+5. **Keep it short,** about a page. Move procedures to skills (see the `write-agent-skill` skill) and limits to rules (see the `write-agent-rule` skill).
 
 6. **Point agent-specific files to it.** A `CLAUDE.md` with the line `@AGENTS.md` makes Claude Code import it. Keep in those files only what is specific to that agent.
 

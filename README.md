@@ -23,7 +23,7 @@ The plugin is `rede`, from the `famiglio` marketplace. In Claude Code:
 /plugin install rede@famiglio
 ```
 
-Then run a skill, such as `/rede:commit-changes`. For Antigravity, updates, and local tests, read [installation](./docs/installation.md).
+Then run a skill, such as `/rede:commit-change`. For Antigravity, updates, and local tests, read [installation](./docs/installation.md).
 
 ## Learn more
 

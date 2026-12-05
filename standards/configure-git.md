@@ -89,5 +89,5 @@ Each setting appears with the `global` scope and the value in the tables.
 
 ## Related
 
-- [Git commits](./commit-changes.md): Make commits that hold one logical change and are easy to review and revert.
+- [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.
 - [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use.

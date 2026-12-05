@@ -34,7 +34,7 @@ Copy the rede standards that the user chooses into `docs/standards/` of the proj
    sed -i -e "s#](\.\./skills/#](${base}/skills/#g" -e "s#](\.\./rules/#](${base}/rules/#g" docs/standards/ < id > .md
    ```
 
-   On macOS, write `sed -i ''`. A link to a standard that the project does not have, such as `./write-adrs.md`, gets the same base: `${base}/standards/write-adrs.md`.
+   On macOS, write `sed -i ''`. A link to a standard that the project does not have, such as `./write-adr.md`, gets the same base: `${base}/standards/write-adr.md`.
 
 4. **Set up the labels** in `.config/standards/labels.txt`, one per line, sorted. Without the file, copy the one of the plugin. With it, keep every label of the project, and add the labels of the plugin that are missing:
 
