@@ -6,7 +6,7 @@ Guides for people, and skills and rules for AI agents, packaged as an [Agent Plu
 
 ## Philosophy
 
-Famiglio's projects take their names from witchcraft. In folklore, a witch's **familiar**, _famiglio_ in Italian, is a spirit that helps the witch and acts for them: what an AI agent is to a developer. The `famiglio` plugin teaches these familiars their craft, and [spellbook](https://github.com/famiglio/spellbook) holds the packages they work with.
+Famiglio's projects take their names from witchcraft. In folklore, a witch's **familiar**, _famiglio_ in Italian, is a spirit that helps the witch and acts for them: what an AI agent is to a developer. This plugin, Famiglio's rede, teaches these familiars their craft, and [spellbook](https://github.com/famiglio/spellbook) holds the packages they work with.
 
 The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
 
