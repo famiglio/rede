@@ -19,6 +19,7 @@ These standards explain the conventions in Rede to people. The links after each 
 ## Agents and documentation
 
 - [Agent skills](./writing-agent-skills.md): Write skills that agents choose at the right moment and follow without guessing. ([skill](../skills/writing-agent-skills/SKILL.md))
+- [Agent rules](./writing-agent-rules.md): Write rules that agents follow in every matching session. ([skill](../skills/writing-agent-rules/SKILL.md))
 
 ## Code
 
