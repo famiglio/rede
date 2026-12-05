@@ -86,5 +86,6 @@ The checks pass, and nothing changed that you did not expect.
 
 ## Related
 
+- [CodeRabbit](./coderabbit.md): Get an AI review of your branch before a person reviews it.
 - [GitHub Actions](./github-action.md): Check every pull request automatically.
 - [Lefthook](./lefthook.md): Run checks automatically when you commit.

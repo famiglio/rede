@@ -32,6 +32,7 @@ Small pull requests get better reviews. Labeled comments show the author what mu
 
 - Keep it to one plan, with fewer than about 400 changed lines, not counting lock files and snapshots.
 - Read your own diff first with `git diff origin/main...HEAD`.
+- If you use [CodeRabbit](./coderabbit.md), run `coderabbit review --base main --gate major`, and fix the serious findings.
 - Explain why the change is needed. List the checks you ran, and the ones you did not.
 
 ### Bad way
@@ -87,5 +88,6 @@ The required checks pass, and no blocking comment is open.
 
 ## Related
 
+- [CodeRabbit](./coderabbit.md): Get an AI review of your branch before a person reviews it.
 - [Development workflow](./development-workflow.md): Plan work as GitHub issues and pull requests, so anyone can resume it.
 - [Git commits](./git-commit.md): Make commits that hold one logical change and are easy to review and revert.

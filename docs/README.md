@@ -38,6 +38,7 @@ These guides explain the conventions in Rede to people. The links after each one
 
 ## Tools
 
+- [CodeRabbit](./coderabbit.md): Get an AI review of your branch before a person reviews it. ([skill](../skills/coderabbit/SKILL.md))
 - [Commitlint](./commitlint.md): "Reject commit messages that do not follow the project's format." ([skill](../skills/commitlint/SKILL.md))
 - [CSpell](./cspell.md): Find spelling mistakes in code and documentation. ([skill](../skills/cspell/SKILL.md))
 - [czg](./czg.md): Answer a few questions and get a commit message in the right format. ([skill](../skills/czg/SKILL.md))
