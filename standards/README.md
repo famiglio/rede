@@ -26,7 +26,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Standards](./write-standard.md): Write a standard that explains a convention to people. ([skill](../skills/write-standard/SKILL.md))
 - [Project docs](./write-docs.md): Document a project in docs/, and record how it applies the standards. ([skill](../skills/write-docs/SKILL.md))
 - [Installing the standards](./set-up-standards.md): Install the Famiglio standards that a project follows in its docs. ([skill](../skills/set-up-standards/SKILL.md))
-- [Agent plugins](./write-agent-plugin.md): Package skills and rules as one plugin for every agent. ([skill](../skills/write-agent-plugin/SKILL.md))
+- [Agent plugins](./audit-agent-plugin.md): Check that a plugin gives every agent the same skills and rules, under one name and version. ([skill](../skills/audit-agent-plugin/SKILL.md))
 - [AGENTS.md](./write-agents-md.md): Give every coding agent one short entry point to the project. ([skill](../skills/write-agents-md/SKILL.md))
 
 ## Code
