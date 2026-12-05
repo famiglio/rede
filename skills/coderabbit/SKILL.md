@@ -34,6 +34,7 @@ Run a CodeRabbit review of the branch before a person reviews the pull request, 
 ## Choose the task
 
 - **Review the branch before the pull request is ready:** follow [local review](references/local-review.md), then [results](references/results.md).
+- **Comments or commits of the CodeRabbit app on a pull request:** follow [pull request feedback](references/pr-feedback.md).
 - **Create, change, or check a configuration:** follow [configuration](references/configuration.md).
 
 ## Verification
