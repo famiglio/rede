@@ -1,4 +1,5 @@
 adrs
 capsys
 jscoverage
+pyupgrade
 wscript
