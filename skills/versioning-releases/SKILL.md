@@ -24,7 +24,7 @@ The version number tells users how risky an update is. The changelog tells them 
    | Change                            | From `1.4.2` | From `0.4.2` |
    | --------------------------------- | ------------ | ------------ |
    | A breaking change                 | `2.0.0`      | `0.5.0`      |
-   | A new feature that breaks nothing | `1.5.0`      | `0.4.3`      |
+   | A new feature that breaks nothing | `1.5.0`      | `0.5.0`      |
    | A bug fix                         | `1.4.3`      | `0.4.3`      |
 
    With Changesets, write `minor` for a breaking change before `1.0.0`: a `major` changeset on `0.4.2` releases `1.0.0`.
