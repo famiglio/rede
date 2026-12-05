@@ -14,7 +14,7 @@ metadata:
 
 ## Procedure
 
-1. **Add `jsr.json`,** next to `package.json:`
+1. **Add `jsr.json`,** next to `package.json`:
 
    ```json
    {
