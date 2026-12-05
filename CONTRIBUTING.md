@@ -94,7 +94,7 @@ Every rule needs a skill with the same name, because Claude Code does not load `
 
 Update the guide when you change what it explains. For a new topic, list the guide in [`guides/README.md`](./guides/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
 
-`pnpm run lint:docs` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
+`pnpm run lint:guides` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
 
 ## Check your changes
 
@@ -103,7 +103,7 @@ pnpm run lint:check
 pnpm run validate:plugin
 ```
 
-`lint:check` runs ESLint, Prettier, CSpell, and the docs check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
+`lint:check` runs ESLint, Prettier, CSpell, and the guides check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
 
 `validate:plugin` needs Claude Code and Antigravity. You can ignore the warnings about `AGENTS.md` and the root `plugin.json`.
 

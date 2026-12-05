@@ -17,21 +17,21 @@ A skill holds the procedure. A rule holds only the policy, and points to its ski
 
 ## Folders
 
-| Path                   | What it holds                                                                                          |
-| ---------------------- | ------------------------------------------------------------------------------------------------------ |
-| `skills/<name>/`       | `SKILL.md`, and optionally `references/` (one task per file) and `assets/` (files to copy)             |
-| `rules/`               | One rule per file, with the `trigger` that says when it applies                                        |
-| `guides/`              | One guide per topic, and `README.md`, the index for people                                             |
-| `templates/`           | The templates of a guide, a skill, a reference, and a rule, and `labels.txt`, the labels of the guides |
-| `docs/`                | Internal documents of the repository, such as this one                                                 |
-| `scripts/lint-docs.ts` | The check of the topics against the templates                                                          |
-| `.claude-plugin/`      | The Claude Code plugin and the `famiglio` marketplace                                                  |
-| `.antigravity-plugin/` | The Antigravity plugin                                                                                 |
-| `plugin.json`          | The plugin manifest of the Agent Plugins schema                                                        |
-| `AGENTS.md`            | The entry point for agents that read it, such as GitHub Copilot                                        |
-| `.github/`             | Copilot instructions, workflows, issue and pull request templates, and Renovate                        |
-| `.config/`             | The configuration of CSpell, with the project words, and of Lefthook                                   |
-| `assets/`              | The plugin icons                                                                                       |
+| Path                     | What it holds                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `skills/<name>/`         | `SKILL.md`, and optionally `references/` (one task per file) and `assets/` (files to copy)             |
+| `rules/`                 | One rule per file, with the `trigger` that says when it applies                                        |
+| `guides/`                | One guide per topic, and `README.md`, the index for people                                             |
+| `templates/`             | The templates of a guide, a skill, a reference, and a rule, and `labels.txt`, the labels of the guides |
+| `docs/`                  | Internal documents of the repository, such as this one                                                 |
+| `scripts/lint-guides.ts` | The check of the topics against the templates                                                          |
+| `.claude-plugin/`        | The Claude Code plugin and the `famiglio` marketplace                                                  |
+| `.antigravity-plugin/`   | The Antigravity plugin                                                                                 |
+| `plugin.json`            | The plugin manifest of the Agent Plugins schema                                                        |
+| `AGENTS.md`              | The entry point for agents that read it, such as GitHub Copilot                                        |
+| `.github/`               | Copilot instructions, workflows, issue and pull request templates, and Renovate                        |
+| `.config/`               | The configuration of CSpell, with the project words, and of Lefthook                                   |
+| `assets/`                | The plugin icons                                                                                       |
 
 ## Skills
 
@@ -75,11 +75,11 @@ A rule has a frontmatter with `description` and `trigger`:
 
 | Command                | What it checks                                                                                                             |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm lint:check`      | ESLint, Prettier, CSpell, and `lint:docs`                                                                                  |
-| `pnpm lint:docs`       | Each skill, reference, rule, and guide against its template: frontmatter, names, links, sections, index, and Copilot files |
+| `pnpm lint:check`      | ESLint, Prettier, CSpell, and `lint:guides`                                                                                |
+| `pnpm lint:guides`     | Each skill, reference, rule, and guide against its template: frontmatter, names, links, sections, index, and Copilot files |
 | `pnpm validate:plugin` | The plugin, with the Antigravity and Claude Code validators                                                                |
 
-`lint:docs` also enforces the links between the files of a topic: every skill has a guide, every rule has a skill and a Copilot entry, every reference is linked from its `SKILL.md`, and every guide is in `guides/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its guide did not.
+`lint:guides` also enforces the links between the files of a topic: every skill has a guide, every rule has a skill and a Copilot entry, every reference is linked from its `SKILL.md`, and every guide is in `guides/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its guide did not.
 
 Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and a person squash-merges each pull request into `main`.
 
