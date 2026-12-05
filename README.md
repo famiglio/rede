@@ -19,7 +19,6 @@ The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In wi
 - `standards/<name>.md`: standards for people. Start from the [index](./standards/README.md).
 - `skills/<name>/SKILL.md`: skills in the [Agent Skills](https://agentskills.io/specification) format.
 - `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard. Copilot reads them through [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) and [`.github/instructions/`](./.github/instructions/).
-- `templates/`: the files to copy for a new topic.
 - `docs/`: internal documents. The [architecture](./docs/architecture.md) explains how the parts fit together.
 - `plugin.json`: portable Agent Plugins manifest.
 - `.claude-plugin/`: Claude Code manifest and marketplace.

@@ -27,11 +27,11 @@ You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/
 
 Each topic has a standard and a skill with the same kebab-case name, and optionally a rule named after its topic:
 
-| File                     | For                                         | Template                                     |
-| ------------------------ | ------------------------------------------- | -------------------------------------------- |
-| `standards/<name>.md`    | People: the standard (required)             | [`templates/GUIDE.md`](./templates/GUIDE.md) |
-| `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
-| `rules/<topic>.md`       | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
+| File                     | For                                         | Template                                                                         |
+| ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| `standards/<name>.md`    | People: the standard (required)             | [`standard.template.md`](./skills/writing-standards/assets/standard.template.md) |
+| `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`skill.template.md`](./skills/writing-agent-skills/assets/skill.template.md)    |
+| `rules/<topic>.md`       | Agents: a policy that applies while working | [`rule.template.md`](./skills/writing-agent-rules/assets/rule.template.md)       |
 
 Keep a skill's supporting files in its folder, and link to them with relative paths:
 
@@ -40,7 +40,7 @@ Keep a skill's supporting files in its folder, and link to them with relative pa
 | `references/` | One procedure or reference per file, read only when the task needs it |
 | `assets/`     | Templates and files to copy                                           |
 
-Agents load the whole `SKILL.md` when they choose a skill. Keep in it what the agent must always know, and the choice between tasks. Move each independent task, or a long procedure, to `references/<task>.md`, starting from [`templates/REFERENCE.md`](./templates/REFERENCE.md). A reference starts with one `# ` title and has no frontmatter.
+Agents load the whole `SKILL.md` when they choose a skill. Keep in it what the agent must always know, and the choice between tasks. Move each independent task, or a long procedure, to `references/<task>.md`, starting from [`reference.template.md`](./skills/writing-agent-skills/assets/reference.template.md). A reference starts with one `# ` title and has no frontmatter.
 
 ## Add or change a skill
 

@@ -1,6 +1,7 @@
 /**
  * @file Checks the standards in standards/, the skills in skills/, and the rules in
- * rules/ against the files in templates/.
+ * rules/ against their templates, in the assets/ of the writing-agent-skills,
+ * writing-agent-rules, and writing-standards skills.
  *
  * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
@@ -100,7 +101,7 @@ function withoutFencedCode(text: string): string {
 }
 
 /**
- * Checks a skill against templates/SKILL.md.
+ * Checks a skill against skills/writing-agent-skills/assets/skill.template.md.
  *
  * @param name - The name of the skill's folder.
  * @see https://agentskills.io/specification
@@ -118,7 +119,9 @@ function checkSkill(name: string): void {
       frontmatter,
     )
   ) {
-    errors.push(`${file}: the frontmatter does not match templates/SKILL.md.`);
+    errors.push(
+      `${file}: the frontmatter does not match skills/writing-agent-skills/assets/skill.template.md.`,
+    );
   }
   if (readText(frontmatter, 'name') !== name) {
     errors.push(`${file}: "name" must match the folder name.`);
@@ -149,6 +152,12 @@ function checkSkill(name: string): void {
   ) {
     errors.push(
       `${file}: the title must be the name in title case, such as "# Configuring ESLint" for configuring-eslint.`,
+    );
+  }
+
+  if (globSync(`skills/${name}/assets/**/SKILL.md`).length > 0) {
+    errors.push(
+      `skills/${name}/assets: rename SKILL.md to skill.template.md, or agents load it as a skill.`,
     );
   }
 
@@ -191,7 +200,7 @@ function checkLinks(file: string, text: string): void {
 }
 
 /**
- * Checks a rule against templates/RULE.md.
+ * Checks a rule against skills/writing-agent-rules/assets/rule.template.md.
  *
  * @param name - The name of the rule's file, without `.md`.
  */
@@ -202,7 +211,9 @@ function checkRule(name: string): void {
       readFrontmatter(file),
     )
   ) {
-    errors.push(`${file}: the frontmatter does not match templates/RULE.md.`);
+    errors.push(
+      `${file}: the frontmatter does not match skills/writing-agent-rules/assets/rule.template.md.`,
+    );
   }
   const text = readFileSync(file, 'utf8');
   const paths = text
@@ -244,7 +255,7 @@ function checkRule(name: string): void {
 }
 
 /**
- * Checks a standard against templates/GUIDE.md.
+ * Checks a standard against skills/writing-standards/assets/standard.template.md.
  *
  * @param file - A path such as `standards/writing-adrs.md`.
  */
@@ -294,7 +305,9 @@ function checkStandard(file: string): void {
   const order =
     /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
   if (!order.test(headings ?? '')) {
-    errors.push(`${file}: the sections do not match templates/GUIDE.md.`);
+    errors.push(
+      `${file}: the sections do not match skills/writing-standards/assets/standard.template.md.`,
+    );
   }
 }
 

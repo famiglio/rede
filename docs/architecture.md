@@ -17,21 +17,21 @@ A skill holds the procedure. A rule holds only the policy, and names its skill f
 
 ## Folders
 
-| Path                        | What it holds                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `skills/<name>/`            | `SKILL.md`, and optionally `references/` (one task per file) and `assets/` (files to copy)                   |
-| `rules/`                    | One rule per file, with the `trigger` that says when it applies                                              |
-| `standards/`                | One standard per topic, and `README.md`, the index for people                                                |
-| `templates/`                | The templates of a standard, a skill, a reference, and a rule, and `labels.txt`, the labels of the standards |
-| `docs/`                     | Internal documents of the repository, such as this one                                                       |
-| `scripts/lint-standards.ts` | The check of the topics against the templates                                                                |
-| `.claude-plugin/`           | The Claude Code plugin, `rede`, and the `famiglio` marketplace                                               |
-| `.antigravity-plugin/`      | The Antigravity plugin                                                                                       |
-| `plugin.json`               | The plugin manifest of the Agent Plugins schema                                                              |
-| `AGENTS.md`                 | The entry point for agents that read it, such as GitHub Copilot                                              |
-| `.github/`                  | Copilot instructions, workflows, issue and pull request templates, and Renovate                              |
-| `.config/`                  | The configuration of CSpell, with the project words, and of Lefthook                                         |
-| `assets/`                   | The plugin icons                                                                                             |
+| Path                            | What it holds                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `skills/<name>/`                | `SKILL.md`, and optionally `references/` (one task per file) and `assets/` (files to copy)     |
+| `skills/*/assets/*.template.md` | The templates of a skill, a reference, a rule, and a standard, in the skills that explain them |
+| `rules/`                        | One rule per file, with the `trigger` that says when it applies                                |
+| `standards/`                    | One standard per topic, and `README.md`, the index for people                                  |
+| `docs/`                         | Internal documents of the repository, such as this one                                         |
+| `scripts/lint-standards.ts`     | The check of the topics against their templates                                                |
+| `.claude-plugin/`               | The Claude Code plugin, `rede`, and the `famiglio` marketplace                                 |
+| `.antigravity-plugin/`          | The Antigravity plugin                                                                         |
+| `plugin.json`                   | The plugin manifest of the Agent Plugins schema                                                |
+| `AGENTS.md`                     | The entry point for agents that read it, such as GitHub Copilot                                |
+| `.github/`                      | Copilot instructions, workflows, issue and pull request templates, and Renovate                |
+| `.config/`                      | The configuration of CSpell, with the project words, and of Lefthook                           |
+| `assets/`                       | The plugin icons                                                                               |
 
 ## Skills
 
