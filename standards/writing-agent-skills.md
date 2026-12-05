@@ -55,7 +55,7 @@ Say what the skill does, then when to use it, with the names of the tools, files
 
 ### Correct way
 
-Keep in `SKILL.md` the goal, the prerequisites, and numbered steps with commands. Move separate tasks or long procedures to `references/`, and link each one from `SKILL.md`.
+Keep `SKILL.md` under 500 lines and about 5000 tokens. Keep in it the goal, the prerequisites, and numbered steps with commands. Move separate tasks or long procedures to `references/`, and link each one from `SKILL.md`.
 
 ### Bad way
 
@@ -86,10 +86,11 @@ Set up Example so that it checks the project like CI does.
 
 ```bash
 pnpm lint:standards
+pnpm validate:skills
 pnpm validate:plugin
 ```
 
-Both pass. The title of `SKILL.md` is the name in title case, and every file in `references/` is linked from `SKILL.md`.
+All pass. `validate:skills` runs skills-ref, the reference validator of the Agent Skills specification. The title of `SKILL.md` is the name in title case, and every file in `references/` is linked from `SKILL.md`.
 
 ## Troubleshooting
 
