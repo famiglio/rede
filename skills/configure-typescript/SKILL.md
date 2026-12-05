@@ -2,7 +2,7 @@
 name: configure-typescript
 description: Set up strict tsconfig files with the @famiglio/typescript-config presets for Node.js libraries and apps, Express, React with Vite, Next.js, Astro, SvelteKit, and Cloudflare Workers. Separates type-checking (tsconfig.json), building (tsconfig.build.json), and tests (tests/tsconfig.json). Use when creating or changing tsconfig*.json files, or when writing code under these strict options.
 license: MIT
-compatibility: Requires typescript 5.5 or later (5.7 for build/node-native.json). Tested with TypeScript 6.
+compatibility: Requires typescript 5.5 or later (5.7 for build/node-native.json). Tested with TypeScript 6 and 7.
 metadata:
   author: famiglio
   category: tooling
@@ -25,7 +25,25 @@ Use strict settings, and give checking, building, and tests separate projects, s
    pnpm add -D @famiglio/typescript-config typescript @types/node
    ```
 
-   `sbx init` does not set up TypeScript. If the project also uses ESLint, keep TypeScript earlier than 6.1: `typescript-eslint` does not support TypeScript 7.
+   `sbx init` does not set up TypeScript.
+
+   If the project also uses ESLint, `typescript-eslint` needs TypeScript earlier than 6.1, and fails with TypeScript 7. Install both: TypeScript 7 under the name `@typescript/native`, which gives the `tsc` command, and TypeScript 6 under the name `typescript`, which `typescript-eslint` and VS Code load:
+
+   ```bash
+   pnpm add -D @famiglio/typescript-config @types/node \
+     "@typescript/native@npm:typescript@7.1.0-beta" \
+     "typescript@npm:@typescript/typescript6@^6.0.2"
+   ```
+
+   In a pnpm catalog, put the aliases in `pnpm-workspace.yaml`, and `"catalog:"` in `package.json`:
+
+   ```yaml
+   catalog:
+     '@typescript/native': npm:typescript@7.1.0-beta
+     typescript: npm:@typescript/typescript6@^6.0.2
+   ```
+
+   `tsc` then runs TypeScript 7, and `tsc6` runs TypeScript 6. `typescript-eslint` reads the same `tsconfig.json` with TypeScript 6, so use only options that both versions accept.
 
 2. **Choose the presets** with [presets](references/presets.md). `check/` presets type-check without writing files, `build/` presets compile `src` to `dist`:
 

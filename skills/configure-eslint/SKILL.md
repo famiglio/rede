@@ -38,7 +38,7 @@ Find likely bugs and inconsistent code with [ESLint](https://eslint.org/) flat c
 
    For `eslint.config.ts`, also install `jiti`.
 
-2. **Keep TypeScript inside the supported range**, `>=4.8.4 <6.1.0`. TypeScript 7 breaks `typescript-eslint`. If a package needs TypeScript 7, alias the `typescript` dependency to TypeScript 6, for example `"typescript": "npm:@typescript/typescript6@^6.0.2"`.
+2. **Keep TypeScript inside the supported range**, `>=4.8.4 <6.1.0`. TypeScript 7 breaks `typescript-eslint`. If a package needs TypeScript 7, alias the `typescript` dependency to TypeScript 6, `"typescript": "npm:@typescript/typescript6@^6.0.2"`, and install TypeScript 7 as `"@typescript/native": "npm:typescript@7.1.0-beta"` (see the `configure-typescript` skill).
 
 3. **Choose and change the configuration** with [configurations](references/configurations.md): `recommended` for any project, `nextjs` for a Next.js app. Put overrides after the configuration, so they win. In a monorepo, a package configuration replaces the root one.
 
