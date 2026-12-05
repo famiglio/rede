@@ -46,7 +46,7 @@ A skill teaches an agent how to do a task. Its frontmatter follows the [Agent Sk
 
 ```markdown
 ---
-name: example
+name: configuring-example
 description: Configure and run Example. Use when setting up example.config.ts or fixing Example errors.
 license: MIT
 metadata:
@@ -55,7 +55,13 @@ metadata:
 ---
 ```
 
-- Give `name` the same value as the folder.
+- Give `name` the same value as the folder. Start it with a gerund, the form that [Anthropic recommends](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#naming-conventions), and add what it acts on:
+  - `configuring-<tool>` to set up a tool, such as `configuring-eslint`.
+  - `writing-<thing>` to write code or files, such as `writing-dockerfiles`.
+  - Other verbs when they fit better, such as `securing-github-actions` or `testing-with-vitest`.
+
+  Never use `anthropic` or `claude` in a name. Agents see it as `/rede:<name>`.
+
 - In `description`, say what the skill does and when to use it. Agents read it to choose a skill.
 - Quote a value that contains `: `, or the plugin validation fails.
 - Name other skills by their name, such as "the `encrypting-env-files` skill". Claude Code does not load `rules/`.

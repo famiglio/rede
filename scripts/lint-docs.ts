@@ -120,6 +120,11 @@ function checkSkill(name: string): void {
   if (name.length > 64 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
     errors.push(`${file}: the name must be kebab-case, up to 64 characters.`);
   }
+  if (!/^[a-z]+ing-/.test(name) || /\b(?:anthropic|claude)\b/.test(name)) {
+    errors.push(
+      `${file}: start the name with a gerund, such as configuring-eslint, and do not use "anthropic" or "claude".`,
+    );
+  }
   if (readText(frontmatter, 'description').length > 1024) {
     errors.push(`${file}: "description" is longer than 1024 characters.`);
   }
