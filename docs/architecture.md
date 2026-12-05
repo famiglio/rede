@@ -78,7 +78,7 @@ A rule has a frontmatter with `description` and `trigger`:
 
 `lint:standards` also enforces the links between the files of a topic: every skill has a standard, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, every `SKILL.md` stays under 500 lines and about 5000 tokens, and every standard is in `standards/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its standard did not.
 
-Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and `Skills` runs `validate:skills` when a pull request changes `skills/`; and a person squash-merges each pull request into `main`.
+Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and `Skills` runs `validate:skills` on every pull request; and a person squash-merges each pull request into `main`.
 
 ## Change the architecture
 
