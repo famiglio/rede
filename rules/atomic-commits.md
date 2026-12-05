@@ -6,7 +6,7 @@ trigger: always_on
 # Atomic Git Commit Workflow
 
 Commit one logical, verified change at a time, and follow
-`rules/writing-commit-messages.md` for the message.
+`rules/commit-messages.md` for the message.
 
 ## Rules
 

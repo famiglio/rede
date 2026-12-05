@@ -24,9 +24,9 @@ Before you ask questions or edit files:
 
 Follow these rules in every session. Each one names the skill that holds the commands.
 
-- [`rules/planning-work-in-issues.md`](rules/planning-work-in-issues.md): plan each request as atomic GitHub issues, and close them before planning the next request.
-- [`rules/committing-changes.md`](rules/committing-changes.md): make atomic commits.
-- [`rules/writing-commit-messages.md`](rules/writing-commit-messages.md): write commit messages in the Conventional Commits format.
+- [`rules/issue-workflow.md`](rules/issue-workflow.md): plan each request as atomic GitHub issues, and close them before planning the next request.
+- [`rules/atomic-commits.md`](rules/atomic-commits.md): make atomic commits.
+- [`rules/commit-messages.md`](rules/commit-messages.md): write commit messages in the Conventional Commits format.
 
 Use the other skills in [`skills/`](skills/) when a task matches their description.
 
