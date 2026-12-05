@@ -8,6 +8,8 @@ To report a security vulnerability, follow the [Security Policy](./SECURITY.md) 
 
 Open an [issue](https://github.com/famiglio/rede/issues/new/choose) before you work on a new topic or a large change. You can send small fixes directly as a pull request.
 
+Read the [architecture](./docs/architecture.md) to see how topics, skills, rules, and guides fit together.
+
 ## Set up the repository
 
 You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/installation).
