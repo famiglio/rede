@@ -23,6 +23,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Standards](./writing-standards.md): Write a standard that explains a convention to people. ([skill](../skills/writing-standards/SKILL.md))
 - [Project docs](./writing-docs.md): Document a project in docs/, and record how it applies the standards. ([skill](../skills/writing-docs/SKILL.md))
 - [Agent plugins](./writing-agent-plugins.md): Package skills and rules as one plugin for every agent. ([skill](../skills/writing-agent-plugins/SKILL.md))
+- [AGENTS.md](./writing-agents-md.md): Give every coding agent one short entry point to the project. ([skill](../skills/writing-agents-md/SKILL.md))
 
 ## Code
 
