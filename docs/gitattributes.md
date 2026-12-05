@@ -116,3 +116,4 @@ The command prints nothing when every text file is stored with LF.
 
 - [Git settings](./git-config.md): Set up Git once on each computer, so it works the same way everywhere.
 - [Git commits](./git-commit.md): Make commits that hold one logical change and are easy to review and revert.
+- [Ignored files](./gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
