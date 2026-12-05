@@ -12,7 +12,7 @@
     "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
     "lint:standards": "node scripts/lint-standards.ts",
     "lint:types": "tsc",
-    "lint:versions": "node scripts/sync-plugin-version.ts --check",
+    "lint:versions": "node scripts/check-plugin-versions.ts",
     "prepare": "lefthook install",
     "release:version": "uv run --frozen cz bump --files-only --yes && pnpm run format:fix",
     "validate:plugin": "pnpm run \"/^validate:plugin:/\"",
