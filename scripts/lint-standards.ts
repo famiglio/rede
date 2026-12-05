@@ -360,6 +360,16 @@ for (const name of skills) checkSkill(name);
 for (const name of rules) checkRule(name);
 for (const file of standards) checkStandard(file);
 
+// The configure-coderabbit skill gives projects the configuration of rede itself.
+if (
+  readFileSync('.coderabbit.yaml', 'utf8') !==
+  readFileSync('skills/configure-coderabbit/assets/config.yaml', 'utf8')
+) {
+  errors.push(
+    'skills/configure-coderabbit/assets/config.yaml: make it identical to .coderabbit.yaml.',
+  );
+}
+
 const baseIndex = process.argv.indexOf('--base');
 if (baseIndex !== -1) {
   const range = `${process.argv[baseIndex + 1] ?? 'origin/main'}...HEAD`;

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
+# CodeRabbit configuration.
+# Docs: https://docs.coderabbit.ai/reference/configuration-v3
+# The organization defaults apply first. They read the rules from
+# famiglio/rede:rules/*.md. This file adds the rules of the repository, which
+# are merged with the organization ones.
+version: 3
+inheritance: true
+reviews:
+  auto_review:
+    drafts: false
+  behavior:
+    code_guidelines:
+      filePatterns:
+        - rules/*.md
