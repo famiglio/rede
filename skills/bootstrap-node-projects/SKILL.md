@@ -10,7 +10,7 @@ metadata:
 
 # Bootstrap Node Projects
 
-A new Node.js project starts with a pinned runtime, a lock file, and the checks that run before each commit and in CI. This skill puts the steps in order, and each step names the skill that holds the details. For several packages in one repository, use the `structure-monorepos` skill.
+A new Node.js project starts with a pinned runtime, a lock file, and the checks that run before each commit and in CI. This skill puts the steps in order, and each step names the skill that holds the details. For several packages in one repository, use the `structure-monorepo` skill.
 
 ## Prerequisites
 

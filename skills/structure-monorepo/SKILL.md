@@ -1,5 +1,5 @@
 ---
-name: structure-monorepos
+name: structure-monorepo
 description: Lay out a pnpm monorepo that stays easy to change - apps/ and packages/, one pnpm-workspace.yaml with a catalog, internal packages with workspace:*, a private root that holds only the shared tools, the same scripts in every package, per-package TypeScript and tests, Turborepo tasks, and versioning several packages. Use when creating a monorepo, adding or moving a package, or turning a single-package repository into a monorepo.
 license: MIT
 compatibility: Requires pnpm 10 or later and Node.js. Tested with pnpm 12 and Turborepo 2.
@@ -8,7 +8,7 @@ metadata:
   category: architecture
 ---
 
-# Structure Monorepos
+# Structure Monorepo
 
 A monorepo keeps several packages in one repository, so a change that touches them all is one pull request. It stays easy to work in when every package has the same shape, and when the root holds only what all packages share.
 
