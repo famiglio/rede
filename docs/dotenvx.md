@@ -83,3 +83,8 @@ It prints `.env.keys`.
 | The values are still encrypted when the application runs | Start it with `dotenvx run`, and set the private key.                                        |
 | `.env.keys` is in Git                                    | Remove it from Git, then replace the keys and every secret they protect.                     |
 | `clean filter 'dotenvx.protect' failed`                  | The `.env` file has plain values: encrypt it. If dotenvx moved, run `dotenvx protect` again. |
+
+## Related
+
+- [Secrets](./secrets-management.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.
+- [Application configuration](./configuration-12factor.md): Keep settings that change between environments outside the code.

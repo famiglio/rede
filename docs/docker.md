@@ -103,3 +103,8 @@ The second command must not show `uid=0`.
 | The application cannot write a file         | The normal user does not own the folder. Use `COPY --chown=node:node`. |
 | Every build installs the dependencies again | Copy the lock file and install before you copy the source code.        |
 | `corepack: not found`                       | Node.js 25 and later do not include it. Install pnpm with npm instead. |
+
+## Related
+
+- [Secrets](./secrets-management.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.
+- [Supply chain security](./supply-chain-security.md): Reduce the risk that comes from the packages you install.
