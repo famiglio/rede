@@ -86,6 +86,6 @@ git ls-files | grep -E '(^|/)(node_modules|dist|coverage)/|\.log$' || echo "Clea
 
 ## Related
 
-- [Ignored files](./gitignore.md): Keep generated and private files out of Git.
-- [Git attributes](./gitattributes.md): Keep line endings and binary files consistent.
+- [Ignored files](./gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository.
+- [Git attributes](./gitattributes.md): Store every text file with the same line endings, whatever system people use.
 - [EditorConfig](./editorconfig.md): Give everyone the same indentation and line endings in any editor.
