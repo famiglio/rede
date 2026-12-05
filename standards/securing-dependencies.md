@@ -28,13 +28,14 @@ Your project runs code from hundreds of packages, so one compromised package can
 
 ### Correct way
 
-- In CI, install exactly what the lock file says.
+- In CI, install exactly what the lock file says: `pnpm install --frozen-lockfile`, or `uv sync --locked`.
 - Allow install scripts only for packages you have checked.
-- Wait a few days before you use a new release.
+- Wait a few days before you use a new release: `minimumReleaseAge` in pnpm, `exclude-newer` in uv.
 
 ### Bad way
 
-- `pnpm install --no-frozen-lock file` in CI.
+- `pnpm install --no-frozen-lockfile` or `uv sync` in CI.
+- Adding a package because its name matches the project, without checking who publishes it.
 - Allowing every install script to make a warning disappear.
 
 ## Keep the risk low
@@ -52,7 +53,7 @@ Adding a package for something that the language already offers.
 ## Examples
 
 ```bash
-pnpm install --frozen-lock file
+pnpm install --frozen-lockfile
 pnpm audit --audit-level=high
 ```
 
@@ -70,11 +71,13 @@ For the weekly routine, see [Dependency updates](./updating-dependencies.md).
 ## Verification
 
 ```bash
-pnpm install --frozen-lock file
+pnpm install --frozen-lockfile
 pnpm audit --audit-level=high
+uv sync --locked
+uv audit --locked
 ```
 
-Both commands finish without an error.
+Every command finishes without an error. Run the uv commands in projects with `uv.lock`.
 
 ## Troubleshooting
 
@@ -88,3 +91,4 @@ Both commands finish without an error.
 - [Dependency updates](./updating-dependencies.md): Update dependencies in small, regular steps.
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
 - [GitHub Actions security](./securing-github-actions.md): Give workflows only the access they need.
+- [uv](./configuring-uv.md): Install the same Python and the same packages on every computer and in CI.
