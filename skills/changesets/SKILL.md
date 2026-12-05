@@ -1,0 +1,69 @@
+---
+name: changesets
+description: Use Changesets to record a release note and a SemVer level in each pull request, then bump versions and write changelogs, in a single package or a monorepo. Covers .changeset/config.json, writing changeset files without the interactive prompt, status, version, and fixed or linked packages. Use when a change to a published package needs a changeset, or when preparing a release.
+license: MIT
+compatibility: Requires @changesets/cli. Tested with 3.1.
+metadata:
+  author: famiglio
+  category: release
+---
+
+# Changesets
+
+Each pull request that changes a published package adds a small file with the version level and a note for users. At release time, Changesets bumps the versions and writes the changelogs from those files.
+
+## Prerequisites
+
+- The repository has `.changeset/config.json`. `changeset init` asks questions in version 3, so an agent writes the file itself:
+
+  ```json
+  {
+    "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+    "baseBranch": "main",
+    "access": "public",
+    "changelog": "@changesets/changelog-git",
+    "commit": false,
+    "fixed": [],
+    "linked": [],
+    "updateInternalDependencies": "patch",
+    "ignore": []
+  }
+  ```
+
+  For links to pull requests and authors in the changelog, use `["@changesets/changelog-github", { "repo": "owner/repo" }]`. It needs a `GITHUB_TOKEN` when versions are bumped.
+
+## Procedure
+
+1. **Add a changeset only when a published package changes for its users.** Skip it for changes to tests, CI, or internal documentation.
+
+2. **Choose the level** with the `semver-and-changelog` skill: `major` for a breaking change, `minor` for a new feature, `patch` for a fix.
+
+3. **Write the file yourself**, never with the interactive prompt. Name it `.changeset/<kebab-case-summary>.md`:
+
+   ```markdown
+   ---
+   'my-package': minor
+   ---
+
+   Add a `--dry-run` flag that shows the result without changing files.
+   ```
+
+   Write for the people who use the package, in the imperative. Add the migration steps for a `major` change.
+
+4. **In a monorepo**, list each changed package in the same file. Put packages that must always share one version in `fixed`.
+
+5. **Before a release, check the plan:**
+
+   ```bash
+   pnpm exec changeset status
+   ```
+
+6. **Release only when the user asks.** `changeset version` bumps the versions, writes `CHANGELOG.md`, and deletes the changeset files: show the user the result. A person runs `changeset publish` (see the `release-npm` skill).
+
+## Verification
+
+```bash
+pnpm exec changeset status
+```
+
+It lists the right packages with the right levels.
