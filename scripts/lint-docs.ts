@@ -1,0 +1,225 @@
+/**
+ * @file Checks the guides in docs/, the skills in skills/, and the rules in
+ * rules/ against the files in templates/.
+ *
+ * With `--base <ref>`, it also warns about guides that may be out of date,
+ * because their skill or rule changed since that Git ref and they did not.
+ */
+
+import { execFileSync } from 'node:child_process';
+import { existsSync, globSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const labels = new Set(
+  readFileSync('templates/labels.txt', 'utf8').split(/\r?\n/).filter(Boolean),
+);
+const guides = globSync('docs/*.md')
+  .map((file) => file.replaceAll('\\', '/'))
+  .filter((file) => path.basename(file) !== 'README.md');
+const skills = globSync('skills/*/').map((folder) =>
+  path.basename(folder.replaceAll('\\', '/')),
+);
+const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
+const index = readFileSync('docs/README.md', 'utf8');
+const errors: string[] = [];
+
+/**
+ * Reads the frontmatter of a Markdown file.
+ *
+ * @param file - The path of the file.
+ * @returns The lines between the `---` markers.
+ */
+function readFrontmatter(file: string): string {
+  return /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
+}
+
+/**
+ * Reads a list such as `[a, b]` from the frontmatter.
+ *
+ * @param frontmatter - The lines between the `---` markers.
+ * @param key - The name of the field.
+ * @returns The items of the list.
+ */
+function readList(frontmatter: string, key: string): string[] {
+  const match = new RegExp(String.raw`^${key}:\s*\[([^\]]*)\]`, 'm').exec(
+    frontmatter,
+  );
+  return (match?.[1] ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Reads a text field from the frontmatter.
+ *
+ * @param frontmatter - The lines between the `---` markers.
+ * @param key - The name of the field.
+ * @returns The text without quotes.
+ */
+function readText(frontmatter: string, key: string): string {
+  const value = new RegExp(`^${key}: (.+)$`, 'm').exec(frontmatter)?.[1] ?? '';
+  return /^'.*'$/.test(value)
+    ? value.slice(1, -1).replaceAll("''", "'")
+    : value.replace(/^"(.*)"$/, '$1');
+}
+
+/**
+ * Checks a skill against templates/SKILL.md.
+ *
+ * @param name - The name of the skill's folder.
+ * @see https://agentskills.io/specification
+ */
+function checkSkill(name: string): void {
+  const file = `skills/${name}/SKILL.md`;
+  if (!existsSync(file)) {
+    errors.push(`skills/${name}: add a SKILL.md.`);
+    return;
+  }
+  const frontmatter = readFrontmatter(file);
+
+  if (
+    !/^name: .+\ndescription: .+\nlicense: .+\n(?:compatibility: .+\n)?metadata:(?:\n {2}[a-z-]+: .+)+$/.test(
+      frontmatter,
+    )
+  ) {
+    errors.push(`${file}: the frontmatter does not match templates/SKILL.md.`);
+  }
+  if (readText(frontmatter, 'name') !== name) {
+    errors.push(`${file}: "name" must match the folder name.`);
+  }
+  if (name.length > 64 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
+    errors.push(`${file}: the name must be kebab-case, up to 64 characters.`);
+  }
+  if (readText(frontmatter, 'description').length > 1024) {
+    errors.push(`${file}: "description" is longer than 1024 characters.`);
+  }
+  if (readText(frontmatter, 'compatibility').length > 500) {
+    errors.push(`${file}: "compatibility" is longer than 500 characters.`);
+  }
+  if (!existsSync(`docs/${name}.md`)) {
+    errors.push(`${file}: add the guide docs/${name}.md.`);
+  }
+}
+
+/**
+ * Checks a rule against templates/RULE.md.
+ *
+ * @param name - The name of the rule's file, without `.md`.
+ */
+function checkRule(name: string): void {
+  const file = `rules/${name}.md`;
+  if (
+    !/^description: .+\ntrigger: (?:glob(?=\nglobs)|always_on|manual|model_decision)(?:\nglobs: [^[\s].*)?$/.test(
+      readFrontmatter(file),
+    )
+  ) {
+    errors.push(`${file}: the frontmatter does not match templates/RULE.md.`);
+  }
+  if (!skills.includes(name)) {
+    errors.push(
+      `${file}: add the skill skills/${name}/SKILL.md, because Claude Code does not load rules.`,
+    );
+  }
+
+  const copilot = readFileSync('.github/copilot-instructions.md', 'utf8');
+  const globs = readText(readFrontmatter(file), 'globs').replaceAll(' ', '');
+  const instructions = `.github/instructions/${name}.instructions.md`;
+  if (globs) {
+    if (
+      !existsSync(instructions) ||
+      readText(readFrontmatter(instructions), 'applyTo') !== globs
+    ) {
+      errors.push(
+        `${file}: add ${instructions} with "applyTo" set to '${globs}'.`,
+      );
+    }
+  } else if (!copilot.includes(`(../rules/${name}.md)`)) {
+    errors.push(`${file}: list the rule in .github/copilot-instructions.md.`);
+  }
+}
+
+/**
+ * Checks a guide against templates/GUIDE.md.
+ *
+ * @param file - A path such as `docs/adr.md`.
+ */
+function checkGuide(file: string): void {
+  const name = path.basename(file, '.md');
+  const text = readFileSync(file, 'utf8');
+  const frontmatter = readFrontmatter(file);
+  const guideLabels = readList(frontmatter, 'labels');
+  const description = readText(frontmatter, 'description');
+
+  if (!index.includes(`](./${name}.md)`)) {
+    errors.push(`${file}: list the guide in docs/README.md.`);
+  }
+  if (readText(frontmatter, 'id') !== name) {
+    errors.push(`${file}: "id" must match the file name.`);
+  }
+  if (!description || !text.includes(`\n> ${description}\n`)) {
+    errors.push(`${file}: "description" must match the text under the title.`);
+  }
+  if (guideLabels.length === 0) errors.push(`${file}: add at least one label.`);
+  for (const label of guideLabels) {
+    if (!labels.has(label)) {
+      errors.push(`${file}: "${label}" is not in templates/labels.txt.`);
+    }
+  }
+  for (const [, link = ''] of text.matchAll(/\]\((\.{1,2}\/[^)#]+)/g)) {
+    if (
+      !/^(?:\.\/[a-z0-9-]+\.md|\.\.\/skills\/[a-z0-9-]+\/SKILL\.md|\.\.\/rules\/[a-z0-9-]+\.md)$/.test(
+        link,
+      )
+    ) {
+      errors.push(
+        `${file}: include the example instead of linking to ${link}.`,
+      );
+    } else if (!existsSync(path.join('docs', link))) {
+      errors.push(`${file}: ${link} does not exist.`);
+    }
+  }
+
+  const headings = text
+    .replaceAll(/^(`{3,})[\s\S]*?^\1$/gm, '')
+    .match(/^#{2,3} .+$/gm)
+    ?.join('\n');
+  const order =
+    /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
+  if (!order.test(headings ?? '')) {
+    errors.push(`${file}: the sections do not match templates/GUIDE.md.`);
+  }
+}
+
+for (const name of skills) checkSkill(name);
+for (const name of rules) checkRule(name);
+for (const file of guides) checkGuide(file);
+
+const baseIndex = process.argv.indexOf('--base');
+if (baseIndex !== -1) {
+  const range = `${process.argv[baseIndex + 1] ?? 'origin/main'}...HEAD`;
+  const changed = execFileSync('git', ['diff', '--name-only', range], {
+    encoding: 'utf8',
+  }).split('\n');
+  for (const file of guides) {
+    const name = path.basename(file, '.md');
+    const updated = changed.filter(
+      (item) =>
+        item.startsWith(`skills/${name}/`) || item === `rules/${name}.md`,
+    );
+    if (updated.length > 0 && !changed.includes(file)) {
+      console.log(
+        `::warning file=${file}::${updated.join(', ')} changed. Check if this guide needs an update.`,
+      );
+    }
+  }
+}
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log(
+    `Checked ${guides.length} guides, ${skills.length} skills, and ${rules.length} rules.`,
+  );
+}

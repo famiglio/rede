@@ -22,6 +22,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The full history lets the docs check compare with the base branch.
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup pnpm
@@ -38,3 +40,9 @@ jobs:
 
       - name: Lint, format, and spell check
         run: pnpm run lint:check
+
+      - name: Warn about guides that may be out of date
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/lint-docs.ts --base "origin/$BASE_REF"
