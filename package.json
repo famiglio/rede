@@ -7,7 +7,7 @@
     "commit": "czg",
     "format:check": "prettier --ignore-unknown --check .",
     "format:fix": "prettier --ignore-unknown --write .",
-    "lint:check": "eslint --no-warn-ignored . && pnpm run lint:spelling && pnpm run format:check",
+    "lint:check": "eslint --no-warn-ignored . && pnpm run format:check && pnpm run lint:spelling",
     "lint:fix": "eslint --no-warn-ignored --fix . && pnpm run format:fix",
     "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
     "prepare": "lefthook install"
