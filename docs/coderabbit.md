@@ -55,6 +55,17 @@ Fix the `critical` and `major` findings, after you check that they are right. Co
 - Running the review again and again until nothing is left.
 - Calling a review clean when it exited with `1`, or when it says `reused: true`.
 
+## Handle the app's feedback
+
+### Correct way
+
+If the CodeRabbit app reviews your pull requests, check each of its comments against the code before you fix it. The app can also push commits to your branch: read them with `git log HEAD..origin/<branch>` before you pull, and remove what breaks your conventions, such as `<!-- coderabbit-ai-generated -->` comments.
+
+### Bad way
+
+- Pasting the app's fix prompts into an agent without checking them.
+- Pulling the app's commits without reading them.
+
 ---
 
 ## Examples

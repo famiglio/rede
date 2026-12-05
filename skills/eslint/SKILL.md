@@ -40,58 +40,17 @@ Find likely bugs and inconsistent code with [ESLint](https://eslint.org/) flat c
 
 2. **Keep TypeScript inside the supported range**, `>=4.8.4 <6.1.0`. TypeScript 7 breaks `typescript-eslint`. If a package needs TypeScript 7, alias the `typescript` dependency to TypeScript 6, for example `"typescript": "npm:@typescript/typescript6@^6.0.2"`.
 
-3. **Choose one configuration.**
+3. **Choose and change the configuration** with [configurations](references/configurations.md): `recommended` for any project, `nextjs` for a Next.js app. Put overrides after the configuration, so they win. In a monorepo, a package configuration replaces the root one.
 
-   | Name          | Use it for                                                        |
-   | ------------- | ----------------------------------------------------------------- |
-   | `recommended` | Any project: JS, TS, JSON, Markdown, CSS, shell, then Prettier    |
-   | `nextjs`      | A Next.js app: `recommended` plus React, Hooks, and Next.js rules |
+4. **Follow the rules of `recommended` in the code you write:** kebab-case file names, a JSDoc comment with a description on each function, method, and class, sorted imports, and `_` at the start of unused arguments.
 
-   `json`, `markdown`, `css`, and `shell-bash` exist on their own, for projects that do not use `recommended`.
-
-4. **Put overrides after the configuration**, so they win:
-
-   ```js
-   export default defineConfig([
-     famiglio.configs.recommended,
-     globalIgnores(['generated/**']),
-     {
-       files: ['scripts/**/*.ts'],
-       rules: { 'jsdoc/require-jsdoc': 'off' },
-     },
-   ]);
-   ```
-
-   If Markdown files have YAML frontmatter, parse it, or ESLint reports its contents as Markdown:
-
-   ```js
-   {
-     files: ['**/*.md'],
-     language: 'markdown/gfm',
-     languageOptions: { frontmatter: 'yaml' },
-   },
-   ```
-
-   The `recommended` and `nextjs` configurations include the rules of `@famiglio/eslint-plugin-vuoto`, which find invisible and unusual spaces in JavaScript and TypeScript, such as `U+200B` and `U+00A0`. Never add the vuoto preset a second time. Where a file needs these characters, such as translations or test data, turn the rule off for that folder only:
-
-   ```js
-   {
-     files: ['**/locales/**/*.ts'],
-     rules: { 'vuoto/non-breaking-space': 'off' },
-   },
-   ```
-
-5. **In a monorepo**, put one `eslint.config.*` at the root. Add one to a package only when it needs another configuration, such as `nextjs` in `apps/web`. ESLint 10 uses the nearest configuration of each file, and it replaces the root one instead of extending it, so the package configuration must hold everything that package needs. `nextjs` already includes the rules of `recommended`.
-
-6. **Follow the rules of `recommended` in the code you write:** kebab-case file names, a JSDoc comment with a description on each function, method, and class, sorted imports, and `_` at the start of unused arguments.
-
-7. **Turn a rule off only for one line, with the reason:**
+5. **Turn a rule off only for one line, with the reason:**
 
    ```js
    // eslint-disable-next-line no-console -- This is the output of the command.
    ```
 
-8. **In VS Code**, recommend `dbaeumer.vscode-eslint`, and set `source.fixAll.eslint` on save. Turn off `source.organizeImports`, so only ESLint sorts the imports.
+6. **In VS Code**, recommend `dbaeumer.vscode-eslint`, and set `source.fixAll.eslint` on save. Turn off `source.organizeImports`, so only ESLint sorts the imports.
 
 ## Verification
 

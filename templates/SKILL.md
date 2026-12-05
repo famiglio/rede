@@ -18,6 +18,12 @@ metadata:
 
 1. **<Step>.** <What to do, with the commands.>
 
+<For a skill with several independent tasks, replace the procedure with a choice, and put each task in its own reference:>
+
+## Choose the task
+
+- **<Task>:** follow [<task>](references/<task>.md).
+
 ## Verification
 
 ```bash
