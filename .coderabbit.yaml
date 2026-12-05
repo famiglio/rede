@@ -7,6 +7,8 @@
 version: 3
 inheritance: true
 reviews:
+  auto_review:
+    drafts: false
   behavior:
     code_guidelines:
       filePatterns:
