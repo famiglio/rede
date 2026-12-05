@@ -1,0 +1,94 @@
+---
+id: coderabbit
+description: 'Get an AI review of your branch before a person reviews it.'
+labels: [tooling, quality]
+---
+
+# CodeRabbit
+
+> Get an AI review of your branch before a person reviews it.
+
+---
+
+## Purpose
+
+The [CodeRabbit CLI](https://docs.coderabbit.ai/cli) reviews the changes on your computer, so you can fix the problems it finds before you ask a person.
+
+## Prerequisites
+
+- You signed in with `coderabbit auth login`.
+- Your branch has commits, and the project's checks pass.
+
+## Dependencies
+
+- CodeRabbit CLI 0.9 or later, installed with `curl -fsSL https://cli.coderabbit.ai/install.sh | sh`
+
+---
+
+## Run a review
+
+### Correct way
+
+Review the whole branch against `main`, before you mark the pull request as ready:
+
+```bash
+coderabbit review --base main
+```
+
+Wait for it to finish: it takes 2 to 15 minutes.
+
+### Bad way
+
+- Running it on `main` without changes. There is nothing to review.
+- Reviewing a change that holds a secret. The CLI sends the diff to CodeRabbit.
+
+## Handle the findings
+
+### Correct way
+
+Fix the `critical` and `major` findings, after you check that they are right. Run the review once more, and list the findings you did not fix in the pull request.
+
+### Bad way
+
+- Applying every suggestion without reading it.
+- Running the review again and again until nothing is left.
+
+---
+
+## Examples
+
+For an agent, add `--agent`, which prints one JSON object per line:
+
+```bash
+coderabbit review --agent --base main
+```
+
+To stop a script on serious findings, add `--gate major`. It exits with code 2.
+
+To set up the reviews of the repository, run `coderabbit config`. It creates `.coderabbit.yaml`.
+
+---
+
+## Verification
+
+```bash
+coderabbit auth status
+coderabbit usage
+```
+
+You are signed in, and reviews are left for this period.
+
+## Troubleshooting
+
+| Problem                               | Solution                                                                |
+| ------------------------------------- | ----------------------------------------------------------------------- |
+| `Not logged in`                       | Run `coderabbit auth login`.                                            |
+| The CLI asks for `--use-credits`      | The free reviews are used up. Add the flag only if you accept the cost. |
+| The review ends with `review_skipped` | No review ran. Check the scope, such as `--base main`.                  |
+| Something else fails                  | Run `coderabbit doctor`.                                                |
+
+## Related
+
+- [Pull requests and reviews](./pull-request-review.md): Open small pull requests, and review them with clear, labeled comments.
+- [Quality checks](./quality-checks.md): Run the same checks on your machine that CI runs.
+- [Secrets](./secrets-management.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.
