@@ -115,4 +115,4 @@ The command prints nothing. Otherwise, it lists files that are in Git although a
 ## Related
 
 - [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use.
-- [Git commits](./commit-changes.md): Make commits that hold one logical change and are easy to review and revert.
+- [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.

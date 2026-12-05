@@ -16,7 +16,7 @@ labels: [release, python, workflow]
 
 ## Prerequisites
 
-- The commits on `main` follow [Conventional commits](./write-commit-messages.md).
+- The commits on `main` follow [Conventional commits](./write-commit-message.md).
 - The Python tools are managed with [uv](./configure-uv.md).
 
 ## Dependencies
@@ -90,5 +90,5 @@ It proposes the expected version, and lists the changes since the last tag.
 
 ## Related
 
-- [Versions and changelogs](./version-releases.md): Choose version numbers and write changelogs that tell people if an update is safe.
+- [Versions and changelogs](./version-release.md): Choose version numbers and write changelogs that tell people if an update is safe.
 - [Changesets](./version-with-changesets.md): Write release notes in each pull request, and let Changesets update the versions.

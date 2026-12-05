@@ -16,7 +16,7 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
 
 ## Prerequisites
 
-- The commits on `main` follow Conventional Commits (see the `write-commit-messages` skill). With squash merges, the pull request titles become those commits, so check the titles in CI.
+- The commits on `main` follow Conventional Commits (see the `write-commit-message` skill). With squash merges, the pull request titles become those commits, so check the titles in CI.
 - uv manages the Python tools (see the `configure-uv` skill).
 
 ## Procedure
@@ -61,7 +61,7 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
    uv run cz bump --dry-run --yes
    ```
 
-   It prints the new version, the tag, and the changelog. Check that the level matches the changes with the `version-releases` skill. Force a level with `--increment MINOR`.
+   It prints the new version, the tag, and the changelog. Check that the level matches the changes with the `version-release` skill. Force a level with `--increment MINOR`.
 
 4. **On a protected `main`, bump on a branch without committing or tagging:**
 

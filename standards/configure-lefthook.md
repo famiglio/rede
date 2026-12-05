@@ -114,4 +114,4 @@ pnpm exec lefthook run pre-commit
 - [Commitlint](./configure-commitlint.md): Reject commit messages that do not follow the project's format.
 - [ESLint](./configure-eslint.md): Find likely bugs and inconsistent code.
 - [Prettier](./configure-prettier.md): Format your files automatically.
-- [Git commits](./commit-changes.md): Make commits that hold one logical change and are easy to review and revert.
+- [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert.

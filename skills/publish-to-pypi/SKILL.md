@@ -14,7 +14,7 @@ A release on PyPI cannot be replaced: a version number, once uploaded, is used u
 
 ## Prerequisites
 
-- The project uses uv and a build backend, such as the src layout of `uv init --lib` (see the `bootstrap-python-projects` skill).
+- The project uses uv and a build backend, such as the src layout of `uv init --lib` (see the `bootstrap-python-project` skill).
 - The version is set for this release (see the `version-with-commitizen` skill).
 - **Publish only when the user asks.** Never upload from an agent without approval.
 

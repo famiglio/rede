@@ -112,4 +112,4 @@ Then make a commit with `pnpm commit`, and check that Commitlint accepts the mes
 ## Related
 
 - [Commitlint](./configure-commitlint.md): Reject commit messages that do not follow the project's format.
-- [Conventional commits](./write-commit-messages.md): Write commit messages in one format that people and tools can read.
+- [Conventional commits](./write-commit-message.md): Write commit messages in one format that people and tools can read.

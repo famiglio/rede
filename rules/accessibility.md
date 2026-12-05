@@ -18,4 +18,4 @@ globs: '**/*.tsx, **/*.jsx, **/*.html, **/*.vue, **/*.svelte, **/*.astro, **/*.c
 6. Reduce non-essential animation under `@media (prefers-reduced-motion: reduce)`.
 7. Make targets at least 24 by 24 CSS pixels, and 44 by 44 for touch-first interfaces.
 
-Use `skills/build-accessible-interfaces/SKILL.md` for the checks.
+Use `skills/build-accessible-interface/SKILL.md` for the checks.

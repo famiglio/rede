@@ -91,6 +91,6 @@ Write tests with bad input: wrong types, extra fields, very large values, and pa
 
 ## Related
 
-- [API errors](./handle-api-errors.md): Return every API error in the same format.
+- [API errors](./handle-api-error.md): Return every API error in the same format.
 - [Secrets](./manage-secrets.md): Keep passwords, keys, and tokens out of Git, logs, and the browser.
-- [Application configuration](./configure-twelve-factor-apps.md): Keep settings that change between environments outside the code.
+- [Application configuration](./configure-twelve-factor-app.md): Keep settings that change between environments outside the code.

@@ -80,5 +80,5 @@ Open the file: it fits on one page, its links work, and its commands run.
 
 ## Related
 
-- [Agent rules](./write-agent-rules.md): Write rules that agents follow in every matching session.
-- [Repository hygiene](./audit-repositories.md): Keep a repository easy to clone, set up, and understand.
+- [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session.
+- [Repository hygiene](./audit-repository.md): Keep a repository easy to clone, set up, and understand.

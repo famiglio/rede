@@ -13,4 +13,4 @@ trigger: model_decision
 4. Use the statuses `proposed`, `accepted`, `rejected`, `deprecated`, or `superseded by NNNN`.
 5. Never rewrite an accepted ADR to reverse it. Write a new one, and change only the status of the old one to `superseded by NNNN`, with a link.
 
-Use `skills/write-adrs/SKILL.md` for the template and the checks.
+Use `skills/write-adr/SKILL.md` for the template and the checks.

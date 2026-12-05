@@ -94,5 +94,5 @@ Both pass without changing files.
 ## Related
 
 - [Python with pnpm](./manage-python-with-pnpm.md): Install the Python tools of a Node.js repository with the same pnpm install.
-- [New Python projects](./bootstrap-python-projects.md): Start every Python project with the same tools and checks.
+- [New Python projects](./bootstrap-python-project.md): Start every Python project with the same tools and checks.
 - [Supply chain security](./secure-dependencies.md): Reduce the risk that comes from the packages you install.

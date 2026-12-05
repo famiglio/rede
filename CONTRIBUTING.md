@@ -27,11 +27,11 @@ You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/
 
 Each topic has a skill for agents and a standard for people, with the same name, and optionally a rule. Follow the skill that explains each format, and copy its template:
 
-| File                     | Skill                                                        | Template                                                                       |
-| ------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `skills/<name>/SKILL.md` | [`write-agent-skills`](./skills/write-agent-skills/SKILL.md) | [`skill.template.md`](./skills/write-agent-skills/assets/skill.template.md)    |
-| `standards/<name>.md`    | [`write-standards`](./skills/write-standards/SKILL.md)       | [`standard.template.md`](./skills/write-standards/assets/standard.template.md) |
-| `rules/<topic>.md`       | [`write-agent-rules`](./skills/write-agent-rules/SKILL.md)   | [`rule.template.md`](./skills/write-agent-rules/assets/rule.template.md)       |
+| File                     | Skill                                                      | Template                                                                      |
+| ------------------------ | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `skills/<name>/SKILL.md` | [`write-agent-skill`](./skills/write-agent-skill/SKILL.md) | [`skill.template.md`](./skills/write-agent-skill/assets/skill.template.md)    |
+| `standards/<name>.md`    | [`write-standard`](./skills/write-standard/SKILL.md)       | [`standard.template.md`](./skills/write-standard/assets/standard.template.md) |
+| `rules/<topic>.md`       | [`write-agent-rule`](./skills/write-agent-rule/SKILL.md)   | [`rule.template.md`](./skills/write-agent-rule/assets/rule.template.md)       |
 
 [Naming](./docs/naming.md) lists the name of each file. For a new topic, list the standard in [`standards/README.md`](./standards/README.md), and change the standard in the same pull request as its skill or rule.
 

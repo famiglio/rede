@@ -93,4 +93,4 @@ Every task passes from the root.
 
 - [pnpm](./manage-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages.
 - [Turborepo](./configure-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done.
-- [New Node.js projects](./bootstrap-node-projects.md): Start every Node.js project with the same tools and checks.
+- [New Node.js projects](./bootstrap-node-project.md): Start every Node.js project with the same tools and checks.

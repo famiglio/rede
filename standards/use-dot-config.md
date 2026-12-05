@@ -96,6 +96,6 @@ Both run with the same results as before the move.
 
 ## Related
 
-- [Repository hygiene](./audit-repositories.md): Keep a repository easy to clone, set up, and understand.
+- [Repository hygiene](./audit-repository.md): Keep a repository easy to clone, set up, and understand.
 - [CSpell](./configure-cspell.md): Find spelling mistakes in code and documentation.
 - [Lefthook](./configure-lefthook.md): Run checks automatically when you commit.

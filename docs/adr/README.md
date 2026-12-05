@@ -8,3 +8,4 @@ The Architecture Decision Records of rede, in the MADR format (see the `write-ad
 - [0004. Name the plugin rede](./0004-name-the-plugin-rede.md)
 - [0005. Keep templates in skill assets](./0005-keep-templates-in-skill-assets.md)
 - [0006. Name skills with an imperative verb](./0006-name-skills-with-an-imperative-verb.md)
+- [0007. Name the object of a skill in the singular](./0007-name-the-object-of-a-skill-in-the-singular.md)

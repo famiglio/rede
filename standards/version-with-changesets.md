@@ -30,7 +30,7 @@ labels: [release, npm, workflow]
 
 ### Correct way
 
-Run `pnpm exec changeset` and answer the questions. Write for the people who use the package. To choose the level, see [Versions and changelogs](./version-releases.md).
+Run `pnpm exec changeset` and answer the questions. Write for the people who use the package. To choose the level, see [Versions and changelogs](./version-release.md).
 
 ### Bad way
 
@@ -102,5 +102,5 @@ It lists the right packages and levels.
 
 ## Related
 
-- [Versions and changelogs](./version-releases.md): Choose version numbers and write changelogs that tell people if an update is safe.
+- [Versions and changelogs](./version-release.md): Choose version numbers and write changelogs that tell people if an update is safe.
 - [Releasing to npm](./publish-to-npm.md): Check an npm package before you publish it, and publish it safely.
