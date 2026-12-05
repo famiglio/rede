@@ -58,7 +58,7 @@ metadata:
 - Give `name` the same value as the folder.
 - In `description`, say what the skill does and when to use it. Agents read it to choose a skill.
 - Quote a value that contains `: `, or the plugin validation fails.
-- Name other skills by their name, such as "the `dotenvx` skill". Claude Code does not load `rules/`.
+- Name other skills by their name, such as "the `encrypting-env-files` skill". Claude Code does not load `rules/`.
 
 ## Add or change a rule
 

@@ -155,7 +155,7 @@ function checkSkill(name: string): void {
 /**
  * Checks that the relative links of a skill file point to existing files.
  *
- * @param file - The path of the file, such as `skills/adr/SKILL.md`.
+ * @param file - The path of the file, such as `skills/writing-adrs/SKILL.md`.
  * @param text - The content of the file.
  */
 function checkLinks(file: string, text: string): void {
@@ -208,7 +208,7 @@ function checkRule(name: string): void {
 /**
  * Checks a guide against templates/GUIDE.md.
  *
- * @param file - A path such as `guides/adr.md`.
+ * @param file - A path such as `guides/writing-adrs.md`.
  */
 function checkGuide(file: string): void {
   const name = path.basename(file, '.md');

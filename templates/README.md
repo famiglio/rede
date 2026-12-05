@@ -13,4 +13,4 @@ Copy these files to add a topic. Each topic has a guide for people, and a skill 
 - Keep `SKILL.md` short: what the agent achieves, the prerequisites, and the choice of path. When a skill has several independent tasks, or a long procedure, move each task to `references/<task>.md`, and link it from `SKILL.md`. Agents read a reference only when they need it.
 - Take the guide's labels from [`labels.txt`](./labels.txt). Add a label there first if none fits.
 - Quote a frontmatter value that contains `: `, or the plugin validation fails.
-- A skill names other skills by their name, such as "the `dotenvx` skill", because Claude Code does not load the rules.
+- A skill names other skills by their name, such as "the `encrypting-env-files` skill", because Claude Code does not load the rules.

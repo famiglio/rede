@@ -30,7 +30,7 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a guide, a skill, or 
 claude --plugin-dir .
 ```
 
-Then run `/rede:git-commit`.
+Then run `/rede:committing-changes`.
 
 ## Install
 
