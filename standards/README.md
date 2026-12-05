@@ -16,6 +16,10 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Releasing to npm](./publishing-to-npm.md): Check an npm package before you publish it, and publish it safely. ([skill](../skills/publishing-to-npm/SKILL.md))
 - [Dependency updates](./updating-dependencies.md): Update dependencies in small, regular steps. ([skill](../skills/updating-dependencies/SKILL.md))
 
+## Agents and documentation
+
+- [Agent skills](./writing-agent-skills.md): Write skills that agents choose at the right moment and follow without guessing. ([skill](../skills/writing-agent-skills/SKILL.md))
+
 ## Code
 
 - [Accessibility](./building-accessible-interfaces.md): Build interfaces that work with a keyboard, a screen reader, or high zoom. ([skill](../skills/building-accessible-interfaces/SKILL.md), [rule](../rules/accessibility.md))
