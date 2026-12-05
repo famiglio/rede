@@ -60,7 +60,7 @@ dictionaries:
   - project-words
 
 ignorePaths:
-  - './cspell/**'
+  - '.config/cspell/**'
 ```
 
 ### Bad way
