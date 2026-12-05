@@ -31,17 +31,17 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a guide, a skill, or 
 claude --plugin-dir .
 ```
 
-Then run `/famiglio:committing-changes`.
+Then run `/rede:committing-changes`.
 
 ## Install
 
-The plugin is named `famiglio`: rede is the name of this repository.
+The plugin is `rede`, from the `famiglio` marketplace.
 
 Claude Code:
 
 ```text
 /plugin marketplace add famiglio/rede
-/plugin install famiglio@famiglio
+/plugin install rede@famiglio
 ```
 
 Antigravity:
