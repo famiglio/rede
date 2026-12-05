@@ -1,0 +1,48 @@
+---
+id: <file name without .md>
+description: '<What the reader achieves, in one sentence.>'
+labels: [<labels from templates/labels.txt>]
+---
+
+# <Title in sentence case>
+
+> <The same sentence as the description.>
+
+---
+
+## Purpose
+
+<Why the reader needs this, in one or two sentences.>
+
+## Prerequisites
+
+- <What the reader must have or know.>
+
+## Dependencies
+
+- <Tools and versions, or "None".>
+
+---
+
+## <Task>
+
+### Correct way
+
+### Bad way
+
+---
+
+## Examples
+
+---
+
+## Verification
+
+## Troubleshooting
+
+| Problem | Solution |
+| ------- | -------- |
+
+## Related
+
+- [<Title>](./<file>.md): <Its description.>
