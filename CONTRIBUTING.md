@@ -94,7 +94,7 @@ End the rule with the skill that holds its commands, such as "Use the `writing-c
 
 ## Update the standard
 
-Update the standard when you change what it explains. For a new topic, list the standard in [`standards/README.md`](./standards/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
+Update the standard when you change what it explains. For a new topic, list the standard in [`standards/README.md`](./standards/README.md), and choose its labels from [`.config/standards/labels.txt`](./.config/standards/labels.txt).
 
 `pnpm run lint:standards` checks that each standard, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its standard does not.
 

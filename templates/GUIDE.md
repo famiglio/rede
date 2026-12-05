@@ -1,7 +1,7 @@
 ---
 id: <file name without .md>
 description: '<What the reader achieves, in one sentence.>'
-labels: [<labels from templates/labels.txt>]
+labels: [<labels from .config/standards/labels.txt>]
 ---
 
 # <Title in sentence case>

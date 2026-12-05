@@ -11,7 +11,9 @@ import { existsSync, globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const labels = new Set(
-  readFileSync('templates/labels.txt', 'utf8').split(/\r?\n/).filter(Boolean),
+  readFileSync('.config/standards/labels.txt', 'utf8')
+    .split(/\r?\n/)
+    .filter(Boolean),
 );
 const standards = globSync('standards/*.md')
   .map((file) => file.replaceAll('\\', '/'))
@@ -266,7 +268,9 @@ function checkStandard(file: string): void {
     errors.push(`${file}: add at least one label.`);
   for (const label of standardLabels) {
     if (!labels.has(label)) {
-      errors.push(`${file}: "${label}" is not in templates/labels.txt.`);
+      errors.push(
+        `${file}: "${label}" is not in .config/standards/labels.txt.`,
+      );
     }
   }
   for (const [, link = ''] of text.matchAll(/\]\((\.{1,2}\/[^)#]+)/g)) {

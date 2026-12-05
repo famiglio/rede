@@ -12,6 +12,6 @@ Copy these files to add a topic. Each topic has a standard for people, and a ski
 - Use the same kebab-case `<name>` for the standard and the skill. Start it with a gerund that says what the skill does, such as `configuring-eslint`, `writing-adrs`, or `securing-github-actions`.
 - Name a rule after its topic, with a noun, such as `commit-messages`, and end it with its skill: "Use the `writing-commit-messages` skill for the commands."
 - Keep `SKILL.md` short: what the agent achieves, the prerequisites, and the choice of path. When a skill has several independent tasks, or a long procedure, move each task to `references/<task>.md`, and link it from `SKILL.md`. Agents read a reference only when they need it.
-- Take the standard's labels from [`labels.txt`](./labels.txt). Add a label there first if none fits.
+- Take the standard's labels from [`labels.txt`](../.config/standards/labels.txt). Add a label there first if none fits.
 - Quote a frontmatter value that contains `: `, or the plugin validation fails.
 - A skill names other skills by their name, such as "the `encrypting-env-files` skill", because Claude Code does not load the rules.
