@@ -29,7 +29,7 @@ Package the skills and rules of a repository so that each agent installs them wi
    | `.claude-plugin/marketplace.json` | The Claude Code marketplace: its `name`, `owner`, and `plugins`, each with `name` and `source` |
    | `.antigravity-plugin/plugin.json` | Antigravity, with its `$schema`. Adds `displayName` and `logo`                                 |
 
-3. **Keep one version.** Change `version` in every manifest, and in `package.json` if there is one, in the same commit. Changesets updates only `package.json`: after `changeset version`, copy its version into the manifests with a script, and check in CI that they match. Follow SemVer (see the `versioning-releases` skill): renaming the plugin or a skill is a breaking change.
+3. **Keep one version.** Change `version` in every manifest, and in `package.json` if there is one, in the same commit. Let the release tool write all of them, such as commitizen with `version_files`, and check in CI that they match. Follow SemVer (see the `versioning-releases` skill): renaming the plugin or a skill is a breaking change.
 
 4. **Validate the manifests:**
 

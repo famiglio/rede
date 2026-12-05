@@ -41,7 +41,7 @@ The same name for the plugin and the marketplace. A second plugin in the marketp
 
 The same name, version, and description in `plugin.json`, `.claude-plugin/plugin.json`, and `.antigravity-plugin/plugin.json`, changed in one commit.
 
-With Changesets, copy the version of `package.json` into the manifests after `changeset version`, and check that they match in CI.
+Let the release tool write the version in every manifest, such as commitizen with `version_files`, and check in CI that they match.
 
 ### Bad way
 

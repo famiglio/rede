@@ -2,12 +2,12 @@
 [project]
 name = 'rede'
 version = '0.0.0'
-description = 'Python tools that check the skills of rede.'
+description = 'Python tools of rede: the skill validator and the release tool.'
 requires-python = '>=3.11'
 dependencies = []
 
 [dependency-groups]
-dev = ['skills-ref']
+dev = ['commitizen==4.20.1', 'skills-ref']
 
 [tool.uv]
 package = false
@@ -16,3 +16,19 @@ package = false
 # repository. The skills-ref packages on PyPI and npm are not published from it.
 [tool.uv.sources]
 skills-ref = { git = 'https://github.com/agentskills/agentskills', subdirectory = 'skills-ref', rev = 'f130f348f502d9804278a617f86929846896d2e9' }
+
+# Releases: commitizen reads the Conventional Commits on main, bumps the
+# version, and writes CHANGELOG.md. It keeps the version of package.json and
+# of the three plugin manifests in step. See docs/releasing.md.
+[tool.commitizen]
+name = 'cz_conventional_commits'
+version_provider = 'npm'
+version_scheme = 'semver2'
+tag_format = 'rede--v$version'
+major_version_zero = true
+update_changelog_on_bump = true
+version_files = [
+  'plugin.json:"version"',
+  '.claude-plugin/plugin.json:"version"',
+  '.antigravity-plugin/plugin.json:"version"',
+]
