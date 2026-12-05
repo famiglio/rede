@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "rede",
-  "displayName": "Famiglio Rede",
+  "name": "famiglio",
+  "displayName": "Famiglio",
   "version": "0.1.0",
   "description": "Skills and rules for AI agents.",
   "logo": "assets/icon.png",

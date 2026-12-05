@@ -7,7 +7,7 @@
   "description": "Agent plugins by Famiglio.",
   "plugins": [
     {
-      "name": "rede",
+      "name": "famiglio",
       "source": "./",
       "description": "Skills and rules for AI agents."
     }
