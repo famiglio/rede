@@ -2,7 +2,8 @@
  * @file Validates every skill in skills/ with skills-ref, the reference
  * validator of the Agent Skills specification.
  *
- * It needs uv: `uv run` installs skills-ref from uv.lock the first time.
+ * Run it with pnpm, which installs skills-ref from pylock.toml and puts
+ * .venv/bin on the PATH.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -14,13 +15,13 @@ const skills = globSync('skills/*/SKILL.md').map((file) =>
 let failed = 0;
 
 for (const skill of skills) {
-  const result = spawnSync(
-    'uv',
-    ['run', '--frozen', '--quiet', 'skills-ref', 'validate', skill],
-    { encoding: 'utf8' },
-  );
+  const result = spawnSync('skills-ref', ['validate', skill], {
+    encoding: 'utf8',
+  });
   if (result.error) {
-    console.error(`Cannot run uv: ${result.error.message}. Install uv first.`);
+    console.error(
+      `Cannot run skills-ref: ${result.error.message}. Run pnpm install, then pnpm validate:skills.`,
+    );
     process.exit(1);
   }
   if (result.status === 0) {

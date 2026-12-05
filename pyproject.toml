@@ -1,4 +1,6 @@
-# Python tools of rede, managed with uv. rede is not a Python package.
+# Python tools of rede, installed by pnpm (python.enabled in pnpm-workspace.yaml).
+# rede is not a Python package. Pin every tool exactly: pnpm applies no release
+# delay to Python packages.
 [project]
 name = 'rede'
 version = '0.0.0'
