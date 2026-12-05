@@ -54,7 +54,7 @@ Committing without an identity. Git then guesses one from your computer, and the
 
 ### Bad way
 
-- Relying on each person's settings for line endings. Add a `.gitattributes` file to the repository too.
+- Relying on each person's settings for line endings. Add a [`.gitattributes`](./gitattributes.md) file to the repository too.
 - Changing `core.ignorecase`. Git sets it for your file system, and a wrong value can create duplicate files. To change only the capital letters of a file name, use `git mv`.
 
 ---
@@ -80,13 +80,14 @@ Each setting appears with the `global` scope and the value in the tables.
 
 ## Troubleshooting
 
-| Problem                                    | Solution                                                          |
-| ------------------------------------------ | ----------------------------------------------------------------- |
-| Every line of a file shows as changed      | The line endings differ. Add a `.gitattributes` file.             |
-| A pull stops because of local changes      | Commit them, or run `git stash` first.                            |
-| Commits show the wrong author              | Check `user.name` and `user.email`, also with the `local` scope.  |
-| A file renamed with new capitals is missed | Rename it with `git mv`, for example `git mv readme.md README.md` |
+| Problem                                    | Solution                                                                    |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| Every line of a file shows as changed      | The line endings differ. Add a [`.gitattributes`](./gitattributes.md) file. |
+| A pull stops because of local changes      | Commit them, or run `git stash` first.                                      |
+| Commits show the wrong author              | Check `user.name` and `user.email`, also with the `local` scope.            |
+| A file renamed with new capitals is missed | Rename it with `git mv`, for example `git mv readme.md README.md`           |
 
 ## Related
 
 - [Git commits](./git-commit.md): Make commits that hold one logical change and are easy to review and revert.
+- [Git attributes](./gitattributes.md): Store every text file with the same line endings, whatever system people use.
