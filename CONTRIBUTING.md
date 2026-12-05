@@ -12,7 +12,7 @@ Read the [architecture](./docs/architecture.md) to see how topics, skills, rules
 
 ## Set up the repository
 
-You need the Node.js version in [`.nvmrc`](./.nvmrc), [pnpm](https://pnpm.io/installation), and [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the skill validator.
+You need the Node.js version in [`.nvmrc`](./.nvmrc), [pnpm](https://pnpm.io/installation), and [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the skill validator with the Python version in [`.python-version`](./.python-version).
 
 1. Fork the repository and clone your fork.
 2. Install the dependencies, which also installs the Git hooks:
