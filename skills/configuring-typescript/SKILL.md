@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# TypeScript
+# Configuring TypeScript
 
 Use strict settings, and give checking, building, and tests separate projects, so test types never reach the source and the build never holds test files.
 

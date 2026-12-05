@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Prettier
+# Configuring Prettier
 
 Format every file the same way, so nobody discusses spaces and quotes in a review.
 

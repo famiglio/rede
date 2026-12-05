@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Git Attributes
+# Writing .gitattributes
 
 Give every computer the same line endings by committing the policy in `.gitattributes`, instead of relying on each person's Git settings.
 

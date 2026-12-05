@@ -8,7 +8,7 @@ metadata:
   category: testing
 ---
 
-# Vitest
+# Testing with Vitest
 
 Show quickly whether a change breaks something, with tests that do not depend on each other.
 

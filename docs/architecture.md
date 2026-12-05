@@ -49,7 +49,7 @@ A skill name is kebab-case, up to 64 characters, and equal to its folder. It sta
 - `writing-<thing>` writes code or files, such as `writing-dockerfiles`.
 - Other verbs fit other tasks, such as `securing-github-actions`, `testing-with-vitest`, or `publishing-to-npm`.
 
-Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The guide of a topic uses the same name.
+The `# ` title of `SKILL.md` is the name in title case, such as `# Configuring ESLint`. Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The guide of a topic uses the same name.
 
 ## Rules
 

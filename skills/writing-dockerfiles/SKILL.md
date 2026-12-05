@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Docker
+# Writing Dockerfiles
 
 Build images that hold only what the application needs at run time, and that do not run as root.
 

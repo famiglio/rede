@@ -7,7 +7,7 @@ metadata:
   category: code
 ---
 
-# HTTP API Errors (RFC 9457)
+# Handling API Errors
 
 Clients handle every error with the same code when every error has the same shape: [Problem Details](https://www.rfc-editor.org/rfc/rfc9457).
 

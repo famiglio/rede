@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Repository Hygiene
+# Auditing Repositories
 
 A new person, or agent, can clone the repository, install it, and run its checks from the README alone.
 

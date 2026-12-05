@@ -7,7 +7,7 @@ metadata:
   category: naming
 ---
 
-# GitHub Actions Workflow Names
+# Naming GitHub Workflows
 
 People find the right workflow from its file name, without opening each file.
 

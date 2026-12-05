@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# pnpm
+# Managing pnpm Dependencies
 
 Install packages fast, and keep the versions of a project, or of every package of a monorepo, consistent.
 

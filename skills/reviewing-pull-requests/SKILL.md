@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Pull Requests and Reviews
+# Reviewing Pull Requests
 
 Small pull requests get better reviews, and labeled comments show the author what must change before the merge. Open and update pull requests with the `planning-work-in-issues` skill: one draft pull request for each plan, squash-merged by a person.
 

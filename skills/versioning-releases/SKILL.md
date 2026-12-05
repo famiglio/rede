@@ -7,7 +7,7 @@ metadata:
   category: release
 ---
 
-# Versions and Changelogs
+# Versioning Releases
 
 The version number tells users how risky an update is. The changelog tells them what they gain and what they must change.
 

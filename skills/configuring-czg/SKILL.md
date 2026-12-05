@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# czg
+# Configuring czg
 
 [czg](https://cz-git.qbb.sh/cli/) asks a few questions and writes a Conventional Commits message. Its configuration must match Commitlint, or it writes messages that Commitlint rejects. Use the `configuring-commitlint` skill for the checks, and the `writing-commit-messages` skill for the format.
 

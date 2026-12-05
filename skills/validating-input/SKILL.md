@@ -8,7 +8,7 @@ metadata:
   category: security
 ---
 
-# Input Validation
+# Validating Input
 
 Check data once, where it enters the system, so the rest of the code can trust it.
 

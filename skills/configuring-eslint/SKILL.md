@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# ESLint
+# Configuring ESLint
 
 Find likely bugs and inconsistent code with [ESLint](https://eslint.org/) flat configs.
 

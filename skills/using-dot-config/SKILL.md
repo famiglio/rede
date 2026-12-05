@@ -7,7 +7,7 @@ metadata:
   category: tooling
 ---
 
-# The .config Folder
+# Using Dot-Config
 
 Put tool configuration in `.config/`, as the [dot-config convention](https://dot-config.github.io/) proposes, so the root holds only what people look for first.
 

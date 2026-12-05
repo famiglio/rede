@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Script Names
+# Naming Scripts
 
 With one naming pattern, anyone can guess the command: `pnpm lint:check` reads, `pnpm lint:fix` writes.
 

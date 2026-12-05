@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# File Names
+# Naming Files
 
 Predictable names work the same on Linux, macOS, and Windows, and are easy to find.
 

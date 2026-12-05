@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Renovate
+# Configuring Renovate
 
 Get pull requests for dependency updates, grouped, on a schedule, and only after a release had time to be yanked. Use the `updating-dependencies` skill to review them.
 

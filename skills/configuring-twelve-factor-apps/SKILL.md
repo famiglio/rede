@@ -7,7 +7,7 @@ metadata:
   category: code
 ---
 
-# Application Configuration
+# Configuring Twelve-Factor Apps
 
 The same build runs in every environment. Only the environment variables change ([The Twelve-Factor App](https://12factor.net/config)).
 

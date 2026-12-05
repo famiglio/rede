@@ -7,7 +7,7 @@ metadata:
   category: tooling
 ---
 
-# EditorConfig
+# Configuring EditorConfig
 
 Give every editor the same whitespace rules, so files do not change when someone else saves them.
 

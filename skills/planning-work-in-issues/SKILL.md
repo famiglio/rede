@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Development Workflow
+# Planning Work in Issues
 
 Keep the plan and the progress of every request on GitHub, so any agent or person can resume it after an interruption. A session can stop at any moment, for example when an agent runs out of credits, so save the state after every issue, not at the end.
 

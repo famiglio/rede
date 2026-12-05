@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# CodeRabbit Reviews
+# Reviewing with CodeRabbit
 
 Run a CodeRabbit review of the branch before a person reviews the pull request, and fix what it finds. For the details of the CLI, use the official `code-review` skill, installed with `coderabbit skills install`.
 

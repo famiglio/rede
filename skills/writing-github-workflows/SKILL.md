@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# GitHub Actions
+# Writing GitHub Workflows
 
 Run the project's checks on every pull request and every push to `main`, fast and the same way each time.
 

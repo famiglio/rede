@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Atomic Git Commit Execution
+# Committing Changes
 
 Execute clean, atomic, reversible Git commits that isolate single logical changes and pass local quality gates before entering history.
 

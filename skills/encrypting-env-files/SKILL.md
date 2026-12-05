@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# dotenvx
+# Encrypting Env Files
 
 Encrypt each `.env` file with a public key, commit it, and decrypt it in memory when the application starts. The private keys stay in `.env.keys`, which never enters Git.
 

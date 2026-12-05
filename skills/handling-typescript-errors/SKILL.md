@@ -8,7 +8,7 @@ metadata:
   category: code
 ---
 
-# Errors in TypeScript
+# Handling TypeScript Errors
 
 Handle errors so the message says what failed, and the cause says why.
 

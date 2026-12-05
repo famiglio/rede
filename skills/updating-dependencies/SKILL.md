@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Dependency Updates
+# Updating Dependencies
 
 Update dependencies in small, regular steps, so each change is easy to check and to revert.
 

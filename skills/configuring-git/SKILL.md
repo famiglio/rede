@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Git Client Configuration
+# Configuring Git
 
 Give Git an identity and the same defaults on every computer, so commits have the right author and history stays linear.
 

@@ -8,7 +8,7 @@ metadata:
   category: security
 ---
 
-# Supply Chain Security
+# Securing Dependencies
 
 Every dependency runs with your permissions. Install only what you checked, in the version you checked.
 

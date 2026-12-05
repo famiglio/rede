@@ -7,7 +7,7 @@ metadata:
   category: architecture
 ---
 
-# Architecture Decision Records
+# Writing ADRs
 
 An ADR saves people from guessing the reasons for a choice a year later.
 

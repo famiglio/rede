@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# VS Code
+# Configuring VS Code
 
 Commit `.vscode/settings.json` and `.vscode/extensions.json`, so everyone gets the same formatting, fixes, and errors as the command-line tools.
 

@@ -8,7 +8,7 @@ metadata:
   category: release
 ---
 
-# Changesets
+# Versioning with Changesets
 
 Each pull request that changes a published package adds a small file with the version level and a note for users. At release time, Changesets bumps the versions and writes the changelogs from those files.
 

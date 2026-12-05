@@ -8,7 +8,7 @@ metadata:
   category: security
 ---
 
-# GitHub Actions Security
+# Securing GitHub Actions
 
 A workflow can read the code and the secrets of the repository, so a mistake in it can expose both.
 

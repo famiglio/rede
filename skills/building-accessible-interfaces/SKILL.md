@@ -10,7 +10,7 @@ metadata:
 
 <!-- cspell:ignore WCAG -->
 
-# Accessibility (WCAG 2.2 AA)
+# Building Accessible Interfaces
 
 An accessible interface works with a keyboard, a screen reader, and high zoom. Aim for [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA.
 

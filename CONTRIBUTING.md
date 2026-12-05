@@ -62,7 +62,7 @@ metadata:
   - `writing-<thing>` to write code or files, such as `writing-dockerfiles`.
   - Other verbs when they fit better, such as `securing-github-actions` or `testing-with-vitest`.
 
-  Never use `anthropic` or `claude` in a name. Agents see it as `/rede:<name>`.
+  Never use `anthropic` or `claude` in a name. Write the same name in title case as the `# ` title, such as `# Configuring ESLint`, with the usual spelling of product names and acronyms. Agents see it as `/rede:<name>`.
 
 - In `description`, say what the skill does and when to use it. Agents read it to choose a skill.
 - Quote a value that contains `: `, or the plugin validation fails.

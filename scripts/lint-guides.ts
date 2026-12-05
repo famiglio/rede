@@ -139,6 +139,17 @@ function checkSkill(name: string): void {
     errors.push(`${file}: add the guide guides/${name}.md.`);
   }
 
+  const title =
+    /^# (.+)$/m.exec(withoutFencedCode(readFileSync(file, 'utf8')))?.[1] ?? '';
+  if (
+    title.toLowerCase().replaceAll(/[^a-z0-9]/g, '') !==
+    name.replaceAll('-', '')
+  ) {
+    errors.push(
+      `${file}: the title must be the name in title case, such as "# Configuring ESLint" for configuring-eslint.`,
+    );
+  }
+
   const references = globSync(`skills/${name}/references/*.md`).map((item) =>
     item.replaceAll('\\', '/'),
   );

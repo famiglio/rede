@@ -8,7 +8,7 @@ metadata:
   category: <architecture, code, frontend, naming, release, security, testing, tooling, or workflow>
 ---
 
-# <Title>
+# <The name in title case, such as Configuring ESLint>
 
 <One sentence that says what the agent achieves.>
 

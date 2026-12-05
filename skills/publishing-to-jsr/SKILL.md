@@ -8,7 +8,7 @@ metadata:
   category: release
 ---
 
-# JSR Compatibility
+# Publishing to JSR
 
 [JSR](https://jsr.io/docs/publishing-packages) publishes TypeScript source, and generates the types and documentation from it. It refuses exports whose types it must infer from the code, the "slow types".
 

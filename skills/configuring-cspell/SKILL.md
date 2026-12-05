@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# CSpell
+# Configuring CSpell
 
 Find spelling mistakes in code and documentation, and keep the project dictionary clean.
 

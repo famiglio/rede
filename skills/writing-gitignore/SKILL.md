@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Git Ignore Rules
+# Writing .gitignore
 
 Keep files that the project generates, or that hold local secrets, out of the repository.
 

@@ -8,7 +8,7 @@ metadata:
   category: code
 ---
 
-# Structured Logging
+# Writing Structured Logs
 
 Write logs as JSON, so you can search and filter them, and follow one request across services.
 

@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Lefthook
+# Configuring Lefthook
 
 Run quick checks on the staged files at every commit, so small problems never reach the repository. Keep slow checks, such as the full test suite, in CI.
 

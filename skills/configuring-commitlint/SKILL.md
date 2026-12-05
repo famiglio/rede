@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Commitlint
+# Configuring Commitlint
 
 Reject commit messages that do not follow the project's format, before they enter the history. For the format itself, use the `writing-commit-messages` skill.
 

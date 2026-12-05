@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Turborepo
+# Configuring Turborepo
 
 Run the scripts of every package in the right order, and skip work whose inputs did not change.
 

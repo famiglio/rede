@@ -8,7 +8,7 @@ metadata:
   category: release
 ---
 
-# npm Release
+# Publishing to npm
 
 An npm release cannot be fully undone, so find the problems before it is public. **Never publish, tag, or push a release without the user's explicit approval.**
 

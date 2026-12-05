@@ -8,7 +8,7 @@ metadata:
   category: security
 ---
 
-# Secrets
+# Managing Secrets
 
 A secret in Git, in a log, or in the browser is public. Keep secrets in the environment, or encrypted with dotenvx (see the `encrypting-env-files` skill).
 

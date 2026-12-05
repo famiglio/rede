@@ -7,7 +7,7 @@ metadata:
   category: code
 ---
 
-# JSDoc
+# Writing JSDoc
 
 Document the code you export, so people can read it in their editor.
 

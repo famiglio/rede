@@ -8,7 +8,7 @@ metadata:
   category: workflow
 ---
 
-# Quality Checks
+# Running Quality Checks
 
 Run on your computer the same checks that CI runs, so problems are found before the push.
 

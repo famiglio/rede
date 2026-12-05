@@ -8,7 +8,7 @@ metadata:
   category: testing
 ---
 
-# Playwright
+# Testing with Playwright
 
 Test the application in a real browser, the way a person uses it, without tests that fail only sometimes.
 

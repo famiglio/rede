@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Conventional Commit Messages
+# Writing Commit Messages
 
 Write commit messages that follow the repository's rules, so Commitlint accepts them and tools can build changelogs from them.
 
