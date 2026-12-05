@@ -54,6 +54,7 @@ Every dependency runs with your permissions. Install only what you checked, in t
    | Audit                 | `uv audit --locked`, still experimental, or `uvx pip-audit` |
    | Review the tree       | `uv tree` shows what each package brings                    |
    - **Check who publishes a package** before you add it. A PyPI or npm package with the right name can come from another author than the project. Install from the official repository, pinned to a commit, when the official package is not on the registry.
+   - **With pnpm instead of uv** (see the `managing-python-with-pnpm` skill), pin every Python package exactly: pnpm applies no release delay to them. Approve builds with `pkg:pypi/` keys in `allowBuilds`.
    - **Prefer wheels.** A package without a wheel runs its build code on install. `uv sync --locked --no-build` lists the packages that would build from source.
 
 ## Verification

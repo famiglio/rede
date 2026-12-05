@@ -69,6 +69,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Lefthook](./configuring-lefthook.md): Run checks automatically when you commit. ([skill](../skills/configuring-lefthook/SKILL.md))
 - [Playwright](./testing-with-playwright.md): Test your application in a real browser, the way a person uses it. ([skill](../skills/testing-with-playwright/SKILL.md))
 - [pnpm](./managing-pnpm-dependencies.md): Install JavaScript packages, and manage projects that contain several packages. ([skill](../skills/managing-pnpm-dependencies/SKILL.md))
+- [Python with pnpm](./managing-python-with-pnpm.md): Install the Python tools of a Node.js repository with the same pnpm install. ([skill](../skills/managing-python-with-pnpm/SKILL.md))
 - [Prettier](./configuring-prettier.md): Format your files automatically. ([skill](../skills/configuring-prettier/SKILL.md))
 - [Renovate](./configuring-renovate.md): Get a pull request when one of your dependencies has an update. ([skill](../skills/configuring-renovate/SKILL.md))
 - [Ruff](./configuring-ruff.md): Find likely bugs in Python code, and format it the same way everywhere. ([skill](../skills/configuring-ruff/SKILL.md))
