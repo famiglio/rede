@@ -25,13 +25,14 @@ const skills = globSync('skills/*/').map((folder) =>
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
 const index = readFileSync('standards/README.md', 'utf8');
 const errors: string[] = [];
-// The verbs that start a skill name, in the imperative. Add one when a new skill needs it.
+// The verbs that start the name of a task skill, in the imperative. Guides start with a gerund. Add a verb when a new skill needs it.
 const verbs = new Set([
   'audit',
   'bootstrap',
   'build',
   'commit',
   'configure',
+  'create',
   'encrypt',
   'handle',
   'manage',
@@ -155,11 +156,11 @@ function checkSkill(name: string): void {
     errors.push(`${file}: the name must be kebab-case, up to 64 characters.`);
   }
   if (
-    !verbs.has(name.split('-', 1)[0] ?? '') ||
+    !(verbs.has(name.split('-', 1)[0] ?? '') || /^[a-z]+ing-/.test(name)) ||
     /\b(?:anthropic|claude)\b/.test(name)
   ) {
     errors.push(
-      `${file}: start the name with a verb in the imperative from the list in scripts/lint-standards.ts, such as configure-eslint, and do not use "anthropic" or "claude".`,
+      `${file}: start the name with a verb in the imperative from the list in scripts/lint-standards.ts, such as configure-eslint, or with a gerund for a guide, such as writing-commit-messages, and do not use "anthropic" or "claude".`,
     );
   }
   if (readText(frontmatter, 'description').length > 1024) {

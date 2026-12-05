@@ -28,7 +28,7 @@ An agent reads only the name and the description of each skill to decide which o
 
 ### Correct way
 
-Start with a verb in the imperative, and add what the skill acts on, in lowercase kebab-case. The name reads as the command that calls the skill: `/rede:configure-eslint`. Write the object in the singular when the skill works on one thing, and in the plural only for a set or a name. The folder has the same name.
+Start with a verb in the imperative, and add what the skill acts on, in lowercase kebab-case. The name reads as the command that calls the skill: `/rede:configure-eslint`. Write the object in the singular when the skill works on one thing, and in the plural only for a set or a name. A guide, which explains a convention, starts with a gerund and a plural object, such as `writing-commit-messages`. The folder has the same name.
 
 - `configure-eslint`
 - `write-dockerfile`
@@ -39,7 +39,7 @@ Start with a verb in the imperative, and add what the skill acts on, in lowercas
 - `eslint`: it does not say what the skill does.
 - `helper` or `utils`: an agent cannot tell when to use it.
 - `ConfigureESLint` or `configure_eslint`: the specification allows only lowercase letters, digits, and hyphens.
-- `configuring-eslint`: a gerund does not read as a command.
+- `configuring-eslint`: a gerund names a guide, and this skill runs a task.
 - `review-pull-requests`: the skill works on one pull request at a time.
 - `claude-tools`: `anthropic` and `claude` are reserved.
 

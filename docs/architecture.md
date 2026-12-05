@@ -43,7 +43,7 @@ Skills name each other in prose, such as "the `manage-secrets` skill", instead o
 
 ### Names
 
-Skills start with a verb in the imperative, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
+Task skills start with a verb in the imperative, guides with a gerund, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
 
 ## Rules
 

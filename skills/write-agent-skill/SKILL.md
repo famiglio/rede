@@ -1,6 +1,6 @@
 ---
 name: write-agent-skill
-description: Write and review Agent Skills that agents find and follow - an imperative name that matches the folder, a description that says what and when, a short SKILL.md with numbered steps, references for long or separate tasks, and assets for files to copy. Use when creating, renaming, splitting, or reviewing a skill or its SKILL.md.
+description: Write and review Agent Skills that agents find and follow - an imperative name for a task or a gerund for a guide, matching the folder, a description that says what and when, a short SKILL.md with numbered steps, references for long or separate tasks, and assets for files to copy. Use when creating, renaming, splitting, or reviewing a skill or its SKILL.md.
 license: MIT
 metadata:
   author: famiglio
@@ -19,7 +19,7 @@ Write a skill that an agent chooses at the right moment, and follows without gue
 
 1. **Check that it is a skill.** A skill holds the steps of a task, and agents load it only when the task needs it. A limit that applies in every session is a rule (see the `write-agent-rule` skill). An explanation for people is a standard (see the `write-standard` skill).
 
-2. **Name it with a verb in the imperative and what it acts on,** in lowercase kebab-case, up to 64 characters: `configure-eslint`, `write-dockerfile`, `secure-github-actions`. Write the object in the singular when the skill works on one thing, such as `review-pull-request`, and in the plural only for a set or a name, such as `manage-secrets` or `secure-github-actions`. The folder has the same name. Never use `anthropic` or `claude`, and never use a vague name such as `helper` or `utils`.
+2. **Name it with a verb in the imperative and what it acts on,** in lowercase kebab-case, up to 64 characters: `configure-eslint`, `write-dockerfile`, `secure-github-actions`. Write the object in the singular when the skill works on one thing, such as `review-pull-request`, and in the plural only for a set or a name, such as `manage-secrets` or `secure-github-actions`. A guide, which explains a convention instead of running a task, starts with a gerund and a plural object: `writing-commit-messages`, `naming-files`. A task that creates a file starts with `create`. The folder has the same name. Never use `anthropic` or `claude`, and never use a vague name such as `helper` or `utils`.
 
 3. **Copy [the skill template](assets/skill.template.md)** to `skills/<name>/SKILL.md`, and fill in the frontmatter:
    - `name`: the folder name.
