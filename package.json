@@ -1,0 +1,35 @@
+{
+  "name": "@famiglio/rede",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "commit": "czg",
+    "format:check": "prettier --ignore-unknown --check .",
+    "format:fix": "prettier --ignore-unknown --write .",
+    "lint:check": "eslint --no-warn-ignored . && pnpm run lint:spelling && pnpm run format:check",
+    "lint:fix": "eslint --no-warn-ignored --fix . && pnpm run format:fix",
+    "lint:spelling": "cspell --no-progress --no-summary --validate-directives --show-suggestions .",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@famiglio/commitlint-config": "catalog:",
+    "@famiglio/cspell-config": "catalog:",
+    "@famiglio/cz-config": "catalog:",
+    "@famiglio/eslint-plugin": "catalog:",
+    "@famiglio/prettier-config": "catalog:",
+    "@typescript/native": "catalog:",
+    "cspell": "catalog:",
+    "czg": "catalog:",
+    "eslint": "catalog:",
+    "lefthook": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  }
+}
