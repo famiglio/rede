@@ -48,6 +48,10 @@ pnpm run validate:plugin
 
 To try your changes in Claude Code, run `claude --plugin-dir .`.
 
+## Add a changeset
+
+When users notice your change, such as a new or renamed skill, add a file to `.changeset/` with the level and a release note. [Releasing](./docs/releasing.md) shows how.
+
 ## Commit your changes
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), and a Git hook checks them. Run `pnpm run commit` to write one with prompts.
