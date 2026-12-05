@@ -43,13 +43,7 @@ Skills name each other in prose, such as "the `managing-secrets` skill", instead
 
 ### Names
 
-A skill name is kebab-case, up to 64 characters, and equal to its folder. It starts with a gerund, the form that [Anthropic recommends](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#naming-conventions), followed by what it acts on:
-
-- `configuring-<tool>` sets up a tool, such as `configuring-eslint`.
-- `writing-<thing>` writes code or files, such as `writing-dockerfiles`.
-- Other verbs fit other tasks, such as `securing-github-actions`, `testing-with-vitest`, or `publishing-to-npm`.
-
-The `# ` title of `SKILL.md` is the name in title case, such as `# Configuring ESLint`. Names never contain `anthropic` or `claude`. In Claude Code, a skill appears as `/rede:<name>`. The standard of a topic uses the same name.
+Skills start with a gerund, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
 
 ## Rules
 
@@ -87,4 +81,4 @@ Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commi
 
 ## Change the architecture
 
-Update this document in the same pull request as the change. For a change that is hard to reverse, also record an ADR under `docs/adr/`, with the `writing-adrs` skill.
+Update this document in the same pull request as the change. For a change that is hard to reverse, also record a [decision](./adr/README.md), with the `writing-adrs` skill.

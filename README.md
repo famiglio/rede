@@ -14,46 +14,22 @@ The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In wi
 - **Skills** are the spells: the steps of one task, which an agent loads only when it needs them.
 - **Standards** give the same counsel to people, so people and agents follow one source, in plain Markdown.
 
-## Structure
-
-- `standards/<name>.md`: standards for people. Start from the [index](./standards/README.md).
-- `skills/<name>/SKILL.md`: skills in the [Agent Skills](https://agentskills.io/specification) format.
-- `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard. Copilot reads them through [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) and [`.github/instructions/`](./.github/instructions/).
-- `docs/`: internal documents. The [architecture](./docs/architecture.md) explains how the parts fit together.
-- `plugin.json`: portable Agent Plugins manifest.
-- `.claude-plugin/`: Claude Code manifest and marketplace.
-- `.antigravity-plugin/`: Antigravity manifest.
-
-Keep `name` and `version` identical in the three `plugin.json` files.
-
-## Contribute
-
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a standard, a skill, or a rule.
-
-## Try it locally
-
-```sh
-claude --plugin-dir .
-```
-
-Then run `/rede:committing-changes`.
-
 ## Install
 
-The plugin is `rede`, from the `famiglio` marketplace.
-
-Claude Code:
+The plugin is `rede`, from the `famiglio` marketplace. In Claude Code:
 
 ```text
 /plugin marketplace add famiglio/rede
 /plugin install rede@famiglio
 ```
 
-Antigravity:
+Then run a skill, such as `/rede:committing-changes`. For Antigravity, updates, and local tests, read [installation](./docs/installation.md).
 
-```sh
-agy plugin install https://github.com/famiglio/rede
-```
+## Learn more
+
+- [Standards](./standards/README.md): the conventions, for people.
+- [Docs](./docs/README.md): how rede is built, named, and released.
+- [CONTRIBUTING.md](./CONTRIBUTING.md): how to add or change a skill, a rule, or a standard.
 
 ## License
 
