@@ -4,6 +4,7 @@ These standards explain the conventions in Rede to people. The links after each 
 
 ## Workflow
 
+- [New repositories](./bootstrap-repository.md): Start a new repository with everything a Famiglio starter has, one reviewed step at a time. ([skill](../skills/bootstrap-repository/SKILL.md))
 - [Development workflow](./plan-work-in-issues.md): Plan work as GitHub issues and pull requests, so anyone can resume it. ([skill](../skills/plan-work-in-issues/SKILL.md), [rule](../rules/issue-workflow.md))
 - [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert. ([skill](../skills/commit-change/SKILL.md), [rule](../rules/atomic-commits.md))
 - [Conventional commits](./writing-commit-messages.md): Write commit messages in one format that people and tools can read. ([skill](../skills/writing-commit-messages/SKILL.md), [rule](../rules/commit-messages.md))
