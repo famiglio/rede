@@ -1,0 +1,18 @@
+# Python tools of rede, managed with uv. rede is not a Python package.
+[project]
+name = 'rede'
+version = '0.0.0'
+description = 'Python tools that check the skills of rede.'
+requires-python = '>=3.11'
+dependencies = []
+
+[dependency-groups]
+dev = ['skills-ref']
+
+[tool.uv]
+package = false
+
+# The reference validator of the Agent Skills specification, from its official
+# repository. The skills-ref packages on PyPI and npm are not published from it.
+[tool.uv.sources]
+skills-ref = { git = 'https://github.com/agentskills/agentskills', subdirectory = 'skills-ref', rev = 'f130f348f502d9804278a617f86929846896d2e9' }

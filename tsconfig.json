@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@famiglio/typescript-config/check/node-native.json",
+  "compilerOptions": {
+    // Node.js 26 has the iterator helpers of ES2025, which the scripts use.
+    "lib": ["ES2025"]
+  }
+}

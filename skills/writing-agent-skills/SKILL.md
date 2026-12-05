@@ -34,7 +34,7 @@ Write a skill that an agent chooses at the right moment, and follows without gue
 
 6. **Name other skills by their name,** such as "the `managing-secrets` skill". Never link to a rule: some agents, such as Claude Code, do not load rules.
 
-7. **Keep `SKILL.md` short.** Agents load all of it when they choose the skill. When the skill has several independent tasks, or a long procedure, follow [references](references/references.md).
+7. **Keep `SKILL.md` short:** under 500 lines and about 5000 tokens, the limits of the specification. Agents load all of it when they choose the skill. When the skill has several independent tasks, or a long procedure, follow [references](references/references.md).
 
 8. **Put files to copy in `assets/`,** named `<name>.template.<ext>` or with their final name. Never name an asset `SKILL.md`: an agent would load it as a skill.
 
@@ -44,7 +44,14 @@ In rede:
 
 ```bash
 pnpm lint:standards
+pnpm validate:skills
 pnpm validate:plugin
 ```
 
-Elsewhere, check the frontmatter with `skills-ref validate skills/<name>` from the [Agent Skills specification](https://agentskills.io/specification).
+Elsewhere, run [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref), the reference validator of the [Agent Skills specification](https://agentskills.io/specification), from its repository:
+
+```bash
+uvx --from 'git+https://github.com/agentskills/agentskills#subdirectory=skills-ref' skills-ref validate skills/<name>
+```
+
+The packages named `skills-ref` on npm and PyPI do not come from that repository.

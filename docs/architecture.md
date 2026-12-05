@@ -71,13 +71,14 @@ A rule has a frontmatter with `description` and `trigger`:
 
 | Command                | What it checks                                                                                                                |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm lint:check`      | ESLint, Prettier, CSpell, and `lint:standards`                                                                                |
+| `pnpm lint:check`      | ESLint, Prettier, CSpell, the types of `scripts/` (`lint:types`), `lint:standards`, and the plugin versions (`lint:versions`) |
 | `pnpm lint:standards`  | Each skill, reference, rule, and standard against its template: frontmatter, names, links, sections, index, and Copilot files |
+| `pnpm validate:skills` | Each skill with skills-ref, the reference validator of the Agent Skills specification, installed by uv from `uv.lock`         |
 | `pnpm validate:plugin` | The plugin, with the Antigravity and Claude Code validators                                                                   |
 
-`lint:standards` also enforces the links between the files of a topic: every skill has a standard, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, and every standard is in `standards/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its standard did not.
+`lint:standards` also enforces the links between the files of a topic: every skill has a standard, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, every `SKILL.md` stays under 500 lines and about 5000 tokens, and every standard is in `standards/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its standard did not.
 
-Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and a person squash-merges each pull request into `main`.
+Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and `Skills` runs `validate:skills` when a pull request changes `skills/`; and a person squash-merges each pull request into `main`.
 
 ## Change the architecture
 
