@@ -5,8 +5,8 @@ trigger: always_on
 
 # Atomic Git Commit Workflow
 
-Commit one logical, verified change at a time, and follow the repository's commit
-message rules.
+Commit one logical, verified change at a time, and follow
+`rules/conventional-commit.md` for the message.
 
 ## Rules
 
