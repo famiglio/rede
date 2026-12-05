@@ -12,6 +12,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Repository hygiene](./auditing-repositories.md): Keep a repository easy to clone, set up, and understand. ([skill](../skills/auditing-repositories/SKILL.md), [rule](../rules/repository-baseline.md))
 - [Architecture decision records](./writing-adrs.md): Record why you made an important technical choice. ([skill](../skills/writing-adrs/SKILL.md), [rule](../rules/architecture-decisions.md))
 - [Versions and changelogs](./versioning-releases.md): Choose version numbers and write changelogs that tell people if an update is safe. ([skill](../skills/versioning-releases/SKILL.md), [rule](../rules/versioning.md))
+- [commitizen](./versioning-with-commitizen.md): Let the commit messages decide the next version, and update every file that holds it. ([skill](../skills/versioning-with-commitizen/SKILL.md))
 - [Changesets](./versioning-with-changesets.md): Write release notes in each pull request, and let Changesets update the versions. ([skill](../skills/versioning-with-changesets/SKILL.md))
 - [Releasing to npm](./publishing-to-npm.md): Check an npm package before you publish it, and publish it safely. ([skill](../skills/publishing-to-npm/SKILL.md))
 - [Dependency updates](./updating-dependencies.md): Update dependencies in small, regular steps. ([skill](../skills/updating-dependencies/SKILL.md))
