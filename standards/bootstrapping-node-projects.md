@@ -80,6 +80,7 @@ Every command passes.
 
 ## Related
 
+- [Monorepo structure](./structuring-monorepos.md): Give every package of a monorepo the same shape, and keep the root for shared tools.
 - [Spellbook](./configuring-spellbook.md): Set up the shared Famiglio configurations in one command.
 - [TypeScript](./configuring-typescript.md): Use strict settings, and separate checking, building, and testing.
 - [New Python projects](./bootstrapping-python-projects.md): Start every Python project with the same tools and checks.
