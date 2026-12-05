@@ -41,6 +41,8 @@ A new person, or agent, can clone the repository, install it, and run its checks
 
 6. **Look for tracked build output** with the script below. Before removing a file from Git, check that it is generated and not a source asset or a test fixture, and ask the user.
 
+7. **Check that a ruleset protects the default branch:** `gh api repos/{owner}/{repo}/rules/branches/<default-branch>` lists its rules. If it lists none, set one up with the `configure-branch-rulesets` skill.
+
 ## Verification
 
 ```bash
