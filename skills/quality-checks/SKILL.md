@@ -34,7 +34,7 @@ Run on your computer the same checks that CI runs, so problems are found before 
    pnpm run test
    ```
 
-   Fix each failure, and run that check again.
+   Fix each failure, and run that check again. An AI review, such as CodeRabbit, does not replace these checks: run it after they pass (see the `coderabbit` skill).
 
 3. **Report the result truthfully:** the checks you ran, and the ones you did not run, with the reason.
 

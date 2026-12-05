@@ -26,6 +26,8 @@ Small pull requests get better reviews, and labeled comments show the author wha
 
    Remove debug output, commented-out code, and temporary files.
 
+   If the `coderabbit` CLI is installed and signed in, also run a CodeRabbit review, and fix its `critical` and `major` findings (see the `coderabbit` skill).
+
 3. **Write the description** with `.github/PULL_REQUEST_TEMPLATE.md` if it exists. Otherwise:
 
    ```markdown
