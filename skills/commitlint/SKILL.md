@@ -49,14 +49,23 @@ Reject commit messages that do not follow the project's format, before they ente
    'scope-enum': [2, 'always', { scopes: ['@acme/ui', '@acme/api'], delimiters: [','] }],
    ```
 
-3. **Check every commit with a `commit-msg` hook.** With Lefthook:
+3. **Check every commit with a `commit-msg` hook.** Use the hook manager that the project already has, and never add a second one. Look for `lefthook.yml`, `.config/lefthook.yml`, or a `.husky/` folder.
+   - With Lefthook, which the spellbook configs use, add a job:
 
-   ```yaml
-   commit-msg:
-     jobs:
-       - name: 'lint:commit'
-         run: 'pnpm exec commitlint --edit {1} --verbose'
-   ```
+     ```yaml
+     commit-msg:
+       jobs:
+         - name: 'lint:commit'
+           run: 'pnpm exec commitlint --edit {1} --verbose'
+     ```
+
+   - With Husky, create `.husky/commit-msg`:
+
+     ```sh
+     pnpm exec commitlint --edit "$1"
+     ```
+
+   - With no hook manager, install Lefthook.
 
 4. **Check pull requests in CI.** If pull requests are squash-merged, the title becomes the commit message on the main branch, so check the title. Pass it through an environment variable, never directly in the script:
 

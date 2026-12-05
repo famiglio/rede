@@ -77,7 +77,7 @@ Keeping the default delimiters. Commitlint then splits `feat(@acme/ui,@acme/api)
 
 ### Correct way
 
-- Run it from a `commit-msg` hook, for example with Lefthook, so every commit is checked.
+- Run it from a `commit-msg` hook, so every commit is checked. Use the hook manager that the project already has: with Lefthook, add the job below; with Husky, write `pnpm exec commitlint --edit "$1"` in `.husky/commit-msg`.
 - In CI, check the pull request title when pull requests are squash-merged: the title becomes the commit message.
 
 ### Bad way
