@@ -17,4 +17,4 @@ globs: '.github/workflows/**/*.yml, .github/workflows/**/*.yaml, .github/actions
 7. Keep production credentials in GitHub Environments, with branch rules and required reviewers.
 8. Set `timeout-minutes` on every job.
 
-Use `skills/github-actions-security/SKILL.md` for the checks.
+Use `skills/securing-github-actions/SKILL.md` for the checks.

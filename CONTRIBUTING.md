@@ -8,6 +8,8 @@ To report a security vulnerability, follow the [Security Policy](./SECURITY.md) 
 
 Open an [issue](https://github.com/famiglio/rede/issues/new/choose) before you work on a new topic or a large change. You can send small fixes directly as a pull request.
 
+Read the [architecture](./docs/architecture.md) to see how topics, skills, rules, and guides fit together.
+
 ## Set up the repository
 
 You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/installation).
@@ -23,13 +25,13 @@ You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/
 
 ## Where to edit
 
-Each topic has up to three files, with the same kebab-case name:
+Each topic has a guide and a skill with the same kebab-case name, and optionally a rule named after its topic:
 
 | File                     | For                                         | Template                                     |
 | ------------------------ | ------------------------------------------- | -------------------------------------------- |
-| `docs/<name>.md`         | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
+| `guides/<name>.md`       | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
 | `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
-| `rules/<name>.md`        | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
+| `rules/<topic>.md`       | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
 
 Keep a skill's supporting files in its folder, and link to them with relative paths:
 
@@ -46,7 +48,7 @@ A skill teaches an agent how to do a task. Its frontmatter follows the [Agent Sk
 
 ```markdown
 ---
-name: example
+name: configuring-example
 description: Configure and run Example. Use when setting up example.config.ts or fixing Example errors.
 license: MIT
 metadata:
@@ -55,10 +57,16 @@ metadata:
 ---
 ```
 
-- Give `name` the same value as the folder.
+- Give `name` the same value as the folder. Start it with a gerund, the form that [Anthropic recommends](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#naming-conventions), and add what it acts on:
+  - `configuring-<tool>` to set up a tool, such as `configuring-eslint`.
+  - `writing-<thing>` to write code or files, such as `writing-dockerfiles`.
+  - Other verbs when they fit better, such as `securing-github-actions` or `testing-with-vitest`.
+
+  Never use `anthropic` or `claude` in a name. Write the same name in title case as the `# ` title, such as `# Configuring ESLint`, with the usual spelling of product names and acronyms. Agents see it as `/rede:<name>`.
+
 - In `description`, say what the skill does and when to use it. Agents read it to choose a skill.
 - Quote a value that contains `: `, or the plugin validation fails.
-- Name other skills by their name, such as "the `dotenvx` skill". Claude Code does not load `rules/`.
+- Name other skills by their name, such as "the `encrypting-env-files` skill". Claude Code does not load `rules/`.
 
 ## Add or change a rule
 
@@ -80,13 +88,15 @@ globs: '**/*.ts, **/*.tsx'
 
 Write `globs` as one comma-separated string. Antigravity skips rules that use a YAML list.
 
-Every rule needs a skill with the same name, because Claude Code does not load `rules/`.
+Name a rule after the topic it constrains, with a noun in kebab-case, such as `commit-messages` or `supply-chain`. This is the form of the [Claude Code](https://code.claude.com/docs/en/memory) and [Antigravity](https://antigravity.google/docs/rules) docs. Never use a gerund: that form is for skills.
+
+End the rule with the skill that holds its commands, such as "Use the `writing-commit-messages` skill for the commands." Every rule needs one, because Claude Code does not load `rules/`.
 
 ## Update the guide
 
-Update the guide when you change what it explains. For a new topic, list the guide in [`docs/README.md`](./docs/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
+Update the guide when you change what it explains. For a new topic, list the guide in [`guides/README.md`](./guides/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
 
-`pnpm run lint:docs` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
+`pnpm run lint:guides` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
 
 ## Check your changes
 
@@ -95,7 +105,7 @@ pnpm run lint:check
 pnpm run validate:plugin
 ```
 
-`lint:check` runs ESLint, Prettier, CSpell, and the docs check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
+`lint:check` runs ESLint, Prettier, CSpell, and the guides check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
 
 `validate:plugin` needs Claude Code and Antigravity. You can ignore the warnings about `AGENTS.md` and the root `plugin.json`.
 

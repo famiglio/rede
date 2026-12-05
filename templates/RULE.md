@@ -10,4 +10,4 @@ globs: '<comma-separated patterns; only with trigger glob>'
 
 1. <One short, checkable rule.>
 
-Use `skills/<name>/SKILL.md` for the commands.
+Use the `<skill-name>` skill for the commands.

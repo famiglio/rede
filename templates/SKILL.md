@@ -1,5 +1,5 @@
 ---
-name: <folder name>
+name: <gerund-and-object, the folder name, such as configuring-eslint>
 description: <What the skill does>. Use when <the tasks or files that need it>.
 license: MIT
 compatibility: <Required tools and versions. Remove the line if there are none.>
@@ -8,7 +8,7 @@ metadata:
   category: <architecture, code, frontend, naming, release, security, testing, tooling, or workflow>
 ---
 
-# <Title>
+# <The name in title case, such as Configuring ESLint>
 
 <One sentence that says what the agent achieves.>
 

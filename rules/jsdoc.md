@@ -15,4 +15,4 @@ globs: '**/*.ts, **/*.tsx, **/*.mts, **/*.cts'
 5. Use `@param name - description`, and `@returns` for functions that return a value. Add `@example` for APIs that are not obvious, and `{@link name}` for references.
 6. Put scoped package names in backticks, such as `` `@famiglio/eslint-plugin` ``, so they are not read as tags.
 
-Use `skills/jsdoc/SKILL.md` for an example and the checks.
+Use `skills/writing-jsdoc/SKILL.md` for an example and the checks.
