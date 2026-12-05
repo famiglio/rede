@@ -76,7 +76,6 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Prettier](./configure-prettier.md): Format your files automatically. ([skill](../skills/configure-prettier/SKILL.md))
 - [Renovate](./configure-renovate.md): Get a pull request when one of your dependencies has an update. ([skill](../skills/configure-renovate/SKILL.md))
 - [Ruff](./configure-ruff.md): Find likely bugs in Python code, and format it the same way everywhere. ([skill](../skills/configure-ruff/SKILL.md))
-- [Spellbook](./configure-spellbook.md): Set up the shared Famiglio configurations in one command. ([skill](../skills/configure-spellbook/SKILL.md))
 - [Turborepo](./configure-turborepo.md): Run scripts across a monorepo in the right order, and skip work that is already done. ([skill](../skills/configure-turborepo/SKILL.md))
 - [TypeScript](./configure-typescript.md): Use strict settings, and separate checking, building, and testing. ([skill](../skills/configure-typescript/SKILL.md))
 - [pytest](./test-with-pytest.md): Run fast, isolated tests for your Python code. ([skill](../skills/test-with-pytest/SKILL.md))
