@@ -28,3 +28,5 @@ Read this for each open issue of the plan, from the lowest number.
    ```
 
 If you find more work, create a new issue, and add `Closes #N` for it to the pull request.
+
+Then check the plan again with `gh issue list --state open`. If an issue of the plan is still open, continue with the lowest-numbered one. If none is open, follow [finish](finish.md).
