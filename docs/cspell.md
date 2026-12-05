@@ -130,4 +130,5 @@ It finds no unknown words.
 
 ## Related
 
+- [The .config folder](./dot-config.md): Put tool configuration in one folder, so the root of the repository stays short.
 - [EditorConfig](./editorconfig.md): Give everyone the same indentation and line endings in any editor.

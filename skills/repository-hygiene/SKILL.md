@@ -35,7 +35,7 @@ A new person, or agent, can clone the repository, install it, and run its checks
 
 3. **Write the setup in the README** as a short sequence that works from a fresh clone. Take the commands from `package.json` and the workflows: never invent one.
 
-4. **Keep the root tidy.** Move tool configuration to `.config/` when the tool reads it from there, such as CSpell and Lefthook. Leave files that a tool requires at the root.
+4. **Keep the root tidy.** Move tool configuration to `.config/` when the tool reads it from there, such as CSpell and Lefthook (see the `dot-config` skill). Leave files that a tool requires at the root.
 
 5. **Keep agent entry files short.** `AGENTS.md` and `CLAUDE.md` link to the rules instead of copying them.
 
