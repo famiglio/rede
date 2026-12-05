@@ -28,7 +28,7 @@ A new person can clone the repository, install it, and run its checks from the R
 
 ### Correct way
 
-| File             | Guide                                         |
+| File             | Standard                                      |
 | ---------------- | --------------------------------------------- |
 | `README.md`      | Purpose, setup, and checks                    |
 | `LICENSE`        |                                               |

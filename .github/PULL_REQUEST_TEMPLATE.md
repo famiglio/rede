@@ -8,7 +8,7 @@ Closes #
 
 - [ ] Skill
 - [ ] Rule
-- [ ] Guide
+- [ ] Standard
 - [ ] Plugin manifest
 - [ ] Repository tooling
 

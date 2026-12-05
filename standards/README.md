@@ -1,6 +1,6 @@
-# Guides
+# Standards
 
-These guides explain the conventions in Rede to people. The links after each one open the skill and the rule that agents follow.
+These standards explain the conventions in Rede to people. The links after each one open the skill and the rule that agents follow.
 
 ## Workflow
 

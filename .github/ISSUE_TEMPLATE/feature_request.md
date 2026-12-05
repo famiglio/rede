@@ -12,7 +12,7 @@ What task or decision does this help with?
 
 ## Proposed solution
 
-Describe the skill, rule, or guide you would like, or the change to an existing one.
+Describe the skill, rule, or standard you would like, or the change to an existing one.
 
 ## Alternatives considered
 

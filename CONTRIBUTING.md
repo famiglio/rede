@@ -8,7 +8,7 @@ To report a security vulnerability, follow the [Security Policy](./SECURITY.md) 
 
 Open an [issue](https://github.com/famiglio/rede/issues/new/choose) before you work on a new topic or a large change. You can send small fixes directly as a pull request.
 
-Read the [architecture](./docs/architecture.md) to see how topics, skills, rules, and guides fit together.
+Read the [architecture](./docs/architecture.md) to see how topics, skills, rules, and standards fit together.
 
 ## Set up the repository
 
@@ -25,11 +25,11 @@ You need the Node.js version in [`.nvmrc`](./.nvmrc) and [pnpm](https://pnpm.io/
 
 ## Where to edit
 
-Each topic has a guide and a skill with the same kebab-case name, and optionally a rule named after its topic:
+Each topic has a standard and a skill with the same kebab-case name, and optionally a rule named after its topic:
 
 | File                     | For                                         | Template                                     |
 | ------------------------ | ------------------------------------------- | -------------------------------------------- |
-| `guides/<name>.md`       | People: the guide (required)                | [`templates/GUIDE.md`](./templates/GUIDE.md) |
+| `standards/<name>.md`    | People: the standard (required)             | [`templates/GUIDE.md`](./templates/GUIDE.md) |
 | `skills/<name>/SKILL.md` | Agents: the steps of a task (required)      | [`templates/SKILL.md`](./templates/SKILL.md) |
 | `rules/<topic>.md`       | Agents: a policy that applies while working | [`templates/RULE.md`](./templates/RULE.md)   |
 
@@ -92,11 +92,11 @@ Name a rule after the topic it constrains, with a noun in kebab-case, such as `c
 
 End the rule with the skill that holds its commands, such as "Use the `writing-commit-messages` skill for the commands." Every rule needs one, because Claude Code does not load `rules/`.
 
-## Update the guide
+## Update the standard
 
-Update the guide when you change what it explains. For a new topic, list the guide in [`guides/README.md`](./guides/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
+Update the standard when you change what it explains. For a new topic, list the standard in [`standards/README.md`](./standards/README.md), and choose its labels from [`templates/labels.txt`](./templates/labels.txt).
 
-`pnpm run lint:guides` checks that each guide, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its guide does not.
+`pnpm run lint:standards` checks that each standard, skill, and rule follows its template. In a pull request, CI also warns you when a skill or rule changes but its standard does not.
 
 ## Check your changes
 
@@ -105,7 +105,7 @@ pnpm run lint:check
 pnpm run validate:plugin
 ```
 
-`lint:check` runs ESLint, Prettier, CSpell, and the guides check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
+`lint:check` runs ESLint, Prettier, CSpell, and the standards check. `pnpm run lint:fix` fixes many problems for you. Add correct words that the spelling check rejects to `.config/cspell/project-words.txt`.
 
 `validate:plugin` needs Claude Code and Antigravity. You can ignore the warnings about `AGENTS.md` and the root `plugin.json`.
 

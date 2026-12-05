@@ -2,7 +2,7 @@
 
 > Counsel for humans and agents.
 
-Guides for people, and skills and rules for AI agents, packaged as an [Agent Plugin](https://agent-plugins.org/specification).
+Standards for people, and skills and rules for AI agents, packaged as an [Agent Plugin](https://agent-plugins.org/specification).
 
 ## Philosophy
 
@@ -12,11 +12,11 @@ The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In wi
 
 - **Rules** are the code itself: the limits that apply in every session, such as never committing a secret.
 - **Skills** are the spells: the steps of one task, which an agent loads only when it needs them.
-- **Guides** give the same counsel to people, so people and agents follow one source, in plain Markdown.
+- **Standards** give the same counsel to people, so people and agents follow one source, in plain Markdown.
 
 ## Structure
 
-- `guides/<name>.md`: guides for people. Start from the [index](./guides/README.md).
+- `standards/<name>.md`: standards for people. Start from the [index](./standards/README.md).
 - `skills/<name>/SKILL.md`: skills in the [Agent Skills](https://agentskills.io/specification) format.
 - `rules/<name>.md`: rules for Antigravity. They are not part of the portable standard. Copilot reads them through [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) and [`.github/instructions/`](./.github/instructions/).
 - `templates/`: the files to copy for a new topic.
@@ -29,7 +29,7 @@ Keep `name` and `version` identical in the three `plugin.json` files.
 
 ## Contribute
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a guide, a skill, or a rule.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) to add or change a standard, a skill, or a rule.
 
 ## Try it locally
 

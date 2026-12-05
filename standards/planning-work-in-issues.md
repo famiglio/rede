@@ -12,7 +12,7 @@ labels: [workflow, github]
 
 ## Purpose
 
-Work survives interruptions when the plan and the progress are on GitHub, instead of in one session's memory. If an agent runs out of credits, another agent, or you, can read the open issues and the branch and continue where it stopped. Agents that use Rede follow this workflow, so this guide also tells you what to expect from them.
+Work survives interruptions when the plan and the progress are on GitHub, instead of in one session's memory. If an agent runs out of credits, another agent, or you, can read the open issues and the branch and continue where it stopped. Agents that use Rede follow this workflow, so this standard also tells you what to expect from them.
 
 ## Prerequisites
 
