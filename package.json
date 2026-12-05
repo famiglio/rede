@@ -14,15 +14,13 @@
     "lint:types": "tsc",
     "lint:versions": "node scripts/sync-plugin-version.ts --check",
     "prepare": "lefthook install",
-    "release:version": "changeset version && node scripts/sync-plugin-version.ts && pnpm run format:fix",
+    "release:version": "uv run --frozen cz bump --files-only --yes && pnpm run format:fix",
     "validate:plugin": "pnpm run \"/^validate:plugin:/\"",
     "validate:plugin:agy": "agy plugin validate .",
     "validate:plugin:claude": "claude plugin validate .",
     "validate:skills": "node scripts/validate-skills.ts"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "catalog:",
-    "@changesets/cli": "catalog:",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",
     "@famiglio/commitlint-config": "catalog:",
