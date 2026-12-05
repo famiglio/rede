@@ -15,4 +15,4 @@ trigger: always_on
 6. Use separate secrets for each environment. Prefer short-lived tokens, such as OIDC, to long-lived keys.
 7. If a secret was committed or pushed, tell the user to revoke and replace it now. Removing it from the history is not enough.
 
-Use `skills/managing-secrets/SKILL.md` for the checks.
+Use `skills/manage-secrets/SKILL.md` for the checks.

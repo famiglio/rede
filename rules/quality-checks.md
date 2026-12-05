@@ -14,4 +14,4 @@ trigger: always_on
 
 In this repository: `pnpm lint:fix`, then `pnpm lint:check`, which runs ESLint, Prettier, and CSpell. After changing a skill, a rule, or a `plugin.json`, also run `pnpm validate:plugin`.
 
-Use `skills/running-quality-checks/SKILL.md` for the script names.
+Use `skills/run-quality-checks/SKILL.md` for the script names.

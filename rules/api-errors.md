@@ -13,4 +13,4 @@ trigger: model_decision
 4. Never put stack traces, SQL, file paths, constraint names, or credentials in a response. Return a trace ID, and keep the details in the logs under that ID.
 5. Keep each published `type` URI stable. Changing it breaks clients.
 
-Use `skills/handling-api-errors/SKILL.md` for an example and the checks.
+Use `skills/handle-api-errors/SKILL.md` for an example and the checks.

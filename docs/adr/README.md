@@ -1,6 +1,6 @@
 # Decisions
 
-The Architecture Decision Records of rede, in the MADR format (see the `writing-adrs` skill).
+The Architecture Decision Records of rede, in the MADR format (see the `write-adrs` skill).
 
 - [0001. Keep the standards in standards/](./0001-keep-the-standards-in-standards.md)
 - [0002. Name skills with a gerund](./0002-name-skills-with-a-gerund.md)

@@ -17,4 +17,4 @@ Apply these rules only to packages that publish releases. Never invent a version
 5. Start Git tags with `v`, as in `v1.4.0`. Never move or delete a published tag.
 6. Keep `CHANGELOG.md` newest first, with ISO dates. Say what changes for the reader and how to migrate. Never paste raw commit messages.
 
-Use `skills/versioning-releases/SKILL.md` for the checks, and `skills/versioning-with-commitizen/SKILL.md` when the project releases with commitizen.
+Use `skills/version-releases/SKILL.md` for the checks, and `skills/version-with-commitizen/SKILL.md` when the project releases with commitizen.

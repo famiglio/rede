@@ -14,4 +14,4 @@ trigger: always_on
 5. Start each review comment with a Conventional Comments label: `issue (blocking):`, `question:`, `suggestion (non-blocking):`, `nitpick (non-blocking):`, or `praise:`. Use `issue (blocking):` only for what must change before the merge.
 6. Resolve a thread only when the problem is fixed, or the reviewer agrees.
 
-Use `skills/reviewing-pull-requests/SKILL.md` for the commands.
+Use `skills/review-pull-requests/SKILL.md` for the commands.

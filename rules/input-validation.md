@@ -15,4 +15,4 @@ trigger: model_decision
 6. Use parameterized queries. Run programs with `execFile` or `spawn` and an array of arguments, never with `exec` or `shell: true` and untrusted values.
 7. Check webhook signatures on the raw request bytes, with a constant-time comparison, before you parse the payload.
 
-Use `skills/validating-input/SKILL.md` for examples and the checks.
+Use `skills/validate-input/SKILL.md` for examples and the checks.

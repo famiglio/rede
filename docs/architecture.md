@@ -4,7 +4,7 @@ rede is a plugin of skills and rules for AI agents, with a standard for people o
 
 ## Topics
 
-The unit of rede is a **topic**, such as `configuring-eslint` or `writing-commit-messages`. One topic has a skill and a standard with the same name, and optionally a rule and a Copilot file named after the policy:
+The unit of rede is a **topic**, such as `configure-eslint` or `write-commit-messages`. One topic has a skill and a standard with the same name, and optionally a rule and a Copilot file named after the policy:
 
 | File                                           | Reader  | Role                                        | Required                |
 | ---------------------------------------------- | ------- | ------------------------------------------- | ----------------------- |
@@ -13,7 +13,7 @@ The unit of rede is a **topic**, such as `configuring-eslint` or `writing-commit
 | `rules/<topic>.md`                             | Agents  | A policy that applies while the agent works | No                      |
 | `.github/instructions/<topic>.instructions.md` | Copilot | Applies a rule with globs to matching files | When the rule has globs |
 
-A skill holds the procedure. A rule holds only the policy, and names its skill for the commands, such as "Use the `writing-commit-messages` skill", because Claude Code does not load `rules/`.
+A skill holds the procedure. A rule holds only the policy, and names its skill for the commands, such as "Use the `write-commit-messages` skill", because Claude Code does not load `rules/`.
 
 ## Folders
 
@@ -39,11 +39,11 @@ A skill follows the [Agent Skills specification](https://agentskills.io/specific
 
 A skill with several independent tasks keeps `SKILL.md` short: the prerequisites, the rules that always apply, and a "Choose the task" list. Each task is in `references/<task>.md`, which starts with one `# ` title and a sentence that says when to read it. The agent reads a reference only when it needs it.
 
-Skills name each other in prose, such as "the `managing-secrets` skill", instead of linking to rules.
+Skills name each other in prose, such as "the `manage-secrets` skill", instead of linking to rules.
 
 ### Names
 
-Skills start with a gerund, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
+Skills start with a verb in the imperative, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
 
 ## Rules
 
@@ -82,4 +82,4 @@ Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commi
 
 ## Change the architecture
 
-Update this document in the same pull request as the change. For a change that is hard to reverse, also record a [decision](./adr/README.md), with the `writing-adrs` skill.
+Update this document in the same pull request as the change. For a change that is hard to reverse, also record a [decision](./adr/README.md), with the `write-adrs` skill.

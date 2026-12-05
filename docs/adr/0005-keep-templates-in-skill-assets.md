@@ -14,7 +14,7 @@ The templates were in `templates/`, with a README that repeated the rules of CON
 
 ## Decision Outcome
 
-Chosen option: **skill assets**, because the `writing-agent-skills`, `writing-agent-rules`, and `writing-standards` skills hold both the rules and the template. The `.template` role keeps agents from loading a template as a skill.
+Chosen option: **skill assets**, because the `write-agent-skills`, `write-agent-rules`, and `write-standards` skills hold both the rules and the template. The `.template` role keeps agents from loading a template as a skill.
 
 ### Consequences
 

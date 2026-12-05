@@ -17,4 +17,4 @@ globs: '**/package.json, **/pnpm-lock.yaml, **/pnpm-workspace.yaml, **/.npmrc, *
 7. Publish with provenance and trusted publishing (OIDC) when the registry supports it.
 8. Public repositories have a `SECURITY.md` that explains how to report a vulnerability privately.
 
-Use `skills/securing-dependencies/SKILL.md` for the commands.
+Use `skills/secure-dependencies/SKILL.md` for the commands.

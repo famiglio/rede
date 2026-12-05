@@ -17,4 +17,4 @@ globs: '**/jsr.json, **/jsr.jsonc, **/deno.json, **/deno.jsonc'
 7. Set `license` in `jsr.json`, or include a `LICENSE` file.
 8. Use portable file names: no `*`, `:`, or `?`, and no names that differ only in case.
 
-Use `skills/publishing-to-jsr/SKILL.md` for the checks.
+Use `skills/publish-to-jsr/SKILL.md` for the checks.
