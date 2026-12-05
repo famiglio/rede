@@ -10,7 +10,7 @@ metadata:
 
 # Bootstrap Node Projects
 
-A new Node.js project starts with a pinned runtime, a lock file, and the checks that run before each commit and in CI. This skill puts the steps in order, and each step names the skill that holds the details. For several packages in one repository, use the `structure-monorepos` skill.
+A new Node.js project starts with a pinned runtime, a lock file, and the checks that run before each commit and in CI. This skill puts the steps in order, and each step names the skill that holds the details. For several packages in one repository, use the `structure-monorepo` skill.
 
 ## Prerequisites
 
@@ -70,6 +70,8 @@ A new Node.js project starts with a pinned runtime, a lock file, and the checks 
 8. **Set up releases** for a published package: Changesets with the `version-with-changesets` skill, or commitizen with the `version-with-commitizen` skill and `version_provider = 'npm'`.
 
 9. **Add CI** with the `write-github-workflows` skill: `pnpm install --frozen-lockfile`, then `pnpm lint:check`, `pnpm test`, and `pnpm build`, each as its own step.
+
+10. **Protect the default branch** with the `configure-branch-rulesets` skill, after the first push and the first pull request with passing checks.
 
 ## Verification
 

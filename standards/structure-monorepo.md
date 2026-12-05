@@ -1,5 +1,5 @@
 ---
-id: structure-monorepos
+id: structure-monorepo
 description: 'Give every package of a monorepo the same shape, and keep the root for shared tools.'
 labels: [monorepo, tooling, dependencies]
 ---
