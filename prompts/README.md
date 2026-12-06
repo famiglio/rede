@@ -30,3 +30,9 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 
 - [Prepare a release](./release/prepare-release.md): Choose the version of the next release from the changes since the last tag, and write the changelog entry for users.
 - [Publish a package](./release/publish-package.md): Check the contents and metadata of a package, then publish it to npm, JSR, or PyPI from CI with provenance.
+
+### Collaboration
+
+- [Plan a request](./collaboration/plan-request.md): Split a request into atomic GitHub issues on one branch and one draft pull request, before any file changes.
+- [Ship a change](./collaboration/ship-change.md): Deliver a change as atomic commits with checked messages, self-review it, and open a pull request that a person can merge.
+- [Review a pull request](./collaboration/review-pull-request.md): Review a pull request with Conventional Comments that say what blocks the merge, without changing its code.
