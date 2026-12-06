@@ -19,3 +19,14 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 - [Add tests](./quality/add-tests.md): Add isolated tests to code that has none, from the behavior that callers depend on.
 - [Harden error handling](./quality/harden-error-handling.md): Find lost, swallowed, or leaked errors in a module, and fix them so each error keeps its cause and is logged once.
 - [Build an accessible page](./quality/build-accessible-page.md): Build or review a web page so it meets WCAG 2.2 AA, and test it with the keyboard and an automated check.
+
+### Security
+
+- [Audit security](./security/audit-security.md): Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, and fix what I approve.
+- [Respond to a leaked secret](./security/respond-to-leaked-secret.md): Contain a secret that reached Git, a log, or a bundle: revoke it first, then remove it and stop the next leak.
+- [Update dependencies](./security/update-dependencies.md): Review the open dependency updates, check each one, and merge only what passes and is safe.
+
+### Release
+
+- [Prepare a release](./release/prepare-release.md): Choose the version of the next release from the changes since the last tag, and write the changelog entry for users.
+- [Publish a package](./release/publish-package.md): Check the contents and metadata of a package, then publish it to npm, JSR, or PyPI from CI with provenance.
