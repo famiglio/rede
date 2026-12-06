@@ -22,9 +22,9 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 
 ### Security
 
-- [Audit security](./security/audit-security.md): Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, and fix what I approve.
+- [Audit security](./security/audit-security.md): Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, then fix the approved findings.
 - [Respond to a leaked secret](./security/respond-to-leaked-secret.md): Contain a secret that reached Git, a log, or a bundle: revoke it first, then remove it and stop the next leak.
-- [Update dependencies](./security/update-dependencies.md): Review the open dependency updates, check each one, and merge only what passes and is safe.
+- [Update dependencies](./security/update-dependencies.md): Review the open dependency updates, check each one, and advise which are safe to merge.
 
 ### Release
 

@@ -1,5 +1,5 @@
 ---
-description: Review the open dependency updates, check each one, and merge only what passes and is safe.
+description: Review the open dependency updates, check each one, and advise which are safe to merge.
 skills:
   - update-dependencies
   - secure-dependencies

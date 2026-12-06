@@ -1,5 +1,5 @@
 ---
-description: Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, and fix what I approve.
+description: Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, then fix the approved findings.
 skills:
   - manage-secrets
   - secure-dependencies
