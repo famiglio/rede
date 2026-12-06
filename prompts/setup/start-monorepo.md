@@ -1,5 +1,6 @@
 ---
 description: Lay out a pnpm monorepo with Turborepo and Changesets, or turn a single-package repository into one.
+argument-hint: '<apps> <packages> <code to move>'
 skills:
   - bootstrap-monorepo-with-pnpm
   - configure-turborepo

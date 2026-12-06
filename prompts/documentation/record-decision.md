@@ -1,5 +1,6 @@
 ---
 description: Write an Architecture Decision Record for a choice that is hard to reverse, with the options and the reasons.
+argument-hint: '<the choice> <problem> <options>'
 skills:
   - write-adr
 ---

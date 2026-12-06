@@ -1,5 +1,6 @@
 ---
 description: Choose the version of the next release from the changes since the last tag, and write the changelog entry for users.
+argument-hint: '<package>'
 skills:
   - version-release
   - version-with-changesets

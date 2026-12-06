@@ -392,9 +392,13 @@ function checkPrompt(file: string): void {
   if (prompts.filter((item) => item.endsWith(`/${name}`)).length > 1) {
     errors.push(`${file}: another topic has a prompt with the same name.`);
   }
-  if (!/^description: .+\nskills:(?:\n {2}- [a-z0-9-]+)+$/.test(frontmatter)) {
+  if (
+    !/^description: .+\n(?:argument-hint: .+\n)?skills:(?:\n {2}- [a-z0-9-]+)+$/.test(
+      frontmatter,
+    )
+  ) {
     errors.push(
-      `${file}: start with a frontmatter of "description" and "skills", as in docs/architecture.md.`,
+      `${file}: start with a frontmatter of "description", an optional "argument-hint", and "skills", as in docs/architecture.md.`,
     );
   }
   for (const skill of named) {
@@ -414,6 +418,23 @@ for (const name of skills) checkSkill(name);
 for (const name of rules) checkRule(name);
 for (const file of standards) checkStandard(file);
 for (const file of prompts) checkPrompt(file);
+
+// Claude Code loads the prompts as commands from the list in its manifest.
+const commands = (
+  JSON.parse(readFileSync('.claude-plugin/plugin.json', 'utf8')) as {
+    commands?: string[];
+  }
+).commands;
+if (
+  JSON.stringify(commands) !==
+  JSON.stringify(
+    prompts.map((file) => `./${file}`).toSorted((a, b) => a.localeCompare(b)),
+  )
+) {
+  errors.push(
+    '.claude-plugin/plugin.json: list every prompt in "commands", sorted, as ./prompts/<topic>/<name>.md.',
+  );
+}
 
 // The configure-coderabbit skill gives projects the configuration of rede itself.
 if (

@@ -1,5 +1,6 @@
 ---
 description: Review a pull request with Conventional Comments that say what blocks the merge, without changing its code.
+argument-hint: '<number or link>'
 skills:
   - review-pull-request
 ---

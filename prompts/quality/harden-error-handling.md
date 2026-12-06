@@ -1,5 +1,6 @@
 ---
 description: Find lost, swallowed, or leaked errors in a module, and fix them so each error keeps its cause and is logged once.
+argument-hint: '<path or module>'
 skills:
   - handle-typescript-error
   - handle-api-error

@@ -1,5 +1,6 @@
 ---
 description: Split a request into atomic GitHub issues on one branch and one draft pull request, before any file changes.
+argument-hint: '<the request>'
 skills:
   - plan-work-in-issues
 ---

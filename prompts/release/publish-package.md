@@ -1,5 +1,6 @@
 ---
 description: Check the contents and metadata of a package, then publish it to npm, JSR, or PyPI from CI with provenance.
+argument-hint: '<package> <npm|jsr|pypi>'
 skills:
   - publish-to-npm
   - publish-to-jsr

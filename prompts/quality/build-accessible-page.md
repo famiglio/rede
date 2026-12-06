@@ -1,5 +1,6 @@
 ---
 description: Build or review a web page so it meets WCAG 2.2 AA, and test it with the keyboard and an automated check.
+argument-hint: '<page or component>'
 skills:
   - build-accessible-interface
   - test-with-playwright

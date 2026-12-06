@@ -1,5 +1,6 @@
 ---
 description: Start a Node.js and TypeScript project from an empty repository, with checks, CI, and a protected main branch.
+argument-hint: '<package-name> <what it does> <library|cli|app> <published: yes|no>'
 skills:
   - bootstrap-repository
   - bootstrap-node-project

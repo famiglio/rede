@@ -1,5 +1,6 @@
 ---
 description: Start a Python project with uv, Ruff, mypy, and pytest, and the same checks as every famiglio project.
+argument-hint: '<package-name> <what it does> <python version>'
 skills:
   - bootstrap-python-project
   - configure-uv

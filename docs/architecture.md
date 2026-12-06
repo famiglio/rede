@@ -50,7 +50,7 @@ Task skills start with a verb in the imperative, guides with a gerund, rules use
 
 A prompt is a ready request for an agent, in `prompts/<topic>/<task>.md`. A topic is a noun for a stage of the work, such as `setup` or `release`. The file starts with a frontmatter with `description` and `skills`, a block list of the skills that the prompt uses, then the request itself, with `<placeholders>` for the values the person gives. `prompts/README.md` lists every prompt by topic.
 
-Prompts are not part of the plugin: a person pastes a prompt or mentions its file, so they work in every agent.
+A person pastes a prompt or mentions its file, so prompts work in every agent. Claude Code also loads each prompt as a command, `/rede:<name>`, from the `commands` list in `.claude-plugin/plugin.json`, with an optional `argument-hint` in the frontmatter. A command and a skill share the `/rede:` namespace, so a prompt name is unique in `prompts/` and is not the name of a skill.
 
 ## Rules
 
@@ -67,12 +67,12 @@ A rule has a frontmatter with `description` and `trigger`:
 
 ## How agents load the plugin
 
-| Agent          | What it loads                                                                                                                     |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code    | The skills, through `.claude-plugin/`. It does not load the rules: a rule's skill carries the same policy.                        |
-| Antigravity    | The skills and the rules, through `.antigravity-plugin/`.                                                                         |
-| GitHub Copilot | `AGENTS.md`, `.github/copilot-instructions.md` for the rules without globs, and `.github/instructions/` for the rules with globs. |
-| Other agents   | `AGENTS.md`, which links to the rules.                                                                                            |
+| Agent          | What it loads                                                                                                                           |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code    | The skills, and the prompts as commands, through `.claude-plugin/`. It does not load the rules: a rule's skill carries the same policy. |
+| Antigravity    | The skills and the rules, through `.antigravity-plugin/`.                                                                               |
+| GitHub Copilot | `AGENTS.md`, `.github/copilot-instructions.md` for the rules without globs, and `.github/instructions/` for the rules with globs.       |
+| Other agents   | `AGENTS.md`, which links to the rules.                                                                                                  |
 
 ## Checks
 
@@ -83,7 +83,7 @@ A rule has a frontmatter with `description` and `trigger`:
 | `pnpm validate:skills` | Each skill with skills-ref, the reference validator of the Agent Skills specification, installed by pnpm from `pylock.toml`           |
 | `pnpm validate:plugin` | The plugin, with the Antigravity and Claude Code validators                                                                           |
 
-`lint:standards` also enforces the links between the files of a topic: every skill has a standard, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, every `SKILL.md` stays under 500 lines and about 5000 tokens, and every standard is in `standards/README.md`, and every prompt names existing skills and is in `prompts/README.md`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its standard did not.
+`lint:standards` also enforces the links between the files of a topic: every skill has a standard, every rule names an existing skill and has a Copilot entry, every reference is linked from its `SKILL.md`, every `SKILL.md` stays under 500 lines and about 5000 tokens, and every standard is in `standards/README.md`, and every prompt names existing skills, has a unique name that no skill has, is in `prompts/README.md`, and is in the `commands` of `.claude-plugin/plugin.json`. In a pull request, CI runs it with `--base`, and warns when a skill or rule changed but its standard did not.
 
 Lefthook runs ESLint, Prettier, and CSpell on the staged files before each commit, and Commitlint on the message. On GitHub, the `Lint` and `PR title` checks must pass, and `Skills` runs `validate:skills` on every pull request; and a person squash-merges each pull request into `main`.
 

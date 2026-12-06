@@ -1,5 +1,6 @@
 ---
 description: Add file headers and JSDoc to the source files and public exports of a TypeScript package.
+argument-hint: '<path>'
 skills:
   - writing-file-headers
   - write-jsdoc

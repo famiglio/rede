@@ -1,5 +1,6 @@
 ---
 description: Add isolated tests to code that has none, from the behavior that callers depend on.
+argument-hint: '<path or module>'
 skills:
   - test-with-vitest
   - test-with-pytest

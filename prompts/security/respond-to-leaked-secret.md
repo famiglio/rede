@@ -1,5 +1,6 @@
 ---
 description: Contain a secret that reached Git, a log, or a bundle: revoke it first, then remove it and stop the next leak.
+argument-hint: '<which secret> <where it leaked>'
 skills:
   - manage-secrets
   - encrypt-env-file

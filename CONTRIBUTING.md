@@ -35,6 +35,8 @@ Each topic has a skill for agents and a standard for people, with the same name,
 
 [Naming](./docs/naming.md) lists the name of each file. For a new topic, list the standard in [`standards/README.md`](./standards/README.md), and change the standard in the same pull request as its skill or rule.
 
+To add a prompt, write `prompts/<topic>/<name>.md` in the form that [Architecture](./docs/architecture.md#prompts) describes, list it in [`prompts/README.md`](./prompts/README.md), and add it to the `commands` of `.claude-plugin/plugin.json`, so Claude Code runs it as `/rede:<name>`.
+
 ## Check your changes
 
 ```bash
