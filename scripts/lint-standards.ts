@@ -1,7 +1,8 @@
 /**
  * @file Checks the standards in standards/, the skills in skills/, and the rules in
  * rules/ against their templates, in the assets/ of the create-agent-skill,
- * create-agent-rule, and create-standard skills.
+ * create-agent-rule, and create-standard skills, and the prompts in
+ * prompts/ against the form in docs/architecture.md.
  *
  * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
@@ -23,6 +24,9 @@ const skills = globSync('skills/*/').map((folder) =>
   path.basename(folder.replaceAll('\\', '/')),
 );
 const rules = globSync('rules/*.md').map((file) => path.basename(file, '.md'));
+const prompts = globSync('prompts/*/*.md').map((file) =>
+  file.replaceAll('\\', '/'),
+);
 const index = readFileSync('standards/README.md', 'utf8');
 const errors: string[] = [];
 // The verbs that start the name of a task skill, in the imperative. Guides start with a gerund. Add a verb when a new skill needs it.
@@ -356,9 +360,45 @@ function checkStandard(file: string): void {
   }
 }
 
+/**
+ * Checks a prompt: its names, its frontmatter, its skills, and its entry in
+ * prompts/README.md.
+ *
+ * @param file - A path such as `prompts/setup/start-node-project.md`.
+ */
+function checkPrompt(file: string): void {
+  const [, topic = '', name = ''] = file.split('/', 3);
+  const frontmatter = readFrontmatter(file);
+  const named = readList(frontmatter, 'skills');
+
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic)) {
+    errors.push(`${file}: name the topic folder in kebab-case.`);
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name)) {
+    errors.push(`${file}: name the prompt in kebab-case.`);
+  }
+  if (!/^description: .+\nskills: \[.+\]$/.test(frontmatter)) {
+    errors.push(
+      `${file}: start with a frontmatter of "description" and "skills", as in docs/architecture.md.`,
+    );
+  }
+  for (const skill of named) {
+    if (!skills.includes(skill)) {
+      errors.push(`${file}: the skill ${skill} does not exist.`);
+    }
+  }
+  if (
+    !readFileSync('prompts/README.md', 'utf8').includes(`](./${topic}/${name})`)
+  ) {
+    errors.push(`${file}: list the prompt in prompts/README.md.`);
+  }
+  checkLinks(file, readFileSync(file, 'utf8'));
+}
+
 for (const name of skills) checkSkill(name);
 for (const name of rules) checkRule(name);
 for (const file of standards) checkStandard(file);
+for (const file of prompts) checkPrompt(file);
 
 // The configure-coderabbit skill gives projects the configuration of rede itself.
 if (
@@ -399,6 +439,6 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `Checked ${standards.length} standards, ${skills.length} skills, and ${rules.length} rules.`,
+    `Checked ${standards.length} standards, ${skills.length} skills, ${rules.length} rules, and ${prompts.length} prompts.`,
   );
 }
