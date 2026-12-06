@@ -1,5 +1,5 @@
 ---
-id: structure-monorepo
+id: bootstrap-monorepo-with-pnpm
 description: 'Give every package of a monorepo the same shape, and keep the root for shared tools.'
 labels: [monorepo, tooling, dependencies]
 ---

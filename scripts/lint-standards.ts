@@ -43,7 +43,6 @@ const verbs = new Set([
   'run',
   'secure',
   'set',
-  'structure',
   'test',
   'update',
   'use',

@@ -68,7 +68,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [GitHub Actions](./create-github-workflow.md): Check every pull request automatically. ([skill](../skills/create-github-workflow/SKILL.md))
 - [Workflow names](./naming-github-workflows.md): Name a GitHub Actions workflow after what it does. ([skill](../skills/naming-github-workflows/SKILL.md), [rule](../rules/workflow-names.md))
 - [Ignored files](./create-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository. ([skill](../skills/create-gitignore/SKILL.md))
-- [Monorepo structure](./structure-monorepo.md): Give every package of a monorepo the same shape, and keep the root for shared tools. ([skill](../skills/structure-monorepo/SKILL.md))
+- [Monorepo structure](./bootstrap-monorepo-with-pnpm.md): Give every package of a monorepo the same shape, and keep the root for shared tools. ([skill](../skills/bootstrap-monorepo-with-pnpm/SKILL.md))
 - [New Node.js projects](./bootstrap-node-project.md): Start every Node.js project with the same tools and checks. ([skill](../skills/bootstrap-node-project/SKILL.md))
 - [New Python projects](./bootstrap-python-project.md): Start every Python project with the same tools and checks. ([skill](../skills/bootstrap-python-project/SKILL.md))
 - [Lefthook](./configure-lefthook.md): Run checks automatically when you commit. ([skill](../skills/configure-lefthook/SKILL.md))
