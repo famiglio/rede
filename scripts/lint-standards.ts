@@ -382,6 +382,16 @@ function checkPrompt(file: string): void {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name)) {
     errors.push(`${file}: name the prompt in kebab-case.`);
   }
+  // Claude Code runs each prompt as /rede:<name>, next to the skills.
+  const command = path.basename(name, '.md');
+  if (skills.includes(command)) {
+    errors.push(
+      `${file}: rename the prompt, because the skill ${command} has the same name.`,
+    );
+  }
+  if (prompts.filter((item) => item.endsWith(`/${name}`)).length > 1) {
+    errors.push(`${file}: another topic has a prompt with the same name.`);
+  }
   if (!/^description: .+\nskills:(?:\n {2}- [a-z0-9-]+)+$/.test(frontmatter)) {
     errors.push(
       `${file}: start with a frontmatter of "description" and "skills", as in docs/architecture.md.`,

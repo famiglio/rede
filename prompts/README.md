@@ -24,7 +24,7 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 
 - [Audit security](./security/audit-security.md): Audit a repository for leaked secrets, risky dependencies, and weak GitHub Actions, then fix the approved findings.
 - [Respond to a leaked secret](./security/respond-to-leaked-secret.md): Contain a secret that reached Git, a log, or a bundle: revoke it first, then remove it and stop the next leak.
-- [Update dependencies](./security/update-dependencies.md): Review the open dependency updates, check each one, and advise which are safe to merge.
+- [Review dependency updates](./security/review-dependency-updates.md): Review the open dependency updates, check each one, and advise which are safe to merge.
 
 ### Release
 
@@ -35,7 +35,7 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 
 - [Plan a request](./collaboration/plan-request.md): Split a request into atomic GitHub issues on one branch and one draft pull request, before any file changes.
 - [Ship a change](./collaboration/ship-change.md): Deliver a change as atomic commits with checked messages, self-review it, and open a pull request that a person can merge.
-- [Review a pull request](./collaboration/review-pull-request.md): Review a pull request with Conventional Comments that say what blocks the merge, without changing its code.
+- [Review an open pull request](./collaboration/review-open-pull-request.md): Review a pull request with Conventional Comments that say what blocks the merge, without changing its code.
 
 ### Documentation
 

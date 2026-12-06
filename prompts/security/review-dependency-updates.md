@@ -6,7 +6,7 @@ skills:
   - run-quality-checks
 ---
 
-# Update dependencies
+# Review dependency updates
 
 Review the open dependency updates of this repository.
 

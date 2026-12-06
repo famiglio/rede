@@ -4,7 +4,7 @@ skills:
   - review-pull-request
 ---
 
-# Review a pull request
+# Review an open pull request
 
 Review pull request `<number or link>`.
 
