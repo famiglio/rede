@@ -65,11 +65,11 @@ A new Node.js project starts with a pinned runtime, a lock file, and the checks 
    | `test`       | `vitest run`                                          |
    | `build`      | The build, for a library or an app                    |
 
-7. **Add the shared files** with their skills: `.gitignore` with `write-gitignore`, `.gitattributes` with `write-gitattributes`, and the README and license with `audit-repository`. Add dependencies with the `managing-dependencies-with-pnpm` and `secure-dependencies` skills.
+7. **Add the shared files** with their skills: `.gitignore` with `create-gitignore`, `.gitattributes` with `create-gitattributes`, and the README and license with `audit-repository`. Add dependencies with the `managing-dependencies-with-pnpm` and `secure-dependencies` skills.
 
 8. **Set up releases** for a published package: Changesets with the `version-with-changesets` skill, or commitizen with the `version-with-commitizen` skill and `version_provider = 'npm'`.
 
-9. **Add CI** with the `write-github-workflow` skill: `pnpm install --frozen-lockfile`, then `pnpm lint:check`, `pnpm test`, and `pnpm build`, each as its own step.
+9. **Add CI** with the `create-github-workflow` skill: `pnpm install --frozen-lockfile`, then `pnpm lint:check`, `pnpm test`, and `pnpm build`, each as its own step.
 
 10. **Protect the default branch** with the `configure-branch-ruleset` skill, after the first push and the first pull request with passing checks.
 

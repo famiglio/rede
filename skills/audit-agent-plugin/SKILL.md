@@ -14,7 +14,7 @@ Check that a repository packages its skills and rules as one plugin that every a
 
 ## Prerequisites
 
-- The repository has `skills/`, and optionally `rules/` (see the `write-agent-skill` and `write-agent-rule` skills).
+- The repository has `skills/`, and optionally `rules/` (see the `create-agent-skill` and `create-agent-rule` skills).
 
 ## Procedure
 
@@ -48,7 +48,7 @@ Check that a repository packages its skills and rules as one plugin that every a
    agy plugin validate .
    ```
 
-   Check each skill and rule against the `write-agent-skill` and `write-agent-rule` skills.
+   Check each skill and rule against the `create-agent-skill` and `create-agent-rule` skills.
 
 6. **Try the plugin** in a new session, and run one of its skills:
 

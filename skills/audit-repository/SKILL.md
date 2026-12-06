@@ -25,8 +25,8 @@ A new person, or agent, can clone the repository, install it, and run its checks
    | ---------------- | ------------------------------------- |
    | `README.md`      | Purpose, prerequisites, setup, checks |
    | `LICENSE`        | Or a notice for a private repository  |
-   | `.gitignore`     | `write-gitignore`                     |
-   | `.gitattributes` | `write-gitattributes`                 |
+   | `.gitignore`     | `create-gitignore`                    |
+   | `.gitattributes` | `create-gitattributes`                |
    | `.editorconfig`  | `configure-editorconfig`              |
 
    Public or shared repositories also need `CONTRIBUTING.md`, `SECURITY.md`, and, when teams own parts of it, `.github/CODEOWNERS`.

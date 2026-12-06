@@ -86,4 +86,4 @@ Every document is listed in `docs/README.md`.
 ## Related
 
 - [Architecture decision records](./write-adr.md): Record why you made an important technical choice.
-- [Standards](./write-standard.md): Write a standard that explains a convention to people.
+- [Standards](./create-standard.md): Write a standard that explains a convention to people.

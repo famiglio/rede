@@ -1,5 +1,5 @@
 ---
-id: write-agent-rule
+id: create-agent-rule
 description: 'Write rules that agents follow in every matching session.'
 labels: [agents, documentation]
 ---
@@ -97,6 +97,6 @@ It passes. The rule names an existing skill, and GitHub Copilot applies it throu
 
 ## Related
 
-- [Standards](./write-standard.md): Write a standard that explains a convention to people.
-- [Agent skills](./write-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
+- [Standards](./create-standard.md): Write a standard that explains a convention to people.
+- [Agent skills](./create-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
 - [File names](./naming-files.md): Name files in lowercase, with hyphens between words.

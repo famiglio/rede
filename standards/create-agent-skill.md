@@ -1,5 +1,5 @@
 ---
-id: write-agent-skill
+id: create-agent-skill
 description: 'Write skills that agents choose at the right moment and follow without guessing.'
 labels: [agents, documentation]
 ---
@@ -31,7 +31,7 @@ An agent reads only the name and the description of each skill to decide which o
 Start with a verb in the imperative, and add what the skill acts on, in lowercase kebab-case. The name reads as the command that calls the skill: `/rede:configure-eslint`. Write the object in the singular when the skill works on one thing, and in the plural only for a set or a name. A guide, which explains a convention, starts with a gerund and a plural object, such as `writing-commit-messages`. The folder has the same name.
 
 - `configure-eslint`
-- `write-dockerfile`
+- `create-dockerfile`
 - `secure-github-actions`
 
 ### Bad way
@@ -104,6 +104,6 @@ All pass. `validate:skills` runs skills-ref, the reference validator of the Agen
 
 ## Related
 
-- [Standards](./write-standard.md): Write a standard that explains a convention to people.
-- [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session.
+- [Standards](./create-standard.md): Write a standard that explains a convention to people.
+- [Agent rules](./create-agent-rule.md): Write rules that agents follow in every matching session.
 - [File names](./naming-files.md): Name files in lowercase, with hyphens between words.

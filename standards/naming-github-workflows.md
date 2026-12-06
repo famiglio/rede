@@ -81,4 +81,4 @@ You can tell what each workflow does from its name.
 
 ## Related
 
-- [GitHub Actions](./write-github-workflow.md): Check every pull request automatically.
+- [GitHub Actions](./create-github-workflow.md): Check every pull request automatically.

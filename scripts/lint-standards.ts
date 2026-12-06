@@ -1,7 +1,7 @@
 /**
  * @file Checks the standards in standards/, the skills in skills/, and the rules in
- * rules/ against their templates, in the assets/ of the write-agent-skill,
- * write-agent-rule, and write-standard skills.
+ * rules/ against their templates, in the assets/ of the create-agent-skill,
+ * create-agent-rule, and create-standard skills.
  *
  * With `--base <ref>`, it also warns about standards that may be out of date,
  * because their skill or rule changed since that Git ref and they did not.
@@ -127,7 +127,7 @@ function withoutFencedCode(text: string): string {
 }
 
 /**
- * Checks a skill against skills/write-agent-skill/assets/skill.template.md.
+ * Checks a skill against skills/create-agent-skill/assets/skill.template.md.
  *
  * @param name - The name of the skill's folder.
  * @see https://agentskills.io/specification
@@ -146,7 +146,7 @@ function checkSkill(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/write-agent-skill/assets/skill.template.md.`,
+      `${file}: the frontmatter does not match skills/create-agent-skill/assets/skill.template.md.`,
     );
   }
   if (readText(frontmatter, 'name') !== name) {
@@ -246,7 +246,7 @@ function checkLinks(file: string, text: string): void {
 }
 
 /**
- * Checks a rule against skills/write-agent-rule/assets/rule.template.md.
+ * Checks a rule against skills/create-agent-rule/assets/rule.template.md.
  *
  * @param name - The name of the rule's file, without `.md`.
  */
@@ -258,7 +258,7 @@ function checkRule(name: string): void {
     )
   ) {
     errors.push(
-      `${file}: the frontmatter does not match skills/write-agent-rule/assets/rule.template.md.`,
+      `${file}: the frontmatter does not match skills/create-agent-rule/assets/rule.template.md.`,
     );
   }
   const text = readFileSync(file, 'utf8');
@@ -301,7 +301,7 @@ function checkRule(name: string): void {
 }
 
 /**
- * Checks a standard against skills/write-standard/assets/standard.template.md.
+ * Checks a standard against skills/create-standard/assets/standard.template.md.
  *
  * @param file - A path such as `standards/write-adr.md`.
  */
@@ -352,7 +352,7 @@ function checkStandard(file: string): void {
     /^## Purpose\n## Prerequisites\n## Dependencies\n(?:## .+\n### Correct way\n### Bad way\n)+## Examples\n(?:### .+\n)*## Verification\n## Troubleshooting\n## Related$/;
   if (!order.test(headings ?? '')) {
     errors.push(
-      `${file}: the sections do not match skills/write-standard/assets/standard.template.md.`,
+      `${file}: the sections do not match skills/create-standard/assets/standard.template.md.`,
     );
   }
 }

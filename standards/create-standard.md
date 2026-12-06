@@ -1,5 +1,5 @@
 ---
-id: write-standard
+id: create-standard
 description: 'Write a standard that explains a convention to people.'
 labels: [agents, documentation]
 ---
@@ -90,5 +90,5 @@ It passes, and the standard is listed in `standards/README.md`.
 
 ## Related
 
-- [Agent skills](./write-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
-- [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session.
+- [Agent skills](./create-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing.
+- [Agent rules](./create-agent-rule.md): Write rules that agents follow in every matching session.

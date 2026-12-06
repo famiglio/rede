@@ -4,6 +4,7 @@ These standards explain the conventions in Rede to people. The links after each 
 
 ## Workflow
 
+- [New repositories](./bootstrap-repository.md): Start a new repository with everything a Famiglio starter has, one reviewed step at a time. ([skill](../skills/bootstrap-repository/SKILL.md))
 - [Development workflow](./plan-work-in-issues.md): Plan work as GitHub issues and pull requests, so anyone can resume it. ([skill](../skills/plan-work-in-issues/SKILL.md), [rule](../rules/issue-workflow.md))
 - [Git commits](./commit-change.md): Make commits that hold one logical change and are easy to review and revert. ([skill](../skills/commit-change/SKILL.md), [rule](../rules/atomic-commits.md))
 - [Conventional commits](./writing-commit-messages.md): Write commit messages in one format that people and tools can read. ([skill](../skills/writing-commit-messages/SKILL.md), [rule](../rules/commit-messages.md))
@@ -21,13 +22,13 @@ These standards explain the conventions in Rede to people. The links after each 
 
 ## Agents and documentation
 
-- [Agent skills](./write-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing. ([skill](../skills/write-agent-skill/SKILL.md))
-- [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session. ([skill](../skills/write-agent-rule/SKILL.md))
-- [Standards](./write-standard.md): Write a standard that explains a convention to people. ([skill](../skills/write-standard/SKILL.md))
+- [Agent skills](./create-agent-skill.md): Write skills that agents choose at the right moment and follow without guessing. ([skill](../skills/create-agent-skill/SKILL.md))
+- [Agent rules](./create-agent-rule.md): Write rules that agents follow in every matching session. ([skill](../skills/create-agent-rule/SKILL.md))
+- [Standards](./create-standard.md): Write a standard that explains a convention to people. ([skill](../skills/create-standard/SKILL.md))
 - [Project docs](./write-docs.md): Document a project in docs/, and record how it applies the standards. ([skill](../skills/write-docs/SKILL.md))
 - [Installing the standards](./set-up-standards.md): Install the Famiglio standards that a project follows in its docs. ([skill](../skills/set-up-standards/SKILL.md))
 - [Agent plugins](./audit-agent-plugin.md): Check that a plugin gives every agent the same skills and rules, under one name and version. ([skill](../skills/audit-agent-plugin/SKILL.md))
-- [AGENTS.md](./write-agents-md.md): Give every coding agent one short entry point to the project. ([skill](../skills/write-agents-md/SKILL.md))
+- [AGENTS.md](./create-agents-md.md): Give every coding agent one short entry point to the project. ([skill](../skills/create-agents-md/SKILL.md))
 
 ## Code
 
@@ -56,16 +57,16 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Commitlint](./configure-commitlint.md): "Reject commit messages that do not follow the project's format." ([skill](../skills/configure-commitlint/SKILL.md))
 - [CSpell](./configure-cspell.md): Find spelling mistakes in code and documentation. ([skill](../skills/configure-cspell/SKILL.md))
 - [czg](./configure-czg.md): Answer a few questions and get a commit message in the right format. ([skill](../skills/configure-czg/SKILL.md))
-- [Docker](./write-dockerfile.md): Build container images that are small, repeatable, and do not run as root. ([skill](../skills/write-dockerfile/SKILL.md))
+- [Docker](./create-dockerfile.md): Build container images that are small, repeatable, and do not run as root. ([skill](../skills/create-dockerfile/SKILL.md))
 - [The .config folder](./use-dot-config.md): Put tool configuration in one folder, so the root of the repository stays short. ([skill](../skills/use-dot-config/SKILL.md))
 - [dotenvx](./encrypt-env-file.md): Encrypt `.env` files, so you can commit them and share them with your team. ([skill](../skills/encrypt-env-file/SKILL.md))
 - [EditorConfig](./configure-editorconfig.md): Give everyone the same indentation and line endings in any editor. ([skill](../skills/configure-editorconfig/SKILL.md))
 - [ESLint](./configure-eslint.md): Find likely bugs and inconsistent code. ([skill](../skills/configure-eslint/SKILL.md))
 - [Git settings](./configure-git.md): Set up Git once on each computer, so it works the same way everywhere. ([skill](../skills/configure-git/SKILL.md))
-- [Git attributes](./write-gitattributes.md): Store every text file with the same line endings, whatever system people use. ([skill](../skills/write-gitattributes/SKILL.md))
-- [GitHub Actions](./write-github-workflow.md): Check every pull request automatically. ([skill](../skills/write-github-workflow/SKILL.md))
+- [Git attributes](./create-gitattributes.md): Store every text file with the same line endings, whatever system people use. ([skill](../skills/create-gitattributes/SKILL.md))
+- [GitHub Actions](./create-github-workflow.md): Check every pull request automatically. ([skill](../skills/create-github-workflow/SKILL.md))
 - [Workflow names](./naming-github-workflows.md): Name a GitHub Actions workflow after what it does. ([skill](../skills/naming-github-workflows/SKILL.md), [rule](../rules/workflow-names.md))
-- [Ignored files](./write-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository. ([skill](../skills/write-gitignore/SKILL.md))
+- [Ignored files](./create-gitignore.md): Keep dependencies, build output, secrets, and logs out of the repository. ([skill](../skills/create-gitignore/SKILL.md))
 - [Monorepo structure](./structure-monorepo.md): Give every package of a monorepo the same shape, and keep the root for shared tools. ([skill](../skills/structure-monorepo/SKILL.md))
 - [New Node.js projects](./bootstrap-node-project.md): Start every Node.js project with the same tools and checks. ([skill](../skills/bootstrap-node-project/SKILL.md))
 - [New Python projects](./bootstrap-python-project.md): Start every Python project with the same tools and checks. ([skill](../skills/bootstrap-python-project/SKILL.md))
