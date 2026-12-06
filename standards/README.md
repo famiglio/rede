@@ -38,6 +38,7 @@ These standards explain the conventions in Rede to people. The links after each 
 - [Logging](./write-structured-logs.md): Write logs as JSON, so you can search and filter them. ([skill](../skills/write-structured-logs/SKILL.md), [rule](../rules/logging.md))
 - [TypeScript modules](./writing-typescript-modules.md): Write imports and types that work with modern Node.js. ([skill](../skills/writing-typescript-modules/SKILL.md), [rule](../rules/typescript-modules.md))
 - [Code comments with JSDoc](./write-jsdoc.md): Document the code you export, so people can read it in their editor. ([skill](../skills/write-jsdoc/SKILL.md), [rule](../rules/jsdoc.md))
+- [File headers](./writing-file-headers.md): Start each source file with a short comment that says why it exists. ([skill](../skills/writing-file-headers/SKILL.md))
 - [Publishing to JSR](./publish-to-jsr.md): Write exports that JSR can publish without slow type checks. ([skill](../skills/publish-to-jsr/SKILL.md), [rule](../rules/jsr.md))
 - [File names](./naming-files.md): Name files in lowercase, with hyphens between words. ([skill](../skills/naming-files/SKILL.md), [rule](../rules/file-names.md))
 - [Script names](./naming-scripts.md): Name scripts in one pattern, so people can guess them. ([skill](../skills/naming-scripts/SKILL.md), [rule](../rules/script-names.md))

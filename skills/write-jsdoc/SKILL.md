@@ -13,7 +13,7 @@ Document the code you export, so people can read it in their editor.
 
 ## Procedure
 
-1. **Start each source file with `@file`,** then document each export:
+1. **Start each source file with `@file`** (see the `writing-file-headers` guide for what to write in it), then document each export:
 
    ```ts
    /**
