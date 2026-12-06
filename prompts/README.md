@@ -12,3 +12,10 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 - [Start a monorepo](./setup/start-monorepo.md): Lay out a pnpm monorepo with Turborepo and Changesets, or turn a single-package repository into one.
 - [Start a Python project](./setup/start-python-project.md): Start a Python project with uv, Ruff, mypy, and pytest, and the same checks as every famiglio project.
 - [Adopt the standards](./setup/adopt-standards.md): Audit an existing repository, fix its baseline, and install the rede standards in its docs.
+
+### Quality
+
+- [Fix failing checks](./quality/fix-failing-checks.md): Run every check of the project, fix what fails at its cause, and commit each fix on its own.
+- [Add tests](./quality/add-tests.md): Add isolated tests to code that has none, from the behavior that callers depend on.
+- [Harden error handling](./quality/harden-error-handling.md): Find lost, swallowed, or leaked errors in a module, and fix them so each error keeps its cause and is logged once.
+- [Build an accessible page](./quality/build-accessible-page.md): Build or review a web page so it meets WCAG 2.2 AA, and test it with the keyboard and an automated check.

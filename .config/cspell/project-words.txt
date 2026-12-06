@@ -3,4 +3,5 @@ capsys
 jscoverage
 pylock
 pyupgrade
+WCAG
 wscript
