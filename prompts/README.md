@@ -36,3 +36,9 @@ Paste a prompt into the agent, or mention its file, such as `@prompts/setup/star
 - [Plan a request](./collaboration/plan-request.md): Split a request into atomic GitHub issues on one branch and one draft pull request, before any file changes.
 - [Ship a change](./collaboration/ship-change.md): Deliver a change as atomic commits with checked messages, self-review it, and open a pull request that a person can merge.
 - [Review a pull request](./collaboration/review-pull-request.md): Review a pull request with Conventional Comments that say what blocks the merge, without changing its code.
+
+### Documentation
+
+- [Document a project](./documentation/document-project.md): Write or update the docs of a project: an index, the architecture, installation, releasing, and the decisions.
+- [Record a decision](./documentation/record-decision.md): Write an Architecture Decision Record for a choice that is hard to reverse, with the options and the reasons.
+- [Document source files](./documentation/document-source-files.md): Add file headers and JSDoc to the source files and public exports of a TypeScript package.
