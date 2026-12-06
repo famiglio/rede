@@ -369,7 +369,12 @@ function checkStandard(file: string): void {
 function checkPrompt(file: string): void {
   const [, topic = '', name = ''] = file.split('/', 3);
   const frontmatter = readFrontmatter(file);
-  const named = readList(frontmatter, 'skills');
+  const named = (
+    /^skills:\n((?: {2}- [a-z0-9-]+\n?)+)/m.exec(frontmatter)?.[1] ?? ''
+  )
+    .matchAll(/- ([a-z0-9-]+)/g)
+    .map((match) => match[1] ?? '')
+    .toArray();
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic)) {
     errors.push(`${file}: name the topic folder in kebab-case.`);
@@ -377,7 +382,7 @@ function checkPrompt(file: string): void {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(name)) {
     errors.push(`${file}: name the prompt in kebab-case.`);
   }
-  if (!/^description: .+\nskills: \[.+\]$/.test(frontmatter)) {
+  if (!/^description: .+\nskills:(?:\n {2}- [a-z0-9-]+)+$/.test(frontmatter)) {
     errors.push(
       `${file}: start with a frontmatter of "description" and "skills", as in docs/architecture.md.`,
     );

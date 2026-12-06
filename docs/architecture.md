@@ -48,7 +48,7 @@ Task skills start with a verb in the imperative, guides with a gerund, rules use
 
 ## Prompts
 
-A prompt is a ready request for an agent, in `prompts/<topic>/<task>.md`. A topic is a noun for a stage of the work, such as `setup` or `release`. The file starts with a frontmatter with `description` and `skills`, the skills that the prompt uses, then the request itself, with `<placeholders>` for the values the person gives. `prompts/README.md` lists every prompt by topic.
+A prompt is a ready request for an agent, in `prompts/<topic>/<task>.md`. A topic is a noun for a stage of the work, such as `setup` or `release`. The file starts with a frontmatter with `description` and `skills`, a block list of the skills that the prompt uses, then the request itself, with `<placeholders>` for the values the person gives. `prompts/README.md` lists every prompt by topic.
 
 Prompts are not part of the plugin: a person pastes a prompt or mentions its file, so they work in every agent.
 
