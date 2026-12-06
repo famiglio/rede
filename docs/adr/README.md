@@ -10,3 +10,4 @@ The Architecture Decision Records of rede, in the MADR format (see the `write-ad
 - [0006. Name skills with an imperative verb](./0006-name-skills-with-an-imperative-verb.md)
 - [0007. Name the object of a skill in the singular](./0007-name-the-object-of-a-skill-in-the-singular.md)
 - [0008. Name guides with a gerund](./0008-name-guides-with-a-gerund.md)
+- [0009. Keep prompts in prompts/](./0009-keep-prompts-in-prompts.md)
