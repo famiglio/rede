@@ -48,7 +48,7 @@ Turn a new repository into one that matches a Famiglio starter, with each step d
    | Configuration folder | `use-dot-config`                                                                                                                           |
    | Baseline files       | `audit-repository`, `create-gitignore`, `create-gitattributes`                                                                             |
    | Editor               | `configure-editorconfig`, and `configure-vscode` for VS Code                                                                               |
-   | Project              | `bootstrap-node-project` or `bootstrap-python-project`, with `structure-monorepo` and `configure-turborepo` for a monorepo                 |
+   | Project              | `bootstrap-node-project` or `bootstrap-python-project`, with `bootstrap-monorepo-with-pnpm` and `configure-turborepo` for a monorepo       |
    | Code quality         | `configure-prettier`, `configure-eslint`, `configure-typescript`, `configure-cspell`, or `configure-ruff` for Python; `run-quality-checks` |
    | Commits              | `configure-commitlint`, `configure-czg`, `configure-lefthook`                                                                              |
    | Tests                | `test-with-vitest`, `test-with-playwright` for an app, or `test-with-pytest`                                                               |
