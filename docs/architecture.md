@@ -23,6 +23,7 @@ A skill holds the procedure. A rule holds only the policy, and names its skill f
 | `skills/*/assets/*.template.md` | The templates of a skill, a reference, a rule, and a standard, in the skills that explain them |
 | `rules/`                        | One rule per file, with the `trigger` that says when it applies                                |
 | `standards/`                    | One standard per topic, and `README.md`, the index for people                                  |
+| `prompts/<topic>/`              | Ready requests that start a job of one or more skills, and `README.md`, their index            |
 | `docs/`                         | Internal documents of the repository, such as this one                                         |
 | `scripts/lint-standards.ts`     | The check of the topics against their templates                                                |
 | `.claude-plugin/`               | The Claude Code plugin, `rede`, and the `famiglio` marketplace                                 |
@@ -44,6 +45,12 @@ Skills name each other in prose, such as "the `manage-secrets` skill", instead o
 ### Names
 
 Task skills start with a verb in the imperative, guides with a gerund, rules use a noun for their topic, and standards share the name of their skill. [Naming](./naming.md) lists every form, and the [decisions](./adr/README.md) give the reasons.
+
+## Prompts
+
+A prompt is a ready request for an agent, in `prompts/<topic>/<task>.md`. A topic is a noun for a stage of the work, such as `setup` or `release`. The file starts with a frontmatter with `description` and `skills`, the skills that the prompt uses, then the request itself, with `<placeholders>` for the values the person gives. `prompts/README.md` lists every prompt by topic.
+
+Prompts are not part of the plugin: a person pastes a prompt or mentions its file, so they work in every agent.
 
 ## Rules
 

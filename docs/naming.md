@@ -8,6 +8,7 @@ The names that `pnpm lint:standards` checks, and the ones it does not.
 | Skill title          | The skill name in title case                                                                 | `# Configure ESLint`                                       |
 | Standard             | The skill name, in `standards/`                                                              | `standards/configure-eslint.md`                            |
 | Standard title       | The topic, in sentence case                                                                  | `# ESLint`                                                 |
+| Prompt               | A task, in its topic folder: a verb and its object, kebab-case. A topic: a noun              | `prompts/setup/start-node-project.md`                      |
 | Rule                 | A noun for the topic it constrains                                                           | `rules/commit-messages.md`                                 |
 | Copilot instructions | The rule name                                                                                | `.github/instructions/jsdoc.instructions.md`               |
 | Reference            | The task, kebab-case                                                                         | `skills/review-with-coderabbit/references/local-review.md` |
