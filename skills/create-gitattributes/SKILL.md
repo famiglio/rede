@@ -1,5 +1,5 @@
 ---
-name: write-gitattributes
+name: create-gitattributes
 description: Add or fix a .gitattributes file that stores text files with LF line endings and marks binary files. Use when setting up a repository, when diffs show every line as changed, or when files have mixed CRLF and LF line endings.
 license: MIT
 compatibility: Requires git >= 2.40.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Write .gitattributes
+# Create .gitattributes
 
 Give every computer the same line endings by committing the policy in `.gitattributes`, instead of relying on each person's Git settings.
 

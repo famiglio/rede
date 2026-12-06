@@ -1,5 +1,5 @@
 ---
-name: write-agents-md
+name: create-agents-md
 description: Write a short AGENTS.md that every coding agent reads first - how to start a session, the commands to install and check the project, and links to the rules instead of copies - and keep CLAUDE.md or GEMINI.md pointing to it. Use when creating, reviewing, or shortening AGENTS.md, CLAUDE.md, GEMINI.md, or .github/copilot-instructions.md.
 license: MIT
 metadata:
@@ -7,7 +7,7 @@ metadata:
   category: workflow
 ---
 
-# Write AGENTS.md
+# Create AGENTS.md
 
 Give every agent the same short entry point, so it starts each session the same way and finds the rules.
 
@@ -31,7 +31,7 @@ Give every agent the same short entry point, so it starts each session the same 
 
 4. **Give the project's commands:** install, fix, check, and test, taken from `package.json` and the workflows. Never invent one.
 
-5. **Keep it short,** about a page. Move procedures to skills (see the `write-agent-skill` skill) and limits to rules (see the `write-agent-rule` skill).
+5. **Keep it short,** about a page. Move procedures to skills (see the `create-agent-skill` skill) and limits to rules (see the `create-agent-rule` skill).
 
 6. **Point agent-specific files to it.** A `CLAUDE.md` with the line `@AGENTS.md` makes Claude Code import it. Keep in those files only what is specific to that agent.
 

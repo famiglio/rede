@@ -1,5 +1,5 @@
 ---
-id: write-agents-md
+id: create-agents-md
 description: 'Give every coding agent one short entry point to the project.'
 labels: [agents, documentation]
 ---
@@ -80,5 +80,5 @@ Open the file: it fits on one page, its links work, and its commands run.
 
 ## Related
 
-- [Agent rules](./write-agent-rule.md): Write rules that agents follow in every matching session.
+- [Agent rules](./create-agent-rule.md): Write rules that agents follow in every matching session.
 - [Repository hygiene](./audit-repository.md): Keep a repository easy to clone, set up, and understand.

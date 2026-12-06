@@ -1,5 +1,5 @@
 ---
-name: write-dockerfile
+name: create-dockerfile
 description: Write small, repeatable Dockerfiles that do not run as root - multi-stage builds, pinned base images, cached dependency layers, exec-form commands, and a strict .dockerignore. Use when creating or reviewing a Dockerfile or .dockerignore, or when an image is large, slow to build, or runs as root.
 license: MIT
 compatibility: Requires Docker 24 or later with BuildKit. Optional - hadolint and trivy.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Write Dockerfile
+# Create Dockerfile
 
 Build images that hold only what the application needs at run time, and that do not run as root.
 

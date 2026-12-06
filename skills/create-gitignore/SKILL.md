@@ -1,5 +1,5 @@
 ---
-name: write-gitignore
+name: create-gitignore
 description: Write or fix a .gitignore file that keeps dependencies, build output, secrets, and logs out of Git. Use when setting up a repository, when git status lists files that should not be committed, or when an ignored file is still tracked.
 license: MIT
 compatibility: Requires git >= 2.40.
@@ -8,7 +8,7 @@ metadata:
   category: tooling
 ---
 
-# Write .gitignore
+# Create .gitignore
 
 Keep files that the project generates, or that hold local secrets, out of the repository.
 
