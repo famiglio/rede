@@ -70,6 +70,10 @@ when it is red.
   as `scripts/apply-repository-settings.ts`.
 - **NM-15** (must not) Change what a script does only to rename it. Update the
   workflows, hooks and documentation that call it.
+- **NM-20** (must) Name a target after what the script checks or builds,
+  never after the tool: `lint:spelling`, not `lint:cspell`. When one tool
+  checks many kinds of files, run it from a helper script or a CI step
+  instead of naming a script after it.
 
 ### Workflows
 
@@ -124,8 +128,8 @@ git mv foo.tmp.ts foo.ts
 ```
 
 Breaks the standard: `My Notes.MD` (NM-1, NM-2), a `typecheck` script
-(NM-9), a `format` script that writes files (NM-8, NM-9), and
-`.github/workflows/ci.yml` (NM-17).
+(NM-9), a `lint:eslint` script (NM-20), a `format` script that writes files
+(NM-8, NM-9), and `.github/workflows/ci.yml` (NM-17).
 
 ## Exceptions
 
@@ -138,3 +142,5 @@ Names that a tool, a framework or a registry requires (NM-4).
 - [Continuous integration](./continuous-integration.md): the workflows.
 - [Branch protection](./branch-protection.md): the checks required by job
   name.
+- [ESLint package.json conventions](https://eslint.org/docs/latest/contribute/package-json-conventions):
+  the model of the script names.
