@@ -495,8 +495,14 @@ export function lintSkills(root: string, options: Options = {}): Problem[] {
   );
 }
 
-if (import.meta.main) {
+/**
+ * Runs the check from the command line, and prints the problems.
+ * @param args The command-line arguments: `--skills`, `--standards`,
+ * `--license` and `--author`.
+ */
+export function main(args: string[] = process.argv.slice(2)): void {
   const { values } = parseArgs({
+    args,
     options: {
       skills: { type: 'string', default: 'skills' },
       standards: { type: 'string', default: 'standards' },
@@ -517,3 +523,5 @@ if (import.meta.main) {
     console.log(`Checked ${count} skill(s): no problems.`);
   }
 }
+
+if (import.meta.main) main();
