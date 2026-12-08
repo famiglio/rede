@@ -3,11 +3,108 @@
 # Docs: https://docs.coderabbit.ai/reference/configuration-v3
 # The organization defaults apply first. This file adds the settings of the
 # repository, which are merged with the organization ones.
+#
+# V3 has no path_instructions: the review instructions for each part of the
+# repository are Markdown documents in .coderabbit/instructions/.
 version: 3
+language: en-US
 inheritance: true
+
 reviews:
+  behavior:
+    profile: assertive
+
+    # Skip vendored and generated files. Every pattern is an exclusion, so the
+    # list never turns into an allowlist.
+    path_filters:
+      # Skills installed from famiglio/spellbook, and the symlinks to them.
+      - '!.agents/skills/**'
+      - '!.claude/skills/**'
+      - '!.openhands/skills/**'
+      # Lock files, written by pnpm and the skills installer.
+      - '!pnpm-lock.yaml'
+      - '!skills-lock.json'
+
+    # The standards and the ADRs are the source of truth for the conventions
+    # (ADR 0006), so every review checks the changes against them.
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - '**/AGENTS.md'
+        - '**/CLAUDE.md'
+        - files: 'standards/*.md'
+          applyTo: '**'
+        - files: 'docs/adr/*.md'
+          applyTo: '**'
+
+    merge_risk_instructions: |
+      This repository holds Famiglio's standards, the skills derived from
+      them, and the ADRs that record decisions. It ships as an agent plugin,
+      so the skills and standards are read by other projects and agents.
+
+      Higher risk:
+      - A requirement ID in standards/ is renumbered, reused or removed
+        without leaving a gap: skills and other documents cite these IDs.
+      - A skill's name or a standard's id or prefix changes: they are frozen
+        until 1.0.
+      - The decision of an accepted ADR is rewritten instead of superseded.
+      - scripts/lint-standards.ts changes what it accepts, or its tests are
+        changed to pass.
+      - package.json, pnpm-workspace.yaml, .config/lefthook.yml or the
+        ESLint, Prettier, CSpell and Commitlint configs change: they affect
+        every commit.
+
+      Lower risk: wording changes in docs, README.md, or the prose of a
+      standard or skill that keep the same rules.
+
   auto_review:
     enabled: true
     drafts: true
-  behavior:
-    profile: assertive
+    incremental_review: true
+
+  output:
+    review_details: true
+    summary:
+      placement: description
+      instructions: |
+        Name the standards (by id) and the ADRs (by number) that the pull
+        request adds or changes, and list any requirement IDs that were
+        added, changed or removed.
+    metadata:
+      labels:
+        mode: suggest
+        instructions:
+          - label: documentation
+            instructions: The pull request changes docs/, README.md, standards/ or skills/.
+          - label: enhancement
+            instructions: The pull request adds a new standard, skill, script or tool.
+          - label: bug
+            instructions: The pull request fixes a broken link, a failing check or wrong behavior.
+
+  tools:
+    # Secrets, GitHub Actions, shell, YAML and dependencies.
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    osvScanner:
+      enabled: true
+    # Security scan of the agent skills in skills/.
+    skillspector:
+      enabled: true
+    # Prettier formats the Markdown and lint:standards checks its structure;
+    # markdownlint's line-length rules would conflict with both.
+    markdownlint:
+      enabled: false
+    # The repository uses ESLint and Prettier, not Biome.
+    biome:
+      enabled: false
+
+fun:
+  tone_instructions: Write review comments in plain English, with short sentences and the active voice, as standards/documentation.md asks (DOC-9).
