@@ -54,6 +54,9 @@ message.
   can be reviewed. A repository administrator applies it with a script that
   shows it first, such as `pnpm apply:repository-settings --dry-run` in rede.
 - On a private repository, check that the GitHub plan supports rulesets.
+- To remove or rename a required job, first remove it from the ruleset and
+  apply the ruleset, then change the workflow. A pull request that deletes a
+  required job waits for it forever.
 
 ## Examples
 
@@ -85,3 +88,5 @@ The ruleset's name or the repository's documentation says so.
 - [Issue workflow](./issue-workflow.md): who merges a pull request (IW-12).
 - [Commit messages](./commit-messages.md): the title that becomes the squash
   commit (CM-9).
+- [Continuous integration](./continuous-integration.md): the jobs that the
+  ruleset requires.

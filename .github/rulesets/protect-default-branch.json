@@ -57,6 +57,18 @@
           {
             "context": "Skills",
             "integration_id": 15368
+          },
+          {
+            "context": "Code quality and tests",
+            "integration_id": 15368
+          },
+          {
+            "context": "PR title",
+            "integration_id": 15368
+          },
+          {
+            "context": "Workflows",
+            "integration_id": 15368
           }
         ]
       }
