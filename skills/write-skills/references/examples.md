@@ -17,6 +17,13 @@ metadata:
 Run the checks of the quality-checks standard before a change leaves the
 computer, and report what ran.
 
+<!-- famiglio:requirements:start quality-checks -->
+<!-- Copied from the quality-checks standard by `pnpm sync:skills`. Do not edit. -->
+
+- **QC-1** (must) …, every requirement of the standard, word for word.
+
+<!-- famiglio:requirements:end -->
+
 ## Steps
 
 1. **Read the scripts** in `package.json` or `pyproject.toml`.

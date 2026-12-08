@@ -56,6 +56,14 @@ metadata:
 
 Commit one logical change at a time.
 
+<!-- famiglio:requirements:start git-commits -->
+<!-- Copied from the git-commits standard by \`pnpm sync:skills\`. Do not edit. -->
+
+- **COMMITS-1** (must) Each commit holds one logical change.
+- **COMMITS-3** (must not) Skip hooks with \`--no-verify\`.
+
+<!-- famiglio:requirements:end -->
+
 ## Steps
 
 1. **Stage** the files of one change (COMMITS-1).
@@ -192,8 +200,8 @@ describe('lintSkills', () => {
     write('standards/git-commits.md', STANDARD);
     write('skills/commit-change/SKILL.md', SKILL);
     assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:17 Broken link: references/rules.md',
-      'skills/commit-change/SKILL.md:23 Broken link: references/rules.md',
+      'skills/commit-change/SKILL.md:25 Broken link: references/rules.md',
+      'skills/commit-change/SKILL.md:31 Broken link: references/rules.md',
     ]);
   });
 
@@ -231,8 +239,46 @@ describe('lintSkills', () => {
       SKILL.replace('(COMMITS-3)', '(COMMITS-2)'),
     );
     assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:17 COMMITS-2 does not exist in standards/git-commits.md.',
+      'skills/commit-change/SKILL.md:25 COMMITS-2 does not exist in standards/git-commits.md.',
     ]);
+  });
+
+  it('reports a skill without the requirement block', () => {
+    writeValidPair();
+    const skill = SKILL.replace(
+      /<!-- famiglio:requirements:start[\s\S]*?requirements:end -->\n\n/,
+      '',
+    );
+    write('skills/commit-change/SKILL.md', skill);
+    assert.deepEqual(lint(), [
+      'skills/commit-change/SKILL.md:9 Missing the requirement block of standards/git-commits.md. Run `pnpm sync:skills` (sync-skills.ts).',
+    ]);
+  });
+
+  it('reports a requirement block that differs from the standard', () => {
+    writeValidPair();
+    write(
+      'standards/git-commits.md',
+      STANDARD.replace(
+        'one logical change.\n-',
+        'one logical change,\n  and only one.\n-',
+      ),
+    );
+    assert.deepEqual(lint(), [
+      'skills/commit-change/SKILL.md:14 The requirement block differs from standards/git-commits.md. Run `pnpm sync:skills` (sync-skills.ts).',
+    ]);
+  });
+
+  it('accepts a block that Prettier wrapped', () => {
+    writeValidPair();
+    write(
+      'skills/commit-change/SKILL.md',
+      SKILL.replace(
+        'holds one logical change.',
+        'holds one\n  logical change.',
+      ),
+    );
+    assert.deepEqual(lint(), []);
   });
 
   it('ignores IDs whose prefix is not a standard, such as UTF-8', () => {

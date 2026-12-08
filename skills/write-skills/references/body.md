@@ -19,9 +19,10 @@ commit-change/
 In this order (DOC-14):
 
 1. **`#` title** and one short paragraph: what the skill is for, and the standard it applies.
-2. **`## Steps`**, a numbered list.
-3. **Optional sections** for a second task that shares the triggers, in the same style: `## Change a Skill`, `## Write a Commit Message`.
-4. **`## References`**, a table with the columns **File** and **Read it to**, one row per file in `references/` (DOC-15).
+2. **The requirement block**, which `pnpm sync:skills` copies from the standard between the `famiglio:requirements` markers (ADR 0007). Never write or edit it by hand.
+3. **`## Steps`**, a numbered list.
+4. **Optional sections** for a second task that shares the triggers, in the same style: `## Change a Skill`, `## Write a Commit Message`.
+5. **`## References`**, a table with the columns **File** and **Read it to**, one row per file in `references/` (DOC-15).
 
 Prerequisites, Verification and Troubleshooting are not sections: a prerequisite is the first step, and the check is the last one.
 

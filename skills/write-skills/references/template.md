@@ -26,7 +26,9 @@ Frontmatter:
   skill in its skills field.
 
 The # title is the name in title case, with the usual spelling of product
-names (Configure Lefthook). Steps is required. Add References when the skill
+names (Configure Lefthook). Do not write the requirements of the standard:
+pnpm sync:skills copies them after the first paragraph (ADR 0007). Steps is
+required. Add References when the skill
 has a references/ folder, and delete this comment.
 -->
 
