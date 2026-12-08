@@ -1,0 +1,35 @@
+name: Standard or skill change
+description: Propose a new standard or skill, or a change to one.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Standards are the source; skills cite their requirement IDs (ADR 0006). Requirement IDs are never renumbered: a removed requirement keeps its number.
+  - type: input
+    id: target
+    attributes:
+      label: Standard or skill
+      description: The file, or the name of the new one.
+      placeholder: standards/naming.md
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change
+      description: The requirements to add, change or remove, by ID, such as NM-20.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem it solves, with an example of what goes wrong today.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: The skills, checks or projects that must change with it.
