@@ -33,6 +33,7 @@
     ".cspell": "cspell --no-progress --no-summary --validate-directives --show-suggestions",
     ".eslint": "eslint --no-warn-ignored",
     ".prettier": "prettier --ignore-unknown",
+    "apply:repo-settings": "node scripts/apply-repository-settings.ts",
     "commit": "czg",
     "fmt:check": "pnpm run .prettier --check .",
     "fmt:fix": "pnpm run .prettier --write .",
@@ -45,7 +46,6 @@
     "lint+fmt:check": "pnpm run lint:check && pnpm run fmt:check",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "prepare": "lefthook install",
-    "settings:apply": "node scripts/apply-repository-settings.ts",
     "test": "node --test scripts/"
   },
   "devDependencies": {

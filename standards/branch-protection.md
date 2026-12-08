@@ -52,7 +52,7 @@ message.
   can be required.
 - Keep the ruleset in `.github/rulesets/protect-default-branch.json`, so it
   can be reviewed. A repository administrator applies it with a script that
-  shows it first, such as `pnpm settings:apply --dry-run` in rede.
+  shows it first, such as `pnpm apply:repo-settings --dry-run` in rede.
 - On a private repository, check that the GitHub plan supports rulesets.
 
 ## Examples
