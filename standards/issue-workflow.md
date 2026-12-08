@@ -102,3 +102,11 @@ that stay on one computer (IW-7), and issues closed by hand before the merge
 - Issues and pull requests that a tool manages, such as the Renovate
   dependency dashboard and its updates, are not part of a plan. IW-2 and IW-3
   ignore them.
+
+## Related
+
+- [Git commits](./git-commits.md): what goes in each commit of a plan.
+- [Commit messages](./commit-messages.md): the format of the commits and of
+  the pull request title.
+- [Pull requests](./pull-requests.md): how a pull request is opened and
+  reviewed.
