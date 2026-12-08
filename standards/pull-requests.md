@@ -4,7 +4,7 @@ title: Pull requests
 summary: Pull requests are small and self-reviewed, and reviews label each comment so that everyone knows what blocks the merge.
 prefix: PR
 labels: [workflow, github]
-skills: []
+skills: [review-pull-request]
 status: draft
 ---
 
@@ -79,6 +79,8 @@ reviewed and copied, unlike settings in a web app.
   with the standards in `reviews.behavior.code_guidelines`.
 - Install the CodeRabbit CLI where people and agents work, and sign in with
   `coderabbit auth login`.
+- Agents follow the same steps as people, with the `review-pull-request`
+  skill.
 
 | Label                        | Blocks the merge?    |
 | ---------------------------- | -------------------- |
