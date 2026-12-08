@@ -1,13 +1,18 @@
 /**
- * @file Checks the standards and the skills against ADR 0006: the frontmatter,
- * the sections, the requirement IDs, and the links between skills and
- * standards. Run it with `pnpm lint:standards`.
+ * @file Checks the standards against the documentation standard (DOC-2 to
+ * DOC-4, DOC-10): the frontmatter, the heading, the sections, the requirement
+ * IDs and prefixes, the cited IDs and the relative links. Self-contained, so
+ * the check-standards skill can ship it alone.
+ *
+ * Usage, from the project root: `node lint-standards.ts [directory]`, where
+ * the directory holds the standards (default `standards`). It needs Node.js
+ * 24.2 or later and the `yaml` package.
  */
 
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
-
-import { parse as parseYaml } from 'yaml';
+import { pathToFileURL } from 'node:url';
 
 /**
 A problem found in a file, reported as `file:line message`.
@@ -23,7 +28,7 @@ The parts of a Markdown file that the checks need.
 */
 interface MarkdownFile {
   /**
-  Path relative to the repository root, with forward slashes.
+  Path relative to the root, with forward slashes.
   */
   file: string;
   /**
@@ -41,27 +46,15 @@ interface MarkdownFile {
 }
 
 /**
-A standard and the facts that other checks use.
+A standard and the facts that the cross-checks use.
 */
 interface Standard {
   id: string;
   prefix: string | undefined;
-  skills: string[];
   requirementIds: Set<string>;
   source: MarkdownFile;
 }
 
-/**
-A skill and the facts that other checks use.
-*/
-interface Skill {
-  name: string;
-  standard: string | undefined;
-  source: MarkdownFile;
-}
-
-const STANDARDS_DIR = 'standards';
-const SKILLS_DIR = 'skills';
 const STATUSES = new Set(['draft', 'adopted', 'deprecated']);
 const SECTIONS = [
   'Decision',
@@ -84,12 +77,35 @@ const REQUIREMENT =
   /^- \*\*([A-Z][A-Z0-9]*)-(\d+)\*\* \((must|must not|should|should not|may)\) \S/;
 const CITED_ID = /\b([A-Z][A-Z0-9]{1,9})-(\d+)\b/g;
 const RELATIVE_LINK = /\]\((?!https?:|mailto:|#)([^)\s]+)\)/g;
-const MAX_NAME_LENGTH = 64;
-const MAX_DESCRIPTION_LENGTH = 1024;
+
+/**
+ * Loads the `yaml` package from the script's folder or, when the skill is
+ * installed outside the project, from the project in the current folder.
+ * @returns The `parse` function of the yaml package, which reads a YAML
+ * string into a value.
+ */
+async function loadYamlParser(): Promise<(text: string) => unknown> {
+  for (const base of [import.meta.filename, path.join(process.cwd(), 'x')]) {
+    try {
+      const resolved = createRequire(base).resolve('yaml');
+      const yaml = (await import(pathToFileURL(resolved).href)) as {
+        parse: (text: string) => unknown;
+      };
+      return yaml.parse;
+    } catch {
+      // Try the next folder.
+    }
+  }
+  throw new Error(
+    'lint-standards needs the yaml package. Install it with: pnpm add -D yaml',
+  );
+}
+
+const parseYaml = await loadYamlParser();
 
 /**
  * Reads a Markdown file and parses its YAML frontmatter.
- * @param root The repository root.
+ * @param root The root that file paths are relative to.
  * @param file The path of the file, relative to the root.
  * @param problems The list that collects the problems.
  * @returns The parsed file.
@@ -110,7 +126,7 @@ function readMarkdown(
     return { file, data: undefined, lines, bodyStart: 0 };
   }
   try {
-    const data: unknown = parseYaml(lines.slice(1, end).join('\n'));
+    const data = parseYaml(lines.slice(1, end).join('\n'));
     if (data === null || typeof data !== 'object' || Array.isArray(data)) {
       problems.push({
         file,
@@ -179,7 +195,7 @@ function isKebabList(value: unknown): value is string[] {
 
 /**
  * Checks that every relative link in a file points to an existing file.
- * @param root The repository root.
+ * @param root The root that file paths are relative to.
  * @param source The Markdown file.
  * @param problems The list that collects the problems.
  */
@@ -219,31 +235,28 @@ function checkStandard(source: MarkdownFile, problems: Problem[]): Standard {
   const standard: Standard = {
     id,
     prefix: undefined,
-    skills: [],
     requirementIds: new Set(),
     source,
   };
 
   if (!KEBAB_CASE.test(id)) report(1, 'The file name must be kebab-case.');
   if (source.data !== undefined) {
-    if (data.id !== id) report(1, `"id" must be "${id}", the file name.`);
+    if (data['id'] !== id) report(1, `"id" must be "${id}", the file name.`);
     for (const key of ['title', 'summary']) {
       if (!isText(data[key])) report(1, `"${key}" must be a non-empty string.`);
     }
-    if (typeof data.prefix === 'string' && PREFIX.test(data.prefix)) {
-      standard.prefix = data.prefix;
+    if (typeof data['prefix'] === 'string' && PREFIX.test(data['prefix'])) {
+      standard.prefix = data['prefix'];
     } else {
       report(1, '"prefix" must be 2 to 10 capital letters or digits.');
     }
-    if (!isKebabList(data.labels)) {
+    if (!isKebabList(data['labels'])) {
       report(1, '"labels" must be a list of kebab-case names.');
     }
-    if (isKebabList(data.skills)) {
-      standard.skills = data.skills;
-    } else {
+    if (!isKebabList(data['skills'])) {
       report(1, '"skills" must be a list of skill names.');
     }
-    if (typeof data.status !== 'string' || !STATUSES.has(data.status)) {
+    if (typeof data['status'] !== 'string' || !STATUSES.has(data['status'])) {
       report(1, '"status" must be draft, adopted or deprecated.');
     }
   }
@@ -252,7 +265,10 @@ function checkStandard(source: MarkdownFile, problems: Problem[]): Standard {
   const heading = lines.find(([, text]) => text.startsWith('# '));
   if (heading === undefined) {
     report(source.bodyStart + 1, 'Missing the "#" heading.');
-  } else if (isText(data.title) && heading[1].slice(2).trim() !== data.title) {
+  } else if (
+    isText(data['title']) &&
+    heading[1].slice(2).trim() !== data['title']
+  ) {
     report(heading[0] + 1, 'The "#" heading must match "title".');
   }
 
@@ -308,93 +324,6 @@ function checkStandard(source: MarkdownFile, problems: Problem[]): Standard {
 }
 
 /**
- * Checks one skill: Agent Skills frontmatter, sections and reference files.
- * @param root The repository root.
- * @param source The SKILL.md file.
- * @param problems The list that collects the problems.
- * @returns The skill, for the cross-checks.
- */
-function checkSkill(
-  root: string,
-  source: MarkdownFile,
-  problems: Problem[],
-): Skill {
-  const { file } = source;
-  const report = (line: number, message: string): void => {
-    problems.push({ file, line, message });
-  };
-  const folder = path.dirname(file);
-  const name = path.basename(folder);
-  const data = source.data ?? {};
-  const metadata =
-    data.metadata !== null && typeof data.metadata === 'object'
-      ? (data.metadata as Record<string, unknown>)
-      : {};
-  const skill: Skill = { name, standard: undefined, source };
-
-  if (!KEBAB_CASE.test(name) || name.length > MAX_NAME_LENGTH) {
-    report(
-      1,
-      `The folder name must be kebab-case, at most ${MAX_NAME_LENGTH} characters.`,
-    );
-  }
-  if (source.data !== undefined) {
-    if (data.name !== name)
-      report(1, `"name" must be "${name}", the folder name.`);
-    if (isText(data.description)) {
-      if (!data.description.includes('Use when')) {
-        report(1, '"description" must say "Use when …" to name its triggers.');
-      }
-      if (data.description.length > MAX_DESCRIPTION_LENGTH) {
-        report(
-          1,
-          `"description" must be at most ${MAX_DESCRIPTION_LENGTH} characters.`,
-        );
-      }
-    } else {
-      report(1, '"description" must be a non-empty string.');
-    }
-    if (data.license !== 'MIT') report(1, '"license" must be "MIT".');
-    if (metadata.author !== 'famiglio') {
-      report(1, '"metadata.author" must be "famiglio".');
-    }
-    if (
-      typeof metadata.standard === 'string' &&
-      KEBAB_CASE.test(metadata.standard)
-    ) {
-      skill.standard = metadata.standard;
-    } else {
-      report(1, '"metadata.standard" must name the source standard.');
-    }
-  }
-
-  const lines = proseLines(source);
-  if (lines.every(([, text]) => !text.startsWith('# '))) {
-    report(source.bodyStart + 1, 'Missing the "#" heading.');
-  }
-  if (lines.every(([, text]) => text.trim() !== '## Steps')) {
-    report(1, 'Missing the "## Steps" section.');
-  }
-
-  const references = path.join(root, folder, 'references');
-  if (existsSync(references)) {
-    if (lines.every(([, text]) => text.trim() !== '## References')) {
-      report(1, 'Missing the "## References" section.');
-    }
-    const body = source.lines.join('\n');
-    const entries = readdirSync(references).toSorted((a, b) =>
-      a.localeCompare(b),
-    );
-    for (const entry of entries) {
-      if (!body.includes(`references/${entry}`)) {
-        report(1, `references/${entry} is not linked from SKILL.md.`);
-      }
-    }
-  }
-  return skill;
-}
-
-/**
  * Checks that every cited requirement ID with a known prefix exists.
  * @param source The file to check.
  * @param byPrefix The standards, by requirement prefix.
@@ -413,7 +342,7 @@ function checkCitedIds(
         problems.push({
           file: source.file,
           line: index + 1,
-          message: `${cited} does not exist in standards/${owner.id}.md.`,
+          message: `${cited} does not exist in ${owner.source.file}.`,
         });
       }
     }
@@ -421,60 +350,41 @@ function checkCitedIds(
 }
 
 /**
- * Lists the standard files: every Markdown file in `standards/` but the index.
- * @param root The repository root.
+ * Lists the standard files: every Markdown file in the directory but the
+ * index, `README.md`.
+ * @param root The root that file paths are relative to.
+ * @param directory The directory of the standards, relative to the root.
  * @returns The paths, relative to the root.
  */
-function listStandards(root: string): string[] {
-  const directory = path.join(root, STANDARDS_DIR);
-  return existsSync(directory)
-    ? readdirSync(directory)
+export function listStandards(root: string, directory: string): string[] {
+  const absolute = path.join(root, directory);
+  return existsSync(absolute)
+    ? readdirSync(absolute)
         .filter((entry) => entry.endsWith('.md') && entry !== 'README.md')
         .toSorted((a, b) => a.localeCompare(b))
-        .map((entry) => `${STANDARDS_DIR}/${entry}`)
+        .map((entry) => path.posix.join(directory, entry))
     : [];
 }
 
 /**
- * Lists the skill files: `skills/<name>/SKILL.md`.
- * @param root The repository root.
- * @param problems The list that collects the problems.
- * @returns The paths, relative to the root.
- */
-function listSkills(root: string, problems: Problem[]): string[] {
-  const directory = path.join(root, SKILLS_DIR);
-  if (!existsSync(directory)) return [];
-  const files: string[] = [];
-  const entries = readdirSync(directory).toSorted((a, b) => a.localeCompare(b));
-  for (const entry of entries) {
-    if (!statSync(path.join(directory, entry)).isDirectory()) continue;
-    const file = `${SKILLS_DIR}/${entry}/SKILL.md`;
-    if (existsSync(path.join(root, file))) files.push(file);
-    else
-      problems.push({
-        file: `${SKILLS_DIR}/${entry}`,
-        line: 1,
-        message: 'Missing SKILL.md.',
-      });
-  }
-  return files;
-}
-
-/**
- * Checks the standards and the skills of a repository.
- * @param root The repository root.
+ * Checks the standards in a directory.
+ * @param root The root that file paths are relative to.
+ * @param directory The directory of the standards, relative to the root.
  * @returns The problems found, sorted by file and line.
  */
-export function lintStandards(root: string): Problem[] {
+export function lintStandards(
+  root: string,
+  directory = 'standards',
+): Problem[] {
   const problems: Problem[] = [];
-  const standards = new Map<string, Standard>();
+  const standards: Standard[] = [];
   const byPrefix = new Map<string, Standard>();
-  for (const file of listStandards(root)) {
+  for (const file of listStandards(root, directory)) {
     const standard = checkStandard(
       readMarkdown(root, file, problems),
       problems,
     );
-    standards.set(standard.id, standard);
+    standards.push(standard);
     if (standard.prefix === undefined) continue;
     const other = byPrefix.get(standard.prefix);
     if (other === undefined) byPrefix.set(standard.prefix, standard);
@@ -487,62 +397,9 @@ export function lintStandards(root: string): Problem[] {
     }
   }
 
-  const skills = new Map<string, Skill>();
-  for (const file of listSkills(root, problems)) {
-    const skill = checkSkill(
-      root,
-      readMarkdown(root, file, problems),
-      problems,
-    );
-    skills.set(skill.name, skill);
-  }
-
-  for (const skill of skills.values()) {
-    if (skill.standard === undefined) continue;
-    const standard = standards.get(skill.standard);
-    if (standard === undefined) {
-      problems.push({
-        file: skill.source.file,
-        line: 1,
-        message: `The standard "${skill.standard}" does not exist.`,
-      });
-    } else if (!standard.skills.includes(skill.name)) {
-      problems.push({
-        file: standard.source.file,
-        line: 1,
-        message: `"skills" must list "${skill.name}", which names this standard.`,
-      });
-    }
-  }
-  for (const standard of standards.values()) {
-    for (const name of standard.skills) {
-      const skill = skills.get(name);
-      if (skill === undefined) {
-        problems.push({
-          file: standard.source.file,
-          line: 1,
-          message: `The skill "${name}" does not exist.`,
-        });
-      } else if (
-        skill.standard !== undefined &&
-        skill.standard !== standard.id
-      ) {
-        problems.push({
-          file: standard.source.file,
-          line: 1,
-          message: `The skill "${name}" names the standard "${skill.standard}".`,
-        });
-      }
-    }
-  }
-
-  const sources = [
-    ...standards.values().map((standard) => standard.source),
-    ...skills.values().map((skill) => skill.source),
-  ];
-  for (const source of sources) {
-    checkCitedIds(source, byPrefix, problems);
-    checkRelativeLinks(root, source, problems);
+  for (const standard of standards) {
+    checkCitedIds(standard.source, byPrefix, problems);
+    checkRelativeLinks(root, standard.source, problems);
   }
 
   return problems.toSorted(
@@ -551,21 +408,17 @@ export function lintStandards(root: string): Problem[] {
 }
 
 if (import.meta.main) {
-  const root = path.resolve(process.argv[2] ?? '.');
-  const problems = lintStandards(root);
+  const directory = process.argv[2] ?? 'standards';
+  const root = process.cwd();
+  const problems = lintStandards(root, directory);
   for (const problem of problems) {
     console.error(`${problem.file}:${problem.line} ${problem.message}`);
   }
-  const standards = listStandards(root).length;
-  const skills = listSkills(root, []).length;
+  const count = listStandards(root, directory).length;
   if (problems.length > 0) {
-    console.error(
-      `\n${problems.length} problem(s) in ${standards} standard(s) and ${skills} skill(s).`,
-    );
+    console.error(`\n${problems.length} problem(s) in ${count} standard(s).`);
     process.exitCode = 1;
   } else {
-    console.log(
-      `Checked ${standards} standard(s) and ${skills} skill(s): no problems.`,
-    );
+    console.log(`Checked ${count} standard(s): no problems.`);
   }
 }

@@ -48,8 +48,8 @@ reviews:
       - A skill's name or a standard's id or prefix changes: they are frozen
         until 1.0.
       - The decision of an accepted ADR is rewritten instead of superseded.
-      - scripts/lint-standards.ts changes what it accepts, or its tests are
-        changed to pass.
+      - lint-standards.ts or lint-skills.ts (in skills/check-*/scripts/)
+        changes what it accepts, or its tests are changed to pass.
       - package.json, pnpm-workspace.yaml, .config/lefthook.yml or the
         ESLint, Prettier, CSpell and Commitlint configs change: they affect
         every commit.

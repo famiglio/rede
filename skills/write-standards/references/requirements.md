@@ -46,4 +46,4 @@ Skills, reviews and other standards cite an ID instead of repeating the rule:
 - in a skill step: "Read `git diff` before you commit (QC-5)."
 - in a review: "issue (blocking): violates QC-4".
 
-`pnpm lint:standards` reports a cited ID that does not exist, when its prefix belongs to a standard. Other patterns such as `UTF-8` are ignored.
+`pnpm lint:standards` (in standards) and `pnpm lint:skills` (in skills) report a cited ID that does not exist, when its prefix belongs to a standard. Other patterns such as `UTF-8` are ignored.
