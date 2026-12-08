@@ -7,11 +7,11 @@
 
 ## Context
 
-The repository needs a JavaScript package manager before any tooling or code can be added. The choice affects every contributor, every CI run, and every agent, and is expensive to change later: it decides the lock file format, the layout of `node_modules`, how workspaces reference each other, and which commands appear in scripts and docs.
+The repository needs a JavaScript package manager before any tooling or code can be added. The choice affects every contributor, every CI run, and every agent, and is expensive to change later: it decides the lock file format, the layout of `node_modules`, and which commands appear in scripts and docs.
 
 Requirements:
 
-- **Monorepo.** The repository is expected to hold several apps and packages, next to Python code managed with uv. Packages must reference each other locally and share dependency versions.
+- **Single package.** The repository is one JavaScript project, not a monorepo, next to Python code managed with uv.
 - **Correctness.** Code must not import a package that it does not declare. Such "phantom" dependencies work locally and then break in production or after an unrelated upgrade.
 - **Speed and disk use** for local installs, CI, and agent sandboxes.
 - **Supply-chain safety.** Dependency install scripts are a common attack path.
@@ -38,20 +38,11 @@ Use **pnpm** as the only JavaScript package manager, pinned to **12.26.0**, with
 - `packageManager` is the field other tools read (for example, Corepack and CI setup actions).
 - `engines.node` matches famiglio/spellbook.
 
-### 2. Configure the workspace in `pnpm-workspace.yaml`
+### 2. Keep pnpm settings in `pnpm-workspace.yaml`
 
-```yaml
-packages:
-  - 'apps/*'
-  - 'packages/*'
+The repository is a single package, so `pnpm-workspace.yaml` has no `packages` list and no `catalog`. The file stays because pnpm reads its settings from it (for example, `publicHoistPattern` or `allowBuilds`). Settings go in this file, not in `.npmrc`.
 
-catalog: {}
-```
-
-- Deployable applications go in `apps/`, reusable libraries in `packages/`.
-- Packages depend on each other with `workspace:*`.
-- Shared versions go in the `catalog`, and packages reference them with `catalog:`. One version of each tool across the repository, upgraded in one place.
-- pnpm settings (for example, `publicHoistPattern` or `allowBuilds`) go in this file, not in `.npmrc`.
+If the repository later becomes a monorepo, adding `packages` globs and a `catalog` to this file is a new decision with its own ADR.
 
 ### 3. Commit the lock file
 
@@ -67,7 +58,6 @@ Contributors and agents do not run `npm install`, `yarn` or `bun install` in thi
 |---|---|---|---|---|---|
 | Strict `node_modules` by default (no phantom dependencies) | Yes | No (flat) | Only with Plug'n'Play, which needs editor and tool support | Depends on linker and project type | Different module model |
 | Packages stored once and linked into projects | Yes (content-addressable store, hard links) | No | Yes with Plug'n'Play | Global cache | Global cache |
-| `workspace:` protocol | Yes | No | Yes | Yes | Different workspace model |
 | Dependency build scripts need an allow list | Yes | No | No (opt-out setting) | Yes | Yes |
 | Used by famiglio/spellbook | Yes | No | No | No | No |
 
@@ -77,7 +67,7 @@ The main reasons:
 
 1. **Strictness.** pnpm's `node_modules` links each package's own dependencies only, so an undeclared import fails right away instead of in production.
 2. **Speed and disk use.** Packages are stored once in a content-addressable store and hard-linked into each project. Repeated installs in CI, worktrees and agent sandboxes are fast and small.
-3. **Monorepo support.** `workspace:*`, catalogs and `--filter` cover what the repository needs without extra tools.
+3. **Room to grow.** If the repository becomes a monorepo, pnpm workspaces, catalogs and `--filter` cover it without changing package manager.
 4. **Safety.** pnpm does not run dependency build scripts unless they are allowed in `pnpm-workspace.yaml`, which turns new install scripts into a reviewed change.
 5. **Consistency with famiglio.** The spellbook packages, configs and skills assume pnpm. Using the same tool avoids translating their instructions.
 
@@ -87,7 +77,7 @@ The main reasons:
 
 - Undeclared dependencies fail early.
 - Fast, reproducible installs, with the pnpm version pinned for everyone.
-- One place for shared versions (the catalog) and for package manager settings (`pnpm-workspace.yaml`).
+- One place for package manager settings (`pnpm-workspace.yaml`).
 - The spellbook skills and packages work as documented.
 
 ### Negative
@@ -99,20 +89,18 @@ The main reasons:
 
 ### Neutral
 
-- The repository has no dependencies yet. The workspace globs and the empty catalog are placeholders until the first app or package is added.
+- The repository has no dependencies yet. `pnpm-workspace.yaml` holds only a comment until the first setting is needed.
 - Python dependencies are managed separately with uv. This ADR covers only JavaScript.
 
 ## Alternatives considered
 
-- **npm.** Rejected. It ships with Node.js and needs no install, but its flat `node_modules` allows phantom dependencies, it has no catalogs or `workspace:` protocol, and it runs install scripts by default.
+- **npm.** Rejected. It ships with Node.js and needs no install, but its flat `node_modules` allows phantom dependencies, and it runs install scripts by default.
 - **Yarn (Berry).** Rejected. Plug'n'Play is strict and fast but needs editor SDKs and breaks tools that read `node_modules` directly. With the `node-modules` linker it loses most of its advantage over pnpm. It is also not used by the famiglio tooling.
 - **Bun.** Rejected as the package manager. It installs fast and supports workspaces, but it is younger, its compatibility with Node.js tooling is still catching up, and it is not used by the famiglio tooling. Bun as a runtime is a separate decision.
-- **Deno.** Rejected. It is a runtime with its own module and workspace model, not a drop-in package manager for a Node.js monorepo.
+- **Deno.** Rejected. It is a runtime with its own module and workspace model, not a drop-in package manager for a Node.js project.
 
 ## References
 
 - [pnpm: motivation](https://pnpm.io/motivation)
-- [pnpm: workspaces](https://pnpm.io/workspaces)
-- [pnpm: catalogs](https://pnpm.io/catalogs)
 - [pnpm: settings (`pnpm-workspace.yaml`)](https://pnpm.io/settings)
 - [famiglio/spellbook `package.json` and `pnpm-workspace.yaml`](https://github.com/famiglio/spellbook)

@@ -1,7 +1,2 @@
-# See docs/adr/0004-use-pnpm.md.
-packages:
-  - 'apps/*'
-  - 'packages/*'
-
-# Shared dependency versions: reference them with "catalog:" in package.json.
-catalog: {}
+# pnpm settings for this repository (for example, allowBuilds or
+# publicHoistPattern). See docs/adr/0004-use-pnpm.md.
