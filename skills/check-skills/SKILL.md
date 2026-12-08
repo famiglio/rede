@@ -51,7 +51,14 @@ Check that the skills follow the documentation standard and stay linked to the s
 
    Add `--license <id>` or `--author <name>` to require them in every skill. If it says that it needs the yaml package, install it with `pnpm add -D yaml`.
 
-3. **Fix each problem.** The script prints `file:line message`. Look up the message in [references/problems.md](references/problems.md) and fix the cause.
+3. **Fix each problem.** The script prints `file:line message`. Look up the message in [references/problems.md](references/problems.md) and fix the cause. When a requirement block is missing or differs from its standard, copy the requirements again (ADR 0007):
+
+   ```sh
+   pnpm sync:skills
+   ```
+
+   In a project, run [scripts/sync-skills.ts](scripts/sync-skills.ts) with the same `--skills` and `--standards` folders. It rewrites only the block between the `famiglio:requirements` markers.
+
 4. **Run the script again** until it prints `no problems`.
 5. **Review what the script cannot check:**
    - The skill holds the steps of one task (DOC-11), and its name starts with an imperative verb (DOC-12).

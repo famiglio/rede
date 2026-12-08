@@ -184,7 +184,7 @@ A private package without releases needs no version or changelog.
 
 ## A derived skill
 
-The steps of `run-quality-checks` cite the IDs of `quality-checks`. The block between the markers is copied from the standard by a script (ADR 0006, section 5); the steps are written by hand.
+The steps of `run-quality-checks` cite the IDs of `quality-checks`. `pnpm sync:skills` copies every requirement of the standard, word for word, between the markers (ADR 0007); the steps are written by hand.
 
 ```markdown
 ---
@@ -198,15 +198,21 @@ metadata:
 
 # Run Quality Checks
 
-<!-- requirements:start quality-checks (copied by `pnpm sync:skills`, do not edit) -->
+Run the checks of the quality-checks standard before a change leaves the
+computer, and report what ran.
 
-- QC-1 `*:check` scripts never change files; `*:fix` scripts can.
-- QC-4 Never skip hooks or turn off a check to make it pass.
-- QC-5 After a fixer, read the diff before you commit.
-- QC-6 Report the checks you ran. Never say a check passed if it did not run.
-- QC-7 Fix a failure at its cause.
+<!-- famiglio:requirements:start quality-checks -->
+<!-- Copied from the quality-checks standard by `pnpm sync:skills`. Do not edit. -->
 
-<!-- requirements:end -->
+- **QC-1** (must) The project has the scripts `lint:fix`, `lint:check`, and `test`. A `*:check` script never changes files. A `*:fix` script can.
+- **QC-2** (must) CI runs the same `*:check` scripts and tests, after a frozen install, with the pinned runtime. CI runs no check that is not a script.
+- **QC-3** (must) Git hooks fix and check only the staged files, and check the commit message. The full test suite runs in CI, not in a hook.
+- **QC-4** (must not) Skip the hooks (`--no-verify`, `LEFTHOOK=0`), or turn off a check to make it pass.
+- **QC-5** (must) After a fixer runs, read the diff before you commit. Fixers can change files that you did not edit.
+- **QC-6** (must) Report the checks that you ran. Never say that a check passed if it did not run.
+- **QC-7** (should) Fix a failure at its cause. An ignore comment names the rule and says why.
+
+<!-- famiglio:requirements:end -->
 
 ## Steps
 

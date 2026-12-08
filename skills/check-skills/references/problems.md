@@ -34,6 +34,8 @@ Read this when `lint-skills.ts` prints a problem. Each line reads `file:line mes
 | `"skills" must list "<name>", which names this standard.` | Add the skill to the `skills` list in the standard's frontmatter.                                      |
 | `The skill "<name>" does not exist.`                      | The standard lists a skill that is missing: write it, or remove it from the list.                      |
 | `The skill "<name>" names the standard "<id>".`           | The skill and the standard disagree: list the skill only in the standard named by `metadata.standard`. |
+| `Missing the requirement block of <file>. …`              | Run `pnpm sync:skills`, or `sync-skills.ts` in a project, to copy the requirements (ADR 0007).         |
+| `The requirement block differs from <file>. …`            | The standard changed, or the block was edited: run `pnpm sync:skills`. Never edit the block.           |
 
 ## Citations and links
 

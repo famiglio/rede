@@ -49,7 +49,14 @@ A skill holds the steps that apply one standard, for agents (ADR 0006). It follo
 5. **Write the frontmatter.** `name` is the folder name. `description` says what the skill does, then "Use when" and the requests, files, commands and errors that should load it (DOC-13). Follow [references/description.md](references/description.md). `metadata.standard` is the source standard.
 6. **Write the steps** as a numbered list. Start each step with a bold action, give the exact command in a code block, and cite the requirement ID that the step applies (DOC-14, DOC-5). Never restate a rule in your own words: if a step needs a rule that the standard does not have, add it to the standard. Follow [references/body.md](references/body.md).
 7. **Move the details out.** Keep `SKILL.md` under 500 lines (DOC-15). Put long or optional details in `references/`, one topic per file, and list each file in the `## References` table. Put files to copy in `assets/` and scripts in `scripts/` (DOC-16).
-8. **Link the standard.** Add the skill's name to the `skills` list in the standard's frontmatter.
+8. **Link the standard.** Add the skill's name to the `skills` list in the standard's frontmatter, then copy the standard's requirements into the skill (ADR 0007):
+
+   ```sh
+   pnpm sync:skills
+   ```
+
+   It writes them between the `famiglio:requirements` markers, before `## Steps`. Never edit that block: change the standard and run the command again.
+
 9. **Check** the skill:
 
    ```sh
@@ -69,6 +76,8 @@ Compare with [references/examples.md](references/examples.md), which has a compl
    ```sh
    grep -rn 'PREFIX-3' skills/
    ```
+
+   Then copy the new text into every skill of the standard with `pnpm sync:skills`. `pnpm lint:skills` fails until you do.
 
 3. **Split** a skill that does two independent tasks into two skills, each with its own name and description. Keep a second task in the same skill only when it shares the steps and the triggers, as `## Change a Skill` does here.
 4. **Remove** a skill only in a release that lists the removal, and remove it from the `skills` list of its standard.
