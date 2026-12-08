@@ -128,3 +128,5 @@ standard does not apply.
   pull request.
 - [Issue workflow](./issue-workflow.md): who merges the release pull request
   (IW-12).
+- [Continuous integration](./continuous-integration.md): the publishing
+  workflow (CI-7).
