@@ -8,6 +8,6 @@ inheritance: true
 reviews:
   auto_review:
     enabled: true
-    drafts: false
+    drafts: true
   behavior:
     profile: assertive
