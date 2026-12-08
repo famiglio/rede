@@ -4,7 +4,7 @@ title: AI agents
 summary: Every coding agent reads one short AGENTS.md with the must requirements of the adopted standards, and people decide and merge while agents do the work.
 prefix: AG
 labels: [agents, documentation]
-skills: []
+skills: [adopt-famiglio]
 status: draft
 ---
 
@@ -81,8 +81,7 @@ a merge or a release is the last check.
 - Projects that installed rede rules in `rules/` or `.github/instructions/`
   remove them when they adopt this standard: the "Always" section replaces
   them.
-- Agents follow the same steps as people. The `adopt-famiglio` skill will
-  hold them.
+- Agents follow the same steps as people, with the `adopt-famiglio` skill.
 
 ## Examples
 
