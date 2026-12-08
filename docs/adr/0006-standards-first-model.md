@@ -86,14 +86,55 @@ Each requirement has a stable ID made of the prefix declared in the frontmatter 
 
 ### 5. Skills are linked to standards, and checked
 
-Skills are written by hand, because an agent needs commands and checks that a standard for people does not contain. The link is verified instead of generated:
+Skills are written by hand, in the format of section 6, because an agent needs commands and checks that a standard for people does not contain. The link is verified instead of generated:
 
 1. Each skill declares its source in `metadata.standard`.
 2. A script (`pnpm sync:skills`) copies the short text of the standard's requirements into the skill, between two markers. A skill installed without the `standards/` folder still has the requirements, and it cannot drift from the standard.
 3. `lint:standards` checks that every skill names an existing standard, every cited ID exists, and every standard lists its skills in the frontmatter.
 4. In CI, a pull request that changes a standard without touching its skills gets a warning asking to check them.
 
-### 6. No rules and no prompts
+### 6. The skill format
+
+Every skill follows the format of the famiglio/spellbook skills, for example [`spellbook-commitlint-config`](https://github.com/famiglio/spellbook/tree/main/skills/spellbook-commitlint-config), and the [Agent Skills specification](https://agentskills.io/specification).
+
+**Folder.** One folder per skill, named after the skill:
+
+```text
+commit-change/
+├── SKILL.md      # the steps, loaded when the skill is used
+├── references/   # details, loaded only when a step needs them
+├── assets/       # files to copy into the project, such as templates
+└── scripts/      # scripts to run
+```
+
+`references/`, `assets/` and `scripts/` are optional: a skill has the ones it needs. `SKILL.md` stays short and links to them with relative paths. Each reference file covers one topic.
+
+**Frontmatter.**
+
+```yaml
+---
+name: commit-change
+description: <What the skill does, in one sentence.> Use when <the requests, files or errors that should load it>.
+license: MIT
+metadata:
+  author: famiglio
+  standard: git-commits
+---
+```
+
+- `name` matches the folder.
+- `description` says what the skill does, then "Use when …" with the triggers. Agents load the skill by matching this text, so it names the files, commands and errors involved.
+- `metadata.standard` is the source standard (section 5). spellbook skills use `metadata.package` instead.
+
+**Body.**
+
+1. A `#` title and one short paragraph: what the skill is for.
+2. The requirement block copied from the standard (section 5).
+3. `## Steps`: a numbered list. Each step starts with a bold action (**Install**, **Write the configuration**, **Check**), gives the exact command in a code block, and points to an asset or a reference when more detail is needed. Steps cite requirement IDs where they apply them.
+4. Optional sections for a second task of the same skill, in the same style (for example, "Write a Commit Message").
+5. `## References`: a table with the columns **File** and **Read it to**, one row per file in `references/`.
+
+### 7. No rules and no prompts
 
 Their jobs move as follows:
 
@@ -108,13 +149,13 @@ Their jobs move as follows:
 
 The plugin description becomes "Famiglio standards, and the skills that apply them."
 
-### 7. Tool skills come from spellbook
+### 8. Tool skills come from spellbook
 
 Skills that configure a tool with a `@famiglio/*` package (ESLint, Prettier, CSpell, VS Code, Commitlint, czg, EditorConfig, tsconfig) are not part of rede. They are the `spellbook-*` skills, installed separately ([ADR 0003](0003-adopt-spellbook-skills.md)). Standards only say that they exist. Lefthook has no spellbook package, so its skill stays in rede.
 
 Skills that maintain rede itself (`create-agent-skill`, `create-standard`, `audit-agent-plugin`) go in this repository's `.claude/skills/`, not in the plugin.
 
-### 8. About 25 standards
+### 9. About 25 standards
 
 The 69 standards of rede 0.3.0 are merged by topic into about 25, in four groups:
 
