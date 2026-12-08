@@ -46,11 +46,11 @@ Images (`*.png`, `*.jpg`, `*.webp`, `*.avif`, â€¦), fonts (`*.woff2`, `*.ttf`, â
 ### 4. Use language-aware diff drivers
 
 ```gitattributes
-*.py   text diff=python
-*.md   text diff=markdown
-*.css  text diff=css
+*.py text diff=python
+*.md text diff=markdown
+*.css text diff=css
 *.html text diff=html
-*.sh   text eol=lf diff=bash
+*.sh text eol=lf diff=bash
 ```
 
 Git's built-in drivers show the enclosing function, selector, or heading in each diff hunk header. This makes `git diff` and `git log -p` easier to read. It does not change file content.
@@ -59,7 +59,7 @@ Git's built-in drivers show the enclosing function, selector, or heading in each
 
 ```gitattributes
 pnpm-lock.yaml -diff linguist-generated=true
-uv.lock        -diff linguist-generated=true
+uv.lock -diff linguist-generated=true
 ```
 
 The same rule covers lock files from other package managers, so a tool switch or a new sub-project does not need a new decision:

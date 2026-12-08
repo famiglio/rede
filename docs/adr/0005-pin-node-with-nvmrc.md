@@ -36,10 +36,10 @@ famiglio/spellbook pins an exact version (`26.14.0`). This repository has no nat
 
 ### 2. Roles of the two settings
 
-| Setting | Read by | Purpose |
-|---|---|---|
-| `.nvmrc` → `26` | nvm, fnm, CI setup actions, other version managers | Which Node.js to install and use |
-| `engines.node` → `>=26` | pnpm, npm, CI checks | The minimum Node.js the project accepts |
+| Setting                 | Read by                                            | Purpose                                 |
+| ----------------------- | -------------------------------------------------- | --------------------------------------- |
+| `.nvmrc` → `26`         | nvm, fnm, CI setup actions, other version managers | Which Node.js to install and use        |
+| `engines.node` → `>=26` | pnpm, npm, CI checks                               | The minimum Node.js the project accepts |
 
 When the major version changes, update both in the same pull request.
 

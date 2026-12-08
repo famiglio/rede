@@ -11,17 +11,17 @@ This repository is new. It will need the usual JavaScript/TypeScript tooling: li
 
 The famiglio organization maintains this tooling in [famiglio/spellbook](https://github.com/famiglio/spellbook) (MIT license) as `@famiglio/*` packages. The same repository publishes [agent skills](https://agentskills.io) in its `skills/` folder. A skill is a folder with a `SKILL.md` file (steps and rules), and optional `references/`, `assets/` and `scripts/`. Coding agents such as Claude Code, Codex, Cursor and GitHub Copilot load a skill when a request matches its description.
 
-| Skill | Package | What it teaches the agent |
-|---|---|---|
-| `spellbook-eslint-plugin` | `@famiglio/eslint-plugin` | Choose and extend the ESLint flat configs, and follow their rules |
-| `spellbook-prettier-config` | `@famiglio/prettier-config` | Configure Prettier and its plugins |
-| `spellbook-cspell-config` | `@famiglio/cspell-config` | Configure CSpell, add project words, fix spelling errors |
-| `spellbook-commitlint-config` | `@famiglio/commitlint-config` | Check Conventional Commits with workspace scopes, write passing messages |
-| `spellbook-cz-config` | `@famiglio/cz-config` | Set up and customize the czg commit prompt |
-| `spellbook-editorconfig` | `@famiglio/editorconfig` | Add, merge and update `.editorconfig` |
-| `spellbook-typescript-config` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, write code its strict options accept |
-| `spellbook-vscode-config` | `@famiglio/vscode-config` | Add and update `.vscode/` settings and extension recommendations |
-| `spellbook-shared-spells` | `@famiglio/shared-spells` | Reuse shared ignores, import groups, commit types and workspace discovery |
+| Skill                         | Package                       | What it teaches the agent                                                 |
+| ----------------------------- | ----------------------------- | ------------------------------------------------------------------------- |
+| `spellbook-eslint-plugin`     | `@famiglio/eslint-plugin`     | Choose and extend the ESLint flat configs, and follow their rules         |
+| `spellbook-prettier-config`   | `@famiglio/prettier-config`   | Configure Prettier and its plugins                                        |
+| `spellbook-cspell-config`     | `@famiglio/cspell-config`     | Configure CSpell, add project words, fix spelling errors                  |
+| `spellbook-commitlint-config` | `@famiglio/commitlint-config` | Check Conventional Commits with workspace scopes, write passing messages  |
+| `spellbook-cz-config`         | `@famiglio/cz-config`         | Set up and customize the czg commit prompt                                |
+| `spellbook-editorconfig`      | `@famiglio/editorconfig`      | Add, merge and update `.editorconfig`                                     |
+| `spellbook-typescript-config` | `@famiglio/typescript-config` | Choose a `tsconfig` preset, write code its strict options accept          |
+| `spellbook-vscode-config`     | `@famiglio/vscode-config`     | Add and update `.vscode/` settings and extension recommendations          |
+| `spellbook-shared-spells`     | `@famiglio/shared-spells`     | Reuse shared ignores, import groups, commit types and workspace discovery |
 
 Without these skills, an agent configures the tools from its general knowledge. It may pick different options than the `@famiglio/*` packages, miss required steps (for example, the pnpm `publicHoistPattern` for Prettier plugins), or write code that the spellbook ESLint rules reject (for example, file names that are not kebab-case or modules without an `@file` header). Each contributor's agent may also behave differently.
 

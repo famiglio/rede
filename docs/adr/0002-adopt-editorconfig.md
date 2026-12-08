@@ -43,16 +43,16 @@ indent_size=2
 
 ### 2. Per-language overrides that follow each formatter
 
-| Files | Indent | Max line length | Source |
-|---|---|---|---|
-| JS/TS (`js`, `jsx`, `ts`, `tsx`, `mjs`, `cjs`, `mts`, `cts`) | 2 spaces | 80 | Prettier default |
-| Python (`py`, `pyi`) | 4 spaces | 88 | PEP 8, Ruff/Black default |
-| Rust (`rs`) | 4 spaces | 100 | rustfmt default |
-| TOML | 2 spaces | 100 | Common for `pyproject.toml` and `Cargo.toml` |
-| Go (`go`) | tab | none | gofmt |
-| PowerShell (`ps1`, `psm1`, `psd1`) | 4 spaces | none | PowerShell style guide |
-| Dockerfile, Containerfile | 4 spaces | none | Common convention for continuation lines |
-| Makefile, `GNUmakefile`, `*.mk` | tab | none | Required by `make` |
+| Files                                                        | Indent   | Max line length | Source                                       |
+| ------------------------------------------------------------ | -------- | --------------- | -------------------------------------------- |
+| JS/TS (`js`, `jsx`, `ts`, `tsx`, `mjs`, `cjs`, `mts`, `cts`) | 2 spaces | 80              | Prettier default                             |
+| Python (`py`, `pyi`)                                         | 4 spaces | 88              | PEP 8, Ruff/Black default                    |
+| Rust (`rs`)                                                  | 4 spaces | 100             | rustfmt default                              |
+| TOML                                                         | 2 spaces | 100             | Common for `pyproject.toml` and `Cargo.toml` |
+| Go (`go`)                                                    | tab      | none            | gofmt                                        |
+| PowerShell (`ps1`, `psm1`, `psd1`)                           | 4 spaces | none            | PowerShell style guide                       |
+| Dockerfile, Containerfile                                    | 4 spaces | none            | Common convention for continuation lines     |
+| Makefile, `GNUmakefile`, `*.mk`                              | tab      | none            | Required by `make`                           |
 
 Sections that repeat the global defaults (web frameworks, stylesheets, JSON, YAML, `.*rc`, XML/SVG, shell) are kept on purpose. They document the intended style for each file type, and they keep it stable if the global default changes later.
 
