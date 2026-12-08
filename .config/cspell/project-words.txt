@@ -1,3 +1,4 @@
 gofmt
 nodenv
 pylock
+WCAG
