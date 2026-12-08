@@ -21,6 +21,7 @@ import {
 } from './apply-repository-settings.ts';
 
 const REPO = 'famiglio/example';
+const MAIN_SHA = '0f01c0b4f4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9';
 const RULESET_TEXT = readFileSync(RULESET_FILE, 'utf8');
 const RULESET = JSON.parse(RULESET_TEXT) as {
   name: string;
@@ -46,6 +47,11 @@ How the fake repository looks.
 */
 interface FakeRepository {
   permission?: string;
+  /**
+  The local checkout: its branch, its commit and the status of the ruleset
+  file. By default, the default branch as it is on GitHub.
+  */
+  checkout?: { branch?: string; head?: string; status?: string };
   rulesets?: Ruleset[];
   rulesetsError?: string;
 }
@@ -57,11 +63,17 @@ interface FakeRepository {
  */
 function fakeGitHub(repository: FakeRepository = {}): {
   run: Gh;
+  git: Gh;
   calls: Call[];
   logs: string[];
   warnings: string[];
 } {
   const { permission = 'ADMIN', rulesets = [], rulesetsError } = repository;
+  const {
+    branch = 'main',
+    head = MAIN_SHA,
+    status = '',
+  } = repository.checkout ?? {};
   const calls: Call[] = [];
   const run: Gh = (args, input) => {
     calls.push({ args, input });
@@ -69,6 +81,7 @@ function fakeGitHub(repository: FakeRepository = {}): {
     if (joined.includes('nameWithOwner')) return REPO;
     if (joined.includes('viewerPermission')) return permission;
     if (joined.includes('defaultBranchRef')) return 'main';
+    if (joined.startsWith(`api repos/${REPO}/commits/main`)) return MAIN_SHA;
     if (joined === `api repos/${REPO}/rulesets`) {
       if (rulesetsError !== undefined) throw new Error(rulesetsError);
       return JSON.stringify(rulesets.map(({ id, name }) => ({ id, name })));
@@ -84,7 +97,13 @@ function fakeGitHub(repository: FakeRepository = {}): {
     }
     return '';
   };
-  return { run, calls, logs: [], warnings: [] };
+  const git: Gh = (args) => {
+    if (args[0] === 'branch') return branch;
+    if (args[0] === 'rev-parse') return head;
+    if (args[0] === 'status') return status;
+    throw new Error(`Unexpected git ${args.join(' ')}`);
+  };
+  return { run, git, calls, logs: [], warnings: [] };
 }
 
 /**
@@ -101,6 +120,7 @@ function apply(
   applySettings({
     isDryRun,
     run: github.run,
+    git: github.git,
     log: (message) => {
       github.logs.push(message);
     },
@@ -162,11 +182,94 @@ describe('applySettings', () => {
     const github = fakeGitHub({ permission: 'WRITE' });
     assert.throws(
       () => {
-        applySettings({ run: github.run, log: () => {}, warn: () => {} });
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
       },
       { message: `You need admin access to ${REPO}, not WRITE.` },
     );
     assert.deepEqual(writes(github.calls), []);
+  });
+
+  it('refuses on another branch, and changes nothing', () => {
+    const github = fakeGitHub({ checkout: { branch: 'fix/65-stale' } });
+    assert.throws(
+      () => {
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
+      },
+      { message: /on "fix\/65-stale", not on main\.\nNothing was changed\.$/ },
+    );
+    assert.deepEqual(writes(github.calls), []);
+  });
+
+  it('refuses on a detached HEAD', () => {
+    const github = fakeGitHub({ checkout: { branch: '' } });
+    assert.throws(
+      () => {
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
+      },
+      { message: /a detached HEAD/ },
+    );
+  });
+
+  it('refuses when main is not up to date with GitHub, and changes nothing', () => {
+    const github = fakeGitHub({ checkout: { head: '09c3f5d0000000000000' } });
+    assert.throws(
+      () => {
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
+      },
+      { message: /at 09c3f5d, but main on GitHub is at 0f01c0b/ },
+    );
+    assert.deepEqual(writes(github.calls), []);
+  });
+
+  it('refuses when the ruleset file has uncommitted changes', () => {
+    const github = fakeGitHub({
+      checkout: { status: ' M .github/rulesets/protect-default-branch.json' },
+    });
+    assert.throws(
+      () => {
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
+      },
+      { message: /uncommitted changes/ },
+    );
+    assert.deepEqual(writes(github.calls), []);
+  });
+
+  it('only warns on a dry run from another branch', () => {
+    const { calls, warnings, logs } = apply(
+      { checkout: { branch: 'fix/65-stale', head: '09c3f5d0000000000000' } },
+      true,
+    );
+    assert.equal(warnings.length, 2);
+    assert.ok(
+      warnings.every((line) => line.endsWith('A real run stops here.')),
+    );
+    assert.ok(logs.includes(RULESET_TEXT));
+    assert.deepEqual(writes(calls), []);
   });
 
   it('changes nothing on a dry run, and shows the ruleset (BP-8)', () => {
@@ -261,7 +364,12 @@ describe('applySettings', () => {
     const github = fakeGitHub({ rulesetsError: 'HTTP 500: Server Error' });
     assert.throws(
       () => {
-        applySettings({ run: github.run, log: () => {}, warn: () => {} });
+        applySettings({
+          run: github.run,
+          git: github.git,
+          log: () => {},
+          warn: () => {},
+        });
       },
       { message: 'HTTP 500: Server Error' },
     );
