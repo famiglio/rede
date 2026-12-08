@@ -407,8 +407,12 @@ export function lintStandards(
   );
 }
 
-if (import.meta.main) {
-  const directory = process.argv[2] ?? 'standards';
+/**
+ * Runs the check from the command line, and prints the problems.
+ * @param args The command-line arguments: the directory of the standards.
+ */
+export function main(args: string[] = process.argv.slice(2)): void {
+  const directory = args[0] ?? 'standards';
   const root = process.cwd();
   const problems = lintStandards(root, directory);
   for (const problem of problems) {
@@ -422,3 +426,5 @@ if (import.meta.main) {
     console.log(`Checked ${count} standard(s): no problems.`);
   }
 }
+
+if (import.meta.main) main();
