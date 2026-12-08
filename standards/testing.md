@@ -111,3 +111,4 @@ API, may check the request it sends (TT-2).
   runs.
 - [Error handling](./error-handling.md): the errors that tests check.
 - [Naming](./naming.md): the `.test.ts` role in file names (NM-5).
+- [Accessibility](./accessibility.md): the checks in the end-to-end tests.
