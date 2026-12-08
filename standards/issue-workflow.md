@@ -4,7 +4,7 @@ title: Issue workflow
 summary: Every request becomes a plan of GitHub issues, delivered on one branch and closed when a person merges the pull request.
 prefix: IW
 labels: [workflow, github]
-skills: []
+skills: [plan-work-in-issues]
 status: draft
 ---
 
@@ -71,8 +71,8 @@ closes only when its change reaches `main` tells everyone what is really done.
 - Protect `main` so that it accepts only pull requests, merged with squash.
 - Sign in to the GitHub CLI wherever agents work, and check it with
   `gh auth status`.
-- Agents follow the same steps as people. The `plan-work-in-issues` skill will
-  hold them.
+- Agents follow the same steps as people, with the `plan-work-in-issues`
+  skill.
 
 ## Examples
 
