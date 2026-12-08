@@ -110,3 +110,5 @@ tool's own format when Commitlint accepts it.
 - [Git commits](./git-commits.md): what goes in a commit.
 - [Issue workflow](./issue-workflow.md): the title of the pull request, which
   becomes the commit on `main`.
+- [Releases](./releases.md): the versions and changelogs that tools build
+  from the messages.

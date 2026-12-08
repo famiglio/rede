@@ -123,3 +123,5 @@ is wrong", with no label and no reason (PR-7).
   delivers, and who merges it.
 - [Git commits](./git-commits.md): the commits inside a pull request.
 - [Commit messages](./commit-messages.md): the title of a pull request.
+- [Branch protection](./branch-protection.md): the checks and the squash
+  merge that the default branch requires.
