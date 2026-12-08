@@ -127,3 +127,5 @@ checks pass" when the tests did not run (QC-10), `pnpm test` in `pre-commit`
   checks.
 - [Git commits](./git-commits.md): never skipping the hooks (GC-5).
 - [Commit messages](./commit-messages.md): the Commitlint check (CM-9).
+- [Testing](./testing.md): what the tests check, and with which runner.
+- [TypeScript](./typescript.md): the type check of `lint:types`.
