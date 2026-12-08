@@ -98,3 +98,4 @@ Command-line tools and build scripts skip LG-1 and LG-2.
   logged (EH-7).
 - [Input validation](./input-validation.md): what reaches the logs from
   outside.
+- [Secrets](./secrets.md): what never reaches a log (SC-6).
