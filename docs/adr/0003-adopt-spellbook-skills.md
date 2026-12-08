@@ -35,13 +35,15 @@ Adopt all nine spellbook skills in this repository.
 npx skills add famiglio/spellbook
 ```
 
-The [`skills`](https://github.com/vercel-labs/skills) CLI writes the skills to `.agents/skills/`, which Codex, Cursor and most other agents read, and links them into `.claude/skills/` for Claude Code.
+The [`skills`](https://github.com/vercel-labs/skills) CLI writes the skills to `.agents/skills/`, which Codex, Cursor and most other agents read. It links them into the folders of agents that use their own location, such as `.claude/skills/` for Claude Code and `.openhands/skills/` for OpenHands. The links are relative symlinks inside the repository.
+
+The CLI also writes `skills-lock.json`. For each skill, it records the source repository, the spellbook commit it was installed from, and a hash of its content.
 
 We install at project level, not per user (`-g`), so every contributor and every agent gets the same skills without extra setup.
 
 ### 2. Commit the installed skills
 
-The `.agents/skills/` and `.claude/skills/` folders are committed to the repository.
+`skills-lock.json`, the `.agents/skills/` folder and the agent folders that link to it (`.claude/skills/`, `.openhands/skills/`) are committed to the repository.
 
 - Agents in fresh clones, CI and cloud sessions find the skills without running an install step.
 - The skill content is reviewed in a pull request before agents use it. Skills include scripts that agents run (for example, `spellbook-editorconfig/scripts/add-editorconfig.mjs`), so they are treated like any other code that runs in the repository.
@@ -49,7 +51,7 @@ The `.agents/skills/` and `.claude/skills/` folders are committed to the reposit
 
 ### 3. Update on purpose, in a dedicated pull request
 
-To update, run the install command again, and open a pull request with only the skill changes. The reviewer reads the diff of `SKILL.md` files and scripts before merging. Skills are not updated as a side effect of other work.
+To update, run the install command again, and open a pull request with only the skill changes. The reviewer reads the diff of `SKILL.md` files and scripts before merging. The change to `skills-lock.json` shows which spellbook commit the update comes from. Skills are not updated as a side effect of other work.
 
 ### 4. Skills follow the packages
 
