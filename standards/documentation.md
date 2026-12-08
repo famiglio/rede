@@ -4,7 +4,7 @@ title: Documentation
 summary: Conventions live once, in standards with citable requirements, and hard-to-reverse decisions are recorded in ADRs.
 prefix: DOC
 labels: [documentation, workflow]
-skills: [write-standards]
+skills: [write-standards, write-skills]
 status: draft
 ---
 
@@ -14,8 +14,9 @@ status: draft
 
 Famiglio writes each convention once, in a standard for people, with
 numbered requirements that skills, reviews and other documents cite instead
-of copying. Decisions that are hard to reverse are recorded in architecture
-decision records (ADRs).
+of copying. Skills hold only the steps that apply a standard, in the Agent
+Skills format. Decisions that are hard to reverse are recorded in
+architecture decision records (ADRs).
 
 ## Why
 
@@ -58,12 +59,33 @@ made it have moved on, so nobody undoes it by accident.
   active voice, and one idea per paragraph.
 - **DOC-10** (must) Relative links between documents resolve.
 
+### Skills
+
+- **DOC-11** (must) A skill holds the steps of one task. A convention with no
+  steps to run lives only in its standard, and has no skill.
+- **DOC-12** (must) A skill is named with an imperative verb and its object,
+  in kebab-case, in at most 64 characters, and its folder has the same name.
+- **DOC-13** (must) A skill's `description` says what the skill does, then
+  "Use when" and the requests, files, commands or errors that should load it,
+  in at most 1024 characters.
+- **DOC-14** (must) `SKILL.md` has a `#` title, one short paragraph on what
+  the skill is for, and a `## Steps` numbered list. Each step starts with a
+  bold action and gives the exact commands.
+- **DOC-15** (should) `SKILL.md` stays under 500 lines. Details go in
+  `references/`, one topic per file, each linked from the `## References`
+  table of `SKILL.md`.
+- **DOC-16** (must) Files to copy go in `assets/` and scripts to run go in
+  `scripts/`. No file in a skill other than its own `SKILL.md` is named
+  `SKILL.md`.
+
 ## Adopt it
 
-- Write and change standards with the `write-standards` skill. It holds the
-  template.
-- `pnpm lint:standards` checks DOC-2 to DOC-5 and DOC-10 for standards and
-  skills. `pnpm lint:check` runs it, with ESLint for Markdown and CSpell.
+- Write and change standards with the `write-standards` skill, and skills
+  with the `write-skills` skill. Each one holds its template.
+- Skills follow the [Agent Skills specification](https://agentskills.io/specification).
+- `pnpm lint:standards` checks DOC-2 to DOC-5, DOC-10, DOC-12, DOC-13, and
+  part of DOC-14 and DOC-15, for standards and skills. `pnpm lint:check` runs
+  it, with ESLint for Markdown and CSpell.
 - Copy the structure of an existing ADR in `docs/adr/` for a new one.
 
 ## Examples
