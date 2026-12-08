@@ -4,7 +4,7 @@
  * default branch (the branch-protection standard). Ported from the Bash
  * script of famiglio/drpx, so that it runs on Linux, macOS and Windows.
  *
- * Usage: `pnpm apply:repo-settings [--dry-run]`. It needs the GitHub CLI, signed
+ * Usage: `pnpm apply:repository-settings [--dry-run]`. It needs the GitHub CLI, signed
  * in with admin access to the repository. `--dry-run` shows the changes,
  * including the ruleset, without applying them (BP-8).
  */
