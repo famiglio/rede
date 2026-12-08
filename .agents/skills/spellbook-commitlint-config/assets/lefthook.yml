@@ -1,0 +1,7 @@
+# Add this hook to the Lefthook configuration of the project, such as
+# .config/lefthook.yml or lefthook.yml.
+commit-msg:
+  jobs:
+    - name: 'lint:commit'
+      run: 'pnpm exec commitlint --edit {1} --verbose'
+      fail_text: 'Use Conventional Commits, for example "feat: add a page".'
