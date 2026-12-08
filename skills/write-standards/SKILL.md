@@ -1,6 +1,6 @@
 ---
 name: write-standards
-description: Write a new Famiglio standard in standards/ from the template, or change an existing one - the topic and prefix, the frontmatter, the Decision, Why and Requirements sections, requirement IDs, the skills derived from it, and the lint:standards check. Use when the user asks to add, write, split, merge, deprecate or change a standard or one of its requirements, or when pnpm lint:standards reports a problem in standards/.
+description: Write a new Famiglio standard in standards/ from the template, or change an existing one - the topic and prefix, the frontmatter, the Decision, Why and Requirements sections, requirement IDs, the skills derived from it, and the check with the check-standards skill. Use when the user asks to add, write, split, merge, deprecate or change a standard or one of its requirements, or when pnpm lint:standards reports a problem in standards/.
 license: MIT
 metadata:
   author: famiglio
@@ -27,6 +27,8 @@ A standard is the single source of a Famiglio convention, written for people (AD
    pnpm run lint+fmt:check
    ```
 
+   In a project, use the `check-standards` skill.
+
 Compare with [references/examples.md](references/examples.md), which has two complete standards.
 
 ## Change a Standard
@@ -40,7 +42,7 @@ Compare with [references/examples.md](references/examples.md), which has two com
 
 3. **Split or merge** standards by moving requirements to the other standard under its prefix, as new IDs. Note the old IDs in Related so readers can follow them.
 4. **Deprecate** a whole standard with `status: deprecated` and a line under Decision that names its replacement. Remove it only in a release that lists the removal.
-5. **Check** again with `pnpm lint:standards`.
+5. **Check** again with `pnpm lint:standards`, then `pnpm lint:skills` if a cited ID or the `skills` list changed.
 
 ## References
 

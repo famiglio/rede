@@ -19,7 +19,7 @@ Write one sentence on what the skill does, then "Use when" and the triggers:
 description: Set up Lefthook to fix and check the staged files and the commit message before each commit. Use when the user adds or changes lefthook.yml, a hook fails or is skipped, or a project has no Git hooks.
 ```
 
-- **Name the things an agent sees:** the files (`lefthook.yml`), the commands (`pnpm lint:standards`), the error messages, and the words a user types ("add a hook").
+- **Name the things an agent sees:** the files (`lefthook.yml`), the commands (`pnpm lint:skills`), the error messages, and the words a user types ("add a hook").
 - **List the parts of the task** after a dash when they help matching: "the frontmatter, the steps, references".
 - **Say when, not how.** The steps belong in the body.
 - **At most 1024 characters** (DOC-13). Aim for two or three lines.

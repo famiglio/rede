@@ -1,6 +1,6 @@
 ---
 name: write-skills
-description: Write a new Famiglio skill from a standard, or change an existing one - the imperative name and folder, the frontmatter and its "Use when" description, the numbered steps that cite requirement IDs, references, assets and scripts, and the lint:standards check. Use when the user asks to add, write, rename, split or review a skill or its SKILL.md, to turn a standard into steps for agents, or when pnpm lint:standards reports a problem in skills/.
+description: Write a new Famiglio skill from a standard, or change an existing one - the imperative name and folder, the frontmatter and its "Use when" description, the numbered steps that cite requirement IDs, references, assets and scripts, and the check with the check-skills skill. Use when the user asks to add, write, rename, split or review a skill or its SKILL.md, to turn a standard into steps for agents, or when pnpm lint:skills reports a problem in skills/.
 license: MIT
 metadata:
   author: famiglio
@@ -31,9 +31,11 @@ A skill holds the steps that apply one standard, for agents (ADR 0006). It follo
 9. **Check** the skill:
 
    ```sh
-   pnpm lint:standards
+   pnpm lint:skills
    pnpm run lint+fmt:check
    ```
+
+   In a project, use the `check-skills` skill.
 
 Compare with [references/examples.md](references/examples.md), which has a complete skill derived from a standard.
 
@@ -48,7 +50,7 @@ Compare with [references/examples.md](references/examples.md), which has a compl
 
 3. **Split** a skill that does two independent tasks into two skills, each with its own name and description. Keep a second task in the same skill only when it shares the steps and the triggers, as `## Change a Skill` does here.
 4. **Remove** a skill only in a release that lists the removal, and remove it from the `skills` list of its standard.
-5. **Check** again with `pnpm lint:standards`.
+5. **Check** again with `pnpm lint:skills`.
 
 ## References
 

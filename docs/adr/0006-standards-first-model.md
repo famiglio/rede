@@ -90,7 +90,7 @@ Skills are written by hand, in the format of section 6, because an agent needs c
 
 1. Each skill declares its source in `metadata.standard`.
 2. A script (`pnpm sync:skills`) copies the short text of the standard's requirements into the skill, between two markers. A skill installed without the `standards/` folder still has the requirements, and it cannot drift from the standard.
-3. `lint:standards` checks that every skill names an existing standard, every cited ID exists, and every standard lists its skills in the frontmatter.
+3. `lint:standards` checks the standards, and `lint:skills` checks that every skill names an existing standard, every cited ID exists, and every standard lists its skills in the frontmatter. Their scripts ship in the `check-standards` and `check-skills` skills, so projects run the same checks.
 4. In CI, a pull request that changes a standard without touching its skills gets a warning asking to check them.
 
 ### 6. The skill format
@@ -155,7 +155,7 @@ Skills that configure a tool with a `@famiglio/*` package (ESLint, Prettier, CSp
 
 Skills that maintain only the rede plugin itself (`audit-agent-plugin`) go in this repository's `.claude/skills/`, not in the plugin.
 
-Skills for writing standards ship in the plugin's `skills/`, like any other skill. Projects keep their own standards in `docs/standards/`, so they need the same steps. `write-standards` replaces the planned `create-standard`. For the same reason, skills for writing skills ship in the plugin too: projects derive their own skills from their standards, and `write-skills` replaces `create-agent-skill`. Like every plugin skill, both come from a standard (`documentation`) and are checked by `lint:standards`. Under `.claude/skills/` they would also be skipped by ESLint, Prettier and CSpell, which ignore agent folders.
+Skills for writing standards ship in the plugin's `skills/`, like any other skill. Projects keep their own standards in `docs/standards/`, so they need the same steps. `write-standards` replaces the planned `create-standard`. For the same reason, skills for writing skills ship in the plugin too: projects derive their own skills from their standards, and `write-skills` replaces `create-agent-skill`. So do `check-standards` and `check-skills`, which ship the scripts behind `lint:standards` and `lint:skills`. Like every plugin skill, all four come from a standard (`documentation`) and are checked by `lint:skills`. Under `.claude/skills/` they would also be skipped by ESLint, Prettier and CSpell, which ignore agent folders.
 
 ### 9. About 25 standards
 
@@ -177,13 +177,13 @@ Removed without a replacement: `create-agent-rule` and `set-up-github-copilot` (
 - A convention is written once. Skills, reviews and `AGENTS.md` cite it by ID instead of copying it.
 - People get a readable manifesto, and agents get only the steps they need.
 - About 25 standards and 30 skills instead of 69 + 69 + 23 + 19 files.
-- `lint:standards` and the copied requirement blocks catch drift in CI.
+- `lint:standards`, `lint:skills` and the copied requirement blocks catch drift in CI.
 
 ### Negative
 
 - Without `always_on` rules, Antigravity and other agents no longer load the base rules automatically. They work only when the project has an `AGENTS.md` with the "Always" section, which makes the `adopt-famiglio` skill the most important one.
 - The CodeRabbit organization configuration must move from `rules/*.md` to `standards/*.md` at the same time, or reviews lose their guidelines.
-- The sync script and `lint:standards` are new code to maintain.
+- The sync script, `lint:standards` and `lint:skills` are new code to maintain.
 - Users of rede 0.3.0 face renamed and removed skills and commands. The release notes must list every rename.
 
 ### Neutral

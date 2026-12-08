@@ -31,14 +31,14 @@ Prerequisites, Verification and Troubleshooting are not sections: a prerequisite
 - **Give the exact command** in a fenced code block, ready to run.
 - **Cite the requirement** that the step applies: "Read `git diff` before you commit (QC-5)." Never restate the rule (DOC-5).
 - **Name other skills** by name: "the `write-standards` skill".
-- **End with a check** that proves the result, such as `pnpm lint:standards`.
+- **End with a check** that proves the result, such as `pnpm lint:skills`.
 - **One action per step.** Split a step that needs "then" twice.
 
 ## References
 
 - **One topic per file** (DOC-15), named after the topic: `description.md`, `local-review.md`.
 - **No frontmatter.** Start with one `#` title and a sentence that says when to read the file.
-- **Link it from `SKILL.md`** with a relative path, such as `references/body.md`. `pnpm lint:standards` fails when a file in `references/` is not linked. An agent never finds a file that nothing links.
+- **Link it from `SKILL.md`** with a relative path, such as `references/body.md`. `pnpm lint:skills` fails when a file in `references/` is not linked. An agent never finds a file that nothing links.
 - **One level deep.** A reference does not send the agent to a third file for the same task.
 
 ## Assets and scripts

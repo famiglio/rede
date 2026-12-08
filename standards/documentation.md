@@ -4,7 +4,7 @@ title: Documentation
 summary: Conventions live once, in standards with citable requirements, and hard-to-reverse decisions are recorded in ADRs.
 prefix: DOC
 labels: [documentation, workflow]
-skills: [write-standards, write-skills]
+skills: [write-standards, write-skills, check-standards, check-skills]
 status: draft
 ---
 
@@ -82,10 +82,13 @@ made it have moved on, so nobody undoes it by accident.
 
 - Write and change standards with the `write-standards` skill, and skills
   with the `write-skills` skill. Each one holds its template.
+- Check them with the `check-standards` and `check-skills` skills, which ship
+  the `lint-standards.ts` and `lint-skills.ts` scripts.
 - Skills follow the [Agent Skills specification](https://agentskills.io/specification).
-- `pnpm lint:standards` checks DOC-2 to DOC-5, DOC-10, DOC-12, DOC-13, and
-  part of DOC-14 and DOC-15, for standards and skills. `pnpm lint:check` runs
-  it, with ESLint for Markdown and CSpell.
+- `pnpm lint:standards` checks DOC-2 to DOC-4 and DOC-10 for standards.
+  `pnpm lint:skills` checks DOC-5, DOC-10, DOC-12, DOC-13, and part of DOC-14
+  and DOC-15, for skills. `pnpm lint:check` runs both, with ESLint for
+  Markdown and CSpell.
 - Copy the structure of an existing ADR in `docs/adr/` for a new one.
 
 ## Examples

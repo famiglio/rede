@@ -1,6 +1,7 @@
 /**
- * @file Tests for scripts/lint-standards.ts. Each test writes a small
- * repository to a temporary folder and checks the problems that it reports.
+ * @file Tests for lint-standards.ts, the script of the check-standards skill.
+ * Each test writes a small repository to a temporary folder and checks the
+ * problems that it reports.
  */
 
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 
-import { lintStandards } from './lint-standards.ts';
+import { lintStandards } from '../skills/check-standards/scripts/lint-standards.ts';
 
 const TEMPLATE = readFileSync(
   path.join(
@@ -88,31 +89,6 @@ Small commits are easy to review and to revert.
 Install the hooks.
 `;
 
-const SKILL = `---
-name: commit-change
-description: Commit one logical change with a message that passes Commitlint. Use when the user asks to commit staged changes.
-license: MIT
-metadata:
-  author: famiglio
-  standard: git-commits
----
-
-# Commit a change
-
-Commit one logical change at a time.
-
-## Steps
-
-1. **Stage** the files of one change (COMMITS-1).
-2. **Commit** without skipping hooks (COMMITS-3). Read [the rules](references/rules.md).
-
-## References
-
-| File                            | Read it to              |
-| ------------------------------- | ----------------------- |
-| [rules.md](references/rules.md) | Look up the rules.      |
-`;
-
 /**
 The temporary repository that each test writes to.
 */
@@ -132,21 +108,13 @@ function write(file: string, content: string): void {
 
 /**
  * Runs the linter on the temporary repository.
+ * @param directory The directory of the standards.
  * @returns The messages, as `file:line message`.
  */
-function lint(): string[] {
-  return lintStandards(repository.root).map(
+function lint(directory?: string): string[] {
+  return lintStandards(repository.root, directory).map(
     (problem) => `${problem.file}:${problem.line} ${problem.message}`,
   );
-}
-
-/**
-Writes a valid standard and its skill.
-*/
-function writeValidPair(): void {
-  write('standards/git-commits.md', STANDARD);
-  write('skills/commit-change/SKILL.md', SKILL);
-  write('skills/commit-change/references/rules.md', '# Rules\n');
 }
 
 beforeEach(() => {
@@ -158,7 +126,7 @@ afterEach(() => {
 });
 
 describe('lintStandards', () => {
-  it('accepts a repository without standards or skills', () => {
+  it('accepts a repository without standards', () => {
     assert.deepEqual(lint(), []);
   });
 
@@ -168,9 +136,19 @@ describe('lintStandards', () => {
     assert.deepEqual(lint(), []);
   });
 
-  it('accepts a standard and its skill', () => {
-    writeValidPair();
+  it('accepts a standard without checking its skills', () => {
+    write('standards/git-commits.md', STANDARD);
     assert.deepEqual(lint(), []);
+  });
+
+  it('checks the standards of another directory', () => {
+    write(
+      'docs/standards/git-commits.md',
+      STANDARD.replace('status: adopted', 'status: final'),
+    );
+    assert.deepEqual(lint('docs/standards'), [
+      'docs/standards/git-commits.md:1 "status" must be draft, adopted or deprecated.',
+    ]);
   });
 
   it('ignores standards/README.md', () => {
@@ -210,8 +188,6 @@ describe('lintStandards', () => {
         .replace('## Adopt it', '## Notes\n\nText.\n\n## Adopt it')
         .concat('\n## Decision\n\nAgain.\n'),
     );
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
     assert.deepEqual(lint(), [
       'standards/git-commits.md:1 Missing the "## Why" section.',
       'standards/git-commits.md:22 Unknown section "Notes".',
@@ -224,8 +200,6 @@ describe('lintStandards', () => {
       'standards/git-commits.md',
       STANDARD.replace('# Git commits', '# Commits'),
     );
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
     assert.deepEqual(lint(), [
       'standards/git-commits.md:11 The "#" heading must match "title".',
     ]);
@@ -245,8 +219,6 @@ describe('lintStandards', () => {
           ].join('\n'),
       ),
     );
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
     assert.deepEqual(lint(), [
       'standards/git-commits.md:24 Duplicate requirement ID COMMITS-1.',
       'standards/git-commits.md:25 QC-1 must use the prefix COMMITS.',
@@ -263,13 +235,11 @@ describe('lintStandards', () => {
         '```text\n- not a requirement\n## Not a section\n```\n\n## Adopt it',
       ),
     );
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
     assert.deepEqual(lint(), []);
   });
 
   it('reports a duplicate prefix', () => {
-    writeValidPair();
+    write('standards/git-commits.md', STANDARD);
     write(
       'standards/git-history.md',
       STANDARD.replace('id: git-commits', 'id: git-history').replace(
@@ -282,99 +252,13 @@ describe('lintStandards', () => {
     ]);
   });
 
-  it('reports a skill with invalid frontmatter', () => {
-    write('standards/git-commits.md', STANDARD);
-    write(
-      'skills/commit-change/SKILL.md',
-      SKILL.replace('name: commit-change', 'name: commit')
-        .replace(' Use when the user asks to commit staged changes.', '')
-        .replace('license: MIT', 'license: ISC')
-        .replace('author: famiglio', 'author: someone'),
-    );
-    write('skills/commit-change/references/rules.md', '# Rules\n');
-    assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:1 "name" must be "commit-change", the folder name.',
-      'skills/commit-change/SKILL.md:1 "description" must say "Use when …" to name its triggers.',
-      'skills/commit-change/SKILL.md:1 "license" must be "MIT".',
-      'skills/commit-change/SKILL.md:1 "metadata.author" must be "famiglio".',
-    ]);
-  });
-
-  it('reports a skill without steps or a linked reference', () => {
-    write('standards/git-commits.md', STANDARD);
-    write(
-      'skills/commit-change/SKILL.md',
-      SKILL.replace('## Steps', '## Procedure'),
-    );
-    write('skills/commit-change/references/rules.md', '# Rules\n');
-    write('skills/commit-change/references/extra.md', '# Extra\n');
-    assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:1 Missing the "## Steps" section.',
-      'skills/commit-change/SKILL.md:1 references/extra.md is not linked from SKILL.md.',
-    ]);
-  });
-
-  it('reports a skill folder without SKILL.md', () => {
-    write('skills/empty/README.md', '# Empty\n');
-    assert.deepEqual(lint(), ['skills/empty:1 Missing SKILL.md.']);
-  });
-
   it('reports a broken relative link', () => {
-    write('standards/git-commits.md', STANDARD);
-    write('skills/commit-change/SKILL.md', SKILL);
-    assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:17 Broken link: references/rules.md',
-      'skills/commit-change/SKILL.md:23 Broken link: references/rules.md',
-    ]);
-  });
-
-  it('reports a skill whose standard does not exist', () => {
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
-    assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:1 The standard "git-commits" does not exist.',
-    ]);
-  });
-
-  it('reports a standard that does not list its skill', () => {
     write(
       'standards/git-commits.md',
-      STANDARD.replace('skills: [commit-change]', 'skills: []'),
-    );
-    write('skills/commit-change/SKILL.md', SKILL);
-    write('skills/commit-change/references/rules.md', '# Rules\n');
-    assert.deepEqual(lint(), [
-      'standards/git-commits.md:1 "skills" must list "commit-change", which names this standard.',
-    ]);
-  });
-
-  it('reports a listed skill that does not exist', () => {
-    write('standards/git-commits.md', STANDARD);
-    assert.deepEqual(lint(), [
-      'standards/git-commits.md:1 The skill "commit-change" does not exist.',
-    ]);
-  });
-
-  it('reports a cited requirement ID that does not exist', () => {
-    writeValidPair();
-    write(
-      'skills/commit-change/SKILL.md',
-      SKILL.replace('(COMMITS-3)', '(COMMITS-2)'),
+      STANDARD.replace('Install the hooks.', 'See [hooks](./hooks.md).'),
     );
     assert.deepEqual(lint(), [
-      'skills/commit-change/SKILL.md:17 COMMITS-2 does not exist in standards/git-commits.md.',
+      'standards/git-commits.md:28 Broken link: ./hooks.md',
     ]);
-  });
-
-  it('ignores IDs whose prefix is not a standard, such as UTF-8', () => {
-    writeValidPair();
-    write(
-      'skills/commit-change/SKILL.md',
-      SKILL.replace(
-        'Commit one logical change at a time.',
-        'Files are UTF-8 and dates ISO-8601.',
-      ),
-    );
-    assert.deepEqual(lint(), []);
   });
 });
