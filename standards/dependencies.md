@@ -122,3 +122,5 @@ skip the delay of DP-7 after a person checks it, with an entry in
   commits.
 - [Repository baseline](./repository-baseline.md): the tracked lock file
   (RB-6).
+- [Python projects](./python-projects.md): uv, its lock file and its
+  release delay.

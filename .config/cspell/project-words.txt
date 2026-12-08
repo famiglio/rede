@@ -1,4 +1,5 @@
 gofmt
 nodenv
 pylock
+pyupgrade
 WCAG
