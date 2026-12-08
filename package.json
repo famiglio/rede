@@ -45,6 +45,7 @@
     "lint+fmt:check": "pnpm run lint:check && pnpm run fmt:check",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "prepare": "lefthook install",
+    "settings:apply": "node scripts/apply-repository-settings.ts",
     "test": "node --test scripts/"
   },
   "devDependencies": {

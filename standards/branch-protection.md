@@ -50,8 +50,9 @@ message.
 
 - Run the CI checks on every pull request, with no path filter, so that they
   can be required.
-- A repository administrator creates the ruleset in the repository settings,
-  under Rules, or with `gh api`.
+- Keep the ruleset in `.github/rulesets/protect-default-branch.json`, so it
+  can be reviewed. A repository administrator applies it with a script that
+  shows it first, such as `pnpm settings:apply --dry-run` in rede.
 - On a private repository, check that the GitHub plan supports rulesets.
 
 ## Examples
