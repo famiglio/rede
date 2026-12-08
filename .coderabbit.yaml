@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
+# CodeRabbit configuration.
+# Docs: https://docs.coderabbit.ai/reference/configuration-v3
+# The organization defaults apply first. This file adds the settings of the
+# repository, which are merged with the organization ones.
+version: 3
+inheritance: true
+reviews:
+  auto_review:
+    drafts: false

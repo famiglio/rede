@@ -27,7 +27,11 @@ Use **pnpm** as the only JavaScript package manager, pinned to **12.26.0**, with
 ```json
 {
   "devEngines": {
-    "packageManager": { "name": "pnpm", "version": "12.26.0", "onFail": "download" }
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
   },
   "packageManager": "pnpm@12.26.0",
   "engines": { "node": ">=26" }
@@ -54,12 +58,12 @@ Contributors and agents do not run `npm install`, `yarn` or `bun install` in thi
 
 ## Why pnpm
 
-| | pnpm | npm | Yarn (Berry) | Bun | Deno |
-|---|---|---|---|---|---|
-| Strict `node_modules` by default (no phantom dependencies) | Yes | No (flat) | Only with Plug'n'Play, which needs editor and tool support | Depends on linker and project type | Different module model |
-| Packages stored once and linked into projects | Yes (content-addressable store, hard links) | No | Yes with Plug'n'Play | Global cache | Global cache |
-| Dependency build scripts need an allow list | Yes | No | No (opt-out setting) | Yes | Yes |
-| Used by famiglio/spellbook | Yes | No | No | No | No |
+|                                                            | pnpm                                        | npm       | Yarn (Berry)                                               | Bun                                | Deno                   |
+| ---------------------------------------------------------- | ------------------------------------------- | --------- | ---------------------------------------------------------- | ---------------------------------- | ---------------------- |
+| Strict `node_modules` by default (no phantom dependencies) | Yes                                         | No (flat) | Only with Plug'n'Play, which needs editor and tool support | Depends on linker and project type | Different module model |
+| Packages stored once and linked into projects              | Yes (content-addressable store, hard links) | No        | Yes with Plug'n'Play                                       | Global cache                       | Global cache           |
+| Dependency build scripts need an allow list                | Yes                                         | No        | No (opt-out setting)                                       | Yes                                | Yes                    |
+| Used by famiglio/spellbook                                 | Yes                                         | No        | No                                                         | No                                 | No                     |
 
 Details of other package managers change between releases. Check the current docs before revisiting this decision.
 

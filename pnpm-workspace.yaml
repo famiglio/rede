@@ -1,2 +1,17 @@
-# pnpm settings for this repository (for example, allowBuilds or
-# publicHoistPattern). See docs/adr/0004-use-pnpm.md.
+allowedDeprecatedVersions:
+  mvdan-sh: 0.10.1
+
+allowBuilds:
+  lefthook: true
+
+publicHoistPattern:
+  - '*prettier-plugin-*'
+  - '@prettier/plugin-*'
+
+minimumReleaseAgeExclude:
+  - '@famiglio/commitlint-config@4.0.0'
+  - '@famiglio/cspell-config@4.0.0'
+  - '@famiglio/cz-config@4.0.0'
+  - '@famiglio/eslint-plugin@4.0.0'
+  - '@famiglio/prettier-config@4.0.0'
+  - '@famiglio/shared-spells@4.0.0'

@@ -29,15 +29,43 @@
     "url": "https://dcdavidev.me"
   },
   "type": "module",
+  "scripts": {
+    ".cspell": "cspell --no-progress --no-summary --validate-directives --show-suggestions",
+    ".eslint": "eslint --no-warn-ignored",
+    ".prettier": "prettier --ignore-unknown",
+    "commit": "czg",
+    "fmt:check": "pnpm run .prettier --check .",
+    "fmt:fix": "pnpm run .prettier --write .",
+    "lint:check": "pnpm run .eslint . && pnpm run lint:spelling",
+    "lint:fix": "pnpm run .eslint --fix .",
+    "lint:spelling": "pnpm run .cspell .",
+    "lint+fmt:check": "pnpm run lint:check && pnpm run fmt:check",
+    "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@famiglio/commitlint-config": "^4.0.0",
+    "@famiglio/cspell-config": "^4.0.0",
+    "@famiglio/cz-config": "^4.0.0",
+    "@famiglio/eslint-plugin": "^4.0.0",
+    "@famiglio/prettier-config": "^4.0.0",
+    "cspell": "^10.7.0",
+    "czg": "^1.14.1",
+    "eslint": "^10.16.0",
+    "lefthook": "^2.3.1",
+    "prettier": "3.10.2"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
       "version": "12.26.0",
       "onFail": "download"
     }
-  },
-  "packageManager": "pnpm@12.26.0",
-  "engines": {
-    "node": ">=26"
   }
 }
