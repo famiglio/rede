@@ -1,5 +1,11 @@
+Errorf
 gofmt
+goimports
+golangci
+gosec
+govulncheck
 nodenv
+nolint
 pylock
 pyupgrade
 WCAG
