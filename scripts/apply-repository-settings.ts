@@ -1,7 +1,7 @@
 /**
  * @file Applies the GitHub settings that a repository does not hold in its
- * files: the merge options, the labels, and the ruleset that protects the
- * default branch (the branch-protection standard). Ported from the Bash
+ * files: the merge options, private vulnerability reporting, the labels,
+ * and the ruleset that protects the default branch (the branch-protection standard). Ported from the Bash
  * script of famiglio/drpx, so that it runs on Linux, macOS and Windows.
  *
  * Usage: `pnpm apply:repository-settings [--dry-run]`. It needs the GitHub CLI, signed
@@ -302,6 +302,17 @@ export function applySettings(options: SettingsOptions = {}): void {
       ['api', '--method', 'PATCH', `repos/${repo}`, '--silent', '--input', '-'],
       JSON.stringify(MERGE_OPTIONS),
     );
+  }
+
+  log(`${prefix} private vulnerability reporting (SECURITY.md)`);
+  if (!isDryRun) {
+    run([
+      'api',
+      '--method',
+      'PUT',
+      `repos/${repo}/private-vulnerability-reporting`,
+      '--silent',
+    ]);
   }
 
   for (const label of LABELS) {

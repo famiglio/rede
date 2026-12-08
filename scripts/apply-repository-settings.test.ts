@@ -292,6 +292,15 @@ describe('applySettings', () => {
     assert.equal(MERGE_OPTIONS.squash_merge_commit_title, 'PR_TITLE');
   });
 
+  it('turns on private vulnerability reporting', () => {
+    const { calls } = apply();
+    const reporting = writes(calls).filter(({ args }) =>
+      args.includes(`repos/${REPO}/private-vulnerability-reporting`),
+    );
+    assert.equal(reporting.length, 1);
+    assert.ok(reporting[0]?.args.includes('PUT'));
+  });
+
   it('creates or updates every label', () => {
     const { calls } = apply();
     const labels = writes(calls).filter(({ args }) => args[0] === 'label');
