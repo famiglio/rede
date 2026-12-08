@@ -62,5 +62,6 @@ jobs:
       - name: Types
         run: pnpm lint:types
 
+      # The tests, with their V8 coverage (TT-8).
       - name: Test
-        run: pnpm test
+        run: pnpm test:coverage
