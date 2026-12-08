@@ -98,3 +98,5 @@ cookie, may skip IV-2 when the signature is checked.
 - [Error handling](./error-handling.md): the format of validation errors.
 - [TypeScript](./typescript.md): why a cast is not a check (TS-8).
 - [Testing](./testing.md): testing each boundary.
+- [Runtime configuration](./runtime-configuration.md): environment variables,
+  checked at startup.
