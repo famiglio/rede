@@ -1,6 +1,6 @@
 # ADR 0007: Skills hold an exact copy of their standard's requirements
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-09
 - **Issue:** [#97](https://github.com/famiglio/rede-new/issues/97), planned in [#100](https://github.com/famiglio/rede-new/issues/100)
 - **Related:** [ADR 0006: standards-first model](0006-standards-first-model.md), section 5

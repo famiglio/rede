@@ -4,7 +4,7 @@ title: Quality checks
 summary: Every project runs the same fixers and checks on the computer, in Git hooks and in CI, with scripts that say whether they change files.
 prefix: QC
 labels: [quality, tooling, formatting]
-skills: []
+skills: [configure-lefthook]
 status: draft
 ---
 
@@ -74,8 +74,8 @@ to pass that did not run is worse than none.
 
 - Set up ESLint, Prettier, CSpell and the tsconfig files with the
   `spellbook-*` skills.
-- Lefthook has no spellbook package: copy the hooks of the example below.
-  The `configure-lefthook` skill will hold the steps.
+- Lefthook has no spellbook package: set it up with the `configure-lefthook`
+  skill, which holds the hooks of the example below.
 - Add the CI jobs as the [continuous integration](./continuous-integration.md)
   standard says.
 
