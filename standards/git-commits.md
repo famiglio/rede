@@ -81,3 +81,4 @@ branch before review, is not shared history: GC-6 does not apply.
 - [Commit messages](./commit-messages.md): the format of the message.
 - [Issue workflow](./issue-workflow.md): when to commit and push during a
   plan.
+- [Quality checks](./quality-checks.md): what the Git hooks run.
