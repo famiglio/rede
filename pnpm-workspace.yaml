@@ -7,3 +7,11 @@ allowBuilds:
 publicHoistPattern:
   - '*prettier-plugin-*'
   - '@prettier/plugin-*'
+
+minimumReleaseAgeExclude:
+  - '@famiglio/commitlint-config@4.0.0'
+  - '@famiglio/cspell-config@4.0.0'
+  - '@famiglio/cz-config@4.0.0'
+  - '@famiglio/eslint-plugin@4.0.0'
+  - '@famiglio/prettier-config@4.0.0'
+  - '@famiglio/shared-spells@4.0.0'
