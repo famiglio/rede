@@ -153,7 +153,9 @@ The plugin description becomes "Famiglio standards, and the skills that apply th
 
 Skills that configure a tool with a `@famiglio/*` package (ESLint, Prettier, CSpell, VS Code, Commitlint, czg, EditorConfig, tsconfig) are not part of rede. They are the `spellbook-*` skills, installed separately ([ADR 0003](0003-adopt-spellbook-skills.md)). Standards only say that they exist. Lefthook has no spellbook package, so its skill stays in rede.
 
-Skills that maintain rede itself (`create-agent-skill`, `create-standard`, `audit-agent-plugin`) go in this repository's `.claude/skills/`, not in the plugin.
+Skills that maintain only the rede plugin itself (`create-agent-skill`, `audit-agent-plugin`) go in this repository's `.claude/skills/`, not in the plugin.
+
+Skills for writing standards ship in the plugin's `skills/`, like any other skill. Projects keep their own standards in `docs/standards/`, so they need the same steps. `write-standards` replaces the planned `create-standard`, and like every plugin skill it comes from a standard (`documentation`) and is checked by `lint:standards`. Under `.claude/skills/` it would also be skipped by ESLint, Prettier and CSpell, which ignore agent folders.
 
 ### 9. About 25 standards
 
