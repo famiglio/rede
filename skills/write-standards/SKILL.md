@@ -11,6 +11,28 @@ metadata:
 
 A standard is the single source of a Famiglio convention, written for people (ADR 0006). It says what Famiglio decided, why, and how to adopt it, as numbered requirements with stable IDs. Skills are derived from standards and cite those IDs; they never restate a rule in their own words.
 
+<!-- famiglio:requirements:start documentation -->
+<!-- Copied from the documentation standard by `pnpm sync:skills`. Do not edit. -->
+
+- **DOC-1** (must) A convention for people lives in one standard in `standards/`, named after its topic with nouns. Other documents and skills link to it instead of copying it.
+- **DOC-2** (must) A standard follows the template: frontmatter, then Decision, Why, Requirements and Adopt it, and Examples, Exceptions and Related when they are needed.
+- **DOC-3** (must) Each requirement has an ID made of the standard's prefix and a number, and one level: `must`, `must not`, `should`, `should not` or `may`.
+- **DOC-4** (must not) Renumber or reuse a requirement ID. A removed requirement leaves a gap.
+- **DOC-5** (must) A skill names its source standard in `metadata.standard` and cites requirement IDs instead of restating the rules.
+- **DOC-6** (must) A decision that is hard to reverse is recorded in an ADR in `docs/adr/`, named `NNNN-short-title.md` and numbered in order.
+- **DOC-7** (must) An ADR has a status, a date, a link to its issue, and the sections Context, Decision, Consequences and Alternatives considered.
+- **DOC-8** (must not) Rewrite the decision of an accepted ADR. A new ADR supersedes it, and both link to each other.
+- **DOC-9** (should) Write for people, in plain English: short sentences, the active voice, and one idea per paragraph.
+- **DOC-10** (must) Relative links between documents resolve.
+- **DOC-11** (must) A skill holds the steps of one task. A convention with no steps to run lives only in its standard, and has no skill.
+- **DOC-12** (must) A skill is named with an imperative verb and its object, in kebab-case, in at most 64 characters, and its folder has the same name.
+- **DOC-13** (must) A skill's `description` says what the skill does, then "Use when" and the requests, files, commands or errors that should load it, in at most 1024 characters.
+- **DOC-14** (must) `SKILL.md` has a `#` title, one short paragraph on what the skill is for, and a `## Steps` numbered list. Each step starts with a bold action and gives the exact commands.
+- **DOC-15** (should) `SKILL.md` stays under 500 lines. Details go in `references/`, one topic per file, each linked from the `## References` table of `SKILL.md`.
+- **DOC-16** (must) Files to copy go in `assets/` and scripts to run go in `scripts/`. No file in a skill other than its own `SKILL.md` is named `SKILL.md`.
+
+<!-- famiglio:requirements:end -->
+
 ## Steps
 
 1. **Check the topic.** Read `standards/` first. If an existing standard covers the topic, change it instead (see below). A standard covers one topic that people look up, not one task: `git-commits`, not `commit-change` (DOC-1).

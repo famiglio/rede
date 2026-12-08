@@ -2,10 +2,11 @@
  * @file Checks the skills against the documentation standard (DOC-5, DOC-10,
  * DOC-12, DOC-13, and the parts of DOC-14 and DOC-15 a script can see): the
  * Agent Skills frontmatter, the sections, the linked references, the link
- * between each skill and its standard, the cited requirement IDs and the
- * relative links. It reads the standards only for their id, prefix, skills
- * and requirement IDs: check-standards checks the rest. Self-contained, so
- * the check-skills skill can ship it alone.
+ * between each skill and its standard, the requirement block copied from
+ * the standard (ADR 0007), the cited requirement IDs and the relative links.
+ * It reads the standards only for their id, prefix, skills and
+ * requirements: check-standards checks the rest. Self-contained, with
+ * sync-skills.ts next to it, so the check-skills skill can ship them alone.
  *
  * Usage, from the project root:
  * `node lint-skills.ts [--skills skills] [--standards standards] [--license MIT] [--author name]`.
@@ -53,7 +54,7 @@ export interface Options {
 /**
 The parts of a Markdown file that the checks need.
 */
-interface MarkdownFile {
+export interface MarkdownFile {
   /**
   Path relative to the root, with forward slashes.
   */
@@ -75,11 +76,24 @@ interface MarkdownFile {
 /**
 The facts of a standard that the skill checks use.
 */
-interface Standard {
+export interface Standard {
   id: string;
   file: string;
   skills: string[];
   requirementIds: Set<string>;
+  /**
+  Each requirement on one line, with its links as plain text (ADR 0007).
+  */
+  requirements: string[];
+}
+
+/**
+Where a requirement block is in a skill: the indexes of its two markers.
+*/
+export interface RequirementBlock {
+  standard: string;
+  start: number;
+  end: number;
 }
 
 /**
@@ -96,6 +110,9 @@ const PREFIX = /^[A-Z][A-Z0-9]{1,9}$/;
 const REQUIREMENT = /^- \*\*([A-Z][A-Z0-9]*-\d+)\*\* \(/;
 const CITED_ID = /\b([A-Z][A-Z0-9]{1,9})-(\d+)\b/g;
 const RELATIVE_LINK = /\]\((?!https?:|mailto:|#)([^)\s]+)\)/g;
+const LINK = /\[([^\]]*)\]\([^)]*\)/g;
+const BLOCK_START = /^<!-- famiglio:requirements:start ([a-z0-9-]+) -->$/;
+const BLOCK_END = '<!-- famiglio:requirements:end -->';
 const MAX_NAME_LENGTH = 64;
 const MAX_DESCRIPTION_LENGTH = 1024;
 
@@ -131,7 +148,7 @@ const parseYaml = await loadYamlParser();
  * @param problems The list that collects the problems.
  * @returns The parsed file.
  */
-function readMarkdown(
+export function readMarkdown(
   root: string,
   file: string,
   problems: Problem[],
@@ -177,7 +194,7 @@ function readMarkdown(
  * @param source The Markdown file.
  * @returns The line index and text of each line outside code blocks.
  */
-function proseLines(source: MarkdownFile): [number, string][] {
+export function proseLines(source: MarkdownFile): [number, string][] {
   const result: [number, string][] = [];
   let fence: string | undefined;
   for (let index = source.bodyStart; index < source.lines.length; index += 1) {
@@ -209,7 +226,7 @@ function isText(value: unknown): value is string {
  * @param directory The directory of the standards, relative to the root.
  * @returns The standards by id, and the ids by requirement prefix.
  */
-function readStandards(
+export function readStandards(
   root: string,
   directory: string,
 ): { byId: Map<string, Standard>; byPrefix: Map<string, Standard> } {
@@ -231,22 +248,128 @@ function readStandards(
         ? data['skills'].filter((item) => typeof item === 'string')
         : [],
       requirementIds: new Set(),
+      requirements: [],
     };
     let isInRequirements = false;
+    let current: string[] | undefined;
+    const finish = (): void => {
+      if (current !== undefined) {
+        standard.requirements.push(oneLine(current.join(' ')));
+      }
+      current = undefined;
+    };
     for (const [, text] of proseLines(source)) {
       if (text.startsWith('## ')) {
+        finish();
         isInRequirements = text.slice(3).trim() === 'Requirements';
         continue;
       }
-      const match = isInRequirements ? REQUIREMENT.exec(text) : null;
-      if (match?.[1] !== undefined) standard.requirementIds.add(match[1]);
+      if (!isInRequirements) continue;
+      const match = REQUIREMENT.exec(text);
+      if (match?.[1] !== undefined) {
+        finish();
+        standard.requirementIds.add(match[1]);
+        current = [text];
+      } else if (current !== undefined && /^\s+\S/.test(text)) {
+        current.push(text);
+      } else {
+        finish();
+      }
     }
+    finish();
     byId.set(standard.id, standard);
     if (typeof data['prefix'] === 'string' && PREFIX.test(data['prefix'])) {
       byPrefix.set(data['prefix'], standard);
     }
   }
   return { byId, byPrefix };
+}
+
+/**
+ * Writes a requirement on one line, with its links as plain text.
+ * @param text The requirement, maybe on several lines.
+ * @returns The requirement on one line.
+ */
+function oneLine(text: string): string {
+  return text.replaceAll(LINK, '$1').replaceAll(/\s+/g, ' ').trim();
+}
+
+/**
+ * Writes the requirement block of a standard, as ADR 0007 describes it.
+ * @param standard The source standard.
+ * @returns The lines of the block, from the start marker to the end marker.
+ */
+export function requirementBlock(standard: Standard): string[] {
+  return [
+    `<!-- famiglio:requirements:start ${standard.id} -->`,
+    `<!-- Copied from the ${standard.id} standard by \`pnpm sync:skills\`. Do not edit. -->`,
+    '',
+    ...standard.requirements,
+    '',
+    BLOCK_END,
+  ];
+}
+
+/**
+ * Finds the requirement block of a skill.
+ * @param source The SKILL.md file.
+ * @returns Where the block is, or undefined when it has none, or when its end
+ * marker is missing.
+ */
+export function findRequirementBlock(
+  source: MarkdownFile,
+): RequirementBlock | undefined {
+  for (const [start, text] of proseLines(source)) {
+    const standard = BLOCK_START.exec(text)?.[1];
+    if (standard === undefined) continue;
+    const end = source.lines.indexOf(BLOCK_END, start + 1);
+    return end === -1 ? undefined : { standard, start, end };
+  }
+  return undefined;
+}
+
+/**
+ * Checks that a skill holds the requirement block of its standard, unchanged.
+ * @param source The SKILL.md file.
+ * @param standard The source standard.
+ * @param problems The list that collects the problems.
+ */
+function checkRequirementBlock(
+  source: MarkdownFile,
+  standard: Standard,
+  problems: Problem[],
+): void {
+  const block = findRequirementBlock(source);
+  const fix = 'Run `pnpm sync:skills` (sync-skills.ts).';
+  if (block === undefined) {
+    problems.push({
+      file: source.file,
+      line: source.bodyStart + 1,
+      message: `Missing the requirement block of ${standard.file}. ${fix}`,
+    });
+    return;
+  }
+  const items: string[] = [];
+  const blockLines = source.lines.slice(block.start + 1, block.end);
+  for (const text of blockLines) {
+    if (text.startsWith('- ')) items.push(text);
+    else if (/^\s+\S/.test(text) && items.length > 0) {
+      items[items.length - 1] += ` ${text}`;
+    }
+  }
+  const isSame =
+    block.standard === standard.id &&
+    items.length === standard.requirements.length &&
+    items.every(
+      (item, index) => oneLine(item) === standard.requirements[index],
+    );
+  if (!isSame) {
+    problems.push({
+      file: source.file,
+      line: block.start + 1,
+      message: `The requirement block differs from ${standard.file}. ${fix}`,
+    });
+  }
 }
 
 /**
@@ -455,12 +578,15 @@ export function lintSkills(root: string, options: Options = {}): Problem[] {
         line: 1,
         message: `The standard "${skill.standard}" does not exist.`,
       });
-    } else if (!standard.skills.includes(skill.name)) {
-      problems.push({
-        file: standard.file,
-        line: 1,
-        message: `"skills" must list "${skill.name}", which names this standard.`,
-      });
+    } else {
+      if (!standard.skills.includes(skill.name)) {
+        problems.push({
+          file: standard.file,
+          line: 1,
+          message: `"skills" must list "${skill.name}", which names this standard.`,
+        });
+      }
+      checkRequirementBlock(skill.source, standard, problems);
     }
   }
   for (const standard of byId.values()) {
