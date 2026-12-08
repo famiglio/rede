@@ -102,8 +102,10 @@ Breaks the standard: `page.waitForTimeout(2000)` (TT-11),
 
 ## Exceptions
 
-A test of a boundary that can only be mocked, such as a client for a paid
-API, may check the request it sends (TT-2).
+- A test of a boundary that can only be mocked, such as a client for a paid
+  API, may check the request it sends (TT-2).
+- Go and Rust keep their unit tests next to the code, as their tools
+  require (TT-7).
 
 ## Related
 
@@ -111,3 +113,4 @@ API, may check the request it sends (TT-2).
   runs.
 - [Error handling](./error-handling.md): the errors that tests check.
 - [Naming](./naming.md): the `.test.ts` role in file names (NM-5).
+- [Accessibility](./accessibility.md): the checks in the end-to-end tests.
