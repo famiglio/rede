@@ -7,7 +7,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, it } from 'node:test';
+
+import { describe, it } from 'vitest';
 
 import { parse } from 'yaml';
 
