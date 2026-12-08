@@ -31,6 +31,25 @@ and the skills that agents run, in [`skills/`](skills/). Read
   `write-skills` skill. Standards are the source: skills cite requirement
   IDs instead of copying them, and IDs are never renumbered.
 
+## Spelling
+
+CSpell checks the spelling, with the project words in
+`.config/cspell/project-words.txt`
+([CSpell for coding agents](https://cspell.org/docs/coding-agents)).
+
+- Check the changed files:
+  `git diff --name-only --diff-filter=d HEAD | pnpm exec cspell --no-progress --no-must-find-files --file-list stdin`.
+  Read the summary line: `Files checked: 0` means nothing was checked.
+- Check text before you write it:
+  `echo '<text>' | pnpm exec cspell --no-progress --show-suggestions stdin://<target-file>`.
+- The configuration skips `AGENTS.md` and `CLAUDE.md`. Check them with
+  `pnpm exec cspell --no-progress --force-check --file AGENTS.md --file CLAUDE.md`.
+- Explain a word with `pnpm exec cspell trace --only-found <word>`.
+- Fix real misspellings first. Add project vocabulary to the project words,
+  in alphabetical order, and use a `cspell:ignore` comment for a word that
+  only one file needs. Never add a word only to make a check pass, and never
+  correct the spelling of test fixtures.
+
 ## Always
 
 <!-- famiglio:always:start -->
