@@ -116,3 +116,5 @@ dotfiles at the root (RB-10).
 - [Naming](./naming.md): the names of the files and scripts.
 - [Quality checks](./quality-checks.md): the checks that the README lists.
 - [Dependencies](./dependencies.md): the lock file and the package manager.
+- [Node.js projects](./node-projects.md) and
+  [Python projects](./python-projects.md): the pinned runtimes.
