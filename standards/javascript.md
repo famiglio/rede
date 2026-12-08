@@ -4,7 +4,7 @@ title: JavaScript
 summary: JavaScript and TypeScript files are ES modules with full import paths, a header that says why the file exists, and JSDoc on every public export.
 prefix: JS
 labels: [javascript, code, documentation]
-skills: []
+skills: [document-source-files]
 status: draft
 ---
 
@@ -71,8 +71,8 @@ editor, at the call site, where people need it.
   prefix, missing headers and JSDoc, and unescaped package names. Set it up
   with the `spellbook-eslint-plugin` skill.
 - Set `"type": "module"` in `package.json`, so `.js` files are ES modules.
-- Agents follow the same steps as people. The `document-source-files` skill
-  will hold them.
+- Agents follow the same steps as people, with the `document-source-files`
+  skill.
 
 ## Examples
 
