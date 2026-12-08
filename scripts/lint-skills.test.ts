@@ -10,10 +10,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 
-import {
-  lintSkills,
-  type Options,
-} from '../skills/check-skills/scripts/lint-skills.ts';
+import { lintSkills, type Options } from './lint-skills.ts';
 
 const STANDARD = `---
 id: git-commits

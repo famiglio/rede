@@ -1,0 +1,1 @@
+../skills/check-skills/scripts/lint-skills.ts

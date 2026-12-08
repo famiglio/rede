@@ -1,0 +1,1 @@
+../skills/check-standards/scripts/lint-standards.ts
