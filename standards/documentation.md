@@ -84,5 +84,5 @@ its own words, as long as it links to the standard.
 
 ## Related
 
-- [Decision records](../docs/adr/): ADR 0006 explains why standards are the
-  source and skills are derived from them.
+- [ADR 0006](../docs/adr/0006-standards-first-model.md): why standards are
+  the source and skills are derived from them.
