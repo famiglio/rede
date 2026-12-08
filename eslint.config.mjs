@@ -10,7 +10,10 @@ export default defineConfig([
   {
     // Standards repeat their frontmatter title as the "#" heading (ADR 0006),
     // so the title must not count as a second H1.
-    files: ['standards/**/*.md', 'docs/templates/standard.md'],
+    files: [
+      'standards/**/*.md',
+      'skills/write-standards/references/template.md',
+    ],
     rules: {
       'markdown/no-multiple-h1': ['error', { frontmatterTitle: '' }],
     },

@@ -18,7 +18,14 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import { lintStandards } from './lint-standards.ts';
 
 const TEMPLATE = readFileSync(
-  path.join(import.meta.dirname, '..', 'docs', 'templates', 'standard.md'),
+  path.join(
+    import.meta.dirname,
+    '..',
+    'skills',
+    'write-standards',
+    'references',
+    'template.md',
+  ),
   'utf8',
 );
 
