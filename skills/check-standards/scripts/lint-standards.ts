@@ -241,22 +241,22 @@ function checkStandard(source: MarkdownFile, problems: Problem[]): Standard {
 
   if (!KEBAB_CASE.test(id)) report(1, 'The file name must be kebab-case.');
   if (source.data !== undefined) {
-    if (data.id !== id) report(1, `"id" must be "${id}", the file name.`);
+    if (data['id'] !== id) report(1, `"id" must be "${id}", the file name.`);
     for (const key of ['title', 'summary']) {
       if (!isText(data[key])) report(1, `"${key}" must be a non-empty string.`);
     }
-    if (typeof data.prefix === 'string' && PREFIX.test(data.prefix)) {
-      standard.prefix = data.prefix;
+    if (typeof data['prefix'] === 'string' && PREFIX.test(data['prefix'])) {
+      standard.prefix = data['prefix'];
     } else {
       report(1, '"prefix" must be 2 to 10 capital letters or digits.');
     }
-    if (!isKebabList(data.labels)) {
+    if (!isKebabList(data['labels'])) {
       report(1, '"labels" must be a list of kebab-case names.');
     }
-    if (!isKebabList(data.skills)) {
+    if (!isKebabList(data['skills'])) {
       report(1, '"skills" must be a list of skill names.');
     }
-    if (typeof data.status !== 'string' || !STATUSES.has(data.status)) {
+    if (typeof data['status'] !== 'string' || !STATUSES.has(data['status'])) {
       report(1, '"status" must be draft, adopted or deprecated.');
     }
   }
@@ -265,7 +265,10 @@ function checkStandard(source: MarkdownFile, problems: Problem[]): Standard {
   const heading = lines.find(([, text]) => text.startsWith('# '));
   if (heading === undefined) {
     report(source.bodyStart + 1, 'Missing the "#" heading.');
-  } else if (isText(data.title) && heading[1].slice(2).trim() !== data.title) {
+  } else if (
+    isText(data['title']) &&
+    heading[1].slice(2).trim() !== data['title']
+  ) {
     report(heading[0] + 1, 'The "#" heading must match "title".');
   }
 

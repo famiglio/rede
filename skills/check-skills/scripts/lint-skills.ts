@@ -227,8 +227,8 @@ function readStandards(
     const standard: Standard = {
       id: path.basename(entry, '.md'),
       file,
-      skills: Array.isArray(data.skills)
-        ? data.skills.filter((item) => typeof item === 'string')
+      skills: Array.isArray(data['skills'])
+        ? data['skills'].filter((item) => typeof item === 'string')
         : [],
       requirementIds: new Set(),
     };
@@ -242,8 +242,8 @@ function readStandards(
       if (match?.[1] !== undefined) standard.requirementIds.add(match[1]);
     }
     byId.set(standard.id, standard);
-    if (typeof data.prefix === 'string' && PREFIX.test(data.prefix)) {
-      byPrefix.set(data.prefix, standard);
+    if (typeof data['prefix'] === 'string' && PREFIX.test(data['prefix'])) {
+      byPrefix.set(data['prefix'], standard);
     }
   }
   return { byId, byPrefix };
@@ -323,8 +323,8 @@ function checkSkill(
   const name = path.basename(folder);
   const data = source.data ?? {};
   const metadata =
-    data.metadata !== null && typeof data.metadata === 'object'
-      ? (data.metadata as Record<string, unknown>)
+    data['metadata'] !== null && typeof data['metadata'] === 'object'
+      ? (data['metadata'] as Record<string, unknown>)
       : {};
   const skill: Skill = { name, standard: undefined, source };
 
@@ -335,13 +335,13 @@ function checkSkill(
     );
   }
   if (source.data !== undefined) {
-    if (data.name !== name)
+    if (data['name'] !== name)
       report(1, `"name" must be "${name}", the folder name.`);
-    if (isText(data.description)) {
-      if (!data.description.includes('Use when')) {
+    if (isText(data['description'])) {
+      if (!data['description'].includes('Use when')) {
         report(1, '"description" must say "Use when …" to name its triggers.');
       }
-      if (data.description.length > MAX_DESCRIPTION_LENGTH) {
+      if (data['description'].length > MAX_DESCRIPTION_LENGTH) {
         report(
           1,
           `"description" must be at most ${MAX_DESCRIPTION_LENGTH} characters.`,
@@ -350,17 +350,17 @@ function checkSkill(
     } else {
       report(1, '"description" must be a non-empty string.');
     }
-    if (options.license !== undefined && data.license !== options.license) {
+    if (options.license !== undefined && data['license'] !== options.license) {
       report(1, `"license" must be "${options.license}".`);
     }
-    if (options.author !== undefined && metadata.author !== options.author) {
+    if (options.author !== undefined && metadata['author'] !== options.author) {
       report(1, `"metadata.author" must be "${options.author}".`);
     }
     if (
-      typeof metadata.standard === 'string' &&
-      KEBAB_CASE.test(metadata.standard)
+      typeof metadata['standard'] === 'string' &&
+      KEBAB_CASE.test(metadata['standard'])
     ) {
-      skill.standard = metadata.standard;
+      skill.standard = metadata['standard'];
     } else {
       report(1, '"metadata.standard" must name the source standard.');
     }

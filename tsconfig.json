@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@famiglio/typescript-config/check/node-native.json",
+  "include": ["scripts/**/*", "skills/*/scripts/**/*"]
+}

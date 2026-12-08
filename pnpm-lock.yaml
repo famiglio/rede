@@ -206,6 +206,9 @@ importers:
       '@famiglio/prettier-config':
         specifier: ^4.0.0
         version: 4.0.0(prettier@3.10.2)
+      '@famiglio/typescript-config':
+        specifier: ^2.0.0
+        version: 2.0.0
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -224,6 +227,9 @@ importers:
       prettier:
         specifier: 3.10.2
         version: 3.10.2
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -777,6 +783,9 @@ packages:
 
   '@famiglio/shared-spells@4.0.0':
     resolution: {integrity: sha512-4yR+Jz/zgUgkDma72awKzwEqAJhp1tQHj00pJ854LNBn9TQlRtBg5HMjmY8ySqfxakYDccDurEjPk/+kvzfpeQ==}
+
+  '@famiglio/typescript-config@2.0.0':
+    resolution: {integrity: sha512-T+yYezT3So+8CYfW3JrXOfuDZ5aHUyO+hHZlRaU8SoD4Xn8Gq0onHtAOeL/5yMXb6UYLLQ8gjBlX/SIHRLNXXw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3085,6 +3094,8 @@ snapshots:
       prettier-plugin-toml: 4.1.0(prettier@3.10.2)
 
   '@famiglio/shared-spells@4.0.0': {}
+
+  '@famiglio/typescript-config@2.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
