@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 
-import { lintStandards } from '../skills/check-standards/scripts/lint-standards.ts';
+import { lintStandards } from './lint-standards.ts';
 
 const TEMPLATE = readFileSync(
   path.join(

@@ -16,6 +16,9 @@ pre-commit:
       stage_fixed: true
     - name: 'fmt:fix'
       run: 'pnpm exec prettier --ignore-unknown --write {staged_files}'
+      # Prettier refuses a symlink given by name, such as scripts/lint-*.ts;
+      # it formats the file the link points to.
+      file_types: ['not symlink']
       stage_fixed: true
     - name: 'lint:spelling'
       run: 'pnpm exec cspell --no-progress --no-summary --no-must-find-files --validate-directives --show-suggestions {staged_files}'
