@@ -2,6 +2,19 @@
   "name": "@famiglio/rede",
   "version": "0.0.0",
   "private": true,
+  "bugs": {
+    "url": "https://github.com/famiglio/rede-new/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/rede-new.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
   "type": "module",
   "devEngines": {
     "packageManager": {
