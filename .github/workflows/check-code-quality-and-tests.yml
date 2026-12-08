@@ -48,8 +48,10 @@ jobs:
       - name: Audit the dependencies
         run: pnpm audit --audit-level=high
 
+      # The command of the .eslint helper, which pnpm does not run directly.
+      # A lint:eslint script would name the tool, not what is checked.
       - name: Lint
-        run: pnpm lint:eslint
+        run: pnpm exec eslint --no-warn-ignored .
 
       - name: Format
         run: pnpm fmt:check
