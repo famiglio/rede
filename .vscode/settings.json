@@ -47,6 +47,12 @@
   "eslint.workingDirectories": [{ "mode": "auto" }],
 
   // JavaScript & TypeScript (js/ts.*)
+  // The editor uses TypeScript 7 (TypeScript Native Preview extension), the
+  // same `tsc` as `pnpm lint:types`, from the `@typescript/native` alias.
+  "js/ts.experimental.useTsgo": true,
+  "typescript.native-preview.tsdk": "node_modules/@typescript/native",
+  // TypeScript 6 (the `typescript` alias, for typescript-eslint), used only
+  // when TypeScript 7 is disabled.
   "js/ts.tsdk.path": "node_modules/typescript/lib",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "js/ts.preferences.includePackageJsonAutoImports": "auto",
