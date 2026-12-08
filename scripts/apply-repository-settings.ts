@@ -4,7 +4,7 @@
  * default branch (the branch-protection standard). Ported from the Bash
  * script of famiglio/drpx, so that it runs on Linux, macOS and Windows.
  *
- * Usage: `pnpm apply:repo-settings [--dry-run]`. It needs the GitHub CLI, signed
+ * Usage: `pnpm apply:repository-settings [--dry-run]`. It needs the GitHub CLI, signed
  * in with admin access to the repository. `--dry-run` shows the changes,
  * including the ruleset, without applying them (BP-8).
  */
@@ -17,7 +17,7 @@ import { parseArgs } from 'node:util';
 /**
 A ruleset as the GitHub API returns it, with the fields this script reads.
 */
-interface Ruleset {
+export interface Ruleset {
   id: number;
   name: string;
   target?: string;
@@ -27,13 +27,47 @@ interface Ruleset {
 /**
 A label to create or update.
 */
-interface Label {
+export interface Label {
   name: string;
   color: string;
   description: string;
 }
 
-const RULESET_FILE = path.join(
+/**
+Runs the GitHub CLI with arguments and an optional standard input, and
+returns the standard output.
+*/
+export type Gh = (args: string[], input?: string) => string;
+
+/**
+What `applySettings` needs; the defaults call GitHub and print to the console.
+*/
+export interface SettingsOptions {
+  /**
+  Only show the changes.
+  */
+  isDryRun?: boolean;
+  /**
+  The runner of the GitHub CLI.
+  */
+  run?: Gh;
+  /**
+  The ruleset file to apply.
+  */
+  rulesetFile?: string;
+  /**
+  Prints progress.
+  */
+  log?: (message: string) => void;
+  /**
+  Prints a warning.
+  */
+  warn?: (message: string) => void;
+}
+
+export const RULESET_FILE = path.join(
+  import.meta.dirname,
+  '..',
   '.github',
   'rulesets',
   'protect-default-branch.json',
@@ -43,7 +77,7 @@ const RULESET_FILE = path.join(
 The labels that Renovate (`dependencies`) and the issue workflow (`blocked`,
 IW-2) use.
 */
-const LABELS: Label[] = [
+export const LABELS: Label[] = [
   {
     name: 'dependencies',
     color: '0366d6',
@@ -61,7 +95,7 @@ Squash merges only (BP-3), titled with the pull request title, which
 Commitlint checks (CM-9). The commit body lists the commit messages: a pull
 request description can have lines longer than CM-5 allows.
 */
-const MERGE_OPTIONS = {
+export const MERGE_OPTIONS = {
   allow_squash_merge: true,
   allow_merge_commit: false,
   allow_rebase_merge: false,
@@ -77,7 +111,7 @@ const MERGE_OPTIONS = {
  * @param input Text to send on the standard input, such as a JSON body.
  * @returns The standard output.
  */
-function gh(args: string[], input?: string): string {
+export function gh(args: string[], input?: string): string {
   const result = spawnSync('gh', args, {
     encoding: 'utf8',
     ...(input !== undefined && { input }),
@@ -95,30 +129,36 @@ function gh(args: string[], input?: string): string {
 
 /**
  * Runs the GitHub CLI and parses its JSON output.
+ * @param run The runner of the GitHub CLI.
  * @param args The arguments of `gh`.
  * @returns The parsed output.
  */
-function ghJson<T>(args: string[]): T {
-  return JSON.parse(gh(args)) as T;
+function ghJson<T>(run: Gh, args: string[]): T {
+  return JSON.parse(run(args)) as T;
 }
 
 /**
  * Finds the ruleset to update: the one with the name of the ruleset file, or
  * else one that already targets the default branch, so that the repository
  * keeps a single ruleset (BP-1).
+ * @param run The runner of the GitHub CLI.
  * @param repo The repository, as `owner/name`.
  * @param name The name of the ruleset in the file.
  * @returns The ruleset, or undefined when there is none.
  */
-function findRuleset(repo: string, name: string): Ruleset | undefined {
-  const rulesets = ghJson<Ruleset[]>(['api', `repos/${repo}/rulesets`]);
+export function findRuleset(
+  run: Gh,
+  repo: string,
+  name: string,
+): Ruleset | undefined {
+  const rulesets = ghJson<Ruleset[]>(run, ['api', `repos/${repo}/rulesets`]);
   const byName = rulesets.find(
     (ruleset) => ruleset.name.toLowerCase() === name.toLowerCase(),
   );
   return byName === undefined
     ? rulesets
         .map((ruleset) =>
-          ghJson<Ruleset>(['api', `repos/${repo}/rulesets/${ruleset.id}`]),
+          ghJson<Ruleset>(run, ['api', `repos/${repo}/rulesets/${ruleset.id}`]),
         )
         .find(
           (ruleset) =>
@@ -132,10 +172,17 @@ function findRuleset(repo: string, name: string): Ruleset | undefined {
 
 /**
  * Applies the settings to the repository of the current folder.
- * @param isDryRun Whether to only show the changes.
+ * @param options What to apply and how; see {@link SettingsOptions}.
  */
-function applySettings(isDryRun: boolean): void {
-  const repo = gh([
+export function applySettings(options: SettingsOptions = {}): void {
+  const {
+    isDryRun = false,
+    run = gh,
+    rulesetFile = RULESET_FILE,
+    log = console.log,
+    warn = console.warn,
+  } = options;
+  const repo = run([
     'repo',
     'view',
     '--json',
@@ -143,7 +190,7 @@ function applySettings(isDryRun: boolean): void {
     '--jq',
     '.nameWithOwner',
   ]);
-  const permission = gh([
+  const permission = run([
     'repo',
     'view',
     '--json',
@@ -156,18 +203,18 @@ function applySettings(isDryRun: boolean): void {
   }
   const prefix = isDryRun ? 'Would apply' : 'Applying';
 
-  console.log(`${prefix} the merge options to ${repo}`);
+  log(`${prefix} the merge options to ${repo}`);
   if (!isDryRun) {
-    gh(
+    run(
       ['api', '--method', 'PATCH', `repos/${repo}`, '--silent', '--input', '-'],
       JSON.stringify(MERGE_OPTIONS),
     );
   }
 
   for (const label of LABELS) {
-    console.log(`${prefix} the label ${label.name}`);
+    log(`${prefix} the label ${label.name}`);
     if (!isDryRun) {
-      gh([
+      run([
         'label',
         'create',
         label.name,
@@ -182,16 +229,16 @@ function applySettings(isDryRun: boolean): void {
     }
   }
 
-  const rulesetText = readFileSync(RULESET_FILE, 'utf8');
+  const rulesetText = readFileSync(rulesetFile, 'utf8');
   const { name } = JSON.parse(rulesetText) as { name: string };
   let existing: Ruleset | undefined;
   try {
-    existing = findRuleset(repo, name);
+    existing = findRuleset(run, repo, name);
   } catch (error) {
     // GitHub answers 403 to the ruleset API on a private repository of a
     // free plan. Keep the other settings instead of stopping halfway.
     if ((error as Error).message.includes('Upgrade to GitHub Pro')) {
-      console.warn(
+      warn(
         `Skipped the ruleset: the plan of ${repo} does not allow rulesets on a private repository.`,
       );
       return;
@@ -199,16 +246,16 @@ function applySettings(isDryRun: boolean): void {
     throw error;
   }
 
-  console.log(
+  log(
     existing === undefined
       ? `${prefix} the ruleset "${name}":`
       : `${prefix} the ruleset "${name}" over ${existing.id} ("${existing.name}"):`,
   );
   if (isDryRun) {
-    console.log(rulesetText);
+    log(rulesetText);
     return;
   }
-  gh(
+  run(
     existing === undefined
       ? [
           'api',
@@ -231,7 +278,7 @@ function applySettings(isDryRun: boolean): void {
     rulesetText,
   );
 
-  const branch = gh([
+  const branch = run([
     'repo',
     'view',
     '--json',
@@ -239,9 +286,9 @@ function applySettings(isDryRun: boolean): void {
     '--jq',
     '.defaultBranchRef.name',
   ]);
-  console.log(`Done. The rules on ${branch}:`);
-  console.log(
-    gh(['api', `repos/${repo}/rules/branches/${branch}`, '--jq', '.[].type']),
+  log(`Done. The rules on ${branch}:`);
+  log(
+    run(['api', `repos/${repo}/rules/branches/${branch}`, '--jq', '.[].type']),
   );
 }
 
@@ -251,7 +298,7 @@ if (import.meta.main) {
   });
   try {
     process.chdir(path.join(import.meta.dirname, '..'));
-    applySettings(values['dry-run']);
+    applySettings({ isDryRun: values['dry-run'] });
   } catch (error) {
     console.error((error as Error).message);
     process.exitCode = 1;
