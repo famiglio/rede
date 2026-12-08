@@ -2,6 +2,19 @@
   "name": "@famiglio/rede",
   "version": "0.0.0",
   "private": true,
+  "description": "Counsel for humans and agents: guides, skills, and rules, packaged as an agent plugin.",
+  "keywords": [
+    "agent-plugins",
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "claude-code-plugin",
+    "developer-experience",
+    "famiglio",
+    "rules",
+    "skills"
+  ],
   "bugs": {
     "url": "https://github.com/famiglio/rede-new/issues"
   },
