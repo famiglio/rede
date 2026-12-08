@@ -4,7 +4,7 @@ title: Git commits
 summary: Each commit holds one logical change, staged on purpose, checked by the hooks, and never rewritten once shared.
 prefix: GC
 labels: [workflow, git]
-skills: []
+skills: [commit-change]
 status: draft
 ---
 
@@ -48,8 +48,7 @@ others already have breaks their branches.
 - Install the Git hooks of the project, such as Lefthook, so that every
   commit runs them.
 - Ignore secrets and build output in `.gitignore`.
-- Agents follow the same steps as people. The `commit-change` skill will hold
-  them.
+- Agents follow the same steps as people, with the `commit-change` skill.
 
 ## Examples
 
