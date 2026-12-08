@@ -1,6 +1,6 @@
 # ADR 0006: Standards are the source, skills are derived from them
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-08
 - **Issue:** [#24](https://github.com/famiglio/rede-new/issues/24), tracked in [#23](https://github.com/famiglio/rede-new/issues/23)
 - **Related:** [ADR 0003: spellbook agent skills](0003-adopt-spellbook-skills.md)
@@ -192,9 +192,11 @@ Removed without a replacement: `create-agent-rule` and `set-up-github-copilot` (
 
 ## Open decisions
 
-- `releases`: one standard, or two (`versioning` and `publishing`).
-- Requirement IDs: a prefix with an anchor (`QC-3`, recommended), or plain numbers cited as `quality-checks#3` (no prefixes to invent, but longer references).
-- How a skill installed without the `standards/` folder reads the requirements. The proposal in section 5 is a block copied by a script.
+All three are settled:
+
+- `releases`: one standard, or two (`versioning` and `publishing`). **One**, [`releases`](../../standards/releases.md).
+- Requirement IDs: a prefix with an anchor (`QC-3`, recommended), or plain numbers cited as `quality-checks#3` (no prefixes to invent, but longer references). **A prefix**, as section 4 says.
+- How a skill installed without the `standards/` folder reads the requirements. The proposal in section 5 is a block copied by a script. **An exact copy**, in [ADR 0007](0007-requirement-block-in-skills.md).
 
 ## Alternatives considered
 
