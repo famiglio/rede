@@ -6,7 +6,9 @@
  *
  * Usage: `pnpm apply:repository-settings [--dry-run]`. It needs the GitHub CLI, signed
  * in with admin access to the repository. `--dry-run` shows the changes,
- * including the ruleset, without applying them (BP-8).
+ * including the ruleset, without applying them (BP-8). A real run stops
+ * unless the checkout is the default branch, as it is on GitHub, so that an
+ * old or unmerged ruleset file is never applied.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -51,6 +53,10 @@ export interface SettingsOptions {
   The runner of the GitHub CLI.
   */
   run?: Gh;
+  /**
+  The runner of Git, for the local checkout.
+  */
+  git?: Gh;
   /**
   The ruleset file to apply.
   */
@@ -106,25 +112,53 @@ export const MERGE_OPTIONS = {
 };
 
 /**
- * Runs the GitHub CLI without a shell, so that it works on every system.
+ * Runs a program without a shell, so that it works on every system.
+ * @param program The program, `gh` or `git`.
+ * @param args Its arguments.
+ * @param input Text to send on the standard input, such as a JSON body.
+ * @returns The standard output.
+ */
+function runProgram(
+  program: 'gh' | 'git',
+  args: string[],
+  input?: string,
+): string {
+  const result = spawnSync(program, args, {
+    encoding: 'utf8',
+    ...(input !== undefined && { input }),
+  });
+  if (result.error !== undefined) {
+    const hint =
+      program === 'gh'
+        ? 'Install the GitHub CLI from https://cli.github.com.'
+        : 'Install Git.';
+    throw new Error(`Cannot run ${program}: ${result.error.message}. ${hint}`);
+  }
+  if (result.status !== 0) {
+    throw new Error(
+      result.stderr.trim() || `${program} ${args.join(' ')} failed.`,
+    );
+  }
+  return result.stdout.trim();
+}
+
+/**
+ * Runs the GitHub CLI.
  * @param args The arguments of `gh`.
  * @param input Text to send on the standard input, such as a JSON body.
  * @returns The standard output.
  */
 export function gh(args: string[], input?: string): string {
-  const result = spawnSync('gh', args, {
-    encoding: 'utf8',
-    ...(input !== undefined && { input }),
-  });
-  if (result.error !== undefined) {
-    throw new Error(
-      `Cannot run the GitHub CLI (gh): ${result.error.message}. Install it from https://cli.github.com.`,
-    );
-  }
-  if (result.status !== 0) {
-    throw new Error(result.stderr.trim() || `gh ${args.join(' ')} failed.`);
-  }
-  return result.stdout.trim();
+  return runProgram('gh', args, input);
+}
+
+/**
+ * Runs Git in the current folder.
+ * @param args The arguments of `git`.
+ * @returns The standard output.
+ */
+export function git(args: string[]): string {
+  return runProgram('git', args);
 }
 
 /**
@@ -171,6 +205,49 @@ export function findRuleset(
 }
 
 /**
+ * Checks that the local checkout holds what GitHub has on the default branch,
+ * so that an old or unmerged ruleset file is never applied.
+ * @param run The runner of the GitHub CLI.
+ * @param runGit The runner of Git.
+ * @param repo The repository, as `owner/name`.
+ * @param branch The default branch.
+ * @param rulesetFile The ruleset file to apply.
+ * @returns One sentence per problem, or an empty list when the checkout is
+ * up to date.
+ */
+export function checkCheckout(
+  run: Gh,
+  runGit: Gh,
+  repo: string,
+  branch: string,
+  rulesetFile: string,
+): string[] {
+  const problems: string[] = [];
+  const current = runGit(['branch', '--show-current']);
+  if (current !== branch) {
+    problems.push(
+      `The checkout is on ${current === '' ? 'a detached HEAD' : `"${current}"`}, not on ${branch}.`,
+    );
+  }
+  const local = runGit(['rev-parse', 'HEAD']);
+  const remote = run([
+    'api',
+    `repos/${repo}/commits/${branch}`,
+    '--jq',
+    '.sha',
+  ]);
+  if (local !== remote) {
+    problems.push(
+      `The checkout is at ${local.slice(0, 7)}, but ${branch} on GitHub is at ${remote.slice(0, 7)}: switch to ${branch} and run git pull --ff-only.`,
+    );
+  }
+  if (runGit(['status', '--porcelain', '--', rulesetFile]) !== '') {
+    problems.push('The ruleset file has uncommitted changes.');
+  }
+  return problems;
+}
+
+/**
  * Applies the settings to the repository of the current folder.
  * @param options What to apply and how; see {@link SettingsOptions}.
  */
@@ -178,6 +255,7 @@ export function applySettings(options: SettingsOptions = {}): void {
   const {
     isDryRun = false,
     run = gh,
+    git: runGit = git,
     rulesetFile = RULESET_FILE,
     log = console.log,
     warn = console.warn,
@@ -200,6 +278,21 @@ export function applySettings(options: SettingsOptions = {}): void {
   ]);
   if (permission !== 'ADMIN') {
     throw new Error(`You need admin access to ${repo}, not ${permission}.`);
+  }
+  const branch = run([
+    'repo',
+    'view',
+    '--json',
+    'defaultBranchRef',
+    '--jq',
+    '.defaultBranchRef.name',
+  ]);
+  const problems = checkCheckout(run, runGit, repo, branch, rulesetFile);
+  if (!isDryRun && problems.length > 0) {
+    throw new Error([...problems, 'Nothing was changed.'].join('\n'));
+  }
+  for (const problem of problems) {
+    warn(`${problem} A real run stops here.`);
   }
   const prefix = isDryRun ? 'Would apply' : 'Applying';
 
@@ -278,14 +371,6 @@ export function applySettings(options: SettingsOptions = {}): void {
     rulesetText,
   );
 
-  const branch = run([
-    'repo',
-    'view',
-    '--json',
-    'defaultBranchRef',
-    '--jq',
-    '.defaultBranchRef.name',
-  ]);
   log(`Done. The rules on ${branch}:`);
   log(
     run(['api', `repos/${repo}/rules/branches/${branch}`, '--jq', '.[].type']),
