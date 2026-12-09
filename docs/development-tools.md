@@ -28,12 +28,12 @@ npm --version
 
 ### pnpm
 
-Install pnpm with its installer, or with npm:
+Install pnpm as a standalone executable, with its installer or with npx:
 
 ```sh
 curl -fsSL https://get.pnpm.io/install.sh | sh -
 # or
-npm install --global pnpm
+npx get-pnpm
 ```
 
 Any pnpm version works: `devEngines` in `package.json` makes pnpm download the pinned version when yours is different. Check it with `pnpm --version` in the repository.
