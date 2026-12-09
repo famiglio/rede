@@ -76,4 +76,4 @@ A new release of rede updates the copies when `adopt-famiglio` runs again: the t
 
 ## Releases
 
-Rede follows the [releases](../standards/releases.md) standard. The names of the standards and skills are frozen after 0.4.0, until 1.0: a rename after that goes in the release notes ([ADR 0006](adr/0006-standards-first-model.md)). A person tags and publishes each release (RL-15, AG-10).
+Rede follows the [releases](../standards/releases.md) standard. The names of the standards and skills are frozen after 0.4.0, until 1.0: a rename after that goes in the release notes ([ADR 0006](adr/0006-standards-first-model.md)). A person tags and publishes each release (RL-15, AG-10), as [releasing](releasing.md) says.

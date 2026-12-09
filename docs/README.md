@@ -5,6 +5,7 @@ How rede works, and why it works that way, for the people who change it. The [RE
 ## Architecture
 
 - [Architecture](architecture.md): the three parts of rede, its folders, how a standard becomes skills, the checks that keep them in step, the plugin, and how a project adopts the standards.
+- [Releasing](releasing.md): how the version and the changelog change, and how a person tags a release.
 
 ## Standards
 
