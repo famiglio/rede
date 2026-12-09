@@ -5,7 +5,14 @@ summary: Conventions live once, in standards with citable requirements, and hard
 prefix: DOC
 labels: [documentation, workflow]
 skills:
-  [write-standards, write-skills, check-standards, check-skills, write-adr]
+  [
+    audit-documentation,
+    write-standards,
+    write-skills,
+    check-standards,
+    check-skills,
+    write-adr,
+  ]
 status: draft
 ---
 
@@ -59,6 +66,14 @@ made it have moved on, so nobody undoes it by accident.
 - **DOC-9** (should) Write for people, in plain English: short sentences, the
   active voice, and one idea per paragraph.
 - **DOC-10** (must) Relative links between documents resolve.
+- **DOC-17** (must) Keep project documentation — root and workspace `README.md`
+  files, community files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`), `LICENSE` copyright metadata, and `docs/` outside
+  `docs/standards/` and `docs/adr/` — accurate and in sync with the manifests,
+  workflows and code.
+- **DOC-18** (must not) Edit copied standards in `docs/standards/` (AG-8),
+  accepted ADRs in `docs/adr/` (DOC-8), or generated changelogs in
+  `CHANGELOG.md` (RL-5) during a documentation audit.
 
 ### Skills
 
@@ -81,6 +96,9 @@ made it have moved on, so nobody undoes it by accident.
 
 ## Adopt it
 
+- Audit project documentation with the `audit-documentation` skill, which
+  checks `README.md`, `LICENSE`, community files and `docs/` outside
+  `docs/standards/` and `docs/adr/` against the repository.
 - Write and change standards with the `write-standards` skill, and skills
   with the `write-skills` skill. Each one holds its template.
 - Check them with the `check-standards` and `check-skills` skills, which ship
