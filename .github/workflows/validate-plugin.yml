@@ -48,8 +48,10 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # The version is pinned in CLAUDE_CODE_VERSION. A devDependency would
+      # download Claude Code in every pnpm install, for one check.
       - name: Install Claude Code
-        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" # zizmor: ignore[adhoc-packages]
 
       # Exception (DP-13): the official installer always installs the latest
       # agy, and checks it against a checksum from the same server, so it

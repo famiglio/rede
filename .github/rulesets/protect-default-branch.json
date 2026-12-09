@@ -69,6 +69,10 @@
           {
             "context": "Workflows",
             "integration_id": 15368
+          },
+          {
+            "context": "Validate plugin",
+            "integration_id": 15368
           }
         ]
       }
