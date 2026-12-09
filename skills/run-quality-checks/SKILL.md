@@ -33,32 +33,38 @@ Run the checks of the quality-checks standard before a change leaves the compute
 ## Steps
 
 1. **Read the scripts** in `package.json`, or `pyproject.toml`, and the CI workflows, to know the checks of the project and which scripts change files (QC-6). Never assume that a script only reports.
-2. **Run the fixers** after editing, then read the diff: fixers can change files you did not edit (QC-7):
+2. **Run the fixers** after editing, then read both modified and newly created files before committing: fixers can change files you did not edit (QC-7):
 
    ```sh
+   # Node.js (pnpm) — use lint:fix and fmt:fix when lint+fmt:fix is absent (QC-1)
    pnpm lint+fmt:fix
+   # or: pnpm lint:fix && pnpm fmt:fix
+   
+   # Python (uv)
+   uv run --frozen ruff check --fix .
+   uv run --frozen ruff format .
+   
+   # Review tracked diffs and any new untracked files changed by the fixers
+   git status --short
    git diff
    ```
 
-3. **Run the read-only checks and the tests** before each commit (QC-8):
+3. **Run the read-only checks and the tests** from the project's manifests and CI workflows before each commit (QC-8):
 
    ```sh
+   # Node.js (pnpm) — use lint:check and fmt:check when lint+fmt:check is absent
    pnpm lint+fmt:check
    pnpm test
+   
+   # Python (uv)
+   uv run --frozen ruff check .
+   uv run --frozen ruff format --check .
+   uv run --frozen mypy
+   uv run --frozen pytest
    ```
 
-   When the project has no `lint+fmt:check`, run `lint:check` and `fmt:check`. Use the script names of the naming standard (NM-7 to NM-10); a project that lacks them gets them with the `bootstrap-node-project` skill.
+   For other stacks, run the commands read in step 1. Use the script names of the naming standard and the `quality-checks` standard (NM-7 to NM-10, QC-1, QC-2); a Node.js project that lacks them gets them with the `bootstrap-node-project` skill.
 
 4. **Fix each failure at its cause** (QC-9), and run that check again. Add a word that CSpell does not know to the project words, never a `cspell:disable` (QC-4). An ignore comment names the rule and says why.
-5. **Never skip a check to make it pass:** no `--no-verify`, `LEFTHOOK=0` or turned-off rule without a maintainer's approval (GC-5).
+5. **Never skip hooks or silence checks without reason:** never use `--no-verify` or `LEFTHOOK=0` without a maintainer's approval (GC-5), and silence a rule only with an ignore comment that names the rule and says why (QC-9).
 6. **Report** which checks ran and passed, and which did not run and why (QC-10). An AI review, such as CodeRabbit, does not replace them: it runs after they pass, with the `review-pull-request` skill.
-
-| Script           | Runs                                           | Changes files |
-| ---------------- | ---------------------------------------------- | ------------- |
-| `lint:fix`       | ESLint `--fix`                                 | Yes           |
-| `lint:check`     | ESLint, CSpell, `tsc`, and the project's lints | No            |
-| `fmt:fix`        | Prettier `--write`                             | Yes           |
-| `fmt:check`      | Prettier `--check`                             | No            |
-| `lint+fmt:fix`   | `lint:fix`, then `fmt:fix`                     | Yes           |
-| `lint+fmt:check` | `lint:check`, then `fmt:check`                 | No            |
-| `test`           | The tests, once, without watching              | No            |
