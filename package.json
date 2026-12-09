@@ -2,7 +2,7 @@
   "name": "@famiglio/rede",
   "version": "0.0.0",
   "private": true,
-  "description": "Counsel for humans and agents: guides, skills, and rules, packaged as an agent plugin.",
+  "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
   "keywords": [
     "agent-plugins",
     "agent-skills",
@@ -12,15 +12,15 @@
     "claude-code-plugin",
     "developer-experience",
     "famiglio",
-    "rules",
-    "skills"
+    "skills",
+    "standards"
   ],
   "bugs": {
-    "url": "https://github.com/famiglio/rede-new/issues"
+    "url": "https://github.com/famiglio/rede/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/famiglio/rede-new.git"
+    "url": "git+https://github.com/famiglio/rede.git"
   },
   "license": "MIT",
   "author": {

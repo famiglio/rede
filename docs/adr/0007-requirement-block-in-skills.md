@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-09
-- **Issue:** [#97](https://github.com/famiglio/rede-new/issues/97), planned in [#100](https://github.com/famiglio/rede-new/issues/100)
+- **Issue:** [#97](https://github.com/famiglio/rede/issues/97), planned in [#100](https://github.com/famiglio/rede/issues/100)
 - **Related:** [ADR 0006: standards-first model](0006-standards-first-model.md), section 5
 
 ## Context

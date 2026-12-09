@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-08
-- **Issue:** [#9](https://github.com/famiglio/rede-new/issues/9)
+- **Issue:** [#9](https://github.com/famiglio/rede/issues/9)
 - **Related:** [ADR 0001: `.gitattributes`](0001-adopt-gitattributes.md), [ADR 0003: spellbook agent skills](0003-adopt-spellbook-skills.md)
 
 ## Context
