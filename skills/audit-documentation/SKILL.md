@@ -41,7 +41,7 @@ Audit project documentation against the repository's manifests, workflows and co
 1. **List the in-scope documents** (`DOC-17`, `DOC-18`):
 
    ```sh
-   git ls-files -- 'README.md' '**/README.md' 'LICENSE' 'CONTRIBUTING.md' 'CODE_OF_CONDUCT.md' 'SECURITY.md' 'docs/**' ':!docs/standards/**' ':!docs/adr/**'
+   git ls-files -co --exclude-standard -- 'README.md' '**/README.md' 'LICENSE' 'CONTRIBUTING.md' 'CODE_OF_CONDUCT.md' 'SECURITY.md' 'docs/**' ':!docs/standards/**' ':!docs/adr/**'
    ```
 
    Keep these exclusions untouched: copied standards in `docs/standards/` (AG-8), accepted ADRs in `docs/adr/` (DOC-8), generated changelogs in `CHANGELOG.md` (RL-5), vendored skills (`.agents/skills/`, `.claude/skills/`, `.openhands/skills/`), and generated marker blocks such as `famiglio:always` or `famiglio:requirements` (`DOC-18`).
@@ -81,7 +81,7 @@ Audit project documentation against the repository's manifests, workflows and co
    import { execFileSync } from "node:child_process";
    import { existsSync, readFileSync } from "node:fs";
    import path from "node:path";
-   const files = execFileSync("git", ["ls-files", "--", "README.md", "**/README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "docs/**/*.md", ":!docs/standards/**", ":!docs/adr/**"], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
+   const files = [...new Set(execFileSync("git", ["ls-files", "-co", "--exclude-standard", "--", "README.md", "**/README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "docs/*.md", "docs/**/*.md", ":!docs/standards/**", ":!docs/adr/**"], { encoding: "utf8" }).trim().split("\n").filter(Boolean))];
    let broken = 0;
    for (const file of files) {
      let fence;
@@ -91,7 +91,12 @@ Audit project documentation against the repository's manifests, workflows and co
        if (m) { fence = !fence ? m : m.startsWith(fence) ? undefined : fence; return; }
        if (fence) return;
        const text = line.replace(/`[^`]*`/g, "");
-       for (const [, target] of text.matchAll(/\]\((?!https?:|mailto:|#)([^)\s]+)\)/g)) {
+       const targets = [
+         ...[...text.matchAll(/\]\(\s*(?:<([^>\s]+)>|([^)\s]+))(?:\s+[^)]*)?\)/g)].map(([, a, b]) => a ?? b),
+         ...(/^\s*\[[^\]]+\]:\s*(?:<([^>\s]+)>|(\S+))/.exec(text)?.slice(1, 3).filter(Boolean) ?? []),
+       ];
+       for (const target of targets) {
+         if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
          const clean = target.split("#", 1)[0];
          if (clean && !existsSync(path.join(path.dirname(file), clean))) {
            console.log(`${file}:${idx + 1} Broken link: ${clean}`);
@@ -114,4 +119,4 @@ Audit project documentation against the repository's manifests, workflows and co
    pnpm lint+fmt:check
    ```
 
-   Replace `pnpm lint+fmt:check` with the project's documented check command when not using Node.js. Commit the approved documentation changes with the `commit-change` skill.
+   Replace `pnpm lint+fmt:check` with the project's documented check command when not using Node.js. When a commit is requested, commit approved documentation changes with the `commit-change` skill in Node.js projects, or follow the project's documented commit workflow otherwise.
