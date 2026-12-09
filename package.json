@@ -49,7 +49,10 @@
     "sync:skills": "node scripts/sync-skills.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "validate:plugin": "pnpm run \"/^validate:plugin:/\"",
+    "validate:plugin:agy": "agy plugin validate .",
+    "validate:plugin:claude": "claude plugin validate ."
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

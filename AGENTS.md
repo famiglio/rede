@@ -22,6 +22,7 @@ and the skills that agents run, in [`skills/`](skills/). Read
 | Test                   | `pnpm test`                      |
 | Check the standards    | `pnpm lint:standards`            |
 | Check the skills       | `pnpm lint:skills`               |
+| Validate the plugin    | `pnpm validate:plugin`           |
 | Commit                 | `pnpm commit`                    |
 | Apply GitHub settings  | `pnpm apply:repository-settings` |
 
