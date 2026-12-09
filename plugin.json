@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rede",
   "version": "0.9.0",
-  "description": "Famiglio standards, and the skills that apply them.",
+  "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
   "author": {
     "name": "Davide Di Criscito",
     "url": "https://github.com/dcdavidev"
