@@ -38,4 +38,9 @@ Read this before you mark your own pull request as ready.
 
    List the checks that ran and the ones that did not. Never imply that something passed (PR-4).
 
-4. **Mark it ready only when the checks pass on GitHub:** `gh pr checks --watch`.
+4. **Push any committed review fixes, then mark the pull request ready only when the checks pass on GitHub:**
+
+   ```bash
+   git push
+   gh pr checks --watch
+   ```

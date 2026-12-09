@@ -43,14 +43,14 @@ Review pull requests as the pull-requests standard says: small and self-reviewed
    | Comments or commits of CodeRabbit or another bot      | [references/bot-feedback.md](references/bot-feedback.md)                                                                                      |
 
 2. **Keep the CodeRabbit configuration** in `.coderabbit.yaml`, with `inheritance: true` and the project's standards as review guidelines (PR-13).
-3. **Check** the pull request:
+3. **Check** the selected pull request `<N>` (or the current branch when preparing your own pull request):
 
    ```sh
-   git diff --stat origin/main...HEAD
-   gh pr checks
+   gh pr diff <N> --name-only # or git diff --stat origin/main...HEAD on your own branch
+   gh pr checks <N>
    ```
 
-   Only the files of the plan changed, the required checks pass, and no `issue (blocking):` thread is open. A person merges it (IW-12).
+   Only the files of the plan changed, the required checks pass, no `issue (blocking):` thread is open, and no `question:` remains unanswered. A person merges it (IW-12).
 
 ## References
 
