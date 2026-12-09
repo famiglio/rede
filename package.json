@@ -55,7 +55,7 @@
     "review:committed": "coderabbit review --committed",
     "review:uncommitted": "coderabbit review --uncommitted",
     "review:untracked": "coderabbit review --uncommitted --include-untracked",
-    "review:workspace": "coderabbit review --base-commit \"$(git rev-list --max-parents=0 HEAD)\"",
+    "review:workspace": "node scripts/review-workspace.ts",
     "sync:skills": "node scripts/sync-skills.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
