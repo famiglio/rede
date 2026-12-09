@@ -8,5 +8,7 @@
   "homepage": "https://github.com/famiglio/rede",
   "repository": "https://github.com/famiglio/rede",
   "license": "MIT",
-  "keywords": ["skills", "standards", "agents"]
+  "keywords": ["skills", "standards", "agents"],
+  "displayName": "Famiglio's Rede",
+  "icon": "./assets/icon.png"
 }
