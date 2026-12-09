@@ -1,7 +1,8 @@
 /**
  * @file Applies the GitHub settings that a repository does not hold in its
- * files: the merge options, private vulnerability reporting, the labels,
- * and the ruleset that protects the default branch (the branch-protection standard). Ported from the Bash
+ * files: the merge options, private vulnerability reporting, Dependabot
+ * alerts, secret scanning with push protection, the CodeQL default setup,
+ * the labels, and the ruleset that protects the default branch (the branch-protection standard). Ported from the Bash
  * script of famiglio/drpx, so that it runs on Linux, macOS and Windows.
  *
  * Usage, from the project root: `node apply-repository-settings.ts [--dry-run]`,
@@ -12,7 +13,9 @@
  * changes, including the ruleset, without applying them (BP-8), and warns when
  * the permission or checkout would stop a real run. A real run stops
  * unless the checkout is the default branch, as it is on GitHub, so that an
- * old or unmerged ruleset file is never applied.
+ * old or unmerged ruleset file is never applied. Secret scanning and CodeQL
+ * need GitHub Advanced Security on a private repository, so they are
+ * skipped there with a warning.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -115,6 +118,26 @@ export const MERGE_OPTIONS = {
   delete_branch_on_merge: true,
   squash_merge_commit_title: 'PR_TITLE',
   squash_merge_commit_message: 'COMMIT_MESSAGES',
+};
+
+/**
+Secret scanning, and push protection, which blocks a push that holds a
+secret (SC-1, SC-11). Free on a public repository.
+*/
+export const SECURITY_AND_ANALYSIS = {
+  security_and_analysis: {
+    secret_scanning: { status: 'enabled' },
+    secret_scanning_push_protection: { status: 'enabled' },
+  },
+};
+
+/**
+The CodeQL default setup, which scans every language that GitHub finds in
+the repository (CI-15). Free on a public repository.
+*/
+export const CODE_SCANNING_DEFAULT_SETUP = {
+  state: 'configured',
+  query_suite: 'default',
 };
 
 /**
@@ -324,6 +347,69 @@ export function applySettings(options: SettingsOptions = {}): void {
       `repos/${repo}/private-vulnerability-reporting`,
       '--silent',
     ]);
+  }
+
+  // Alerts only: Renovate opens the updates (DP-14).
+  log(`${prefix} Dependabot alerts`);
+  if (!isDryRun) {
+    run([
+      'api',
+      '--method',
+      'PUT',
+      `repos/${repo}/vulnerability-alerts`,
+      '--silent',
+    ]);
+  }
+
+  const visibility = run([
+    'repo',
+    'view',
+    '--json',
+    'visibility',
+    '--jq',
+    '.visibility',
+  ]);
+  if (visibility === 'PUBLIC') {
+    log(`${prefix} secret scanning and push protection`);
+    if (!isDryRun) {
+      run(
+        [
+          'api',
+          '--method',
+          'PATCH',
+          `repos/${repo}`,
+          '--silent',
+          '--input',
+          '-',
+        ],
+        JSON.stringify(SECURITY_AND_ANALYSIS),
+      );
+    }
+    log(`${prefix} the CodeQL default setup`);
+    if (!isDryRun) {
+      try {
+        run(
+          [
+            'api',
+            '--method',
+            'PATCH',
+            `repos/${repo}/code-scanning/default-setup`,
+            '--silent',
+            '--input',
+            '-',
+          ],
+          JSON.stringify(CODE_SCANNING_DEFAULT_SETUP),
+        );
+      } catch (error) {
+        // GitHub refuses the default setup when the repository has no
+        // language that CodeQL scans. Keep the other settings.
+        warn(`Skipped the CodeQL default setup: ${(error as Error).message}`);
+      }
+    }
+  } else {
+    warn(
+      `Skipped secret scanning and CodeQL: ${repo} is ${visibility.toLowerCase()}, and they need GitHub Advanced Security there.`,
+    );
   }
 
   for (const label of LABELS) {
