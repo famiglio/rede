@@ -30,6 +30,30 @@ gh repo clone famiglio/rede
 agy plugin install ./rede
 ```
 
+Cursor (Grok Build / Agents Window) supports the [Agent Plugins](https://agent-plugins.org) standard. Install via the Customize sidebar (project or user scope), or develop locally:
+
+```sh
+# Local development
+gh repo clone famiglio/rede
+mkdir -p ~/.cursor/plugins/local
+cp -r rede ~/.cursor/plugins/local/rede
+# Restart Cursor or run "Developer: Reload Window"
+```
+
+Then open **Customize** in the sidebar and confirm the plugin loads. You can also install from the [Grok Build Marketplace](https://cursor.com/marketplace) or import a team marketplace.
+
+Kilo installs plugins through its Marketplace (Customize → Marketplace), which adds the plugin to the `plugin` array in your configuration:
+
+```sh
+# Project scope (committed to repo)
+# Adds to .kilo/opencode.json and .kilo/tui.json
+
+# Global scope (your machine only)
+# Adds to ~/.config/kilo/opencode.json and ~/.config/kilo/tui.json
+```
+
+Open **Customize → Marketplace** in Kilo, search for `rede`, and install at project or global scope. You can also add the plugin manually by appending `"rede"` to the `plugin` array in the relevant config file.
+
 The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and load by themselves when a request matches their description.
 
 ## Get started
