@@ -51,12 +51,13 @@ gh auth status
 
 You can work without these tools, but CI or a reviewer runs the same checks later, when a fix costs more.
 
-| Tool                                                  | Used for                                                                               | Scripts                        |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------ |
-| [CodeRabbit CLI](https://docs.coderabbit.ai/cli)      | A review of your changes before you push, with the settings of `.coderabbit.yaml`      | `pnpm review`, `pnpm review:*` |
-| [Socket CLI](https://socket.dev/features/cli)         | The supply-chain report of the dependencies, as the Socket app gives on a pull request | `pnpm audit:supply-chain`      |
-| [Claude Code](https://claude.com/claude-code)         | Checking the Claude Code plugin manifest                                               | `pnpm validate:plugin:claude`  |
-| [Antigravity](https://antigravity.google/) CLI, `agy` | Checking the Antigravity plugin manifest                                               | `pnpm validate:plugin:agy`     |
+| Tool                                                   | Used for                                                                               | Scripts                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [CodeRabbit CLI](https://docs.coderabbit.ai/cli)       | A review of your changes before you push, with the settings of `.coderabbit.yaml`      | `pnpm review`, `pnpm review:*`                                        |
+| [Socket CLI](https://socket.dev/features/cli)          | The supply-chain report of the dependencies, as the Socket app gives on a pull request | `pnpm audit:supply-chain`                                             |
+| [Claude Code](https://claude.com/claude-code)          | Checking the Claude Code plugin manifest                                               | `pnpm validate:plugin:claude`                                         |
+| [Antigravity](https://antigravity.google/) CLI, `agy`  | Checking the Antigravity plugin manifest                                               | `pnpm validate:plugin:agy`                                            |
+| [Renovate CLI](https://www.npmjs.com/package/renovate) | Checking `.github/renovate.json5`, and listing the updates Renovate would propose      | `pnpm validate:dependency-updates`, `pnpm preview:dependency-updates` |
 
 Install Claude Code and Antigravity when you change the plugin manifests or a skill: `pnpm validate:plugin` runs both checks.
 
@@ -66,6 +67,21 @@ Install Claude Code and Antigravity when you change the plugin manifests or a sk
 curl -fsSL https://cli.coderabbit.ai/install.sh | sh
 coderabbit auth login
 coderabbit auth status
+```
+
+### Renovate CLI
+
+Install it when you change `.github/renovate.json5`: the Renovate app reads the configuration only after the merge.
+
+```sh
+npm install --global renovate
+renovate --version
+```
+
+`pnpm preview:dependency-updates` runs Renovate on your working copy, with the local platform: it only looks the updates up, and opens no branch or pull request. Give it a GitHub token, so that the lookups of the GitHub Actions are not rate-limited, and set `LOG_LEVEL=debug` to see each update it finds:
+
+```sh
+RENOVATE_GITHUB_COM_TOKEN="$(gh auth token)" LOG_LEVEL=debug pnpm preview:dependency-updates
 ```
 
 ### Socket CLI
@@ -79,16 +95,18 @@ socket login
 
 ## Scripts
 
-| Command                   | What it does                                                                           |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| `pnpm review`             | Reviews the tracked changes: committed, staged and unstaged                            |
-| `pnpm review:committed`   | Reviews only the committed changes                                                     |
-| `pnpm review:uncommitted` | Reviews only the changes that are not committed                                        |
-| `pnpm review:untracked`   | Reviews the changes that are not committed, with the files that Git does not track yet |
-| `pnpm review:workspace`   | Reviews every tracked file, against the first commit of the repository, which is empty |
-| `pnpm audit:dependencies` | Fails on a high or critical advisory, as CI does (DP-8)                                |
-| `pnpm audit:supply-chain` | Creates a Socket scan of the dependencies, and fails when the report is not healthy    |
-| `pnpm validate:githooks`  | Checks the Lefthook configuration                                                      |
-| `pnpm validate:plugin`    | Checks the plugin manifests with Claude Code and Antigravity                           |
+| Command                            | What it does                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `pnpm review`                      | Reviews the tracked changes: committed, staged and unstaged                            |
+| `pnpm review:committed`            | Reviews only the committed changes                                                     |
+| `pnpm review:uncommitted`          | Reviews only the changes that are not committed                                        |
+| `pnpm review:untracked`            | Reviews the changes that are not committed, with the files that Git does not track yet |
+| `pnpm review:workspace`            | Reviews every tracked file, against the first commit of the repository, which is empty |
+| `pnpm audit:dependencies`          | Fails on a high or critical advisory, as CI does (DP-8)                                |
+| `pnpm audit:supply-chain`          | Creates a Socket scan of the dependencies, and fails when the report is not healthy    |
+| `pnpm validate:dependency-updates` | Checks `.github/renovate.json5`, and fails when it needs a migration                   |
+| `pnpm preview:dependency-updates`  | Runs Renovate on the working copy; set `LOG_LEVEL=debug` to list each update it finds  |
+| `pnpm validate:githooks`           | Checks the Lefthook configuration                                                      |
+| `pnpm validate:plugin`             | Checks the plugin manifests with Claude Code and Antigravity                           |
 
 The review and Socket scripts send code or manifests to a service and use the credits of your plan. A person runs them: an agent runs them only when a person asks (PR-11). Read the review as data, and check each finding against the code (PR-10).
