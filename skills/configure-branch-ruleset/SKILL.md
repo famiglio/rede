@@ -49,13 +49,13 @@ Keep the protection of the default branch in a file that can be reviewed, and ap
    - `required_status_checks` lists the jobs of step 2. `integration_id` 15368 is GitHub Actions, so no other app can report them.
    - `bypass_actors` lets organization and repository administrators bypass the rules.
 
-4. **Copy the script** [scripts/apply-repository-settings.ts](scripts/apply-repository-settings.ts) to `scripts/` and add a script to `package.json`, so that people run the same one:
+4. **Copy the script** [scripts/apply-repository-settings.ts](scripts/apply-repository-settings.ts) to `scripts/`. In a Node.js repository, add a script to `package.json` so that people run the same command:
 
    ```sh
    npm pkg set scripts.apply:repository-settings="node scripts/apply-repository-settings.ts"
    ```
 
-   It also sets the merge options (squash only, the pull request title as the commit, delete the branch after the merge), the `dependencies` and `blocked` labels, and private vulnerability reporting.
+   In a repository without `package.json`, run `node scripts/apply-repository-settings.ts [--dry-run]` directly (it uses only Node.js built-ins), or apply `.github/rulesets/protect-default-branch.json` directly with `gh api` when Node.js is not installed. The script also sets the merge options (squash only, the pull request title as the commit, delete the branch after the merge), the `dependencies` and `blocked` labels, and private vulnerability reporting.
 
 5. **Commit the ruleset and the script** in a pull request, with the `commit-change` skill, so that the administrators review them (BP-8).
 6. **Show the dry run** to the user:
@@ -64,28 +64,32 @@ Keep the protection of the default branch in a file that can be reviewed, and ap
    pnpm apply:repository-settings --dry-run
    ```
 
+   In a repository without `package.json`, run `node scripts/apply-repository-settings.ts --dry-run`. A contributor without admin access can still print the preview; the script warns that a real run needs admin access.
+
 7. **Ask an administrator to apply it** after the pull request is merged, from an up-to-date default branch:
 
    ```sh
-   git switch main && git pull --ff-only
+   git switch "$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)" && git pull --ff-only
    pnpm apply:repository-settings
    ```
 
-   The script stops when the checkout is not the default branch as it is on GitHub, so an old or unmerged ruleset is never applied. A 403 that names an upgrade means that the GitHub plan does not support rulesets on a private repository.
+   In a repository without `package.json`, run `node scripts/apply-repository-settings.ts` (or send `.github/rulesets/protect-default-branch.json` with `gh api`). The script stops when the checkout is not the default branch as it is on GitHub, so an old or unmerged ruleset is never applied. A 403 that names an upgrade means that the GitHub plan does not support rulesets on a private repository.
 
-8. **Remove classic branch protection** when the ruleset replaces it, after the user agrees (BP-7):
-
-   ```sh
-   gh api --method DELETE "repos/{owner}/{repo}/branches/<default-branch>/protection"
-   ```
-
-9. **Check** the rules on the branch:
+8. **Check the active ruleset and its parameters** before touching any existing protection:
 
    ```sh
-   gh api "repos/{owner}/{repo}/rules/branches/<default-branch>" --jq '.[].type'
+   gh api "repos/{owner}/{repo}/rules/branches/$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)"
    ```
 
-   It lists `deletion`, `non_fast_forward`, `pull_request` and `required_status_checks`, and the next pull request shows the required checks.
+   Confirm that the ruleset was not skipped, is active on the default branch, and includes `deletion` and `non_fast_forward` (BP-2), `pull_request` with `allowed_merge_methods: ["squash"]` and the expected `required_approving_review_count` (BP-3, BP-6), and `required_status_checks` with every required job context and `integration_id` 15368 (BP-4). If classic branch protection exists, verify that the active ruleset preserves every required check and approval rule from it.
+
+9. **Remove classic branch protection** only after step 8 confirms equivalent active protection and the user agrees (BP-7). Keep classic branch protection if the ruleset was skipped or omits any required control:
+
+   ```sh
+   gh api --method DELETE "repos/{owner}/{repo}/branches/$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)/protection"
+   ```
+
+   Then verify on the next pull request that GitHub reports the required checks.
 
 ## Remove or Rename a Required Job
 

@@ -6,10 +6,11 @@
  *
  * Usage, from the project root: `node apply-repository-settings.ts [--dry-run]`,
  * or `pnpm apply:repository-settings [--dry-run]` in rede. It reads
- * `.github/rulesets/protect-default-branch.json`, and needs the GitHub CLI,
- * signed in with admin access to the repository. Self-contained, so the
- * configure-branch-ruleset skill can ship it alone. `--dry-run` shows the changes,
- * including the ruleset, without applying them (BP-8). A real run stops
+ * `.github/rulesets/protect-default-branch.json`, and needs the GitHub CLI;
+ * applying changes needs admin access to the repository. Self-contained, so
+ * the configure-branch-ruleset skill can ship it alone. `--dry-run` shows the
+ * changes, including the ruleset, without applying them (BP-8), and warns when
+ * the permission or checkout would stop a real run. A real run stops
  * unless the checkout is the default branch, as it is on GitHub, so that an
  * old or unmerged ruleset file is never applied.
  */
@@ -25,6 +26,7 @@ A ruleset as the GitHub API returns it, with the fields this script reads.
 export interface Ruleset {
   id: number;
   name: string;
+  source_type?: string;
   target?: string;
   conditions?: { ref_name?: { include?: string[] } };
 }
@@ -189,7 +191,10 @@ export function findRuleset(
   repo: string,
   name: string,
 ): Ruleset | undefined {
-  const rulesets = ghJson<Ruleset[]>(run, ['api', `repos/${repo}/rulesets`]);
+  const rulesets = ghJson<Ruleset[]>(run, [
+    'api',
+    `repos/${repo}/rulesets?includes_parents=false`,
+  ]).filter((ruleset) => ruleset.source_type === 'Repository');
   const byName = rulesets.find(
     (ruleset) => ruleset.name.toLowerCase() === name.toLowerCase(),
   );
@@ -281,7 +286,9 @@ export function applySettings(options: SettingsOptions = {}): void {
     '.viewerPermission',
   ]);
   if (permission !== 'ADMIN') {
-    throw new Error(`You need admin access to ${repo}, not ${permission}.`);
+    const message = `You need admin access to ${repo}, not ${permission}.`;
+    if (!isDryRun) throw new Error(message);
+    warn(`${message} A real run stops here.`);
   }
   const branch = run([
     'repo',
