@@ -164,7 +164,7 @@
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
     "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc, .nvmrc, turbo.json",
-    "README.md": "LICENSE, AGENTS.md, CLAUDE.md",
+    "README.md": "LICENSE, AGENTS.md, CLAUDE.md, GEMINI.md",
     "tsconfig.json": "tsconfig.*.json",
     "next.config.*": "next-env.d.ts",
     "Cargo.toml": "Cargo.lock, rust-toolchain.toml, rustfmt.toml, clippy.toml",
