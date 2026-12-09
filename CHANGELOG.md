@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.6.0
+
+### Minor Changes
+
+- [#174](https://github.com/famiglio/rede/pull/174) [`97d1f43`](https://github.com/famiglio/rede/commit/97d1f43665ca0580d7b7b79452f64250bf2f7c8d) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Review dependency changes with the Socket Security app (DP-15), and remind pull requests without a changeset with changeset-bot (RL-16). The `update-dependencies` skill reads Socket's comment before merging an update, and treats a malware alert as blocking; `configure-renovate` and `prepare-release` ask the user to install the apps.
+
 ## 0.5.0
 
 ### Minor Changes
