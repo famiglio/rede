@@ -26,6 +26,19 @@ Turborepo runs the scripts of every package in dependency order, and skips the w
    - `^build` builds the packages that a package depends on first.
    - `outputs` lists the files that a task writes, so a cached run restores them. Use `[]` for a task that writes nothing.
    - `"cache": false` for every task that changes source files, such as `lint:fix` and `fmt:fix`.
+   - Add package-specific output overrides when a framework writes elsewhere:
+
+     ```json
+     // apps/web/turbo.json
+     {
+       "$schema": "https://turborepo.dev/schema.json",
+       "extends": ["//"],
+       "tasks": {
+         "build": { "outputs": [".next/**", "!.next/cache/**"] }
+       }
+     }
+     ```
+
    - `"ui": "stream"` keeps the logs readable in CI and in the output of an agent.
 
 2. **Run the tasks from the root scripts** (MR-8):

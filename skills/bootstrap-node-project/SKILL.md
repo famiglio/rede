@@ -34,7 +34,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
    pnpm --version
    ```
 
-   For a project with several packages, use the `bootstrap-monorepo` skill instead.
+   For a project with several packages, use the `bootstrap-monorepo` skill instead. When the monorepo skill explicitly asks for repository-root setup, start with this skill's root entry point and stop after the root configuration; do not return to package redirection.
 
 2. **Create the project,** or read the existing `package.json`, `.nvmrc` and configuration files:
 

@@ -44,8 +44,8 @@ Keep the plan and the progress of every request on GitHub, as the issue-workflow
    ```sh
    git status --short
    git branch --show-current
-   gh issue list --state open --json number,title,labels
-   gh pr list --state open --json number,title,headRefName,isDraft
+   gh issue list --state open --limit 1000 --json number,title,labels
+   gh pr list --state open --limit 1000 --json number,title,headRefName,isDraft
    ```
 
    Ignore issues labeled `blocked`, and issues that a tool manages, such as the Renovate dependency dashboard.
@@ -61,7 +61,7 @@ Keep the plan and the progress of every request on GitHub, as the issue-workflow
 
    ```sh
    git status --short
-   gh issue view body --jq .body < plan > --json
+   gh issue view "$plan" --json body --jq .body
    gh pr view --json isDraft,statusCheckRollup
    ```
 

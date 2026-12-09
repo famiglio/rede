@@ -47,7 +47,7 @@ Set up a pnpm workspace where every package looks the same and the boundaries ar
 
    Each package uses `"vitest": "catalog:"`.
 
-4. **Set up the root** as a Node.js project with the `bootstrap-node-project` skill, then keep it private, with only the tools that run on the whole repository, such as ESLint, Prettier, CSpell, Commitlint, Lefthook and Turborepo (MR-3):
+4. **Set up the root** as a Node.js project. Follow the `bootstrap-node-project` skill's root setup entry point, which stops after the repository-wide configuration instead of redirecting to package setup, then keep the root private with only the tools that run on the whole repository, such as ESLint, Prettier, CSpell, Commitlint, Lefthook and Turborepo (MR-3):
 
    ```sh
    pnpm add -D -w turbo

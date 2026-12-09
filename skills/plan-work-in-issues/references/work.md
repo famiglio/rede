@@ -14,9 +14,9 @@ Read this for each issue of the plan, in the order of the task list (IW-7).
 5. **Tick the issue** in the plan issue:
 
    ```sh
-   gh issue view body --jq .body < plan > --json > plan.md
-   # change "- [ ] #N" to "- [x] #N" in plan.md
-   gh issue edit plan.md < plan > --body-file
+   gh issue view "$plan" --json body --jq .body > plan.md
+   sed -i "s/^- \\[ \\] #$issue$/- [x] #$issue/" plan.md
+   gh issue edit "$plan" --body-file plan.md
    ```
 
    Never close the issue by hand: it closes when its pull request is merged (IW-10).

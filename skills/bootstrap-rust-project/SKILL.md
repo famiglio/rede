@@ -33,9 +33,18 @@ Set up a Rust project with a pinned toolchain and strict checks from the first c
 1. **Ask the user** for the name, the kind of crate, a library or a binary, the oldest Rust version it supports, and whether it has several crates. Check the tools with `rustup --version` and `cargo --version`. In an existing project, read `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml` and `deny.toml`.
 2. **Create the crate:**
 
+   For a library:
+
    ```sh
    cargo new --lib example
+   cd example
+   ```
+
+   For a binary:
+
+   ```sh
    cargo new --bin example
+   cd example
    ```
 
    For several crates, write a Cargo workspace, with the shared versions in `[workspace.dependencies]` and the lints in `[workspace.lints]` (RS-3).
@@ -76,7 +85,7 @@ Set up a Rust project with a pinned toolchain and strict checks from the first c
      jobs:
        - name: rustfmt
          glob: '*.rs'
-         run: rustfmt --edition 2024 {staged_files}
+         run: edition=$(sed -n 's/^edition *= *["'\'']\([^"'\'']*\)["'\''].*/\1/p' Cargo.toml | head -n1) && test -n "$edition" && rustfmt --edition "$edition" {staged_files}
          stage_fixed: true
    ```
 

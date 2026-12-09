@@ -35,9 +35,19 @@ Set up a Python project with uv and the same checks as every Famiglio project, f
 1. **Ask the user** for the name and the kind of project: a library or a tool published to PyPI, or an app. Check that uv is installed with `uv --version`; if it is not, ask the user to install it. In an existing project, read `pyproject.toml`, `uv.lock` and `.python-version`, and list what uses pip, `requirements.txt` or Poetry: uv replaces them (PY-1).
 2. **Create the project** with uv (PY-1, PY-2, PY-7):
 
+   For a library:
+
    ```sh
    uv init --lib my-package
+   cd my-package
+   uv python pin 3.14
+   ```
+
+   For an app:
+
+   ```sh
    uv init --app my-app
+   cd my-app
    uv python pin 3.14
    ```
 
@@ -82,7 +92,8 @@ Set up a Python project with uv and the same checks as every Famiglio project, f
    uv sync --locked
    uv run ruff check .
    uv run ruff format --check .
-   uv run mypy src tests
+   uv run mypy src tests     # Library layout
+   uv run mypy main.py tests # App layout
    uv run pytest
    ```
 

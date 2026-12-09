@@ -52,7 +52,8 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
 3. **Preview the release:**
 
    ```bash
-   uv run cz bump --dry-run --yes
+   increment=<MAJOR|MINOR|PATCH>
+   uv run cz bump --dry-run --increment "$increment" --yes
    ```
 
    It prints the new version, the tag, and the changelog. Check that the level matches the changes, as in the main procedure. Force a level with `--increment MINOR`.
@@ -60,7 +61,8 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
 4. **Bump on a branch without committing or tagging** (RL-5):
 
    ```bash
-   uv run cz bump --version-files-only --yes
+   increment=<MAJOR|MINOR|PATCH>
+   uv run cz bump --increment "$increment" --version-files-only --yes
    ```
 
    Open a pull request with the result, even if `main` is not protected. After a person merges it, tag the release pull request's merge commit on `main` (RL-9). A tag made on the branch points to a commit that the squash merge leaves out of `main`.
