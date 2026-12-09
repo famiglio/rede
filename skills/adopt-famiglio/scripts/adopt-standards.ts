@@ -227,10 +227,16 @@ export function replaceBetween(
  * every adopted standard, by standard, with its local departures.
  * @param standards The adopted standards.
  * @param to The folder of the adopted standards, relative to the root.
+ * @param agents The agents file, relative to the root.
  * @param root The root that paths are relative to.
  * @returns The text between the markers.
  */
-function alwaysSection(standards: Adopted[], to: string, root: string): string {
+function alwaysSection(
+  standards: Adopted[],
+  to: string,
+  agents: string,
+  root: string,
+): string {
   const parts = [
     `The standards are in [\`${to}/\`](${to}/README.md). Follow these requirements in every change; the others are in the standards.`,
   ];
@@ -238,11 +244,11 @@ function alwaysSection(standards: Adopted[], to: string, root: string): string {
     if (standard.always.length === 0) continue;
     parts.push(`### ${standard.title}`, standard.always.join('\n'));
     const local = `${to}/${standard.id}.local.md`;
-    if (existsSync(path.join(root, local))) {
-      parts.push(
-        `Departures of this project: [${standard.id}.local.md](${local}).`,
-      );
-    }
+    if (!existsSync(path.join(root, local))) continue;
+    const fromAgents = path.posix.relative(path.posix.dirname(agents), local);
+    parts.push(
+      `Departures of this project: [${standard.id}.local.md](${fromAgents}).`,
+    );
   }
   return parts.join('\n\n');
 }
@@ -284,20 +290,31 @@ export function adoptStandards(
     written.push(`${to}/${id}.md`);
   }
 
+  const readme = path.join(target, 'README.md');
+  const oldReadme = existsSync(readme) ? readFileSync(readme, 'utf8') : '';
+  const adoptedVersions = new Map<string, string>();
+  for (const match of oldReadme.matchAll(
+    /\]\(([^)]+)\.md\).*rede v([0-9][0-9A-Za-z.+-]*)/g,
+  )) {
+    if (match[1] !== undefined && match[2] !== undefined) {
+      adoptedVersions.set(match[1], match[2]);
+    }
+  }
+  for (const id of ids) adoptedVersions.set(id, options.version);
+
   const standards = [...adoptedIds]
     .toSorted((a, b) => a.localeCompare(b))
     .map((id) =>
       readAdopted(id, readFileSync(path.join(target, `${id}.md`), 'utf8')),
     );
 
-  const readme = path.join(target, 'README.md');
   const list = [
-    `Adopted from [rede ${options.version}](https://github.com/${options.repository ?? 'famiglio/rede'}/tree/v${options.version}/standards). Never edit these copies: record a departure in \`<id>.local.md\`, or in an ADR (AG-8).`,
+    'Never edit these copies: record a departure in `<id>.local.md`, or in an ADR (AG-8).',
     standards
-      .map(
-        (standard) =>
-          `- [${standard.title}](${standard.id}.md): ${standard.summary}`,
-      )
+      .map((standard) => {
+        const version = adoptedVersions.get(standard.id) ?? options.version;
+        return `- [${standard.title}](${standard.id}.md): ${standard.summary} (rede v${version})`;
+      })
       .join('\n'),
   ].join('\n\n');
   writeFileSync(
@@ -321,7 +338,7 @@ export function adoptStandards(
         : '# AGENTS.md\n',
       ALWAYS_START,
       ALWAYS_END,
-      alwaysSection(standards, to, root),
+      alwaysSection(standards, to, agents, root),
       '## Always',
     ),
   );

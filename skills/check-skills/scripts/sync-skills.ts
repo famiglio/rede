@@ -72,6 +72,14 @@ export function syncSkills(root: string, options: SyncOptions = {}): string[] {
     const found = findRequirementBlock(source);
     const lines = [...source.lines];
     if (found === undefined) {
+      const startMarker = lines.findIndex((line) =>
+        line.includes('<!-- famiglio:requirements:start'),
+      );
+      if (startMarker !== -1) {
+        throw new Error(
+          `Malformed requirement block in ${file}: the start marker has no matching end marker. Fix it by hand before syncing.`,
+        );
+      }
       lines.splice(insertionPoint(source), 0, ...block, '');
     } else {
       lines.splice(found.start, found.end - found.start + 1, ...block);

@@ -338,17 +338,6 @@ export function applySettings(options: SettingsOptions = {}): void {
     );
   }
 
-  log(`${prefix} private vulnerability reporting (SECURITY.md)`);
-  if (!isDryRun) {
-    run([
-      'api',
-      '--method',
-      'PUT',
-      `repos/${repo}/private-vulnerability-reporting`,
-      '--silent',
-    ]);
-  }
-
   // Alerts only: Renovate opens the updates (DP-14).
   log(`${prefix} Dependabot alerts`);
   if (!isDryRun) {
@@ -369,6 +358,23 @@ export function applySettings(options: SettingsOptions = {}): void {
     '--jq',
     '.visibility',
   ]);
+  if (visibility === 'PUBLIC') {
+    log(`${prefix} private vulnerability reporting (SECURITY.md)`);
+    if (!isDryRun) {
+      run([
+        'api',
+        '--method',
+        'PUT',
+        `repos/${repo}/private-vulnerability-reporting`,
+        '--silent',
+      ]);
+    }
+  } else {
+    log(
+      `Skipped private vulnerability reporting: ${repo} is ${visibility.toLowerCase()}.`,
+    );
+  }
+
   if (visibility === 'PUBLIC') {
     log(`${prefix} secret scanning and push protection`);
     if (!isDryRun) {
