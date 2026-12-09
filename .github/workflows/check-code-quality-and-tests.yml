@@ -62,6 +62,9 @@ jobs:
       - name: Types
         run: pnpm lint:types
 
+      - name: Git hooks
+        run: pnpm lint:git-hooks
+
       # The tests, with their V8 coverage (TT-8).
       - name: Test
         run: pnpm test:coverage

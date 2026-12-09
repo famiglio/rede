@@ -142,6 +142,42 @@ describe('rewriteLinks', () => {
     const text = '[a](https://example.com) [b](#why) [c](mailto:x@y.z)';
     assert.equal(rewriteLinks(text, new Set(), BASE), text);
   });
+
+  it('keeps the links in code blocks and inline code unchanged', () => {
+    const code = [
+      '```markdown',
+      'The standards are in [`docs/standards/`](docs/standards/README.md).',
+      '```',
+      '',
+      '~~~',
+      '[naming](./naming.md)',
+      '~~~',
+      '',
+      'Write `[naming](./naming.md)` in a skill.',
+    ].join('\n');
+    assert.equal(rewriteLinks(code, new Set(), BASE), code);
+  });
+
+  it('rewrites the links around code blocks', () => {
+    const text = [
+      'See [naming](./naming.md).',
+      '```',
+      '[naming](./naming.md)',
+      '```',
+      'And [naming](./naming.md), not `[x](./x.md)`.',
+    ].join('\n');
+    const link = `[naming](${BASE}/standards/naming.md)`;
+    assert.equal(
+      rewriteLinks(text, new Set(), BASE),
+      [
+        `See ${link}.`,
+        '```',
+        '[naming](./naming.md)',
+        '```',
+        `And ${link}, not \`[x](./x.md)\`.`,
+      ].join('\n'),
+    );
+  });
 });
 
 describe('readAdopted', () => {
