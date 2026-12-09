@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.5.0
+
+### Minor Changes
+
+- [#171](https://github.com/famiglio/rede/pull/171) [`7e314f0`](https://github.com/famiglio/rede/commit/7e314f0ffb11bd06ac003cce6b226e4806add690) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Turn on GitHub's security features. Three new `should` requirements: secret scanning and push protection (SC-11), Dependabot alerts with Renovate as the only tool that opens updates (DP-14), and the CodeQL default setup (CI-15). The settings script of the `configure-branch-ruleset` skill turns them on: Dependabot alerts everywhere, and secret scanning, push protection and CodeQL on public repositories, since a private one needs GitHub Advanced Security. Copy the new script and run it with `--dry-run` first.
+
 ## 0.4.0
 
 ### Minor Changes
