@@ -1,5 +1,17 @@
 # @famiglio/rede
 
+## 0.7.0
+
+### Minor Changes
+
+- [#196](https://github.com/famiglio/rede/pull/196) [`6eb5863`](https://github.com/famiglio/rede/commit/6eb5863ba64d35777c051bfaa4ba7f6968dfa28f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add RB-13 to the repository-baseline standard: list the GitHub apps that a repository relies on, with what each does and the requirement it serves. Adopt it names the apps that the standards ask for: CodeRabbit, Renovate, Socket Security and changeset-bot.
+  
+  The `audit-repository` skill checks the installed GitHub apps and asks a person to install the missing ones, and `bootstrap-repository` ends by asking for them.
+
+### Patch Changes
+
+- [#187](https://github.com/famiglio/rede/pull/187) [`34896eb`](https://github.com/famiglio/rede/commit/34896eb0ff04b2bf24db0d0f597979b9224468f3) Thanks [@dcdavidev](https://github.com/dcdavidev)! - The workflow templates of the `create-github-workflow` skill name each step after what it checks and the tool that checks it, such as "Check formatting with Prettier", so a failed run says what failed.
+
 ## 0.6.0
 
 ### Minor Changes
