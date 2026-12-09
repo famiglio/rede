@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.8.0
+
+### Minor Changes
+
+- [#202](https://github.com/famiglio/rede/pull/202) [`080c46a`](https://github.com/famiglio/rede/commit/080c46ad27666ddb3b8a1f152314338fafe0f045) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add `PR-14` to the pull-requests standard for path-scoped CodeRabbit v3 review instructions in `.coderabbit/instructions/*.md`, and add the `configure-coderabbit` skill with starter v3 configuration and instruction templates. Wire `configure-coderabbit` into `bootstrap-repository`, `review-pull-request`, and `docs/github-apps.md`.
+
 ## 0.7.0
 
 ### Minor Changes
