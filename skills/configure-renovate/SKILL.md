@@ -28,6 +28,7 @@ Let Renovate propose the updates of the dependencies standard, from the template
 - **DP-11** (must) Read the lock file diff of an update, not only the CI result, and look for unexpected packages and install scripts.
 - **DP-12** (must not) Merge major updates automatically.
 - **DP-13** (must) Write down every version held back, or let in before the release delay, with the reason and when to remove it.
+- **DP-14** (should) Turn on Dependabot alerts, and keep Renovate the only tool that opens updates: no Dependabot version or security updates.
 
 <!-- famiglio:requirements:end -->
 

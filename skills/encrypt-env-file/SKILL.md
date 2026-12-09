@@ -22,6 +22,7 @@ Commit `.env` files only with every value encrypted, and keep the private keys o
 - **SC-5** (must not) Put secrets in variables that reach the browser: `NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*` or `REACT_APP_*`.
 - **SC-6** (must not) Log `process.env`, authorization headers, cookies or connection strings (LG-6).
 - **SC-7** (must) Use separate secrets for each environment, and prefer short-lived OIDC credentials to long-lived keys (CI-13).
+- **SC-11** (should) Turn on secret scanning and push protection, so that GitHub blocks a push that holds a secret. They are free on a public repository, and need GitHub Advanced Security on a private one.
 - **SC-8** (must) When a secret was committed, pushed, logged or bundled, revoke and replace it at once, before any clean-up.
 - **SC-9** (must not) Rewrite shared Git history or force-push to remove a secret without a person's approval (GC-6).
 - **SC-10** (must) Ask before changing a person's global Git setup, as `dotenvx protect` does.

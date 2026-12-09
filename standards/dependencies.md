@@ -65,6 +65,8 @@ dependencies mean fewer of all these problems.
 - **DP-12** (must not) Merge major updates automatically.
 - **DP-13** (must) Write down every version held back, or let in before the
   release delay, with the reason and when to remove it.
+- **DP-14** (should) Turn on Dependabot alerts, and keep Renovate the only
+  tool that opens updates: no Dependabot version or security updates.
 
 ## Adopt it
 

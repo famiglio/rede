@@ -49,6 +49,9 @@ reach.
   connection strings (LG-6).
 - **SC-7** (must) Use separate secrets for each environment, and prefer
   short-lived OIDC credentials to long-lived keys (CI-13).
+- **SC-11** (should) Turn on secret scanning and push protection, so that
+  GitHub blocks a push that holds a secret. They are free on a public
+  repository, and need GitHub Advanced Security on a private one.
 
 ### When one leaks
 

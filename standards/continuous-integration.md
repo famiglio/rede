@@ -64,6 +64,9 @@ that the branch ruleset requires, so it must stay stable.
   `id-token: write` on the deploying job only, to stored keys.
 - **CI-14** (must) Keep production credentials in GitHub Environments, with
   branch rules and required reviewers.
+- **CI-15** (should) Turn on the CodeQL default setup, which scans every
+  language that GitHub finds in the repository. It is free on a public
+  repository.
 
 ## Adopt it
 
