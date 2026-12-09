@@ -4,7 +4,7 @@ title: Node.js projects
 summary: Every Node.js project pins Node.js and pnpm, uses the spellbook configurations and strict TypeScript, and has the same scripts, so anyone can move between projects.
 prefix: NP
 labels: [code, typescript, tooling]
-skills: []
+skills: [bootstrap-node-project]
 status: draft
 ---
 
@@ -55,8 +55,8 @@ of the source and test files out of the build.
   Lefthook, as the [quality checks](./quality-checks.md) standard says.
 - A project with several packages also follows the
   [monorepos](./monorepos.md) standard.
-- Agents follow the same steps as people. The `bootstrap-node-project` skill
-  will hold them.
+- Agents follow the same steps as people, with the `bootstrap-node-project`
+  skill.
 
 | Script           | Runs                               |
 | ---------------- | ---------------------------------- |
