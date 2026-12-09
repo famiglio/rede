@@ -6,12 +6,12 @@ Each app is required, or recommended, by the standard that covers its topic. Tha
 
 ## Apps
 
-| App                                                        | What it does                                                                       | Requirement | Configuration            |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- | ------------------------ |
-| [CodeRabbit](https://github.com/apps/coderabbitai)         | Reviews each pull request against the standards and the ADRs                       | PR-13       | `.coderabbit.yaml`       |
-| [Renovate](https://github.com/apps/renovate)               | Opens the weekly pull requests that update the dependencies and the pinned actions | DP-9        | `.github/renovate.json5` |
-| [Socket Security](https://github.com/apps/socket-security) | Comments on the dependency changes of a pull request, and flags malware and risks  | DP-15       | None                     |
-| [changeset-bot](https://github.com/apps/changeset-bot)     | Comments on a pull request that has no changeset                                   | RL-16       | `.changeset/`            |
+| App                                                        | What it does                                                                       | Requirement  | Configuration                                   |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------ | ----------------------------------------------- |
+| [CodeRabbit](https://github.com/apps/coderabbitai)         | Reviews each pull request against the standards and the ADRs                       | PR-13, PR-14 | `.coderabbit.yaml`, `.coderabbit/instructions/` |
+| [Renovate](https://github.com/apps/renovate)               | Opens the weekly pull requests that update the dependencies and the pinned actions | DP-9         | `.github/renovate.json5`                        |
+| [Socket Security](https://github.com/apps/socket-security) | Comments on the dependency changes of a pull request, and flags malware and risks  | DP-15        | None                                            |
+| [changeset-bot](https://github.com/apps/changeset-bot)     | Comments on a pull request that has no changeset                                   | RL-16        | `.changeset/`                                   |
 
 rede has the four apps installed on the famiglio organization, for all its repositories.
 
@@ -19,12 +19,12 @@ rede has the four apps installed on the famiglio organization, for all its repos
 
 A person installs an app, never an agent (AG-10). Open the app's page, choose **Install** or **Configure**, and give it access to the repository or to every repository of the organization. Then set it up, or use it, with the skill of its standard:
 
-| App             | Skill                 |
-| --------------- | --------------------- |
-| CodeRabbit      | `review-pull-request` |
-| Renovate        | `configure-renovate`  |
-| Socket Security | `update-dependencies` |
-| changeset-bot   | `prepare-release`     |
+| App             | Skill                                         |
+| --------------- | --------------------------------------------- |
+| CodeRabbit      | `configure-coderabbit`, `review-pull-request` |
+| Renovate        | `configure-renovate`                          |
+| Socket Security | `update-dependencies`                         |
+| changeset-bot   | `prepare-release`                             |
 
 ## Check the apps
 

@@ -74,6 +74,7 @@ Give a repository the baseline of the repository-baseline standard and the tools
    | Dependencies   | `configure-renovate`                                                                                                               |
    | Releases       | `prepare-release`, and `publish-package` for a published package                                                                   |
    | Agents         | `adopt-famiglio`, and `write-adr` to record the choice of the starter                                                              |
+   | CodeRabbit     | `configure-coderabbit`                                                                                                             |
    | GitHub         | `create-github-workflow` (adapted to the project's language standard for Python, Go or Rust) and `audit-github-actions`            |
    | GitHub apps    | list the GitHub apps that the adopted standards ask for in the repository's documentation (RB-13), checked with `audit-repository` |
 
