@@ -1,0 +1,116 @@
+name: Release Plugin
+
+# Releases rede from main, as docs/releasing.md says. When changesets land
+# on main, the Version job opens or updates the release pull request. When
+# the version of package.json has no v<version> tag, the Tag job waits for a
+# person's approval in the release environment, then tags the commit and
+# creates the GitHub release (RL-9, RL-15, CI-7).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-plugin
+  cancel-in-progress: false
+
+env:
+  LEFTHOOK: 0
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # A pull request opened with GITHUB_TOKEN never starts the required
+      # checks, so the release pull request is opened with a fine-grained
+      # token: contents and pull requests, read and write, on this repository.
+      - name: Open the release pull request
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          github-token: ${{ secrets.RELEASE_PR_TOKEN }}
+          version-script: pnpm release:version
+          commit-message: 'chore: ♻️ release rede'
+          pr-title: 'chore: ♻️ release rede'
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PR_TOKEN }}
+
+  check:
+    name: Find the untagged version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/v${version}" > /dev/null 2>&1; then
+            echo "v${version} is already tagged."
+          else
+            echo "v${version} is not tagged yet."
+            echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          fi
+
+  tag:
+    name: Tag release
+    needs: check
+    if: needs.check.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write # creates the tag and the GitHub release
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          awk -v heading="## ${VERSION}" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "${RUNNER_TEMP}/notes.md"
+          if [ ! -s "${RUNNER_TEMP}/notes.md" ]; then
+            echo "CHANGELOG.md has no section for ${VERSION}." >&2
+            exit 1
+          fi
+          gh release create "v${VERSION}" \
+            --target "${GITHUB_SHA}" \
+            --title "rede ${VERSION}" \
+            --notes-file "${RUNNER_TEMP}/notes.md"

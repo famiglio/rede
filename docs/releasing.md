@@ -22,26 +22,40 @@ Rename the `commit-change` skill to `commit-changes`. Call `/rede:commit-changes
 
 ## Release a version
 
-1. On a branch from an up-to-date `main`, bump the version and write the changelog:
+The [Release Plugin](../.github/workflows/release-plugin.yml) workflow runs on every push to `main`:
 
-   ```sh
-   GITHUB_TOKEN=$(gh auth token) pnpm release:version
-   ```
+1. **Version.** When changesets are on `main`, it runs `pnpm release:version` and opens or updates the release pull request, `chore: ♻️ release rede`, with the new version in `package.json` and the manifests, and the new section of `CHANGELOG.md`.
+2. **A person reviews and merges** the release pull request, after its checks pass.
+3. **Tag.** The version of `package.json` now has no `v<version>` tag, so the Tag release job waits for a person to approve it in the `release` environment (RL-15). Then it tags the merge commit, with the `v` prefix that RL-9 requires, and creates the GitHub release with the section of `CHANGELOG.md`.
 
-   It runs `changeset version`, which needs the token to link each entry to its pull request, then copies the new version into the manifests.
+The tag is the release: the standards that projects adopt link to `https://github.com/famiglio/rede/blob/v<version>/`.
 
-2. Read the result, and open a pull request, such as `chore: 🔖 release 0.4.0`. A person merges it.
+### Set up, once, by a person
 
-3. A person tags the merge commit of that pull request, never the moving tip of `main` (RL-9, RL-15):
+The workflow needs two settings that an agent never changes (AG-10):
 
-   ```sh
-   git fetch origin
-   merge_sha=$(gh pr view mergeCommit --jq .mergeCommit.oid < number > --json)
-   git tag -a v0.4.0 "$merge_sha" -m "rede 0.4.0"
-   git push origin v0.4.0
-   gh release create v0.4.0 --title "rede 0.4.0" --notes "See CHANGELOG.md."
-   ```
+- **`RELEASE_PR_TOKEN`**, a repository secret: a fine-grained personal access token for `famiglio/rede` only, with read and write access to contents and pull requests, and an expiry date. A pull request opened with `GITHUB_TOKEN` never starts the required checks, so it could never merge. Replace the token before it expires.
 
-   `claude plugin tag --dry-run` checks first that the manifests and the marketplace entry agree. Tags use the `v` prefix that RL-9 requires: the standards that projects adopt link to `https://github.com/famiglio/rede/blob/v<version>/`.
+  ```sh
+  gh secret set RELEASE_PR_TOKEN --repo famiglio/rede
+  ```
+
+- **The `release` environment**, with required reviewers and only protected branches. Create it before the workflow first runs: GitHub creates a missing environment without protection, and the tag would then need no approval.
+
+  ```sh
+  gh api --method PUT repos/famiglio/rede/environments/release \
+    -F "reviewers[][type]=User" -F "reviewers[][id]=$(gh api user --jq .id)" \
+    -F "deployment_branch_policy[protected_branches]=true" \
+    -F "deployment_branch_policy[custom_branch_policies]=false"
+  ```
+
+### By hand
+
+Without the workflow, run `GITHUB_TOKEN=$(gh auth token) pnpm release:version` on a branch, open the pull request, and after the merge, tag the merge commit, never the moving tip of `main`:
+
+```sh
+merge_sha=$(gh pr view <number> --json mergeCommit --jq .mergeCommit.oid)
+gh release create v<version> --target "$merge_sha" --title "rede <version>" --notes-file <notes>
+```
 
 The releases before 0.4.0, tagged `rede--v0.2.0` and `rede--v0.3.0`, are in [famiglio/rede-legacy](https://github.com/famiglio/rede-legacy).
