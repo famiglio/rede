@@ -63,5 +63,5 @@ jobs:
           curl -fsSL https://antigravity.google/cli/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Validate the plugin
+      - name: Validate the plugin with Claude Code and Antigravity
         run: pnpm validate:plugin
