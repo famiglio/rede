@@ -2,7 +2,7 @@
 
 > Counsel for humans and agents.
 
-Standards for people, and skills and rules for AI agents, packaged as an [Agent Plugin](https://agent-plugins.org/specification).
+The Famiglio standards, and the skills that apply them, packaged as an [Agent Plugin](https://agent-plugins.org/specification) for Claude Code and Antigravity. People read the [standards](standards/README.md); agents load the [skills](skills/), which cite the requirements of the standards by ID, such as `CM-6`.
 
 ## Philosophy
 
@@ -10,10 +10,77 @@ Famiglio's projects take their names from witchcraft. In folklore, a witch's **f
 
 The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
 
-- **Rules** are the code itself: the limits that apply in every session, such as never committing a secret.
-- **Skills** are the spells: the steps of one task, which an agent loads only when it needs them.
-- **Prompts** are the incantations: ready requests that call several spells in order.
-- **Standards** give the same counsel to people, so people and agents follow one source, in plain Markdown.
+- **Standards** are the code itself: what every project does, and why, in plain English, with numbered requirements that people and agents cite.
+- **Skills** are the spells: the steps of one task, which an agent loads only when it needs them. Each one applies one standard.
+- **`AGENTS.md`** carries the code into every session: the `must` requirements of the standards that a project adopted.
+
+## Install the plugin
+
+Claude Code:
+
+```sh
+claude plugin marketplace add famiglio/rede
+claude plugin install rede@famiglio
+```
+
+Antigravity installs a plugin from a folder, or imports the plugins of Claude Code with `agy plugin import claude`:
+
+```sh
+gh repo clone famiglio/rede
+agy plugin install ./rede
+```
+
+The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and load by themselves when a request matches their description.
+
+## Get started
+
+- **Start a repository:** ask your agent to run `/rede:bootstrap-repository`. It plans the work as issues, then sets up the baseline files, the tools, the checks, CI and the branch protection, one skill at a time.
+- **Adopt the standards in a project:** run `/rede:adopt-famiglio`. It asks which standards to adopt, copies them to `docs/standards/`, and writes the "Always" section of `AGENTS.md`.
+- **Read the standards:** start from the [principles](standards/README.md), then the standard of the task at hand.
+
+## What's inside
+
+| Path                                                                    | What it holds                                                                       |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [`standards/`](standards/README.md)                                     | The standards, one per topic, with numbered requirements                            |
+| [`skills/`](skills/)                                                    | The skills, each derived from one standard                                          |
+| [`docs/`](docs/README.md)                                               | The architecture of rede and the decision records                                   |
+| `.claude-plugin/`, `.antigravity-plugin/`, [`plugin.json`](plugin.json) | The plugin manifests of Claude Code, Antigravity and the Agent Plugin specification |
+| [`scripts/`](scripts/)                                                  | The checks of the standards and skills, and the repository settings                 |
+
+[docs/architecture.md](docs/architecture.md) explains how the parts fit together.
+
+## Prerequisites
+
+To work on rede itself:
+
+- [Git](https://git-scm.com/) and the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`
+- The Node.js version in [`.nvmrc`](.nvmrc), and the pnpm version in the `packageManager` field of [`package.json`](package.json)
+- [Claude Code](https://claude.com/claude-code) and the [Antigravity CLI](https://antigravity.google/docs/cli/install), to validate the plugin
+
+## Setup
+
+```sh
+gh repo clone famiglio/rede
+cd rede
+pnpm install
+```
+
+`pnpm install` also installs the Git hooks.
+
+## Checks
+
+| Command                | What it does                                             |
+| ---------------------- | -------------------------------------------------------- |
+| `pnpm lint+fmt:check`  | Every static check and the formatting, without changes   |
+| `pnpm lint+fmt:fix`    | Fixes what ESLint and Prettier can fix                   |
+| `pnpm test`            | Runs the tests                                           |
+| `pnpm lint:standards`  | Checks the standards                                     |
+| `pnpm lint:skills`     | Checks the skills and their requirement blocks           |
+| `pnpm sync:skills`     | Copies the requirements of each standard into its skills |
+| `pnpm validate:plugin` | Validates the plugin with Claude Code and Antigravity    |
+
+CI runs the same checks on every pull request. Read the [contributing guide](CONTRIBUTING.md) before you change a standard or a skill.
 
 ## License
 
