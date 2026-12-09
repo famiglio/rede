@@ -11,8 +11,9 @@ Check each ADR against `docs/standards/documentation.md` (DOC-6 to DOC-8, DOC-10
   order, with no gaps or duplicates.
 - The heading is `# ADR NNNN: <title>`, followed by **Status**, **Date**,
   **Issue** (a link to the issue), and optional **Related**.
-- The status is `Proposed`, `Accepted`, `Deprecated`, or `Superseded`. A
-  superseded ADR links to its replacement, and the replacement links back.
+- The header states a clear status (such as `Proposed`, `Accepted`,
+  `Rejected`, or `Superseded by ADR NNNN`). A superseded ADR links to its
+  replacement, and the replacement links back.
 - The sections are Context, Decision, Consequences, and Alternatives
   considered, in that order.
 - The decision of an accepted ADR is never rewritten; flag any change to it

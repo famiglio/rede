@@ -40,10 +40,10 @@ Copy only the templates in `assets/instructions/` that match the repository:
 
 Adjust `reviews.tools` to match the repository's linters and formatters so CodeRabbit does not duplicate or contradict CI:
 
-| Stack                                    | Tools to configure in `reviews.tools`                                    |
-| ---------------------------------------- | ------------------------------------------------------------------------ |
-| Node.js / TypeScript (ESLint + Prettier) | Keep `markdownlint: false` and `biome: false`                            |
-| Node.js / TypeScript (Biome)             | Set `biome: true` and `markdownlint: false` if Prettier formats Markdown |
-| Python                                   | Enable `ruff: true` when the repository uses Ruff                        |
-| Go                                       | Enable `golangciLint: true` when `.golangci.yml` is present              |
-| Rust                                     | Enable `clippy: true` when the repository checks with Clippy             |
+| Stack                                    | Tools to configure in `reviews.tools`                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Node.js / TypeScript (ESLint + Prettier) | Keep `markdownlint: { enabled: false }` and `biome: { enabled: false }`                              |
+| Node.js / TypeScript (Biome)             | Set `biome: { enabled: true }` and `markdownlint: { enabled: false }` when Prettier formats Markdown |
+| Python                                   | Set `ruff: { enabled: true }` when the repository uses Ruff                                          |
+| Go                                       | Set `golangci-lint: { enabled: true }` when `.golangci.yml` is present                               |
+| Rust                                     | Set `clippy: { enabled: true }` when the repository checks with Clippy                               |

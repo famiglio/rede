@@ -52,15 +52,15 @@ Set up CodeRabbit v3 in `.coderabbit.yaml` and `.coderabbit/instructions/` as th
    - Copy only the starter files in `assets/instructions/` that fit the repository (`decision-records.md`, `docs.md`, `tooling.md`), using [references/instructions.md](references/instructions.md).
    - Add project-specific instruction files for the repository's source directories (such as `src/**` or `packages/**`) citing the adopted standard IDs (DOC-5).
 
-5. **Check the configuration** and run the repository's quality checks:
+5. **Check the configuration** by parsing `.coderabbit.yaml` to verify both `version: 3` and `inheritance: true` (PR-13), checking each instruction file's frontmatter (PR-14), and running the repository's quality checks:
 
    ```sh
-   grep -E '^(version: 3|inheritance: true)$' .coderabbit.yaml
+   node -e "import('node:fs').then(async ({ readFileSync }) => { const { parse } = await import('yaml'); const config = parse(readFileSync('.coderabbit.yaml', 'utf8')); if (config?.version !== 3 || config?.inheritance !== true) throw new Error('Expected version: 3 and inheritance: true'); })"
    head -n 8 .coderabbit/instructions/*.md
    pnpm lint+fmt:check
    ```
 
-   Replace `pnpm lint+fmt:check` with the project's check command when not using Node.js. Fix any formatting, spelling, or YAML issues before committing.
+   Validate `.coderabbit.yaml` against `https://www.coderabbit.ai/integrations/schema.v3.json` in your editor or with a JSON Schema validator. When `yaml` is not installed locally, check both fields with `grep -qx 'version: 3' .coderabbit.yaml && grep -qx 'inheritance: true' .coderabbit.yaml`, and replace `pnpm lint+fmt:check` with the project's check command when not using Node.js. Fix any formatting, spelling, or YAML issues before committing.
 
 6. **Commit** `.coderabbit.yaml` and `.coderabbit/instructions/` with the `commit-change` skill.
 
