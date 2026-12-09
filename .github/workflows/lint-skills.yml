@@ -38,5 +38,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint the skills
+      - name: Lint the skills' frontmatter, steps, links and cited IDs
         run: pnpm lint:skills

@@ -45,22 +45,22 @@ jobs:
 
       # One step per check, so the failing one is clear (CI-4). Replace the
       # commands with the scripts of the project: never invent one.
-      - name: Audit the dependencies
+      - name: Audit dependencies for high-severity advisories
         run: pnpm audit --audit-level=high
 
-      - name: Lint
+      - name: Lint code, Markdown, JSON and shell scripts with ESLint
         run: pnpm exec eslint --no-warn-ignored .
 
-      - name: Format
+      - name: Check formatting with Prettier
         run: pnpm fmt:check
 
-      - name: Spelling
+      - name: Check spelling with CSpell
         run: pnpm lint:spelling
 
-      - name: Types
+      - name: Check types with TypeScript
         run: pnpm lint:types
 
       # The tests, with V8 coverage (TT-8). Use pnpm test if the project has
       # no test:coverage script.
-      - name: Test
+      - name: Run the tests with Vitest and V8 coverage
         run: pnpm test:coverage
