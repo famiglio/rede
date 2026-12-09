@@ -79,7 +79,7 @@ reviewed and copied, unlike settings in a web app.
 
 - Add a `.github/PULL_REQUEST_TEMPLATE.md` with Why, Changes and Checks.
 - Install the CodeRabbit app on the repository, and configure `.coderabbit.yaml`
-  with `knowledge_base.code_guidelines` and `.coderabbit/instructions/*.md`
+  with `reviews.behavior.code_guidelines` and `.coderabbit/instructions/*.md`
   using the `configure-coderabbit` skill.
 - A person installs the CodeRabbit CLI where people and agents work, and signs
   in with `coderabbit auth login`.
@@ -103,12 +103,15 @@ praise: This test reproduces the bug clearly.
 ```
 
 ```yaml
+version: 3
 inheritance: true
-knowledge_base:
-  code_guidelines:
-    filePatterns:
-      - files: 'docs/standards/*.md'
-        applyTo: '**'
+reviews:
+  behavior:
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - files: 'docs/standards/*.md'
+          applyTo: '**'
 ```
 
 `.coderabbit/instructions/docs.md`:

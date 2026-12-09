@@ -72,10 +72,8 @@ reason is a promise that nobody can check.
   command.
 - Let Renovate update the crates and the toolchain, as the
   [dependencies](./dependencies.md) standard says.
-- Publish crates from CI with trusted publishing (RL-11). For a crate's first
-  release, use a person-approved controlled publication because crates.io
-  cannot configure trusted publishing before the crate exists; use trusted
-  publishing for every later release.
+- Publish crates from CI with trusted publishing, following the first-release
+  exception for crates.io in the [releases](./releases.md) standard (RL-11).
 - Agents follow the same steps as people, with the `bootstrap-rust-project`
   skill.
 

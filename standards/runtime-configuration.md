@@ -78,7 +78,12 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const databaseUrl = process.env['DATABASE_URL'];
 if (!databaseUrl) throw new Error('DATABASE_URL is missing');
-const databaseProtocol = new URL(databaseUrl).protocol;
+let databaseProtocol: string;
+try {
+  databaseProtocol = new URL(databaseUrl).protocol;
+} catch {
+  throw new Error('DATABASE_URL is not a valid URL');
+}
 if (
   !['postgres:', 'postgresql:', 'mysql:', 'sqlite:'].includes(databaseProtocol)
 ) {

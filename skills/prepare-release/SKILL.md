@@ -26,7 +26,7 @@ Turn the changes since the last release into a version and a changelog that user
 - **RL-16** (should) With Changesets, install the changeset-bot app, which comments on a pull request that has no changeset. Ignore its comment on a change that RL-8 leaves out.
 - **RL-9** (must) Tag the release commit on `main` after the merge, with a `v` prefix, as in `v1.4.0`. Never move or delete a published tag.
 - **RL-10** (must) Read the contents of the package before publishing it: no secrets, coverage reports, build leftovers or internal documents.
-- **RL-11** (must) Publish from CI with trusted publishing and provenance. Never keep a registry token in a repository secret or on a computer.
+- **RL-11** (must) Publish from CI with trusted publishing and provenance, except for a registry's first release where trusted publishing cannot be configured before the package exists. Never keep a registry token in a repository secret or on a computer.
 - **RL-12** (must) Publish a prerelease, such as `1.5.0-alpha.1`, under its own tag, never `latest`.
 - **RL-13** (must) Publish a pnpm workspace with `pnpm publish`, which replaces the `workspace:` and `catalog:` versions.
 - **RL-14** (should) Upload a new Python package, or a new publishing workflow, to TestPyPI first.

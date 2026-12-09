@@ -71,6 +71,8 @@ secret in an image is a published secret.
 
 ## Examples
 
+Resolve the immutable digest for the target base image before building (for example with `docker buildx imagetools inspect node:26-slim --format '{{json .Manifest.Digest}}'`), and replace `<64-character-image-digest>` in both `FROM` lines:
+
 ```dockerfile
 # syntax=docker/dockerfile:1
 FROM node:26-slim@sha256:<64-character-image-digest> AS builder

@@ -94,7 +94,7 @@ module github.com/famiglio/example
 
 go 1.25.0
 
-# Local and CI use Go 1.27.4 exactly.
+// Minimum toolchain for Go's toolchain switcher; pin the exact local and CI version outside go.mod.
 toolchain go1.27.4
 ```
 
