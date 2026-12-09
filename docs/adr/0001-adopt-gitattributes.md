@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-08
-- **Issue:** [#1](https://github.com/famiglio/rede-new/issues/1)
+- **Issue:** [#1](https://github.com/famiglio/rede/issues/1)
 
 ## Context
 

@@ -14,8 +14,8 @@ in [`.nvmrc`](.nvmrc), and the pnpm version in the `packageManager` field of
 [`package.json`](package.json).
 
 ```sh
-gh repo clone famiglio/rede-new
-cd rede-new
+gh repo clone famiglio/rede
+cd rede
 pnpm install
 ```
 

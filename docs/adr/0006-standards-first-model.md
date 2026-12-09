@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-08
-- **Issue:** [#24](https://github.com/famiglio/rede-new/issues/24), tracked in [#23](https://github.com/famiglio/rede-new/issues/23)
+- **Issue:** [#24](https://github.com/famiglio/rede/issues/24), tracked in [#23](https://github.com/famiglio/rede/issues/23)
 - **Related:** [ADR 0003: spellbook agent skills](0003-adopt-spellbook-skills.md)
 
 ## Context

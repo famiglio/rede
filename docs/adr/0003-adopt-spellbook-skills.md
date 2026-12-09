@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-08
-- **Issue:** [#5](https://github.com/famiglio/rede-new/issues/5)
+- **Issue:** [#5](https://github.com/famiglio/rede/issues/5)
 - **Related:** [ADR 0001: `.gitattributes`](0001-adopt-gitattributes.md), [ADR 0002: `.editorconfig`](0002-adopt-editorconfig.md)
 
 ## Context

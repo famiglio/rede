@@ -3,7 +3,7 @@
 ## Report a vulnerability
 
 Report a vulnerability privately, through
-[GitHub private vulnerability reporting](https://github.com/famiglio/rede-new/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/famiglio/rede/security/advisories/new).
 Do not open a public issue, pull request or discussion for it.
 
 Include what you can of:

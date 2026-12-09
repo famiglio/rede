@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-08
-- **Issue:** [#3](https://github.com/famiglio/rede-new/issues/3)
+- **Issue:** [#3](https://github.com/famiglio/rede/issues/3)
 - **Related:** [ADR 0001: Adopt a repository `.gitattributes` file](0001-adopt-gitattributes.md)
 
 ## Context

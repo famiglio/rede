@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-08
-- **Issue:** [#11](https://github.com/famiglio/rede-new/issues/11)
+- **Issue:** [#11](https://github.com/famiglio/rede/issues/11)
 - **Related:** [ADR 0004: pnpm](0004-use-pnpm.md)
 
 ## Context
