@@ -4,7 +4,7 @@ title: Python projects
 summary: Every Python project is managed with uv, linted and formatted with Ruff, type-checked with mypy and tested with pytest, from the first commit.
 prefix: PY
 labels: [python, code, tooling]
-skills: []
+skills: [bootstrap-python-project]
 status: draft
 ---
 
@@ -66,8 +66,8 @@ not the folder.
 - Version and publish the project as the [releases](./releases.md) standard
   says, with commitizen and trusted publishing.
 - In VS Code, format Python with the `charliermarsh.ruff` extension.
-- Agents follow the same steps as people. The `bootstrap-python-project`
-  skill will hold them.
+- Agents follow the same steps as people, with the
+  `bootstrap-python-project` skill.
 
 | Command             | Use                                                        |
 | ------------------- | ---------------------------------------------------------- |
