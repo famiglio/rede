@@ -4,7 +4,7 @@ title: Releases
 summary: Released packages use SemVer versions that show the risk of an update, keep a changelog for their users, and are published only from CI with provenance.
 prefix: RL
 labels: [release, npm, python]
-skills: []
+skills: [prepare-release, publish-package]
 status: draft
 ---
 
@@ -78,8 +78,8 @@ was built. A pull request for the version keeps a protected `main` protected.
   the commit messages decide the version.
 - Set up a trusted publisher on the registry, and a GitHub Actions
   environment with required reviewers that publishes on a tag.
-- Agents follow the same steps as people. The `prepare-release` and
-  `publish-package` skills will hold them.
+- Agents follow the same steps as people, with the `prepare-release` and
+  `publish-package` skills.
 
 | Change                            | From `1.4.2` | From `0.4.2` |
 | --------------------------------- | ------------ | ------------ |
