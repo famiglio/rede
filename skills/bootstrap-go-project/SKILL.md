@@ -15,7 +15,7 @@ Set up a Go module with a pinned toolchain and the checks that every Go develope
 <!-- famiglio:requirements:start golang-projects -->
 <!-- Copied from the golang-projects standard by `pnpm sync:skills`. Do not edit. -->
 
-- **GO-1** (must) Set the `go` line of `go.mod` to the oldest Go version that the code supports, and pin the build with the `toolchain` line (RB-4).
+- **GO-1** (must) Set the `go` line of `go.mod` to the oldest Go version that the code supports. Pin the exact local and CI toolchain outside the `toolchain` directive (RB-4).
 - **GO-2** (must) Commit `go.mod` and `go.sum`, and keep them tidy: `go mod tidy` leaves no diff, and CI runs `go mod verify`.
 - **GO-3** (should not) Commit a `vendor/` folder, unless the build must run without the network.
 - **GO-4** (should) Put each command in `cmd/<name>/main.go`, and code that other modules must not import in `internal/`. Never make a `util` or `common` package.

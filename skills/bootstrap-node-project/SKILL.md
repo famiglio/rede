@@ -16,7 +16,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
 <!-- Copied from the node-projects standard by `pnpm sync:skills`. Do not edit. -->
 
 - **NP-1** (must) Pin Node.js in `.nvmrc` and `engines`, and pnpm in `packageManager` (RB-4).
-- **NP-2** (must) Set `"type": "module"`, and mark an app or a command-line tool `"private": true`.
+- **NP-2** (must) Set `"type": "module"`; mark an app `"private": true`; and mark a command-line tool `"private": true` unless it is intended for publication.
 - **NP-3** (must) Set up the shared configurations from the spellbook packages, instead of copying configuration files from another project (QC-3).
 - **NP-4** (must) Extend a `@famiglio/typescript-config` preset: a `check/` preset in `tsconfig.json`, a `build/` preset in `tsconfig.build.json` for a project that compiles, and a `check/` preset followed by one `test/` preset in `tests/tsconfig.json` (TS-1).
 - **NP-5** (must) Have the scripts of the quality checks (QC-1), `lint:types`, and `build` when the project builds, named as the naming standard says.

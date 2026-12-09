@@ -36,8 +36,8 @@ secret in an image is a published secret.
 - **CT-1** (must) Build in one stage, and copy only the runtime files to a
   final stage, so build tools, development dependencies and the source never
   ship.
-- **CT-2** (must) Pin the base image to a version, such as `node:26-slim`,
-  or to a digest. Never use `latest`.
+- **CT-2** (must) Pin the base image to an immutable digest. Never use
+  `latest` or an unqualified mutable tag.
 - **CT-3** (should) Copy the manifests and the lock file, install, then copy
   the source, so the installed dependencies stay cached.
 - **CT-4** (must) Install with the lock file frozen (DP-2), and with the
@@ -73,7 +73,7 @@ secret in an image is a published secret.
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM node:26-slim AS builder
+FROM node:26-slim@sha256:<64-character-image-digest> AS builder
 WORKDIR /app
 RUN npm install --global pnpm@12.26.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -82,7 +82,7 @@ COPY tsconfig*.json ./
 COPY src ./src
 RUN pnpm run build && pnpm prune --prod
 
-FROM node:26-slim
+FROM node:26-slim@sha256:<64-character-image-digest>
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder --chown=node:node /app/package.json ./

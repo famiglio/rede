@@ -72,16 +72,19 @@ reason is a promise that nobody can check.
   command.
 - Let Renovate update the crates and the toolchain, as the
   [dependencies](./dependencies.md) standard says.
-- Publish crates from CI with trusted publishing (RL-11).
+- Publish crates from CI with trusted publishing (RL-11). For a crate's first
+  release, use a person-approved controlled publication because crates.io
+  cannot configure trusted publishing before the crate exists; use trusted
+  publishing for every later release.
 - Agents follow the same steps as people, with the `bootstrap-rust-project`
   skill.
 
-| Command                                     | Use                    |
-| ------------------------------------------- | ---------------------- |
-| `cargo fmt --check`                         | Check the formatting   |
-| `cargo clippy --all-targets -- -D warnings` | Run the lints          |
-| `cargo test --locked`                       | Run the tests          |
-| `cargo deny check`                          | Check the dependencies |
+| Command                                                    | Use                    |
+| ---------------------------------------------------------- | ---------------------- |
+| `cargo fmt --check`                                        | Check the formatting   |
+| `cargo clippy --all-targets --all-features -- -D warnings` | Run all-feature lints  |
+| `cargo test --locked`                                      | Run the tests          |
+| `cargo deny check`                                         | Check the dependencies |
 
 ## Examples
 

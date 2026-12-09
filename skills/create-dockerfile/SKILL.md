@@ -16,7 +16,7 @@ Build images in stages from a pinned base, with only what runs, as a normal user
 <!-- Copied from the containers standard by `pnpm sync:skills`. Do not edit. -->
 
 - **CT-1** (must) Build in one stage, and copy only the runtime files to a final stage, so build tools, development dependencies and the source never ship.
-- **CT-2** (must) Pin the base image to a version, such as `node:26-slim`, or to a digest. Never use `latest`.
+- **CT-2** (must) Pin the base image to an immutable digest. Never use `latest` or an unqualified mutable tag.
 - **CT-3** (should) Copy the manifests and the lock file, install, then copy the source, so the installed dependencies stay cached.
 - **CT-4** (must) Install with the lock file frozen (DP-2), and with the package manager version of the project.
 - **CT-5** (must) Keep a strict `.dockerignore` with at least `.git`, `node_modules`, build output, tests, `.env`, `.env.*` and logs.
