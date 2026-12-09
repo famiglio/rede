@@ -57,7 +57,7 @@ Check the workflows against the security requirements of the continuous-integrat
    The script finds one-line problems only: read multi-line `run:` blocks yourself.
 
 4. **Fix each finding:**
-   - **Permissions:** `permissions: contents: read` at the top, and write permissions only on the job that needs them (CI-8).
+   - **Permissions:** `permissions: { contents: read }` at the top, and write permissions only on the job that needs them (CI-8).
    - **Pins:** a full commit SHA with the version in a comment, never a tag (CI-9).
    - **Checkout:** `persist-credentials: false`, unless a later step pushes (CI-10).
    - **Untrusted input:** pass `${{ github.event.* }}` and `${{ github.head_ref }}` through `env:`, and quote the variable (CI-11):

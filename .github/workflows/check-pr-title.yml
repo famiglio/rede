@@ -48,10 +48,10 @@ jobs:
       - name: Check the pull request title with Commitlint
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "${PR_TITLE}" | pnpm exec commitlint --verbose
+        run: printf '%s\n' "${PR_TITLE}" | pnpm lint:commits
 
       - name: Check the pull request commit messages with Commitlint
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: pnpm exec commitlint --from "${PR_BASE_SHA}" --to "${PR_HEAD_SHA}" --verbose
+        run: pnpm lint:commits --from "${PR_BASE_SHA}" --to "${PR_HEAD_SHA}"

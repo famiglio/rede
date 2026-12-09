@@ -62,9 +62,10 @@ repository.
 - Run Commitlint in the `commit-msg` hook, and on the pull request title in
   CI.
 - Check the commit messages of pull requests in CI too. A valid pull request
-  title does not prove that every contributor commit is valid. Check the range
+  title does not prove that every contributor commit is valid. Define
+  `"lint:commits": "commitlint --verbose"` in `package.json` and check the range
   in CI, for example:
-  `pnpm exec commitlint --from origin/main --to HEAD --verbose`.
+  `pnpm lint:commits --from origin/main --to HEAD`.
 
 The types and their emoji:
 
