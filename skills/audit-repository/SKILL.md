@@ -1,8 +1,8 @@
 ---
 name: audit-repository
-description: Compare a repository with the repository-baseline standard - README, LICENSE, community files, pinned runtimes, .gitignore, .gitattributes, .editorconfig, .config/, agent files and branch protection - report what is missing or wrong, and fix only what the user asks. Use when the user asks to audit, check or tidy a repository, before adopting the Famiglio standards, when build output or secrets are tracked, or when line endings or ignored files misbehave.
+description: Compare a repository with the repository-baseline standard - README, LICENSE, community files, pinned runtimes, .gitignore, .gitattributes, .editorconfig, .config/, agent files, branch protection and GitHub apps - report what is missing or wrong, and fix only what the user asks. Use when the user asks to audit, check or tidy a repository, before adopting the Famiglio standards, when build output or secrets are tracked, or when line endings or ignored files misbehave.
 license: MIT
-compatibility: Requires Git, and the GitHub CLI (gh) for the branch protection check.
+compatibility: Requires Git, and the GitHub CLI (gh) for the branch protection and GitHub apps checks.
 metadata:
   author: famiglio
   standard: repository-baseline
@@ -77,8 +77,16 @@ Check a repository against the repository-baseline standard, and report each gap
 
    Compare the returned rules and their parameters against BP-2 to BP-4: `deletion` and `non_fast_forward` (BP-2), `pull_request` with squash-only `allowed_merge_methods` (BP-3), and `required_status_checks` covering the CI jobs that run on every pull request (BP-4). Report any missing or weakened protection and fix it with the `configure-branch-ruleset` skill.
 
-9. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
-10. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
+9. **Check the GitHub apps** (RB-13). Find the list in the repository's documentation, such as `docs/github-apps.md`, and compare it with the apps that the adopted standards ask for: CodeRabbit (PR-13), Renovate (DP-9), Socket Security (DP-15) and, with Changesets, changeset-bot (RL-16). An owner of the organization can list the installed apps:
+
+   ```sh
+   gh api "orgs/{owner}/installations" --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
+   ```
+
+   When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each missing app, and ask a person to install it: an agent never installs one (AG-10).
+
+10. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
+11. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
 
 ## References
 

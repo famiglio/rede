@@ -1,6 +1,6 @@
 ---
 name: bootstrap-repository
-description: Set up a new repository, or bring an existing one up to the Famiglio standards, from a famiglio starter template - baseline files, editor, project tools, quality checks, hooks, tests, dependencies, releases, agent files, CI and branch protection - as one plan of issues, one skill per step. Use when the user asks to create, start, scaffold or bootstrap a repository or project, or to bring a repository up to the Famiglio standards.
+description: Set up a new repository, or bring an existing one up to the Famiglio standards, from a famiglio starter template - baseline files, editor, project tools, quality checks, hooks, tests, dependencies, releases, agent files, CI, branch protection and GitHub apps - as one plan of issues, one skill per step. Use when the user asks to create, start, scaffold or bootstrap a repository or project, or to bring a repository up to the Famiglio standards.
 license: MIT
 compatibility: Requires Git and the GitHub CLI (gh), signed in with admin access to the repository.
 metadata:
@@ -90,3 +90,4 @@ Give a repository the baseline of the repository-baseline standard and the tools
    Every file of the checklist exists, or the user agreed to skip it, and every check passes. Then mark the pull request ready; a person merges it (IW-11, IW-12).
 
 9. **Ask an administrator to apply the ruleset** after the pull request merges, from the up-to-date default branch, and verify the active rules with `configure-branch-ruleset` (AG-10, BP-8).
+10. **Ask a person to install the GitHub apps** that the adopted standards ask for, then list them in the repository's documentation (RB-13). Check them with the GitHub apps step of `audit-repository`. An agent never installs an app (AG-10).
