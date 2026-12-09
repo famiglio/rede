@@ -64,9 +64,13 @@ passed when it did not run (PR-4).
   (IW-8, PR-3).
 - The title becomes the commit on `main`, so it follows Conventional Commits
   too (CM-9).
+- Add a changeset in `.changeset/` when the pull request changes the plugin
+  for its users, such as a standard or a skill (RL-8). changeset-bot comments
+  when there is none; ignore it for tests, CI or internal documentation.
+  [Releasing](docs/releasing.md) says how to write one.
 - Mark it ready when its issues are done and the checks pass (IW-11). The
-  required checks are Standards, Skills, Code quality and tests, PR title and
-  Workflows.
+  required checks are Standards, Skills, Code quality and tests, PR title,
+  Workflows and Validate plugin.
 - Pull requests are squash-merged, and only a maintainer merges them, never
   an agent (IW-12).
 

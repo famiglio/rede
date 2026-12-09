@@ -23,6 +23,7 @@ Turn the changes since the last release into a version and a changelog that user
 - **RL-6** (must) Keep `CHANGELOG.md` newest first, with ISO dates, and say what changes for the reader and how to migrate.
 - **RL-7** (must not) Paste raw commit messages, such as "fix tests" or "wip", into the changelog.
 - **RL-8** (must) Add a changeset only when a published package changes for its users, not for tests, CI or internal documentation.
+- **RL-16** (should) With Changesets, install the changeset-bot app, which comments on a pull request that has no changeset. Ignore its comment on a change that RL-8 leaves out.
 - **RL-9** (must) Tag the release commit on `main` after the merge, with a `v` prefix, as in `v1.4.0`. Never move or delete a published tag.
 - **RL-10** (must) Read the contents of the package before publishing it: no secrets, coverage reports, build leftovers or internal documents.
 - **RL-11** (must) Publish from CI with trusted publishing and provenance. Never keep a registry token in a repository secret or on a computer.

@@ -54,6 +54,9 @@ was built. A pull request for the version keeps a protected `main` protected.
   "wip", into the changelog.
 - **RL-8** (must) Add a changeset only when a published package changes for
   its users, not for tests, CI or internal documentation.
+- **RL-16** (should) With Changesets, install the changeset-bot app, which
+  comments on a pull request that has no changeset. Ignore its comment on a
+  change that RL-8 leaves out.
 
 ### Publishing
 
@@ -75,7 +78,8 @@ was built. A pull request for the version keeps a protected `main` protected.
 ## Adopt it
 
 - Choose the release tool: Changesets for pnpm workspaces, or commitizen when
-  the commit messages decide the version.
+  the commit messages decide the version. With Changesets, install the
+  [changeset-bot](https://github.com/apps/changeset-bot) app.
 - Set up a trusted publisher on the registry, and a GitHub Actions
   environment with required reviewers that publishes on a tag.
 - Agents follow the same steps as people, with the `prepare-release` and

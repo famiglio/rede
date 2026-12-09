@@ -34,6 +34,8 @@ Each pull request that changes a published package adds a small file with the ve
 
   `@changesets/changelog-github` links each entry to its pull request and its author. Set `repo` to the GitHub repository.
 
+- The [changeset-bot](https://github.com/apps/changeset-bot) app is installed, so a pull request without a changeset gets a comment (RL-16). Ask the user to install it. Ignore its comment on a pull request that changes only tests, CI or internal documentation (RL-8).
+
 - `changeset version` needs a `GITHUB_TOKEN` with the `read:user` and `repo:status` permissions, or it fails. In GitHub Actions, pass `${{ secrets.GITHUB_TOKEN }}`. On a computer, a person can run `GITHUB_TOKEN=$(gh auth token) pnpm exec changeset version`.
 
 ## Steps
