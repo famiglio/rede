@@ -32,6 +32,7 @@ reviews:
       filePatterns:
         - '**/AGENTS.md'
         - '**/CLAUDE.md'
+        - '**/GEMINI.md'
         - files: 'standards/*.md'
           applyTo: '**'
         - files: 'docs/adr/*.md'

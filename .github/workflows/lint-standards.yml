@@ -38,5 +38,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint the standards
+      - name: Lint the standards' frontmatter, sections, requirement IDs and links
         run: pnpm lint:standards
