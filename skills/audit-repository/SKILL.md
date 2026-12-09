@@ -1,8 +1,8 @@
 ---
 name: audit-repository
-description: Compare a repository with the repository-baseline standard - README, LICENSE, community files, pinned runtimes, .gitignore, .gitattributes, .editorconfig, .config/, agent files and branch protection - report what is missing or wrong, and fix only what the user asks. Use when the user asks to audit, check or tidy a repository, before adopting the Famiglio standards, when build output or secrets are tracked, or when line endings or ignored files misbehave.
+description: Compare a repository with the repository-baseline standard - README, LICENSE, community files, pinned runtimes, .gitignore, .gitattributes, .editorconfig, .config/, agent files, branch protection and GitHub apps - report what is missing or wrong, and fix only what the user asks. Use when the user asks to audit, check or tidy a repository, before adopting the Famiglio standards, when build output or secrets are tracked, or when line endings or ignored files misbehave.
 license: MIT
-compatibility: Requires Git, and the GitHub CLI (gh) for the branch protection check.
+compatibility: Requires Git, and the GitHub CLI (gh) for the branch protection and GitHub apps checks.
 metadata:
   author: famiglio
   standard: repository-baseline
@@ -27,6 +27,7 @@ Check a repository against the repository-baseline standard, and report each gap
 - **RB-10** (should) Put tool configuration in `.config/` when the tool reads it from there by itself, and leave at the root what a tool requires there. Never move a file only to load it again with a `--config` flag.
 - **RB-11** (should) Share editor settings and recommended extensions in `.vscode/` when the team uses VS Code.
 - **RB-12** (must not) Create, move or delete files outside the task. Report missing baseline files instead.
+- **RB-13** (should) List the GitHub apps that the repository relies on in its documentation, with what each app does and the requirement it serves, so a new maintainer knows what to install.
 
 <!-- famiglio:requirements:end -->
 
@@ -76,8 +77,16 @@ Check a repository against the repository-baseline standard, and report each gap
 
    Compare the returned rules and their parameters against BP-2 to BP-4: `deletion` and `non_fast_forward` (BP-2), `pull_request` with squash-only `allowed_merge_methods` (BP-3), and `required_status_checks` covering the CI jobs that run on every pull request (BP-4). Report any missing or weakened protection and fix it with the `configure-branch-ruleset` skill.
 
-9. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
-10. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
+9. **Check the GitHub apps** (RB-13). Find the list in the repository's documentation, such as `docs/github-apps.md`, check that each documented app states what it does and the requirement it serves, and compare the list with the apps that the adopted standards ask for: CodeRabbit (PR-13), Renovate (DP-9), Socket Security (DP-15) and, with Changesets, changeset-bot (RL-16). An owner of the organization can list the installed apps:
+
+   ```sh
+   gh api "orgs/{owner}/installations" --paginate --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
+   ```
+
+   Compare every app documented in the repository, and the apps required by the adopted standards, against the installed apps. When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each app that is missing from the documentation, missing its purpose or requirement, or not installed, and ask a person to install any missing app: an agent never installs one (AG-10).
+
+10. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
+11. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
 
 ## References
 
