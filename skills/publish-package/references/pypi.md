@@ -54,7 +54,7 @@ A release on PyPI cannot be replaced: a version number, once uploaded, is used u
 
    Run `uv publish --index testpypi --dry-run` locally to check the built files, then test the actual upload path and trusted publisher in CI against TestPyPI (without `--dry-run`) before publishing to production PyPI: register a TestPyPI trusted publisher for the `testpypi` GitHub environment, and run the `publish-testpypi` job in step 4 first.
 
-4. **Publish from GitHub Actions with trusted publishing and provenance,** never with an API token in a secret (RL-11). On PyPI (and TestPyPI for step 3), add a trusted publisher with the repository, the workflow file name (`.github/workflows/publish-pypi.yml`), and the environment (`testpypi` or `pypi`). Build with `uv build` and upload with `pypa/gh-action-pypi-publish` so PEP 740 provenance attestations are generated and uploaded automatically (`uv publish` uploads existing attestations but does not generate them on its own). Following the continuous-integration standard (CI-2, CI-7, CI-8, CI-9, CI-10, CI-13, CI-14):
+4. **Publish from GitHub Actions with trusted publishing and provenance,** never with an API token in a secret (RL-11). On PyPI (and TestPyPI for step 3), add a trusted publisher with the repository, the workflow file name (`publish-pypi.yml`), and the environment (`testpypi` or `pypi`). Build with `uv build` and upload with `pypa/gh-action-pypi-publish` so PEP 740 provenance attestations are generated and uploaded automatically (`uv publish` uploads existing attestations but does not generate them on its own). Following the continuous-integration standard (CI-2, CI-7, CI-8, CI-9, CI-10, CI-13, CI-14):
 
    ```yaml
    name: Publish to PyPI

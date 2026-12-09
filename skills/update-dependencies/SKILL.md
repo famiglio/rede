@@ -67,6 +67,7 @@ Change the dependencies of a project in small, reviewed steps from the lock file
    pnpm update --latest <package>   # major update
 
    # Python (uv) — update selected packages (or all with uv lock --upgrade)
+   uv add "package>=2,<3"          # major update: set the intended constraint
    uv lock --upgrade-package <package>
    uv sync --locked
    ```
@@ -75,11 +76,16 @@ Change the dependencies of a project in small, reviewed steps from the lock file
 6. **Read the lock file diff,** not only the CI result (DP-11). Look for packages you do not expect, new install scripts, or Python packages that lack wheels:
 
    ```sh
-   # Node.js (pnpm)
-   git diff -- pnpm-lock.yaml
-   
-   # Python (uv)
-   git diff -- uv.lock
+   pr_number=<pr-number>
+   base=$(gh pr view "$pr_number" --json baseRefName --jq .baseRefName)
+   git fetch origin "$base"
+
+   # Compare committed Renovate changes with the PR base.
+   git diff "origin/$base"...HEAD -- pnpm-lock.yaml
+   git diff "origin/$base"...HEAD -- uv.lock
+
+   # Include staged local edits in a non-Renovate update.
+   git diff --cached -- pnpm-lock.yaml uv.lock
    ```
 
    Approve a pnpm install script in `allowBuilds` only after reading what it does (DP-3). For Python, check `uv.lock` for `sdist` entries without matching `wheels` (see [references/security.md](references/security.md)).

@@ -27,7 +27,7 @@ An npm release cannot be fully undone, so find the problems before it is public.
 
 3. **Bump the version and the changelog in a pull request.** `main` accepts only pull requests, so the release commit, such as `chore(release): 1.4.0`, goes through one. With Changesets, run `changeset version` on a branch (see the `prepare-release` skill).
 
-4. **Configure the publish workflow and trusted publisher** before tagging (RL-11, CI-7). On npm, add the repository, the workflow file name (`.github/workflows/publish-npm.yml`), and the `npm` environment as the package's trusted publisher. Protect the `npm` environment in GitHub with required reviewers (CI-14), and merge the workflow to `main`:
+4. **Configure the publish workflow and trusted publisher** before tagging (RL-11, CI-7). On npm, add the repository, the workflow file name (`publish-npm.yml`), and the `npm` environment as the package's trusted publisher. Protect the `npm` environment in GitHub with required reviewers (CI-14), and merge the workflow to `main`:
 
    ```yaml
    name: Publish to npm
@@ -57,7 +57,15 @@ An npm release cannot be fully undone, so find the problems before it is public.
              node-version-file: .nvmrc
              cache: pnpm
          - run: pnpm install --frozen-lockfile
-         - run: pnpm publish --provenance --no-git-checks
+         - env:
+             GITHUB_REF_NAME: ${{ github.ref_name }}
+           run: |
+             if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+               dist_tag=next
+             else
+               dist_tag=latest
+             fi
+             pnpm publish --provenance --no-git-checks --tag "$dist_tag"
    ```
 
    - Use `pnpm publish` in a pnpm workspace (RL-13). `npm publish` leaves `workspace:` and `catalog:` versions in the package, which then does not install.
@@ -67,9 +75,12 @@ An npm release cannot be fully undone, so find the problems before it is public.
 
    ```bash
    git fetch origin
-   merge_sha=$(gh pr view mergeCommit --jq .mergeCommit.oid < pr-number > --json)
-   git tag -a v1.4.0 "$merge_sha" -m "Release v1.4.0"
-   git push origin v1.4.0
+   pr_number=<pr-number>
+   merge_sha=$(gh pr view "$pr_number" --json mergeCommit --jq .mergeCommit.oid)
+   test -n "$merge_sha"
+   release_version=<selected-version>
+   git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version"
+   git push origin "v$release_version"
    ```
 
 ## Verification
