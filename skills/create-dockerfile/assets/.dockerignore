@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+node_modules
+dist
+coverage
+tests
+e2e
+.env
+.env.*
+.env.keys
+*.pem
+*.key
+*.log
+Dockerfile
+.dockerignore
