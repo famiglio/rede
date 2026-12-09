@@ -1,0 +1,64 @@
+# @famiglio/rede
+
+## 0.4.0
+
+### Minor Changes
+
+- **The standards-first model.** Rede is now 28 standards for people, in `standards/`, and 35 skills for agents, each derived from one standard and citing its requirements by ID, such as `CM-6`. The rules, the prompts and the guides are gone ([ADR 0006](https://github.com/famiglio/rede/blob/v0.4.0/docs/adr/0006-standards-first-model.md)). The names of the standards and skills are frozen until 1.0.
+  
+  ### Migrate from 0.3.0
+  
+  1. Remove the rede 0.3.0 skills that a project vendored in `.agents/skills/`, `.claude/skills/` or `.openhands/skills/`, and their entries in `skills-lock.json`. Keep the `spellbook-*` skills.
+  2. Install the plugin again, as the [README](https://github.com/famiglio/rede/blob/v0.4.0/README.md#install-the-plugin) says.
+  3. Run `/rede:adopt-famiglio`. It copies the standards you choose to `docs/standards/` and writes their `must` requirements in the "Always" section of `AGENTS.md`, which replaces the rules.
+  4. Remove `docs/rules/`, `docs/guides/`, `.github/copilot-instructions.md` and `.github/instructions/`: `AGENTS.md` replaces them.
+  5. Point `.coderabbit.yaml` at `docs/standards/*.md` instead of `docs/rules/*.md`, as the `pull-requests` standard says (PR-13).
+  6. Call the skills by their new names, below. The tags of 0.2.0 and 0.3.0 are in [famiglio/rede-legacy](https://github.com/famiglio/rede-legacy).
+  
+  ### Renamed or merged skills
+  
+  | 0.3.0                                                                                   | 0.4.0                                     |
+  | --------------------------------------------------------------------------------------- | ----------------------------------------- |
+  | `bootstrap-monorepo-with-pnpm`, `configure-turborepo`                                   | `bootstrap-monorepo`                      |
+  | `configure-ruff`, `configure-uv`, `managing-python-dependencies-with-pnpm`              | `bootstrap-python-project`                |
+  | `configure-twelve-factor-app`                                                           | `configure-runtime-settings`              |
+  | `create-agent-skill`                                                                    | `write-skills`                            |
+  | `create-standard`                                                                       | `write-standards`                         |
+  | `create-agents-md`, `set-up-standards`                                                  | `adopt-famiglio`                          |
+  | `create-gitattributes`, `create-gitignore`, `use-dot-config`                            | `bootstrap-repository`                    |
+  | `handle-api-error`, `handle-typescript-error`                                           | `harden-error-handling`                   |
+  | `manage-secrets`                                                                        | `encrypt-env-file`, `respond-to-leaked-secret` |
+  | `managing-dependencies-with-pnpm`, `secure-dependencies`                                | `update-dependencies`                     |
+  | `publish-to-jsr`, `publish-to-npm`, `publish-to-pypi`                                   | `publish-package`                         |
+  | `review-with-coderabbit`, `configure-coderabbit`                                        | `review-pull-request`                     |
+  | `secure-github-actions`                                                                 | `audit-github-actions`                    |
+  | `test-with-playwright`, `test-with-pytest`, `test-with-vitest`                          | `add-tests`                               |
+  | `version-release`, `version-with-changesets`, `version-with-commitizen`                 | `prepare-release`                         |
+  | `write-jsdoc`, `writing-file-headers`                                                   | `document-source-files`                   |
+  | `write-structured-logs`                                                                 | `add-structured-logs`                     |
+  
+  Unchanged: `audit-repository`, `bootstrap-node-project`, `bootstrap-repository`, `build-accessible-interface`, `commit-change`, `configure-branch-ruleset`, `configure-lefthook`, `configure-renovate`, `create-dockerfile`, `create-github-workflow`, `encrypt-env-file`, `plan-work-in-issues`, `review-pull-request`, `run-quality-checks`, `update-dependencies`, `validate-input` and `write-adr`.
+  
+  New: `bootstrap-go-project`, `bootstrap-rust-project`, `check-skills`, `check-standards`, and the skills that replace prompts, below.
+  
+  ### Skills that moved to spellbook
+  
+  `configure-commitlint`, `configure-cspell`, `configure-czg`, `configure-editorconfig`, `configure-eslint`, `configure-prettier`, `configure-typescript` and `configure-vscode` are the `spellbook-*` skills of [famiglio/spellbook](https://github.com/famiglio/spellbook) ([ADR 0003](https://github.com/famiglio/rede/blob/v0.4.0/docs/adr/0003-adopt-spellbook-skills.md)).
+  
+  ### Skills that became standards
+  
+  A convention with no steps to run lives only in its standard:
+  
+  | 0.3.0                                                         | Standard                       |
+  | ------------------------------------------------------------- | ------------------------------ |
+  | `naming-files`, `naming-github-workflows`, `naming-scripts`   | `naming`                       |
+  | `writing-commit-messages`                                     | `commit-messages`              |
+  | `writing-typescript-modules`                                  | `javascript`, `typescript`     |
+  | `write-docs`                                                  | `documentation`                |
+  
+  ### Removed
+  
+  - **The 23 rules.** The "Always" section of `AGENTS.md`, written by `adopt-famiglio`, holds the `must` requirements of the adopted standards instead, and the skill descriptions say when each skill applies.
+  - **The 19 prompts**, which were the `/rede:…` commands. Call the skills instead: `/rede:plan-work-in-issues` for `plan-request`, `/rede:review-pull-request` for `review-open-pull-request`, `/rede:commit-change` for `ship-change`, `/rede:write-adr` for `record-decision`, `/rede:run-quality-checks` for `fix-failing-checks`, `/rede:audit-repository` for `audit-security`, `/rede:update-dependencies` for `review-dependency-updates`, `/rede:adopt-famiglio` for `adopt-standards`, `/rede:build-accessible-interface` for `build-accessible-page`, and `/rede:bootstrap-monorepo`, `/rede:bootstrap-node-project` and `/rede:bootstrap-python-project` for the `start-*` prompts. `add-tests`, `document-source-files`, `harden-error-handling`, `prepare-release`, `publish-package` and `respond-to-leaked-secret` are now skills of the same name. `document-project` has no replacement: follow the `documentation` standard.
+  - **The guides**, in `docs/guides/`. The README has a short getting started, and the standards hold the rest.
+  - `audit-agent-plugin`, which only maintained rede itself, `configure-git`, which set up a computer rather than a project, `create-agent-rule`, because there are no rules, and `set-up-github-copilot`, because Copilot reads `AGENTS.md`.
