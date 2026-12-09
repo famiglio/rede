@@ -4,7 +4,7 @@ title: Accessibility
 summary: Interfaces meet WCAG 2.2 AA, so they work with a keyboard, a screen reader and high zoom.
 prefix: AX
 labels: [frontend, code]
-skills: []
+skills: [build-accessible-interface]
 status: draft
 ---
 
@@ -66,8 +66,8 @@ in costs almost nothing. In many places it is also the law.
 - Run automated checks, such as axe with Playwright, in the end-to-end
   tests, as the [testing](./testing.md) standard says. They find about a
   third of the problems: test with the keyboard and a screen reader too.
-- Agents follow the same steps as people. The `build-accessible-interface`
-  skill will hold them.
+- Agents follow the same steps as people, with the
+  `build-accessible-interface` skill.
 
 ## Examples
 
