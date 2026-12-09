@@ -27,6 +27,7 @@ Check a repository against the repository-baseline standard, and report each gap
 - **RB-10** (should) Put tool configuration in `.config/` when the tool reads it from there by itself, and leave at the root what a tool requires there. Never move a file only to load it again with a `--config` flag.
 - **RB-11** (should) Share editor settings and recommended extensions in `.vscode/` when the team uses VS Code.
 - **RB-12** (must not) Create, move or delete files outside the task. Report missing baseline files instead.
+- **RB-13** (should) List the GitHub apps that the repository relies on in its documentation, with what each app does and the requirement it serves, so a new maintainer knows what to install.
 
 <!-- famiglio:requirements:end -->
 
