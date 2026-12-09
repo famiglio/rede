@@ -292,4 +292,65 @@ describe('lintSkills', () => {
     );
     assert.deepEqual(lint(), []);
   });
+
+  it('reports missing placeholder-like links outside template files', () => {
+    writeValidPair();
+    write(
+      'skills/commit-change/SKILL.md',
+      SKILL.replace(
+        'Read [the rules](references/rules.md).',
+        'Read [the rules](references/rules.md), [topic](references/topic.md), and [commits](./commit-messages.md).',
+      ),
+    );
+    assert.deepEqual(lint(), [
+      'skills/commit-change/SKILL.md:25 Broken link: references/topic.md',
+      'skills/commit-change/SKILL.md:25 Broken link: ./commit-messages.md',
+    ]);
+  });
+
+  it('accepts placeholder links in the template references', () => {
+    write(
+      'standards/git-commits.md',
+      STANDARD.replace('skills: [commit-change]', 'skills: [write-skills]'),
+    );
+    write(
+      'skills/write-skills/SKILL.md',
+      [
+        '---',
+        'name: write-skills',
+        'description: Write a skill. Use when the user asks to write a skill.',
+        'license: MIT',
+        'metadata:',
+        '  author: famiglio',
+        '  standard: git-commits',
+        '---',
+        '',
+        '# Write Skills',
+        '',
+        '<!-- famiglio:requirements:start git-commits -->',
+        '<!-- Copied from the git-commits standard by `pnpm sync:skills`. Do not edit. -->',
+        '',
+        '- **COMMITS-1** (must) Each commit holds one logical change.',
+        '- **COMMITS-3** (must not) Skip hooks with `--no-verify`.',
+        '',
+        '<!-- famiglio:requirements:end -->',
+        '',
+        '## Steps',
+        '',
+        '1. **Copy** [template.md](references/template.md).',
+        '',
+        '## References',
+        '',
+        '| File                              | Read it to          |',
+        '| --------------------------------- | ------------------- |',
+        '| [template.md](references/template.md) | Use the template. |',
+        '',
+      ].join('\n'),
+    );
+    write(
+      'skills/write-skills/references/template.md',
+      '# Template\n\nSee [topic](references/topic.md).\n',
+    );
+    assert.deepEqual(lint(), []);
+  });
 });

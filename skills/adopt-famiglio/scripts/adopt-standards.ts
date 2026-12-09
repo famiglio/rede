@@ -292,7 +292,13 @@ export function adoptStandards(
 
   const readme = path.join(target, 'README.md');
   const oldReadme = existsSync(readme) ? readFileSync(readme, 'utf8') : '';
+  const legacyVersion = /Adopted from \[rede ([0-9][0-9A-Za-z.+-]*)\]/.exec(
+    oldReadme,
+  )?.[1];
   const adoptedVersions = new Map<string, string>();
+  if (legacyVersion !== undefined) {
+    for (const id of present) adoptedVersions.set(id, legacyVersion);
+  }
   for (const match of oldReadme.matchAll(
     /\]\(([^)]+)\.md\).*rede v([0-9][0-9A-Za-z.+-]*)/g,
   )) {

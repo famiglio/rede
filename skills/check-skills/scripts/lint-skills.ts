@@ -391,6 +391,33 @@ function checkRequirementBlock(
 }
 
 /**
+ * Checks whether a relative link target is an intentional placeholder inside
+ * one of the repository's template or example files.
+ * @param file The file path, relative to the repository root.
+ * @param target The relative link target without anchor.
+ * @returns Whether the target is an exempted template placeholder.
+ */
+function isTemplatePlaceholder(file: string, target: string): boolean {
+  const normalized = file.replaceAll('\\', '/');
+  if (normalized.endsWith('/write-adr/assets/adr.template.md')) {
+    return target.startsWith('NNNN-');
+  }
+  if (normalized.endsWith('/write-skills/references/template.md')) {
+    return target === 'references/topic.md';
+  }
+  if (normalized.endsWith('/write-standards/references/template.md')) {
+    return target === './another-standard.md';
+  }
+  if (
+    normalized.endsWith('/write-standards/references/examples.md') ||
+    normalized.endsWith('/write-standards/references/sections.md')
+  ) {
+    return target === './commit-messages.md';
+  }
+  return false;
+}
+
+/**
  * Checks that every relative link in a file points to an existing file.
  * @param root The root that file paths are relative to.
  * @param source The Markdown file.
@@ -405,11 +432,7 @@ function checkRelativeLinks(
   for (const [index, text] of proseLines(source)) {
     for (const match of text.matchAll(RELATIVE_LINK)) {
       const target = (match[1] ?? '').split('#', 1)[0] ?? '';
-      const isPlaceholder =
-        /^NNNN-|^references\/topic\.md$|^\.\/another-standard\.md$|^\.\/commit-messages\.md$/.test(
-          target,
-        );
-      if (isPlaceholder) continue;
+      if (isTemplatePlaceholder(source.file, target)) continue;
       if (target !== '' && !existsSync(path.join(directory, target))) {
         problems.push({
           file: source.file,

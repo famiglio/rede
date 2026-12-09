@@ -186,4 +186,34 @@ describe('syncSkills', () => {
       ['agents/commit-change/SKILL.md'],
     );
   });
+
+  it('ignores requirement markers inside fenced code examples', () => {
+    const withExample = [
+      SKILL,
+      '',
+      '```markdown',
+      '<!-- famiglio:requirements:start git-commits -->',
+      '<!-- famiglio:requirements:end -->',
+      '```',
+      '',
+    ].join('\n');
+    write(SKILL_FILE, withExample);
+    assert.deepEqual(syncSkills(repository.root), [SKILL_FILE]);
+    assert.equal(
+      readSkill(),
+      withExample.replace('## Steps', () => `${BLOCK}\n\n## Steps`),
+    );
+  });
+
+  it('throws on an unfenced start marker without a matching end marker', () => {
+    const malformed = SKILL.replace(
+      '## Steps',
+      '<!-- famiglio:requirements:start git-commits -->\n\n## Steps',
+    );
+    write(SKILL_FILE, malformed);
+    assert.throws(
+      () => syncSkills(repository.root),
+      /Malformed requirement block/,
+    );
+  });
 });
