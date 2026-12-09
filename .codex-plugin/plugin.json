@@ -1,0 +1,19 @@
+{
+  "name": "rede",
+  "version": "0.8.0",
+  "description": "Famiglio standards, and the skills that apply them.",
+  "author": {
+    "name": "Davide Di Criscito",
+    "url": "https://github.com/dcdavidev"
+  },
+  "homepage": "https://github.com/famiglio/rede",
+  "repository": "https://github.com/famiglio/rede",
+  "license": "MIT",
+  "keywords": ["skills", "standards", "agents"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Famiglio's Rede",
+    "shortDescription": "Famiglio standards and the skills that apply them.",
+    "logo": "./assets/icon.png"
+  }
+}

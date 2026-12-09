@@ -89,8 +89,10 @@ describe('syncPluginVersion', () => {
   });
 
   it('reports the manifests that differ, unchanged, in check mode', async () => {
-    const [first = '', second = '', third = ''] = MANIFESTS;
-    put(first, { name: 'rede', version: '0.4.0' });
+    const [, second = '', third = ''] = MANIFESTS;
+    for (const manifest of MANIFESTS) {
+      put(manifest, { name: 'rede', version: '0.4.0' });
+    }
     put(second, { name: 'rede', version: '0.3.0' });
     put(third, { name: 'rede' });
     expect(await syncPluginVersion(folders.root, true)).toEqual([

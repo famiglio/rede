@@ -67,6 +67,26 @@ Kilo installs plugins through its Marketplace (Customize → Marketplace), which
 
 Open **Customize → Marketplace** in Kilo, search for `rede`, and install at project or global scope. You can also add the plugin manually by adding `"@famiglio/rede"` to the `plugin` array in the relevant config files above.
 
+OpenAI Codex registers the `famiglio` marketplace and installs `rede@famiglio` via the CLI:
+
+```sh
+codex plugin marketplace add famiglio/rede
+codex plugin add rede@famiglio
+```
+
+Or enable the plugin at project scope in `.codex/config.toml` (committed to the repository to share the setup with teammates) or globally in `~/.codex/config.toml`:
+
+```toml
+[marketplaces.famiglio]
+source_type = 'git'
+source = 'https://github.com/famiglio/rede'
+
+[plugins.'rede@famiglio']
+enabled = true
+```
+
+Codex loads project-scoped `.codex/config.toml` only after the repository is marked as trusted.
+
 The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and load by themselves when a request matches their description.
 
 ## Get started
@@ -77,13 +97,13 @@ The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and lo
 
 ## What's inside
 
-| Path                                                                    | What it holds                                                                       |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [`standards/`](standards/README.md)                                     | The standards, one per topic, with numbered requirements                            |
-| [`skills/`](skills/)                                                    | The skills, each derived from one standard                                          |
-| [`docs/`](docs/README.md)                                               | The architecture of rede and the decision records                                   |
-| `.claude-plugin/`, `.antigravity-plugin/`, [`plugin.json`](plugin.json) | The plugin manifests of Claude Code, Antigravity and the Agent Plugin specification |
-| [`scripts/`](scripts/)                                                  | The checks of the standards and skills, and the repository settings                 |
+| Path                                                                                                          | What it holds                                                                                     |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [`standards/`](standards/README.md)                                                                           | The standards, one per topic, with numbered requirements                                          |
+| [`skills/`](skills/)                                                                                          | The skills, each derived from one standard                                                        |
+| [`docs/`](docs/README.md)                                                                                     | The architecture of rede and the decision records                                                 |
+| `.claude-plugin/`, `.antigravity-plugin/`, `.codex-plugin/`, `.agents/plugins/`, [`plugin.json`](plugin.json) | The plugin manifests of Claude Code, Antigravity, OpenAI Codex and the Agent Plugin specification |
+| [`scripts/`](scripts/)                                                                                        | The checks of the standards and skills, and the repository settings                               |
 
 [docs/architecture.md](docs/architecture.md) explains how the parts fit together.
 
