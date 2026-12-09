@@ -4,7 +4,7 @@ title: Repository baseline
 summary: Every repository has the same baseline files, pinned runtimes and a tidy root, so anyone can clone it, set it up and understand it.
 prefix: RB
 labels: [workflow, git, editor]
-skills: []
+skills: [audit-repository, bootstrap-repository]
 status: draft
 ---
 
@@ -73,8 +73,8 @@ history and leak, and removing them later means rewriting it.
 - Set up Git once on each computer: an identity, `init.defaultBranch = main`,
   `pull.rebase = true` and `fetch.prune = true`. That is a personal setup,
   not part of the repository.
-- Agents follow the same steps as people. The `audit-repository` and
-  `bootstrap-repository` skills will hold them.
+- Agents follow the same steps as people, with the `audit-repository` and
+  `bootstrap-repository` skills.
 
 ## Examples
 

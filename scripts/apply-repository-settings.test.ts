@@ -83,9 +83,15 @@ function fakeGitHub(repository: FakeRepository = {}): {
     if (joined.includes('viewerPermission')) return permission;
     if (joined.includes('defaultBranchRef')) return 'main';
     if (joined.startsWith(`api repos/${REPO}/commits/main`)) return MAIN_SHA;
-    if (joined === `api repos/${REPO}/rulesets`) {
+    if (joined === `api repos/${REPO}/rulesets?includes_parents=false`) {
       if (rulesetsError !== undefined) throw new Error(rulesetsError);
-      return JSON.stringify(rulesets.map(({ id, name }) => ({ id, name })));
+      return JSON.stringify(
+        rulesets.map(({ id, name, source_type }) => ({
+          id,
+          name,
+          source_type,
+        })),
+      );
     }
     const detail = /^api repos\/[^/]+\/[^/]+\/rulesets\/(\d+)$/.exec(joined);
     if (detail !== null) {
@@ -172,10 +178,22 @@ function rulesetWrite(calls: Call[]): {
  * @param id A number that GitHub gives each ruleset.
  * @param name The name shown in the repository settings.
  * @param include The ref patterns it targets, such as `~DEFAULT_BRANCH`.
+ * @param sourceType Where the ruleset lives, `Repository` by default.
  * @returns An object with the fields that findRuleset reads.
  */
-function ruleset(id: number, name: string, include: string[]): Ruleset {
-  return { id, name, target: 'branch', conditions: { ref_name: { include } } };
+function ruleset(
+  id: number,
+  name: string,
+  include: string[],
+  sourceType = 'Repository',
+): Ruleset {
+  return {
+    id,
+    name,
+    source_type: sourceType,
+    target: 'branch',
+    conditions: { ref_name: { include } },
+  };
 }
 
 describe('applySettings', () => {
@@ -193,6 +211,15 @@ describe('applySettings', () => {
       { message: `You need admin access to ${REPO}, not WRITE.` },
     );
     assert.deepEqual(writes(github.calls), []);
+  });
+
+  it('only warns without admin access on a dry run', () => {
+    const { calls, warnings, logs } = apply({ permission: 'WRITE' }, true);
+    assert.deepEqual(warnings, [
+      `You need admin access to ${REPO}, not WRITE. A real run stops here.`,
+    ]);
+    assert.ok(logs.includes(RULESET_TEXT));
+    assert.deepEqual(writes(calls), []);
   });
 
   it('refuses on another branch, and changes nothing', () => {
@@ -346,6 +373,20 @@ describe('applySettings', () => {
       ],
     });
     assert.equal(rulesetWrite(calls).endpoint, `repos/${REPO}/rulesets/9`);
+  });
+
+  it('ignores organization rulesets with the same name or default-branch target', () => {
+    const { calls } = apply({
+      rulesets: [
+        ruleset(11, RULESET.name, ['~DEFAULT_BRANCH'], 'Organization'),
+        ruleset(12, 'Org default branch', ['~DEFAULT_BRANCH'], 'Organization'),
+      ],
+    });
+    assert.deepEqual(rulesetWrite(calls), {
+      method: 'POST',
+      endpoint: `repos/${REPO}/rulesets`,
+      input: RULESET_TEXT,
+    });
   });
 
   it('creates a ruleset when none targets the default branch', () => {
