@@ -77,13 +77,13 @@ Check a repository against the repository-baseline standard, and report each gap
 
    Compare the returned rules and their parameters against BP-2 to BP-4: `deletion` and `non_fast_forward` (BP-2), `pull_request` with squash-only `allowed_merge_methods` (BP-3), and `required_status_checks` covering the CI jobs that run on every pull request (BP-4). Report any missing or weakened protection and fix it with the `configure-branch-ruleset` skill.
 
-9. **Check the GitHub apps** (RB-13). Find the list in the repository's documentation, such as `docs/github-apps.md`, and compare it with the apps that the adopted standards ask for: CodeRabbit (PR-13), Renovate (DP-9), Socket Security (DP-15) and, with Changesets, changeset-bot (RL-16). An owner of the organization can list the installed apps:
+9. **Check the GitHub apps** (RB-13). Find the list in the repository's documentation, such as `docs/github-apps.md`, check that each documented app states what it does and the requirement it serves, and compare the list with the apps that the adopted standards ask for: CodeRabbit (PR-13), Renovate (DP-9), Socket Security (DP-15) and, with Changesets, changeset-bot (RL-16). An owner of the organization can list the installed apps:
 
    ```sh
    gh api "orgs/{owner}/installations" --paginate --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
    ```
 
-   Compare every app documented in the repository, and the apps required by the adopted standards, against the installed apps. When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each app that is missing from the documentation or not installed, and ask a person to install any missing app: an agent never installs one (AG-10).
+   Compare every app documented in the repository, and the apps required by the adopted standards, against the installed apps. When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each app that is missing from the documentation, missing its purpose or requirement, or not installed, and ask a person to install any missing app: an agent never installs one (AG-10).
 
 10. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
 11. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
