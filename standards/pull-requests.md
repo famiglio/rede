@@ -77,10 +77,10 @@ reviewed and copied, unlike settings in a web app.
 - Add a `.github/PULL_REQUEST_TEMPLATE.md` with Why, Changes and Checks.
 - Install the CodeRabbit app on the repository, and add `.coderabbit.yaml`
   with the standards in `reviews.behavior.code_guidelines`.
-- Install the CodeRabbit CLI where people and agents work, and sign in with
-  `coderabbit auth login`.
-- Agents follow the same steps as people, with the `review-pull-request`
-  skill.
+- A person installs the CodeRabbit CLI where people and agents work, and signs
+  in with `coderabbit auth login`.
+- Agents use the `review-pull-request` skill once a person has set up the
+  repository and the CLI.
 
 | Label                        | Blocks the merge?    |
 | ---------------------------- | -------------------- |
