@@ -4,7 +4,7 @@ title: Rust projects
 summary: Every Rust project pins its toolchain, commits Cargo.lock, is formatted with rustfmt and linted with Clippy without warnings, and keeps unwrap and unsafe out of library code.
 prefix: RS
 labels: [rust, code, tooling]
-skills: []
+skills: [bootstrap-rust-project]
 status: draft
 ---
 
@@ -73,8 +73,8 @@ reason is a promise that nobody can check.
 - Let Renovate update the crates and the toolchain, as the
   [dependencies](./dependencies.md) standard says.
 - Publish crates from CI with trusted publishing (RL-11).
-- Agents follow the same steps as people. The `bootstrap-rust-project` skill
-  will hold them.
+- Agents follow the same steps as people, with the `bootstrap-rust-project`
+  skill.
 
 | Command                                     | Use                    |
 | ------------------------------------------- | ---------------------- |
