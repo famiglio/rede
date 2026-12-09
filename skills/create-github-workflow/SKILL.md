@@ -34,7 +34,7 @@ Write the CI workflows of the continuous-integration standard from the templates
 
 ## Steps
 
-1. **Read the project:** the scripts in `package.json`, the lock file, `.nvmrc` or `engines`, and the workflows that exist. Never invent a command (CI-4).
+1. **Read the project:** the manifests, scripts, lock file, pinned runtime (`.nvmrc`, `.python-version`, `go.mod` or `rust-toolchain.toml`), and existing workflows. Never invent a command (CI-4).
 2. **Name the file** after what it does, with a verb, in kebab-case, such as `check-code-quality-and-tests.yml`, never `ci.yml` (NM-16, NM-17), and write its `name:` in title case (NM-18).
 3. **Copy the template** that fits:
 
@@ -43,13 +43,13 @@ Write the CI workflows of the continuous-integration standard from the templates
    | [check-code-quality-and-tests.yml](assets/check-code-quality-and-tests.yml) | Audit, lint, format, spelling, types and tests |
    | [check-pr-title.yml](assets/check-pr-title.yml)                             | The pull request title, with Commitlint (CI-6) |
 
-   The workflow checks of `audit-github-actions` are a third template.
+   The workflow checks of `audit-github-actions` are a third template. The two templates above target Node.js projects with pnpm; for Python, Go or Rust projects, keep the same workflow structure (CI-1 to CI-14) and replace the setup, frozen-install and check steps with the commands of the project's standard (`python-projects`, `golang-projects` or `rust-projects`).
 
 4. **Keep the parts that the standard asks for:**
    - `push` to `main` and `pull_request`, with no `paths` filter, so the job can be required (CI-1, BP-5).
    - `concurrency` that cancels stale pull request runs, never `main` (CI-1).
    - A stable job `name`, which the branch ruleset requires, and `timeout-minutes` (CI-2).
-   - `pnpm install --frozen-lockfile` with the Node.js of `.nvmrc` (CI-3).
+   - A frozen install with the project's pinned runtime, such as `pnpm install --frozen-lockfile` with `.nvmrc`, `uv sync --locked` with `.python-version`, `go mod verify` with `go.mod`, or `cargo` with `rust-toolchain.toml` (CI-3).
    - `permissions: contents: read` at the top (CI-8), and `persist-credentials: false` on checkout (CI-10).
 5. **Write one step per check,** with the project's scripts, so the failing one is clear (CI-4). Delete the steps of tools the project does not have.
 6. **Pin each action** to a full commit SHA, with the version in a comment (CI-9). Take the SHA of a release tag:

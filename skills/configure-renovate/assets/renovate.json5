@@ -75,9 +75,10 @@
       groupName: 'npm non-major dependencies',
     },
     {
-      description: 'Group the @famiglio packages, which are released together from famiglio/spellbook.',
+      description: 'Group the non-major updates of @famiglio packages, which are released together from famiglio/spellbook.',
       matchManagers: ['npm'],
       matchPackageNames: ['@famiglio/**'],
+      matchUpdateTypes: ['minor', 'patch'],
       groupName: 'famiglio spellbook packages',
     },
   ],

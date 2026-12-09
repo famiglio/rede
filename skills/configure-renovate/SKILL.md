@@ -35,9 +35,9 @@ Let Renovate propose the updates of the dependencies standard, from the template
 
 1. **Check the app:** the [Renovate app](https://github.com/apps/renovate) can access the repository, in the repository settings under GitHub Apps. Ask the user to install it otherwise.
 2. **Keep one configuration** (DP-9). Look for `renovate.json`, `renovate.json5`, `.github/renovate.json5` and a `renovate` field in `package.json`, and merge them into `.github/renovate.json5`.
-3. **Copy the template** [assets/renovate.json5](assets/renovate.json5) to `.github/renovate.json5`. Keep its parts:
+3. **Apply the template** [assets/renovate.json5](assets/renovate.json5): copy it to `.github/renovate.json5` when the repository has no configuration, or merge its settings into the consolidated `.github/renovate.json5` from step 2 so existing project rules and documented exceptions (such as `allowedVersions`, DP-13) stay intact. Keep its parts:
    - `schedule`: once a week (DP-9).
-   - `minimumReleaseAge: '3 days'`, longer than pnpm's own `minimumReleaseAge`, or pnpm refuses to install the version, and `prCreation: 'not-pending'` (DP-7).
+   - `minimumReleaseAge`: read the package manager's configured release delay first (`minimumReleaseAge` in `pnpm-workspace.yaml`, 1 day by default, or `exclude-newer` in `pyproject.toml`, `'3 days'` under PY-5) and set Renovate's `minimumReleaseAge` strictly longer than it (for example `'3 days'` for pnpm's 1-day default, or `'4 days'` when uv waits 3 days), with `prCreation: 'not-pending'` (DP-7).
    - `helpers:pinGitHubActionDigests`, which pins the actions to a commit SHA with the version in a comment (CI-9).
    - `semanticCommitType: 'build'` with no scope, and `ci` for the workflows, so that the titles pass `@famiglio/commitlint-config` (DP-9, CM-3).
    - The `packageRules` that group the minor and patch updates (DP-10). Never automerge a major update (DP-12).

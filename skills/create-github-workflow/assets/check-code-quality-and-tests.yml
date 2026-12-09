@@ -60,5 +60,7 @@ jobs:
       - name: Types
         run: pnpm lint:types
 
+      # The tests, with V8 coverage (TT-8). Use pnpm test if the project has
+      # no test:coverage script.
       - name: Test
-        run: pnpm test
+        run: pnpm test:coverage
