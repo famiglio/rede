@@ -5,7 +5,14 @@ summary: Conventions live once, in standards with citable requirements, and hard
 prefix: DOC
 labels: [documentation, workflow]
 skills:
-  [write-standards, write-skills, check-standards, check-skills, write-adr]
+  [
+    audit-documentation,
+    write-standards,
+    write-skills,
+    check-standards,
+    check-skills,
+    write-adr,
+  ]
 status: draft
 ---
 
@@ -89,6 +96,9 @@ made it have moved on, so nobody undoes it by accident.
 
 ## Adopt it
 
+- Audit project documentation with the `audit-documentation` skill, which
+  checks `README.md`, `LICENSE`, community files and `docs/` outside
+  `docs/standards/` and `docs/adr/` against the repository.
 - Write and change standards with the `write-standards` skill, and skills
   with the `write-skills` skill. Each one holds its template.
 - Check them with the `check-standards` and `check-skills` skills, which ship
