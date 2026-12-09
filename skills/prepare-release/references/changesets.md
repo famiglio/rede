@@ -6,10 +6,14 @@ Each pull request that changes a published package adds a small file with the ve
 
 ## Set up
 
-- Changesets and its GitHub changelog are installed:
+- Changesets and its GitHub changelog are installed (add `-w` at a pnpm workspace root):
 
   ```bash
+  # Single-package project
   pnpm add -D @changesets/cli @changesets/changelog-github
+  
+  # pnpm workspace root
+  pnpm add -D -w @changesets/cli @changesets/changelog-github
   ```
 
 - The repository has `.changeset/config.json`. `changeset init` asks questions in version 3, so an agent writes the file itself:
@@ -58,7 +62,7 @@ Each pull request that changes a published package adds a small file with the ve
    pnpm exec changeset status
    ```
 
-6. **Release only when the user asks.** `changeset version` bumps the versions, writes `CHANGELOG.md`, and deletes the changeset files: show the user the result. A person runs `changeset publish` (see the `publish-package` skill).
+6. **Release only when the user asks.** `changeset version` bumps the versions, writes `CHANGELOG.md`, and deletes the changeset files: show the user the result and open a release pull request (RL-5). After a person merges it, that person tags the release commit on `main` (RL-9) and approves the CI publishing workflow, which publishes the workspace with `pnpm publish` and provenance (RL-11, RL-13, RL-15; see the `publish-package` skill).
 
 ## Verification
 

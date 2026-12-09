@@ -36,11 +36,15 @@ Turn the changes since the last release into a version and a changelog that user
 ## Steps
 
 1. **Find the release tool:** `.changeset/config.json` means Changesets, `[tool.commitizen]` in `pyproject.toml` means commitizen. Skip this skill for a package that is never released.
-2. **List the changes** since the last tag:
+2. **List the changes** since the last tag, or the full history for a first release with no tags yet:
 
    ```sh
-   git describe --tags --abbrev=0
-   git log --oneline "$(git describe --tags --abbrev=0)"..HEAD
+   last_tag=$(git describe --tags --abbrev=0 2> /dev/null || true)
+   if [ -n "$last_tag" ]; then
+     git log --oneline "$last_tag"..HEAD
+   else
+     git log --oneline HEAD
+   fi
    ```
 
 3. **Find the breaking changes** (RL-3): a removed or renamed option, export or command, a changed schema or output that tools read, and a raised minimum runtime version. Deprecate before removing when you can, and write the migration steps (RL-4).
@@ -63,11 +67,12 @@ Turn the changes since the last release into a version and a changelog that user
    - The `--legacy` flag. Use `--format=v1` instead.
    ```
 
-7. **Open a pull request** with the bump, with the `plan-work-in-issues` skill. After a person merges it, give them the command to tag the release commit on `main` (RL-9):
+7. **Open a pull request** with the bump, with the `plan-work-in-issues` skill. After a person merges it, give them the commands to resolve and tag the release pull request's merge commit on `main` explicitly, rather than the moving tip of `main` (RL-9):
 
    ```sh
-   git switch main && git pull --ff-only
-   git tag -a v1.4.0 -m "Release v1.4.0"
+   git fetch origin
+   merge_sha=$(gh pr view mergeCommit --jq .mergeCommit.oid < pr-number > --json)
+   git tag -a v1.4.0 "$merge_sha" -m "Release v1.4.0"
    git push origin v1.4.0
    ```
 

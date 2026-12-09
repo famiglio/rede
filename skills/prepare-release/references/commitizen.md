@@ -25,7 +25,9 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
    | --------------------------- | ------------------ | ---------------- |
    | Python, `[project].version` | `pep621` or `uv`   | `pep440`         |
    | Node.js, `package.json`     | `npm`              | `semver2`        |
-   | Only tags, no version file  | `scm`              | `semver2`        |
+   | Stored in `pyproject.toml`  | `commitizen`       | `semver2`        |
+
+   Do not use `version_provider = 'scm'` with the `--version-files-only` procedure below: the `scm` provider reads Git tags and its `set_version` is a no-op, so it leaves the project version at the old tag until a new tag is created. Use a writable provider from the table above when bumping in a release pull request, or for tag-only repositories update `CHANGELOG.md` in the pull request (for example with `uv run cz changelog`), verify the planned version with `uv run cz bump --dry-run --yes`, and let a person create the release tag on the merged commit on `main`.
 
    ```toml
    [tool.commitizen]
@@ -55,15 +57,13 @@ The npm package also named `commitizen` is a different tool, a commit prompt: se
 
    It prints the new version, the tag, and the changelog. Check that the level matches the changes, as in the main procedure. Force a level with `--increment MINOR`.
 
-4. **On a protected `main`, bump on a branch without committing or tagging:**
+4. **Bump on a branch without committing or tagging** (RL-5):
 
    ```bash
    uv run cz bump --version-files-only --yes
    ```
 
-   Open a pull request with the result. After a person merges it, tag the merge commit on `main`. A tag made on the branch points to a commit that the squash merge leaves out of `main`.
-
-   Without branch protection, `uv run cz bump --yes` commits and tags, and `git push --follow-tags` publishes both.
+   Open a pull request with the result, even if `main` is not protected. After a person merges it, tag the release pull request's merge commit on `main` (RL-9). A tag made on the branch points to a commit that the squash merge leaves out of `main`.
 
 5. **Release only when the user asks.** Never push a tag or publish a package without a person's approval (RL-15).
 
