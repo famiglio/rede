@@ -36,7 +36,7 @@ Turn the changes since the last release into a version and a changelog that user
 
 ## Steps
 
-1. **Find the release tool:** `.changeset/config.json` means Changesets, `[tool.commitizen]` in `pyproject.toml` means commitizen. If the user asks only for a changeset or changeset file, add it and stop unless the user also asks for a release or version bump. Skip this skill for a package that is never released.
+1. **Find the release tool:** `.changeset/config.json` means Changesets, `[tool.commitizen]` in `pyproject.toml` means commitizen. If the user asks only for a changeset, first check RL-8 eligibility (skip tests, CI, and internal documentation), add it with [references/changesets.md](references/changesets.md), and stop unless the user also asks for a release or version bump. Skip this skill for a package that is never released.
 2. **List the changes** since the last tag, or the full history for a first release with no tags yet:
 
    ```sh
@@ -74,10 +74,10 @@ Turn the changes since the last release into a version and a changelog that user
    git fetch origin
    pr_number=<pr-number>
    merge_sha=$(gh pr view "$pr_number" --json mergeCommit --jq .mergeCommit.oid)
-   test -n "$merge_sha"
    release_version=<selected-version>
-   git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version"
-   git push origin "v$release_version"
+   test -n "$merge_sha" &&
+     git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version" &&
+     git push origin "v$release_version"
    ```
 
    The tag starts the publish workflow of the `publish-package` skill.

@@ -60,7 +60,8 @@ An npm release cannot be fully undone, so find the problems before it is public.
          - env:
              GITHUB_REF_NAME: ${{ github.ref_name }}
            run: |
-             if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+             version_without_build=${GITHUB_REF_NAME%%+*}
+             if [[ "$version_without_build" == *-* ]]; then
                dist_tag=next
              else
                dist_tag=latest
@@ -77,10 +78,10 @@ An npm release cannot be fully undone, so find the problems before it is public.
    git fetch origin
    pr_number=<pr-number>
    merge_sha=$(gh pr view "$pr_number" --json mergeCommit --jq .mergeCommit.oid)
-   test -n "$merge_sha"
    release_version=<selected-version>
-   git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version"
-   git push origin "v$release_version"
+   test -n "$merge_sha" &&
+     git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version" &&
+     git push origin "v$release_version"
    ```
 
 ## Verification

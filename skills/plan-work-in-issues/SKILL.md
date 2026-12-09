@@ -61,6 +61,7 @@ Keep the plan and the progress of every request on GitHub, as the issue-workflow
 
    ```sh
    git status --short
+   plan=<plan-number>
    gh issue view "$plan" --json body --jq .body
    gh pr view --json isDraft,statusCheckRollup
    ```

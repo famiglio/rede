@@ -14,9 +14,14 @@ Read this for each issue of the plan, in the order of the task list (IW-7).
 5. **Tick the issue** in the plan issue:
 
    ```sh
-   gh issue view "$plan" --json body --jq .body > plan.md
-   sed -i "s/^- \\[ \\] #$issue$/- [x] #$issue/" plan.md
-   gh issue edit "$plan" --body-file plan.md
+   plan=<plan-number>
+   issue=<issue-number>
+   gh issue view "$plan" --json body --jq .body > plan.md &&
+     test -s plan.md &&
+     sed -E "s/^- \[ \] #${issue}([[:space:]]|$)/- [x] #${issue}\1/" plan.md > plan.updated.md &&
+     grep -Eq "^- \[x\] #${issue}([[:space:]]|$)" plan.updated.md &&
+     gh issue edit "$plan" --body-file plan.updated.md &&
+     rm -f plan.md plan.updated.md
    ```
 
    Never close the issue by hand: it closes when its pull request is merged (IW-10).

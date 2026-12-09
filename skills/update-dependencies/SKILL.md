@@ -67,7 +67,8 @@ Change the dependencies of a project in small, reviewed steps from the lock file
    pnpm update --latest <package>   # major update
 
    # Python (uv) — update selected packages (or all with uv lock --upgrade)
-   uv add "package>=2,<3"          # major update: set the intended constraint
+   uv add "package>=2,<3"          # runtime dependency major update
+   uv add --dev "package>=2,<3"    # dev dependency major update (or --group <name>)
    uv lock --upgrade-package <package>
    uv sync --locked
    ```
@@ -78,13 +79,14 @@ Change the dependencies of a project in small, reviewed steps from the lock file
    ```sh
    pr_number=<pr-number>
    base=$(gh pr view "$pr_number" --json baseRefName --jq .baseRefName)
-   git fetch origin "$base"
+   git fetch origin "+refs/heads/$base:refs/remotes/origin/$base" "pull/$pr_number/head"
 
-   # Compare committed Renovate changes with the PR base.
-   git diff "origin/$base"...HEAD -- pnpm-lock.yaml
-   git diff "origin/$base"...HEAD -- uv.lock
+   # Compare the selected PR's head with its base.
+   git diff "origin/$base"...FETCH_HEAD -- pnpm-lock.yaml
+   git diff "origin/$base"...FETCH_HEAD -- uv.lock
 
-   # Include staged local edits in a non-Renovate update.
+   # Inspect unstaged and staged local edits in a non-Renovate update.
+   git diff -- pnpm-lock.yaml uv.lock
    git diff --cached -- pnpm-lock.yaml uv.lock
    ```
 

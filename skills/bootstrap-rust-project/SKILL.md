@@ -85,7 +85,27 @@ Set up a Rust project with a pinned toolchain and strict checks from the first c
      jobs:
        - name: rustfmt
          glob: '*.rs'
-         run: edition=$(sed -n 's/^edition *= *["'\'']\([^"'\'']*\)["'\''].*/\1/p' Cargo.toml | head -n1) && test -n "$edition" && rustfmt --edition "$edition" {staged_files}
+         run: |
+           set -eu
+           for file in {staged_files}; do
+             dir=$(dirname "$file")
+             manifest=""
+             while :; do
+               if [ -f "$dir/Cargo.toml" ]; then
+                 manifest="$dir/Cargo.toml"
+                 break
+               fi
+               [ "$dir" = "." ] || [ "$dir" = "/" ] && break
+               dir=$(dirname "$dir")
+             done
+             test -n "$manifest"
+             edition=$(sed -n 's/^edition *= *["'\'']\([^"'\'']*\)["'\''].*/\1/p' "$manifest" | head -n1)
+             if [ -z "$edition" ] && grep -q '^edition\.workspace *= *true' "$manifest" && [ -f Cargo.toml ]; then
+               edition=$(sed -n 's/^edition *= *["'\'']\([^"'\'']*\)["'\''].*/\1/p' Cargo.toml | head -n1)
+             fi
+             test -n "$edition"
+             rustfmt --edition "$edition" "$file"
+           done
          stage_fixed: true
    ```
 
