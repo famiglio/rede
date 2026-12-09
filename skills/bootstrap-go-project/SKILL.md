@@ -57,7 +57,7 @@ Set up a Go module with a pinned toolchain and the checks that every Go develope
 5. **Configure golangci-lint** from [assets/.golangci.yml](assets/.golangci.yml), with the linters named (GO-6). Silence a finding only with `//nolint:<linter> // <reason>`.
 6. **Write the code as the standard says** while setting it up: return and wrap errors with `%w`, compare them with `errors.Is` and `errors.As` (GO-9), never drop an error with `_` without a comment (GO-10), and pass a `context.Context` first to every function that does I/O (GO-11).
 7. **Write the first test** in a `_test.go` file next to the code (GO-7), with the `add-tests` skill.
-8. **Add the Git hooks** with the `configure-lefthook` skill (QC-11): gofmt and golangci-lint on the staged files before each commit, and Commitlint on the message (CM-9), with the `spellbook-commitlint-config` skill:
+8. **Add the Git hooks** with the `configure-lefthook` skill (QC-11): gofmt on the staged files before each commit, never a check of the whole module (QC-12), and Commitlint on the message (CM-9), with the `spellbook-commitlint-config` skill:
 
    ```yaml
    pre-commit:
@@ -66,9 +66,6 @@ Set up a Go module with a pinned toolchain and the checks that every Go develope
          glob: '*.go'
          run: gofmt -w {staged_files}
          stage_fixed: true
-       - name: golangci-lint
-         glob: '*.go'
-         run: golangci-lint run --new-from-rev=HEAD
    ```
 
 9. **Check** the module, as CI does (GO-2, GO-5 to GO-8):
