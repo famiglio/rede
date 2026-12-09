@@ -4,7 +4,7 @@ title: Runtime configuration
 summary: The same build runs everywhere, and one module reads, validates and freezes the environment variables at startup.
 prefix: RC
 labels: [code, security]
-skills: []
+skills: [configure-runtime-settings]
 status: draft
 ---
 
@@ -52,8 +52,8 @@ of the environment hides behavior that should be a setting.
 - Validate many settings with the schema library of the project, as the
   [input validation](./input-validation.md) standard says.
 - Keep secrets out of Git, as the [secrets](./secrets.md) standard says.
-- Agents follow the same steps as people. The `configure-runtime-settings`
-  skill will hold them.
+- Agents follow the same steps as people, with the
+  `configure-runtime-settings` skill.
 
 ## Examples
 

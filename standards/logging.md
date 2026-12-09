@@ -4,7 +4,7 @@ title: Logging
 summary: Services log one JSON object per line, with static messages, consistent fields and no secrets, so logs can be searched and followed across services.
 prefix: LG
 labels: [code, security]
-skills: []
+skills: [add-structured-logs]
 status: draft
 ---
 
@@ -54,8 +54,8 @@ catches what a call site forgets.
 
 - A command-line tool writes its output to `stdout` and its errors to
   `stderr` directly, for people (EH-6).
-- Agents follow the same steps as people. The `add-structured-logs` skill
-  will hold them.
+- Agents follow the same steps as people, with the `add-structured-logs`
+  skill.
 
 ## Examples
 
