@@ -3,9 +3,31 @@
  * CodeRabbit CLI invocation.
  */
 
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { main, resolveRootCommit } from './review-workspace.ts';
+
+/**
+ * Runs Git in a specific folder and returns its trimmed standard output.
+ * @param cwd Repository folder
+ * @param args Git arguments
+ * @returns Trimmed standard output
+ */
+function runGitIn(cwd: string, args: string[]): string {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  if (result.error !== undefined) {
+    throw result.error;
+  }
+  if (result.status !== 0) {
+    throw new Error(result.stderr.trim() || `git ${args.join(' ')} failed.`);
+  }
+  return result.stdout.trim();
+}
 
 afterEach(() => {
   process.exitCode = undefined;
@@ -23,8 +45,42 @@ describe('resolveRootCommit', () => {
     ]);
   });
 
-  it('resolves the real repository root commit with the default Git runner', () => {
-    expect(resolveRootCommit()).toMatch(/^[0-9a-f]{40}$/);
+  it('resolves the root commit of an isolated repository with the default Git runner', () => {
+    const originalCwd = process.cwd();
+    const repo = mkdtempSync(path.join(tmpdir(), 'review-workspace-'));
+    try {
+      runGitIn(repo, ['init']);
+      runGitIn(repo, [
+        '-c',
+        'user.name=Test',
+        '-c',
+        'user.email=test@example.com',
+        '-c',
+        'commit.gpgsign=false',
+        'commit',
+        '--allow-empty',
+        '-m',
+        'initial',
+      ]);
+      const expectedRoot = runGitIn(repo, ['rev-parse', 'HEAD']);
+      runGitIn(repo, [
+        '-c',
+        'user.name=Test',
+        '-c',
+        'user.email=test@example.com',
+        '-c',
+        'commit.gpgsign=false',
+        'commit',
+        '--allow-empty',
+        '-m',
+        'second',
+      ]);
+      process.chdir(repo);
+      expect(resolveRootCommit()).toBe(expectedRoot);
+    } finally {
+      process.chdir(originalCwd);
+      rmSync(repo, { recursive: true, force: true });
+    }
   });
 
   it('throws when HEAD has no root commit', () => {
