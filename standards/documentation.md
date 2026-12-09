@@ -59,6 +59,14 @@ made it have moved on, so nobody undoes it by accident.
 - **DOC-9** (should) Write for people, in plain English: short sentences, the
   active voice, and one idea per paragraph.
 - **DOC-10** (must) Relative links between documents resolve.
+- **DOC-17** (must) Keep project documentation — root and workspace `README.md`
+  files, community files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`), `LICENSE` copyright metadata, and `docs/` outside
+  `docs/standards/` and `docs/adr/` — accurate and in sync with the manifests,
+  workflows and code.
+- **DOC-18** (must not) Edit copied standards in `docs/standards/` (AG-8),
+  accepted ADRs in `docs/adr/` (DOC-8), or generated changelogs in
+  `CHANGELOG.md` (RL-5) during a documentation audit.
 
 ### Skills
 
