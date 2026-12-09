@@ -36,7 +36,7 @@ Show quickly whether a change breaks something, with tests that do not depend on
    });
    ```
 
-   `restoreMocks` and `unstubEnvs` undo mocks and environment changes after each test.
+   `restoreMocks` restores spies created with `vi.spyOn`, and `unstubEnvs` restores environment changes after each test. It does not reset a `vi.fn()` implementation or return value: call `mockReset()` or `vi.resetAllMocks()` for that state.
 
 2. **Import the test functions** from `vitest` (TT-6), instead of using globals, so they never reach the source code:
 

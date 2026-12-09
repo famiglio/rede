@@ -73,7 +73,8 @@ Commit `.env` files only with every value encrypted, and keep the private keys o
 
    ```sh
    git ls-files | grep -E '(^|/)\.env\.keys$' || echo "No .env.keys in Git."
-   git ls-files -z -- '.env*' '**/.env*' | grep -zvE '\.example$' | xargs -0 -r grep -nE '^[A-Za-z_][A-Za-z0-9_]*=' | grep -vE '="?encrypted:|DOTENV_PUBLIC_KEY' | cut -d= -f1 || echo "Every value is encrypted."
+   plain=$(git ls-files -z -- '.env*' '**/.env*' | grep -zvE '(\.example|\.env\.keys)$' | xargs -0 -r grep -nE '^[A-Za-z_][A-Za-z0-9_]*=' | grep -vE '^[^:]+:[0-9]+:(DOTENV_PUBLIC_KEY|[A-Za-z_][A-Za-z0-9_]*=["'\'']?encrypted:)' | cut -d= -f1 || true)
+   if [ -n "$plain" ]; then printf '%s\n' "$plain"; else echo "Every value is encrypted."; fi
    ```
 
    Commit the encrypted files, such as `.env` and `.env.production`, with the `commit-change` skill.

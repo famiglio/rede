@@ -33,6 +33,7 @@ Every change starts from a GitHub issue
   standard or skill, or a plan.
 - A request of more than one step becomes a **plan**: one issue for each
   step, listed in a plan issue (IW-3).
+- A request with one step needs no separate plan issue; keep the issue as the plan.
 - Work on one branch per plan, from an up-to-date `main`, named
   `<type>/<issue>-<slug>`, such as `docs/43-workflow-standards` (IW-5).
 

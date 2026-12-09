@@ -60,10 +60,17 @@ Commit one logical change at a time, as the git-commits standard says, with a me
 
    Never run `pnpm commit` (czg) from an agent: it waits for answers.
 
-6. **Commit** with the hooks (GC-5):
+6. **Save the intended message**, validate it, then commit the same file (GC-5):
 
    ```sh
-   git commit -F message.txt
+   msg=$(mktemp)
+   cat > "$msg" << 'EOF'
+   <type>(<scope>): <summary>
+   
+   <body>
+   EOF
+   pnpm exec commitlint --edit "$msg" --verbose && git commit -F "$msg"
+   rm -f "$msg"
    ```
 
    When a hook fails, fix the cause and commit again. Never pass `--no-verify`, and never amend or force-push commits already on `main` or a `release/*` branch (GC-6).

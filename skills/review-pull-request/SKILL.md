@@ -49,6 +49,17 @@ Review pull requests as the pull-requests standard says: small and self-reviewed
    ```sh
    gh pr diff <N> --name-only # or git diff --stat origin/main...HEAD on your own branch
    gh pr checks <N>
+   gh pr view <N> --json reviewDecision,reviews
+   owner=$(gh repo view --json owner --jq .owner.login)
+   repo=$(gh repo view --json name --jq .name)
+   gh api graphql -f owner="$owner" -f repo="$repo" -F number=<N> -f query='
+     query($owner:String!, $repo:String!, $number:Int!) {
+       repository(owner:$owner, name:$repo) {
+         pullRequest(number:$number) {
+           reviewThreads(first:100) { nodes { isResolved comments(first:1) { nodes { body } } } }
+         }
+       }
+     }'
    ```
 
    Only the files of the plan changed, the required checks pass, no `issue (blocking):` thread is open, and no `question:` remains unanswered. A person merges it (IW-12).

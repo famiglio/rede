@@ -36,7 +36,13 @@ Make every log line of a service a JSON object that can be queried, with no secr
 
    A command-line tool or a build script keeps writing to `stdout` and `stderr` for people (EH-6): stop here for it.
 
-2. **Configure one logger** for the service, in one module that the rest imports (LG-1, LG-2, LG-5, LG-6):
+2. **Install the logger package** before configuring it:
+
+   ```sh
+   pnpm add pino
+   ```
+
+3. **Configure one logger** for the service, in one module that the rest imports (LG-1, LG-2, LG-5, LG-6):
 
    ```ts
    import pino from 'pino';
@@ -59,13 +65,13 @@ Make every log line of a service a JSON object that can be queried, with no secr
 
    It writes one line per event on `stdout`, with an ISO 8601 UTC `time`, the `level` as a name, the `service` and the `message`. Redacted values become `[Redacted]`. Add every field of the project that holds credentials or personal data to `redact`.
 
-3. **Add the trace ID** of each request with a child logger, and use it in the handler (LG-2):
+4. **Add the trace ID** of each request with a child logger, and use it in the handler (LG-2):
 
    ```ts
    const log = logger.child({ trace_id: traceId });
    ```
 
-4. **Replace each `console` call** with the logger, with a static message and the values in fields (LG-1, LG-3):
+5. **Replace each `console` call** with the logger, with a static message and the values in fields (LG-1, LG-3):
 
    ```ts
    log.info({ orderId, durationMs }, 'order created');
@@ -73,9 +79,9 @@ Make every log line of a service a JSON object that can be queried, with no secr
 
    Never build the message from values: ``log.info(`order ${id} created`)`` cannot be grouped or searched.
 
-5. **Choose the level** (LG-4): `debug` for diagnostics, `info` for milestones, `warn` for problems the code recovers from, `error` for failed operations, and `fatal` before the process stops.
+6. **Choose the level** (LG-4): `debug` for diagnostics, `info` for milestones, `warn` for problems the code recovers from, `error` for failed operations, and `fatal` before the process stops.
 
-6. **Log each error once, as an object,** where it is handled, under `err` (LG-5, LG-8, EH-7):
+7. **Log each error once, as an object,** where it is handled, under `err` (LG-5, LG-8, EH-7):
 
    ```ts
    log.error({ err: error, orderId }, 'order failed');
@@ -83,8 +89,8 @@ Make every log line of a service a JSON object that can be queried, with no secr
 
    Remove the logs of the layers that only rethrow. Fix errors without a cause with the `harden-error-handling` skill.
 
-7. **Keep hot paths small** (LG-7): no full request or response bodies, and no large arrays, at `info`.
-8. **Check** the result. Run the search of step 1 again, then the checks and the tests:
+8. **Keep hot paths small** (LG-7): no full request or response bodies, and no large arrays, at `info`.
+9. **Check** the result. Run the search of step 1 again, then the checks and the tests:
 
    ```sh
    pnpm lint:check
