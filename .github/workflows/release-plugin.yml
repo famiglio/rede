@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Read the version
+      - name: Find whether the package.json version is tagged
         id: version
         env:
           GH_TOKEN: ${{ github.token }}
