@@ -1,0 +1,65 @@
+name: Validate Plugin
+
+# Checks the plugin manifests and the skills the way Claude Code and
+# Antigravity load them, with pnpm validate:plugin. Neither validator needs
+# to sign in.
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+  # Claude Code, pinned. Renovate does not see this line: update it by hand,
+  # to a version older than the release delay (DP-7).
+  CLAUDE_CODE_VERSION: 2.1.337
+  # Keep the agy that this run installed.
+  AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
+
+jobs:
+  validate:
+    name: Validate plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Installs the pnpm version of packageManager in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install Claude Code
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      # Exception (DP-13): the official installer always installs the latest
+      # agy, and checks it against a checksum from the same server, so it
+      # cannot be pinned (CI-9, DP-7). A person chose to accept this on
+      # 2026-12-09 (#155). Remove the exception when agy ships versioned
+      # releases.
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Validate the plugin
+        run: pnpm validate:plugin
