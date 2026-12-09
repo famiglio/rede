@@ -60,6 +60,11 @@ interface Adopted {
 }
 
 const LINK = /\[([^\]]*)\]\(([^)\s]+)\)/g;
+// A link, or a code span: whichever starts first wins, so a link may hold
+// code in its label, and a code span may hold a link that stays unchanged.
+const LINK_OR_CODE = /\[([^\]]*)\]\(([^)\s]+)\)|(`+)[\s\S]*?\3/g;
+// The opening or closing line of a fenced code block, with its marker.
+const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 const ALWAYS_START = '<!-- famiglio:always:start -->';
 const ALWAYS_END = '<!-- famiglio:always:end -->';
 const LIST_START = '<!-- famiglio:standards:start -->';
@@ -67,8 +72,35 @@ const LIST_END = '<!-- famiglio:standards:end -->';
 const MUST = /^- \*\*[A-Z][A-Z0-9]*-\d+\*\* \(must(?: not)?\)/;
 
 /**
+ * Points one link to the rede release, unless it is absolute, an anchor, or
+ * a link to an adopted standard, which stays relative.
+ * @param link The Markdown link, as the standard writes it.
+ * @param label The text of the link.
+ * @param target Where the link points, relative to `standards/`.
+ * @param adopted The ids of every adopted standard.
+ * @param base The URL of the release.
+ * @returns The link, rewritten or unchanged.
+ */
+function rewriteLink(
+  link: string,
+  label: string,
+  target: string,
+  adopted: Set<string>,
+  base: string,
+): string {
+  if (/^(?:[a-z]+:|#)/.test(target)) return link;
+  const [file = '', anchor] = target.split('#', 2);
+  const resolved = path.posix.normalize(path.posix.join('standards', file));
+  const id = /^standards\/([a-z0-9-]+)\.md$/.exec(resolved)?.[1];
+  if (id !== undefined && adopted.has(id)) return link;
+  const hash = anchor === undefined ? '' : `#${anchor}`;
+  return `[${label}](${base}/${resolved}${hash})`;
+}
+
+/**
  * Points the relative links of a standard to the rede release, except the
- * links to other adopted standards, which stay relative.
+ * links to other adopted standards, which stay relative. Fenced code blocks
+ * and inline code are copied unchanged (AG-7): their links are examples.
  * @param text The standard.
  * @param adopted The ids of every adopted standard.
  * @param base The URL of the release, such as `https://github.com/famiglio/rede/blob/v0.4.0`.
@@ -79,18 +111,44 @@ export function rewriteLinks(
   adopted: Set<string>,
   base: string,
 ): string {
-  return text.replaceAll(
-    LINK,
-    (link: string, label: string, target: string) => {
-      if (/^(?:[a-z]+:|#)/.test(target)) return link;
-      const [file = '', anchor] = target.split('#', 2);
-      const resolved = path.posix.normalize(path.posix.join('standards', file));
-      const id = /^standards\/([a-z0-9-]+)\.md$/.exec(resolved)?.[1];
-      if (id !== undefined && adopted.has(id)) return link;
-      const hash = anchor === undefined ? '' : `#${anchor}`;
-      return `[${label}](${base}/${resolved}${hash})`;
-    },
-  );
+  const parts: string[] = [];
+  let prose: string[] = [];
+  let fence: string | undefined;
+  const flush = (): void => {
+    if (prose.length === 0) return;
+    parts.push(
+      prose
+        .join('\n')
+        .replaceAll(
+          LINK_OR_CODE,
+          (match: string, label?: string, target?: string) =>
+            label === undefined || target === undefined
+              ? match
+              : rewriteLink(match, label, target, adopted, base),
+        ),
+    );
+    prose = [];
+  };
+  for (const line of text.split('\n')) {
+    const marker = FENCE.exec(line)?.[1];
+    if (fence === undefined) {
+      if (marker === undefined) {
+        prose.push(line);
+        continue;
+      }
+      flush();
+      fence = marker;
+    } else if (
+      marker?.startsWith(fence[0] ?? '') === true &&
+      marker.length >= fence.length &&
+      line.trim() === marker
+    ) {
+      fence = undefined;
+    }
+    parts.push(line);
+  }
+  flush();
+  return parts.join('\n');
 }
 
 /**
