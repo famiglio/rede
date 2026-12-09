@@ -51,14 +51,20 @@ Check a repository against the repository-baseline standard, and report each gap
 
    ```sh
    git ls-files | grep -E '(^|/)(node_modules|dist|build|coverage|\.next|\.turbo)/|(^|/)\.DS_Store$|(\.tsbuildinfo|\.log)$' || echo "No tracked build output."
-   git check-ignore -q pnpm-lock.yaml && echo "The lock file is ignored."
+   git check-ignore --no-index pnpm-lock.yaml uv.lock Cargo.lock go.sum && echo "A lock file is ignored." || echo "Lock files are not ignored."
    ```
 
-5. **Check the line endings** with [references/gitattributes.md](references/gitattributes.md) (RB-8):
+   `--no-index` checks lock files against ignore rules even when they are already tracked (RB-6). Check any other lock file the project uses too.
+
+5. **Check the line endings and `.gitattributes` policy** with [references/gitattributes.md](references/gitattributes.md) (RB-8):
 
    ```sh
    git ls-files --eol | grep -E 'i/crlf|i/mixed'
+   cat .gitattributes
+   git check-attr text eol binary -- README.md <binary-file>
    ```
+
+   Verify both that no tracked text file has CRLF or mixed line endings in the index and that `.gitattributes` defines LF storage for text files (`* text=auto eol=lf`) and `binary` rules for the binary formats the repository holds.
 
 6. **Check the root** with [references/dot-config.md](references/dot-config.md): tool configuration that a tool reads from `.config/` by itself belongs there (RB-10).
 7. **Check the agent files:** `AGENTS.md` links to the standards, and `CLAUDE.md` imports it (AG-1, AG-5). When they are missing, use the `adopt-famiglio` skill.
@@ -68,7 +74,7 @@ Check a repository against the repository-baseline standard, and report each gap
    gh api "repos/{owner}/{repo}/rules/branches/$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)"
    ```
 
-   When it lists no rules, use the `configure-branch-ruleset` skill.
+   Compare the returned rules and their parameters against BP-2 to BP-4: `deletion` and `non_fast_forward` (BP-2), `pull_request` with squash-only `allowed_merge_methods` (BP-3), and `required_status_checks` covering the CI jobs that run on every pull request (BP-4). Report any missing or weakened protection and fix it with the `configure-branch-ruleset` skill.
 
 9. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
 10. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.

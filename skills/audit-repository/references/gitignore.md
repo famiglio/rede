@@ -25,7 +25,7 @@ Keep files that the project generates, or that hold local secrets, out of the re
      !.env.example
      ```
 
-4. **Leave personal files to each person.** Files that an operating system or editor creates, such as `.DS_Store` or `.idea/`, belong in the global ignore file `~/.config/git/ignore`. Add them to the repository only if the project asks for it.
+4. **Ignore OS-generated files, and keep personal editor ignores out of the way.** Ignore common OS-generated files such as `.DS_Store` and `Thumbs.db` in `.gitignore` so contributors without a global ignore cannot accidentally track them (RB-7). Contributors may also put personal editor or OS patterns in `~/.config/git/ignore`.
 5. **Never ignore lock files**, such as `pnpm-lock.yaml` or `uv.lock` (RB-6). They make installs repeatable.
 6. **Write patterns that do what you expect:**
    - A leading `/` matches only at the root: `/build` ignores `build/` at the root, not `src/build/`.

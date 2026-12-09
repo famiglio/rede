@@ -32,7 +32,7 @@ Give a repository the baseline of the repository-baseline standard and the tools
 
 ## Steps
 
-1. **Check the start:** the repository is on GitHub and cloned, `git status --short` prints nothing, `gh auth status` succeeds, and the default branch has at least one commit, so that a pull request has a base.
+1. **Check the start:** verify `gh auth status` succeeds. For an **existing** repository, also check that it is on GitHub and cloned, `git status --short` prints nothing, and the default branch has at least one commit so that a pull request has a base. For a **new** repository, create and clone it in step 2 before running those clone and commit checks.
 2. **Choose the starter with the user,** and wait for the answer:
 
    | Starter                     | For                                                 |
@@ -42,16 +42,19 @@ Give a repository the baseline of the repository-baseline standard and the tools
    | `famiglio/starter-nextjs`   | A Next.js app                                       |
    | `famiglio/starter`          | Any other project                                   |
 
-   Ask too which editor the team uses, and whether the project is published. A new repository can start from the template:
+   Ask too which editor the team uses, and whether the project is published. A new repository can start from the template (using the full `<starter>` name from the table):
 
    ```sh
-   gh repo create famiglio/ --clone < owner > / < name > --template < starter > --private
+   gh repo create <owner>/<name> --template <starter> --private --clone
+   cd <name>
    ```
 
-3. **List the files of the starter.** They are the checklist of the next steps:
+   After creating and cloning a new repository, verify `git status --short` prints nothing and the default branch has at least one commit.
+
+3. **List the files of the starter.** They are the checklist of the next steps, using the full `<starter>` name from step 2:
 
    ```sh
-   gh api 'repos/famiglio/<starter>/git/trees/HEAD?recursive=1' --jq '.tree[] | select(.type == "blob") | .path'
+   gh api 'repos/<starter>/git/trees/HEAD?recursive=1' --jq '.tree[] | select(.type == "blob") | .path'
    ```
 
    Skip the skill folders, such as `.agents/` and `.claude/skills/`: the rede plugin gives the skills. When a starter file and a skill disagree, follow the skill, and tell the user.
@@ -70,12 +73,12 @@ Give a repository the baseline of the repository-baseline standard and the tools
    | Dependencies   | `configure-renovate`                                                                                                           |
    | Releases       | `prepare-release`, and `publish-package` for a published package                                                               |
    | Agents         | `adopt-famiglio`, and `write-adr` to record the choice of the starter                                                          |
-   | GitHub         | `create-github-workflow` and `audit-github-actions`                                                                            |
+   | GitHub         | `create-github-workflow` (adapted to the project's language standard for Python, Go or Rust) and `audit-github-actions`        |
 
-   Skip a step that does not apply, such as releases for an app that is not published, and say why in its issue. Some of these skills are not written yet: until they are, follow the standard that the row applies.
+   Skip a step that does not apply, such as releases for an app that is not published, and say why in its issue. For Python, Go or Rust projects without Node.js tooling, adapt the CI workflow steps in `create-github-workflow` to that language's project standard (`python-projects`, `golang-projects` or `rust-projects`), and run `node scripts/apply-repository-settings.ts` directly (or apply the ruleset JSON with `gh api`) in `configure-branch-ruleset`. Some of these skills are not written yet: until they are, follow the standard that the row applies.
 
 6. **Compare the result with the checklist** of step 3. Tell the user which files the repository does not have, and why.
-7. **Protect the default branch** with the `configure-branch-ruleset` skill, once the checks of the pull request pass.
+7. **Prepare the default-branch ruleset** with the `configure-branch-ruleset` skill once the pull request checks pass (so the exact job names are known): write `.github/rulesets/protect-default-branch.json`, add the settings script when used, commit them on the branch, and show the `--dry-run` output to the user (BP-8).
 8. **Check** the result:
 
    ```sh
@@ -84,3 +87,5 @@ Give a repository the baseline of the repository-baseline standard and the tools
    ```
 
    Every file of the checklist exists, or the user agreed to skip it, and every check passes. Then mark the pull request ready; a person merges it (IW-11, IW-12).
+
+9. **Ask an administrator to apply the ruleset** after the pull request merges, from the up-to-date default branch, and verify the active rules with `configure-branch-ruleset` (AG-10, BP-8).

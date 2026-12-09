@@ -43,10 +43,16 @@ Put tool configuration in `.config/`, as the [dot-config convention](https://dot
 
 ## Verification
 
+Check the file names in `.config/`:
+
 ```bash
-pnpm exec cspell --no-progress .
-pnpm exec lefthook validate
 git ls-files .config | grep -E '^\.config/\.|[A-Z_ ]' || echo "Names in .config/ are fine."
 ```
+
+Then run each moved tool's own check command, only for tools the project uses (do not assume `pnpm` in a non-Node project):
+
+- CSpell (in a pnpm project): `pnpm exec cspell --no-progress .`
+- Lefthook (in a pnpm project): `pnpm exec lefthook validate`
+- Other tools or non-Node projects: run that tool's CLI directly (for example `lefthook validate` or `cspell --no-progress .`).
 
 Each tool runs with the same results as before the move.
