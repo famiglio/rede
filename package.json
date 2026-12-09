@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/rede",
-  "version": "0.0.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
   "keywords": [
@@ -37,16 +37,18 @@
     "commit": "czg",
     "fmt:check": "pnpm run .prettier --check .",
     "fmt:fix": "pnpm run .prettier --write .",
-    "lint:check": "pnpm run .eslint . && pnpm run lint:types && pnpm run lint:spelling && pnpm run lint:git-hooks && pnpm run lint:standards && pnpm run lint:skills",
+    "lint:check": "pnpm run .eslint . && pnpm run lint:types && pnpm run lint:spelling && pnpm run lint:git-hooks && pnpm run lint:versions && pnpm run lint:standards && pnpm run lint:skills",
     "lint:fix": "pnpm run .eslint --fix .",
     "lint:git-hooks": "lefthook validate",
     "lint:skills": "node scripts/lint-skills.ts --license MIT --author famiglio",
     "lint:spelling": "pnpm run .cspell .",
     "lint:standards": "node scripts/lint-standards.ts",
     "lint:types": "tsc -p tsconfig.json",
+    "lint:versions": "node scripts/sync-plugin-version.ts --check",
     "lint+fmt:check": "pnpm run lint:check && pnpm run fmt:check",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "prepare": "lefthook install",
+    "release:version": "changeset version && node scripts/sync-plugin-version.ts",
     "sync:skills": "node scripts/sync-skills.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -56,6 +58,8 @@
     "validate:plugin:claude": "claude plugin validate ."
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@famiglio/commitlint-config": "^4.0.0",
