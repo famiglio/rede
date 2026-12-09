@@ -4,7 +4,7 @@ title: Secrets
 summary: Passwords, keys and tokens stay out of Git, logs and browser bundles, committed env files are encrypted, and a secret that leaks is revoked first.
 prefix: SC
 labels: [secrets, security]
-skills: []
+skills: [encrypt-env-file]
 status: draft
 ---
 
@@ -67,8 +67,8 @@ reach.
   [runtime configuration](./runtime-configuration.md) standard says, and
   redact secrets in the logger (LG-6).
 - Scan with gitleaks when it is installed.
-- Agents follow the same steps as people. The `encrypt-env-file` and
-  `respond-to-leaked-secret` skills will hold them.
+- Agents follow the same steps as people, with the `encrypt-env-file` skill.
+  The `respond-to-leaked-secret` skill will hold the steps for a leak.
 
 ## Examples
 
