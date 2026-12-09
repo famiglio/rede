@@ -105,7 +105,7 @@ socket login
 | `pnpm audit:dependencies`          | Fails on a high or critical advisory, as CI does (DP-8)                                |
 | `pnpm audit:supply-chain`          | Creates a Socket scan of the dependencies, and fails when the report is not healthy    |
 | `pnpm validate:dependency-updates` | Checks `.github/renovate.json5`, and fails when it needs a migration                   |
-| `pnpm preview:dependency-updates`  | Lists the dependencies and the updates that Renovate finds in the working copy         |
+| `pnpm preview:dependency-updates`  | Runs Renovate on the working copy; set `LOG_LEVEL=debug` to list each update it finds  |
 | `pnpm validate:githooks`           | Checks the Lefthook configuration                                                      |
 | `pnpm validate:plugin`             | Checks the plugin manifests with Claude Code and Antigravity                           |
 
