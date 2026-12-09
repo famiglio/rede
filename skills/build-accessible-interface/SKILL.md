@@ -16,7 +16,7 @@ Build interfaces that work with the keyboard, a screen reader and zoom, and chec
 <!-- Copied from the accessibility standard by `pnpm sync:skills`. Do not edit. -->
 
 - **AX-1** (must) Use native elements, such as `<button>`, `<a href>`, `<input>`, `<select>`, `<main>` and `<nav>`. Never make a `<div>` or `<span>` clickable.
-- **AX-2** (must) Add ARIA only when HTML cannot express the role or the name.
+- **AX-2** (must) Add ARIA only when HTML cannot express the role, name, state, or relationship, such as `aria-describedby`.
 - **AX-3** (must) Use one `<h1>` for each page, keep the heading levels in order, put the main content in `<main>`, and add a link that skips to it.
 - **AX-4** (must) Make every control work with the keyboard, with a visible focus of at least 3:1 contrast.
 - **AX-5** (must) In a dialog, keep the focus inside, close on `Escape`, and return the focus to the control that opened it.

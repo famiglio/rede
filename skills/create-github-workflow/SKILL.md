@@ -51,7 +51,7 @@ Write the CI workflows of the continuous-integration standard from the templates
    - `concurrency` that cancels stale pull request runs, never `main` (CI-1).
    - A stable job `name`, which the branch ruleset requires, and `timeout-minutes` (CI-2).
    - A frozen install with the project's pinned runtime, such as `pnpm install --frozen-lockfile` with `.nvmrc`, `uv sync --locked` with `.python-version`, `go mod verify` with `go.mod`, or `cargo` with `rust-toolchain.toml` (CI-3).
-   - `permissions: contents: read` at the top (CI-8), and `persist-credentials: false` on checkout (CI-10).
+   - `permissions: { contents: read }` at the top (CI-8), and `persist-credentials: false` on checkout (CI-10).
 5. **Write one step per check,** with the project's scripts, so the failing one is clear (CI-4). Delete the steps of tools the project does not have.
 6. **Pin each action** to a full commit SHA, with the version in a comment (CI-9). Take the SHA of a release tag:
 

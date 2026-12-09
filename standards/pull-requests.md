@@ -108,6 +108,7 @@ inheritance: true
 reviews:
   behavior:
     code_guidelines:
+      enabled: true
       filePatterns:
         - files: 'docs/standards/*.md'
           applyTo: '**'

@@ -27,6 +27,7 @@
   // proposes a release.
   minimumReleaseAge: '3 days',
   internalChecksFilter: 'strict',
+  internalChecksAsSuccess: true,
   // An existing branch still gets the pending versions, so open the pull
   // request only once they are old enough for pnpm to install them.
   prCreation: 'not-pending',

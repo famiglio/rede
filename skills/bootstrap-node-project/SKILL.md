@@ -16,7 +16,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
 <!-- Copied from the node-projects standard by `pnpm sync:skills`. Do not edit. -->
 
 - **NP-1** (must) Pin Node.js in `.nvmrc` and `engines`, and pnpm in `packageManager` (RB-4).
-- **NP-2** (must) Set `"type": "module"`, and mark an app or a command-line tool `"private": true`.
+- **NP-2** (must) Set `"type": "module"`; mark an app `"private": true`; and mark a command-line tool `"private": true` unless it is intended for publication.
 - **NP-3** (must) Set up the shared configurations from the spellbook packages, instead of copying configuration files from another project (QC-3).
 - **NP-4** (must) Extend a `@famiglio/typescript-config` preset: a `check/` preset in `tsconfig.json`, a `build/` preset in `tsconfig.build.json` for a project that compiles, and a `check/` preset followed by one `test/` preset in `tests/tsconfig.json` (TS-1).
 - **NP-5** (must) Have the scripts of the quality checks (QC-1), `lint:types`, and `build` when the project builds, named as the naming standard says.
@@ -34,7 +34,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
    pnpm --version
    ```
 
-   For a project with several packages, use the `bootstrap-monorepo` skill instead.
+   For a project with several packages, use the `bootstrap-monorepo` skill instead. **Root setup entry point (for `bootstrap-monorepo`):** when setting up the repository root of a monorepo, start here and run steps 2, 3, 4, 7 (root scripts), and 8, skipping package-level steps 5 and 6; stop after step 8 instead of returning to package redirection.
 
 2. **Create the project,** or read the existing `package.json`, `.nvmrc` and configuration files:
 
@@ -70,7 +70,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
    | Commits      | `spellbook-commitlint-config`, then `spellbook-cz-config` |
    | VS Code      | `spellbook-vscode-config`, when the team uses VS Code     |
 
-5. **Add TypeScript** with the `spellbook-typescript-config` skill (NP-4, TS-1). Install TypeScript 7 for `tsc` next to TypeScript 6, which ESLint loads (QC-5):
+5. **Add TypeScript** (skip for monorepo root setup) with the `spellbook-typescript-config` skill (NP-4, TS-1). Install TypeScript 7 for `tsc` next to TypeScript 6, which ESLint loads (QC-5):
 
    ```sh
    pnpm add -D @famiglio/typescript-config @types/node \
@@ -80,7 +80,7 @@ Set up a Node.js project with the same tools and script names as every Famiglio 
 
    Then write a `tsconfig.json` with a `check/` preset, a `tsconfig.build.json` with a `build/` preset when the project compiles, and a `tests/tsconfig.json` with the `check/` preset followed by `@famiglio/typescript-config/test/vitest.json`.
 
-6. **Add Vitest** and the first test in `tests/`, with the `add-tests` skill (NP-6, TT-6, TT-7).
+6. **Add Vitest** (skip for monorepo root setup) and the first test in `tests/`, with the `add-tests` skill (NP-6, TT-6, TT-7).
 7. **Name the scripts** as the table of the node-projects standard says (NP-5, QC-1, QC-2): `lint:check`, `lint:fix`, `lint:types`, `fmt:check`, `fmt:fix`, `lint+fmt:check`, `test`, and `build` when the project builds. Rename a `check`, `verify` or `ci` script that runs the same checks.
 8. **Install the Git hooks** with the `configure-lefthook` skill (QC-11).
 9. **Check** the project with the `run-quality-checks` skill:

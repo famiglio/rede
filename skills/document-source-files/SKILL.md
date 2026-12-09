@@ -17,7 +17,7 @@ Give every hand-written source file a header and every public export a comment, 
 - **JS-1** (must) Write ES modules. Never use `require()` or `module.exports`, except in a `.cjs` or `.cts` file that says why in its header.
 - **JS-2** (must) End relative imports with the file extension: `.js` in projects that compile TypeScript with `NodeNext`, and `.ts` in projects that run the `.ts` files directly.
 - **JS-3** (must) Import Node.js built-ins with the `node:` prefix, and packages by the name in `package.json`, never from a URL, `npm:` or `jsr:`.
-- **JS-4** (should) Keep imports free of side effects. An entry point that can also be imported runs its work under `if (import.meta.main)`.
+- **JS-4** (should) Keep imports free of side effects. For entry points that can also be imported, use a guard supported by the project's declared Node.js range, or require Node.js 24.2 or later for `import.meta.main`.
 - **JS-5** (must) Start each hand-written source and configuration file with a `/** @file … */` block that says why the file exists, with its side effects and the environment variables it reads when it has them.
 - **JS-6** (must not) Put `@author`, `@date`, `@version` or a change log in a header: Git records them.
 - **JS-7** (must) Update a header in the same commit as a change to the role, side effects or environment variables of its file.

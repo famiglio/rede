@@ -17,7 +17,7 @@ Commit one logical change at a time, as the git-commits standard says, with a me
 
 - **GC-1** (must) A commit holds one logical change. Unrelated refactors, formatting sweeps and features go in separate commits.
 - **GC-2** (must) Stage explicit paths or hunks, with `git add <path>` or `git add -p`. Run `git add -A` or `git add .` only after reading every path in `git status --short`.
-- **GC-3** (must not) Stage `.env*` files, credentials, generated output such as `dist/`, or temporary debug files.
+- **GC-3** (must not) Stage plaintext `.env*` files, credentials, private keys, generated output such as `dist/`, or temporary debug files. The secret-free `.env.example` file is allowed.
 - **GC-4** (must) Read the staged diff, with `git diff --cached`, before committing.
 - **GC-5** (must not) Skip the hooks with `--no-verify` or `LEFTHOOK=0` without a maintainer's approval.
 - **GC-6** (must not) Amend or force-push commits that are already on `main` or a `release/*` branch without a maintainer's approval. Fix them with a new commit or `git revert`.
@@ -60,10 +60,17 @@ Commit one logical change at a time, as the git-commits standard says, with a me
 
    Never run `pnpm commit` (czg) from an agent: it waits for answers.
 
-6. **Commit** with the hooks (GC-5):
+6. **Save the intended message**, validate it, then commit the same file (GC-5):
 
    ```sh
-   git commit -F message.txt
+   msg=$(mktemp)
+   cat > "$msg" << 'EOF'
+   <type>(<scope>): <summary>
+   
+   <body>
+   EOF
+   pnpm exec commitlint --edit "$msg" --verbose && git commit -F "$msg"
+   rm -f "$msg"
    ```
 
    When a hook fails, fix the cause and commit again. Never pass `--no-verify`, and never amend or force-push commits already on `main` or a `release/*` branch (GC-6).

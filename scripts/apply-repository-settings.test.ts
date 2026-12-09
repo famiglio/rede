@@ -379,12 +379,17 @@ describe('applySettings', () => {
   it('skips secret scanning and CodeQL on a private repository, with a warning', () => {
     const { calls, warnings } = apply({ visibility: 'PRIVATE' });
     assert.equal(warnings.length, 1);
-    assert.match(warnings[0] ?? '', /Skipped secret scanning and CodeQL/);
+    assert.ok(
+      warnings.some((warning) =>
+        /Skipped secret scanning and CodeQL/.test(warning),
+      ),
+    );
     assert.ok(
       writes(calls).every(
         ({ args, input }) =>
           input !== JSON.stringify(SECURITY_AND_ANALYSIS) &&
-          !args.includes(`repos/${REPO}/code-scanning/default-setup`),
+          !args.includes(`repos/${REPO}/code-scanning/default-setup`) &&
+          !args.includes(`repos/${REPO}/private-vulnerability-reporting`),
       ),
     );
     assert.ok(

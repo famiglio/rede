@@ -24,8 +24,17 @@ import { parseArgs } from 'node:util';
 A problem found in a file, reported as `file:line message`.
 */
 export interface Problem {
+  /**
+  Path relative to the repository root.
+  */
   file: string;
+  /**
+  One-based line number in the reported file.
+  */
   line: number;
+  /**
+  Human-readable problem description.
+  */
   message: string;
 }
 
@@ -91,8 +100,17 @@ export interface Standard {
 Where a requirement block is in a skill: the indexes of its two markers.
 */
 export interface RequirementBlock {
+  /**
+  Standard identifier named by the start marker.
+  */
   standard: string;
+  /**
+  Zero-based inclusive index of the start marker.
+  */
   start: number;
+  /**
+  Zero-based inclusive index of the end marker.
+  */
   end: number;
 }
 
@@ -373,6 +391,33 @@ function checkRequirementBlock(
 }
 
 /**
+ * Checks whether a relative link target is an intentional placeholder inside
+ * one of the repository's template or example files.
+ * @param file The file path, relative to the repository root.
+ * @param target The relative link target without anchor.
+ * @returns Whether the target is an exempted template placeholder.
+ */
+function isTemplatePlaceholder(file: string, target: string): boolean {
+  const normalized = file.replaceAll('\\', '/');
+  if (normalized.endsWith('/write-adr/assets/adr.template.md')) {
+    return target.startsWith('NNNN-');
+  }
+  if (normalized.endsWith('/write-skills/references/template.md')) {
+    return target === 'references/topic.md';
+  }
+  if (normalized.endsWith('/write-standards/references/template.md')) {
+    return target === './another-standard.md';
+  }
+  if (
+    normalized.endsWith('/write-standards/references/examples.md') ||
+    normalized.endsWith('/write-standards/references/sections.md')
+  ) {
+    return target === './commit-messages.md';
+  }
+  return false;
+}
+
+/**
  * Checks that every relative link in a file points to an existing file.
  * @param root The root that file paths are relative to.
  * @param source The Markdown file.
@@ -387,6 +432,7 @@ function checkRelativeLinks(
   for (const [index, text] of proseLines(source)) {
     for (const match of text.matchAll(RELATIVE_LINK)) {
       const target = (match[1] ?? '').split('#', 1)[0] ?? '';
+      if (isTemplatePlaceholder(source.file, target)) continue;
       if (target !== '' && !existsSync(path.join(directory, target))) {
         problems.push({
           file: source.file,
@@ -614,6 +660,24 @@ export function lintSkills(root: string, options: Options = {}): Problem[] {
   for (const skill of skills.values()) {
     checkCitedIds(skill.source, byPrefix, problems);
     checkRelativeLinks(root, skill.source, problems);
+
+    const references = new Set<string>();
+    for (const [, text] of proseLines(skill.source)) {
+      for (const match of text.matchAll(RELATIVE_LINK)) {
+        const target = (match[1] ?? '').split('#', 1)[0];
+        if (!target?.endsWith('.md')) continue;
+        const reference = path.posix.normalize(
+          path.posix.join(path.posix.dirname(skill.source.file), target),
+        );
+        references.add(reference);
+      }
+    }
+    for (const reference of references) {
+      if (!existsSync(path.join(root, reference))) continue;
+      const source = readMarkdown(root, reference, []);
+      checkCitedIds(source, byPrefix, problems);
+      checkRelativeLinks(root, source, problems);
+    }
   }
 
   return problems.toSorted(

@@ -46,7 +46,7 @@ Every dependency runs with your permissions. Install only what you checked, in t
    | Audit                 | `uv audit --locked` (DP-8), or `uv export --locked --no-emit-project --format requirements.txt \| uvx pip-audit -r -` |
    | Review the tree       | `uv tree` shows what each package brings                                                                              |
    - **Check who publishes a package** before you add it. A PyPI or npm package with the right name can come from another author than the project. Install from the official repository, pinned to a commit, when the official package is not on the registry.
-   - **Prefer wheels.** A package without a wheel runs its build code on install. Inspect `uv.lock` for `[[package]]` entries with an `sdist` and no matching wheel in `wheels` to see which packages would build from source; run `uv sync --locked --no-build --no-cache` (or set `no-build = true` in `[tool.uv]`) to fail if an install would build from source.
+   - **Prefer wheels.** A package without a wheel runs its build code on install. Inspect `uv.lock` for `[[package]]` entries with an `sdist` and no matching wheel in `wheels` to see which packages would build from source; run `uv sync --locked --no-build --no-cache` (or set `no-build = true` in `[tool.uv]`) to fail if an install would build from source. This flag can still build first-party projects and editable requirements, and their build backends can execute code, so review those backends before running it.
 
 ## Verification
 

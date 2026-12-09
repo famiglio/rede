@@ -281,4 +281,43 @@ describe('adoptStandards', () => {
     );
     assert.equal(existsSync(path.join(folders.project, 'AGENTS.md')), false);
   });
+
+  it('preserves versions from the legacy README format when adopting another standard', () => {
+    write(
+      path.join(folders.project, 'docs/standards/git-commits.md'),
+      GIT_COMMITS,
+    );
+    write(
+      path.join(folders.project, 'docs/standards/README.md'),
+      [
+        '# Standards',
+        '',
+        '## Adopted standards',
+        '',
+        '<!-- famiglio:standards:start -->',
+        '',
+        'Adopted from [rede 0.4.0](https://github.com/famiglio/rede/tree/v0.4.0/standards). Never edit these copies: record a departure in `<id>.local.md`, or in an ADR (AG-8).',
+        '',
+        '- [Git commits](git-commits.md): One logical change per commit.',
+        '',
+        '<!-- famiglio:standards:end -->',
+        '',
+      ].join('\n'),
+    );
+
+    adoptStandards(folders.project, ['secrets'], {
+      from: path.join(folders.rede, 'standards'),
+      version: '0.5.0',
+    });
+
+    const readme = read('docs/standards/README.md');
+    assert.match(
+      readme,
+      /- \[Git commits\]\(git-commits\.md\): One logical change per commit\. \(rede v0\.4\.0\)/,
+    );
+    assert.match(
+      readme,
+      /- \[Secrets\]\(secrets\.md\): No secret in Git\. \(rede v0\.5\.0\)/,
+    );
+  });
 });

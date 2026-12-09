@@ -358,12 +358,16 @@ function checkCitedIds(
  */
 export function listStandards(root: string, directory: string): string[] {
   const absolute = path.join(root, directory);
-  return existsSync(absolute)
-    ? readdirSync(absolute)
-        .filter((entry) => entry.endsWith('.md') && entry !== 'README.md')
-        .toSorted((a, b) => a.localeCompare(b))
-        .map((entry) => path.posix.join(directory, entry))
-    : [];
+  if (!existsSync(absolute)) {
+    if (directory !== 'standards') {
+      throw new Error(`The standards directory does not exist: ${directory}`);
+    }
+    return [];
+  }
+  return readdirSync(absolute)
+    .filter((entry) => entry.endsWith('.md') && entry !== 'README.md')
+    .toSorted((a, b) => a.localeCompare(b))
+    .map((entry) => path.posix.join(directory, entry));
 }
 
 /**

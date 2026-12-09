@@ -34,7 +34,7 @@ Read this for Python tests.
    show_missing = true
    ```
 
-   pytest before 9 reads only `[tool.pytest.ini_options]`, with `--strict-markers` and `--strict-config` in `addopts`.
+   pytest before 9 reads only `[tool.pytest.ini_options]`, with `xfail_strict = true`, and `--strict-markers` and `--strict-config` in `addopts`.
 
 3. **Write tests in `tests/`,** named `test_<module>.py`, with type hints. Import the package by name: with the src layout, uv installs it.
 

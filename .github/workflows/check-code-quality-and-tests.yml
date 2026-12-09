@@ -65,6 +65,9 @@ jobs:
       - name: Validate the Lefthook configuration
         run: pnpm validate:githooks
 
+      - name: Check plugin manifest versions
+        run: pnpm lint:versions
+
       # The tests, with their V8 coverage (TT-8).
       - name: Run the tests with Vitest and V8 coverage
         run: pnpm test:coverage

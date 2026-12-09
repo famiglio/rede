@@ -38,6 +38,7 @@ computer, and report what ran.
 
    ```sh
    pnpm lint:check
+   pnpm fmt:check
    pnpm test
    ```
 

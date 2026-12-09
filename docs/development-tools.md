@@ -36,7 +36,7 @@ curl -fsSL https://get.pnpm.io/install.sh | sh -
 npx get-pnpm
 ```
 
-Any pnpm version works: `devEngines` in `package.json` makes pnpm download the pinned version when yours is different. Check it with `pnpm --version` in the repository.
+Install pnpm `12.28.0`, the version pinned by `packageManager` in `package.json` and enforced by `devEngines`; pnpm must be able to honor that pin. Check it with `pnpm --version` in the repository.
 
 ### GitHub CLI
 

@@ -26,6 +26,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       # Installs the pnpm version of packageManager in package.json.
@@ -42,9 +43,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # Pull requests are squash-merged, so the title becomes the commit
-      # message: check it with the same Commitlint configuration as the
-      # commit-msg hook. The title goes through env, never into the script.
+      # message: check it with the project's "lint:commits" script
+      # ("commitlint --verbose" in package.json). The title goes through env,
+      # never into the script.
       - name: Check the pull request title with Commitlint
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "${PR_TITLE}" | pnpm exec commitlint --verbose
+        run: printf '%s\n' "${PR_TITLE}" | pnpm lint:commits
+
+      - name: Check the pull request commit messages with Commitlint
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: pnpm lint:commits --from "${PR_BASE_SHA}" --to "${PR_HEAD_SHA}"

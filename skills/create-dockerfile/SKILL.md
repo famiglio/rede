@@ -16,7 +16,7 @@ Build images in stages from a pinned base, with only what runs, as a normal user
 <!-- Copied from the containers standard by `pnpm sync:skills`. Do not edit. -->
 
 - **CT-1** (must) Build in one stage, and copy only the runtime files to a final stage, so build tools, development dependencies and the source never ship.
-- **CT-2** (must) Pin the base image to a version, such as `node:26-slim`, or to a digest. Never use `latest`.
+- **CT-2** (must) Pin the base image to an immutable digest. Never use `latest` or an unqualified mutable tag.
 - **CT-3** (should) Copy the manifests and the lock file, install, then copy the source, so the installed dependencies stay cached.
 - **CT-4** (must) Install with the lock file frozen (DP-2), and with the package manager version of the project.
 - **CT-5** (must) Keep a strict `.dockerignore` with at least `.git`, `node_modules`, build output, tests, `.env`, `.env.*` and logs.
@@ -32,7 +32,7 @@ Build images in stages from a pinned base, with only what runs, as a normal user
 1. **Read the app and its current files:** how it builds and starts, its package manager in `packageManager`, the ports it listens on, and the existing `Dockerfile` and `.dockerignore`. Check that it builds and runs on the computer first.
 2. **Start from the template** [assets/Dockerfile](assets/Dockerfile), for a Node.js app with pnpm, and adapt the paths, the build command and the port. Keep its parts:
    - two stages: the first builds, the last holds only the runtime, the production dependencies and the build output (CT-1);
-   - a base image pinned to a version or a digest, never `latest` (CT-2), updated by Renovate;
+   - a base image pinned to an immutable digest, never `latest` or an unqualified mutable tag (CT-2), updated by Renovate; resolve the digest (for example with `docker buildx imagetools inspect node:26-slim --format '{{json .Manifest.Digest}}'`) and replace the placeholder in `assets/Dockerfile`;
    - the manifests and the lock file copied and installed before the source, for the cache (CT-3);
    - a frozen install with the pnpm version of `packageManager` (CT-4): Node.js 25 and later do not ship corepack;
    - `USER node`, or a numeric UID, and `COPY --chown` for the files it writes (CT-6);

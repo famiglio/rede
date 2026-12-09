@@ -35,13 +35,23 @@ Set up a Python project with uv and the same checks as every Famiglio project, f
 1. **Ask the user** for the name and the kind of project: a library or a tool published to PyPI, or an app. Check that uv is installed with `uv --version`; if it is not, ask the user to install it. In an existing project, read `pyproject.toml`, `uv.lock` and `.python-version`, and list what uses pip, `requirements.txt` or Poetry: uv replaces them (PY-1).
 2. **Create the project** with uv (PY-1, PY-2, PY-7):
 
+   For a library:
+
    ```sh
    uv init --lib my-package
-   uv init --app my-app
+   cd my-package
    uv python pin 3.14
    ```
 
-   Use `--lib` for a library or a published tool: it creates the src layout, `src/my_package/` with a `py.typed` marker. Set `requires-python` to the oldest version that the code supports.
+   For an app:
+
+   ```sh
+   uv init --app my-app
+   cd my-app
+   uv python pin 3.14
+   ```
+
+   Use `--lib` for a library or a published tool: it creates the src layout, `src/my_package/` with a `py.typed` marker. In uv 0.12 and later, `--app` also creates `src/my_app/`; pass `--no-package` (or use earlier uv) when you specifically want a flat `main.py` layout. Set `requires-python` to the oldest version that the code supports.
 
 3. **Configure uv** with [references/uv.md](references/uv.md): the release delay (PY-5), dependencies through `uv add` (PY-4), Git sources pinned to a commit (PY-6), and the lock file in Git (PY-3).
 4. **Add the checks** to the dev group, and configure them in `pyproject.toml` (PY-8, PY-11):
@@ -82,7 +92,25 @@ Set up a Python project with uv and the same checks as every Famiglio project, f
    uv sync --locked
    uv run ruff check .
    uv run ruff format --check .
-   uv run mypy src tests
+   ```
+
+   Then run mypy for the project's layout:
+
+   - For `--lib`, or `--app` in uv 0.12 and later (`src/` layout):
+
+     ```sh
+     uv run mypy src tests
+     ```
+
+   - For `--no-package`, or `--app` before uv 0.12 (flat `main.py` layout):
+
+     ```sh
+     uv run mypy main.py tests
+     ```
+
+   Finally, run the test suite:
+
+   ```sh
    uv run pytest
    ```
 

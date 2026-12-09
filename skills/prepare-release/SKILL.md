@@ -26,7 +26,7 @@ Turn the changes since the last release into a version and a changelog that user
 - **RL-16** (should) With Changesets, install the changeset-bot app, which comments on a pull request that has no changeset. Ignore its comment on a change that RL-8 leaves out.
 - **RL-9** (must) Tag the release commit on `main` after the merge, with a `v` prefix, as in `v1.4.0`. Never move or delete a published tag.
 - **RL-10** (must) Read the contents of the package before publishing it: no secrets, coverage reports, build leftovers or internal documents.
-- **RL-11** (must) Publish from CI with trusted publishing and provenance. Never keep a registry token in a repository secret or on a computer.
+- **RL-11** (must) Publish from CI with trusted publishing and provenance, except for a registry's first release where trusted publishing cannot be configured before the package exists. Never keep a registry token in a repository secret or on a computer.
 - **RL-12** (must) Publish a prerelease, such as `1.5.0-alpha.1`, under its own tag, never `latest`.
 - **RL-13** (must) Publish a pnpm workspace with `pnpm publish`, which replaces the `workspace:` and `catalog:` versions.
 - **RL-14** (should) Upload a new Python package, or a new publishing workflow, to TestPyPI first.
@@ -36,7 +36,7 @@ Turn the changes since the last release into a version and a changelog that user
 
 ## Steps
 
-1. **Find the release tool:** `.changeset/config.json` means Changesets, `[tool.commitizen]` in `pyproject.toml` means commitizen. Skip this skill for a package that is never released.
+1. **Find the release tool:** `.changeset/config.json` means Changesets, `[tool.commitizen]` in `pyproject.toml` means commitizen. If the user asks only for a changeset, first check RL-8 eligibility (skip tests, CI, and internal documentation), add it with [references/changesets.md](references/changesets.md), and stop unless the user also asks for a release or version bump. Skip this skill for a package that is never released.
 2. **List the changes** since the last tag, or the full history for a first release with no tags yet:
 
    ```sh
@@ -72,9 +72,12 @@ Turn the changes since the last release into a version and a changelog that user
 
    ```sh
    git fetch origin
-   merge_sha=$(gh pr view mergeCommit --jq .mergeCommit.oid < pr-number > --json)
-   git tag -a v1.4.0 "$merge_sha" -m "Release v1.4.0"
-   git push origin v1.4.0
+   pr_number=<pr-number>
+   merge_sha=$(gh pr view "$pr_number" --json mergeCommit --jq .mergeCommit.oid)
+   release_version=<selected-version>
+   test -n "$merge_sha" &&
+     git tag -a "v$release_version" "$merge_sha" -m "Release v$release_version" &&
+     git push origin "v$release_version"
    ```
 
    The tag starts the publish workflow of the `publish-package` skill.
