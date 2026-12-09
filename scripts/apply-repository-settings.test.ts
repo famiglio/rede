@@ -14,11 +14,13 @@ import { parse } from 'yaml';
 
 import {
   applySettings,
+  CODE_SCANNING_DEFAULT_SETUP,
   type Gh,
   LABELS,
   MERGE_OPTIONS,
   type Ruleset,
   RULESET_FILE,
+  SECURITY_AND_ANALYSIS,
 } from './apply-repository-settings.ts';
 
 const REPO = 'famiglio/example';
@@ -55,6 +57,14 @@ interface FakeRepository {
   checkout?: { branch?: string; head?: string; status?: string };
   rulesets?: Ruleset[];
   rulesetsError?: string;
+  /**
+  The visibility that GitHub reports, `PUBLIC` by default.
+  */
+  visibility?: string;
+  /**
+  The error that GitHub gives to the CodeQL default setup, if any.
+  */
+  codeScanningError?: string;
 }
 
 /**
@@ -69,7 +79,13 @@ function fakeGitHub(repository: FakeRepository = {}): {
   logs: string[];
   warnings: string[];
 } {
-  const { permission = 'ADMIN', rulesets = [], rulesetsError } = repository;
+  const {
+    permission = 'ADMIN',
+    rulesets = [],
+    rulesetsError,
+    visibility = 'PUBLIC',
+    codeScanningError,
+  } = repository;
   const {
     branch = 'main',
     head = MAIN_SHA,
@@ -81,6 +97,13 @@ function fakeGitHub(repository: FakeRepository = {}): {
     const joined = args.join(' ');
     if (joined.includes('nameWithOwner')) return REPO;
     if (joined.includes('viewerPermission')) return permission;
+    if (joined.includes('visibility')) return visibility;
+    if (
+      codeScanningError !== undefined &&
+      joined.includes('code-scanning/default-setup')
+    ) {
+      throw new Error(codeScanningError);
+    }
     if (joined.includes('defaultBranchRef')) return 'main';
     if (joined.startsWith(`api repos/${REPO}/commits/main`)) return MAIN_SHA;
     if (joined === `api repos/${REPO}/rulesets?includes_parents=false`) {
@@ -326,6 +349,58 @@ describe('applySettings', () => {
     );
     assert.equal(reporting.length, 1);
     assert.ok(reporting[0]?.args.includes('PUT'));
+  });
+
+  it('turns on Dependabot alerts', () => {
+    const { calls } = apply();
+    const alerts = writes(calls).filter(({ args }) =>
+      args.includes(`repos/${REPO}/vulnerability-alerts`),
+    );
+    assert.equal(alerts.length, 1);
+    assert.ok(alerts[0]?.args.includes('PUT'));
+  });
+
+  it('turns on secret scanning, push protection and CodeQL on a public repository', () => {
+    const { calls, warnings } = apply();
+    const inputs = writes(calls).map(({ input }) => input);
+    assert.ok(inputs.includes(JSON.stringify(SECURITY_AND_ANALYSIS)));
+    const codeql = writes(calls).find(({ args }) =>
+      args.includes(`repos/${REPO}/code-scanning/default-setup`),
+    );
+    assert.ok(codeql);
+    assert.ok(codeql.args.includes('PATCH'));
+    assert.deepEqual(
+      JSON.parse(codeql.input ?? ''),
+      CODE_SCANNING_DEFAULT_SETUP,
+    );
+    assert.deepEqual(warnings, []);
+  });
+
+  it('skips secret scanning and CodeQL on a private repository, with a warning', () => {
+    const { calls, warnings } = apply({ visibility: 'PRIVATE' });
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0] ?? '', /Skipped secret scanning and CodeQL/);
+    assert.ok(
+      writes(calls).every(
+        ({ args, input }) =>
+          input !== JSON.stringify(SECURITY_AND_ANALYSIS) &&
+          !args.includes(`repos/${REPO}/code-scanning/default-setup`),
+      ),
+    );
+    assert.ok(
+      writes(calls).some(({ args }) =>
+        args.includes(`repos/${REPO}/vulnerability-alerts`),
+      ),
+    );
+  });
+
+  it('keeps the other settings when GitHub refuses the CodeQL default setup', () => {
+    const { calls, warnings } = apply({
+      codeScanningError: 'HTTP 422: No languages to scan',
+    });
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0] ?? '', /Skipped the CodeQL default setup/);
+    assert.ok(writes(calls).some(({ args }) => args[0] === 'label'));
   });
 
   it('creates or updates every label', () => {

@@ -29,6 +29,7 @@ Write the CI workflows of the continuous-integration standard from the templates
 - **CI-12** (must not) Check out or run pull request code in a `pull_request_target` workflow.
 - **CI-13** (must) Prefer short-lived OIDC credentials, with `id-token: write` on the deploying job only, to stored keys.
 - **CI-14** (must) Keep production credentials in GitHub Environments, with branch rules and required reviewers.
+- **CI-15** (should) Turn on the CodeQL default setup, which scans every language that GitHub finds in the repository. It is free on a public repository.
 
 <!-- famiglio:requirements:end -->
 
