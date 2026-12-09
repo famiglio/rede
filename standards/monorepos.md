@@ -4,7 +4,7 @@ title: Monorepos
 summary: A monorepo is a pnpm workspace with apps and packages that look the same, clear boundaries between them, and Turborepo to run and cache their scripts.
 prefix: MR
 labels: [monorepo, tooling]
-skills: []
+skills: [bootstrap-monorepo]
 status: draft
 ---
 
@@ -71,8 +71,8 @@ it writes.
 - Each package follows the [Node.js projects](./node-projects.md) standard.
 - Version the published packages as the [releases](./releases.md) standard
   says.
-- Agents follow the same steps as people. The `bootstrap-monorepo` skill will
-  hold them.
+- Agents follow the same steps as people, with the `bootstrap-monorepo`
+  skill.
 
 ## Examples
 
