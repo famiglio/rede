@@ -42,17 +42,30 @@ cp -r rede ~/.cursor/plugins/local/rede
 
 Then open **Customize** in the sidebar and confirm the plugin loads. You can also install from the [Grok Build Marketplace](https://cursor.com/marketplace) or import a team marketplace.
 
-Kilo installs plugins through its Marketplace (Customize → Marketplace), which adds the plugin to the `plugin` array in your configuration:
+Kilo installs plugins through its Marketplace (Customize → Marketplace), which adds `@famiglio/rede` to the `plugin` array in your configuration:
 
-```sh
-# Project scope (committed to repo)
-# Adds to .kilo/opencode.json and .kilo/tui.json
+- **Project scope** (committed to the repository): `.kilo/opencode.json` and `.kilo/tui.json`
+- **Global scope** (your machine only): `~/.config/kilo/opencode.json` and `~/.config/kilo/tui.json`
 
-# Global scope (your machine only)
-# Adds to ~/.config/kilo/opencode.json and ~/.config/kilo/tui.json
+`opencode.json`:
+
+```json
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "plugin": ["@famiglio/rede"]
+}
 ```
 
-Open **Customize → Marketplace** in Kilo, search for `rede`, and install at project or global scope. You can also add the plugin manually by appending `"rede"` to the `plugin` array in the relevant config file.
+`tui.json`:
+
+```json
+{
+  "$schema": "https://app.kilo.ai/tui.json",
+  "plugin": ["@famiglio/rede"]
+}
+```
+
+Open **Customize → Marketplace** in Kilo, search for `rede`, and install at project or global scope. You can also add the plugin manually by adding `"@famiglio/rede"` to the `plugin` array in the relevant config files above.
 
 OpenAI Codex registers the `famiglio` marketplace and installs `rede@famiglio` via the CLI:
 
