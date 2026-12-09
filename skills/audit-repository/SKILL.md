@@ -80,10 +80,10 @@ Check a repository against the repository-baseline standard, and report each gap
 9. **Check the GitHub apps** (RB-13). Find the list in the repository's documentation, such as `docs/github-apps.md`, and compare it with the apps that the adopted standards ask for: CodeRabbit (PR-13), Renovate (DP-9), Socket Security (DP-15) and, with Changesets, changeset-bot (RL-16). An owner of the organization can list the installed apps:
 
    ```sh
-   gh api "orgs/{owner}/installations" --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
+   gh api "orgs/{owner}/installations" --paginate --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
    ```
 
-   When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each missing app, and ask a person to install it: an agent never installs one (AG-10).
+   Compare every app documented in the repository, and the apps required by the adopted standards, against the installed apps. When the call is refused, or an app shows `selected`, ask the user to check the repository settings, under **GitHub Apps**. Report each app that is missing from the documentation or not installed, and ask a person to install any missing app: an agent never installs one (AG-10).
 
 10. **For a VS Code team,** check `.vscode/` with the `spellbook-vscode-config` skill (RB-11).
 11. **Report** each gap with its requirement ID and the skill that fixes it. Fix only what the user chooses, each fix in its own commit, with the `commit-change` skill. Ask before removing a tracked file from Git.
