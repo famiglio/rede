@@ -31,7 +31,7 @@ A person installs an app, never an agent (AG-10). Open the app's page, choose **
 An owner of the organization can list the apps installed on it:
 
 ```sh
-gh api orgs/famiglio/installations --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
+gh api orgs/famiglio/installations --paginate --jq '.installations[] | [.app_slug, .repository_selection] | @tsv'
 ```
 
 `all` means that the app can access every repository. With `selected`, check the repository in the app's settings. Anyone with admin access to the repository can see its apps in the repository settings, under **GitHub Apps**.
