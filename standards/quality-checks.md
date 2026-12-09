@@ -4,7 +4,7 @@ title: Quality checks
 summary: Every project runs the same fixers and checks on the computer, in Git hooks and in CI, with scripts that say whether they change files.
 prefix: QC
 labels: [quality, tooling, formatting]
-skills: [configure-lefthook]
+skills: [configure-lefthook, run-quality-checks]
 status: draft
 ---
 
@@ -78,6 +78,7 @@ to pass that did not run is worse than none.
   skill, which holds the hooks of the example below.
 - Add the CI jobs as the [continuous integration](./continuous-integration.md)
   standard says.
+- Agents run the checks with the `run-quality-checks` skill.
 
 | Script           | Runs                                           | Changes files |
 | ---------------- | ---------------------------------------------- | ------------- |

@@ -4,7 +4,7 @@ title: Branch protection
 summary: The default branch is protected by one GitHub ruleset, so every change reaches it through a pull request with passing checks.
 prefix: BP
 labels: [workflow, github]
-skills: []
+skills: [configure-branch-ruleset]
 status: draft
 ---
 
@@ -57,6 +57,8 @@ message.
 - To remove or rename a required job, first remove it from the ruleset and
   apply the ruleset, then change the workflow. A pull request that deletes a
   required job waits for it forever.
+- Agents follow the same steps as people, with the `configure-branch-ruleset`
+  skill, which ships the script.
 
 ## Examples
 

@@ -4,7 +4,7 @@ title: Dependencies
 summary: Projects add few dependencies, install them from a lock file, and update them in small, reviewed, delayed steps.
 prefix: DP
 labels: [dependencies, security]
-skills: []
+skills: [configure-renovate, update-dependencies]
 status: draft
 ---
 
@@ -76,8 +76,8 @@ dependencies mean fewer of all these problems.
   [continuous integration](./continuous-integration.md) standard says.
 - pnpm 12 can also install Python packages, but the feature is experimental
   and applies no release delay to them. Prefer uv for Python.
-- Agents follow the same steps as people. The `update-dependencies` and
-  `configure-renovate` skills will hold them.
+- Agents follow the same steps as people, with the `update-dependencies` and
+  `configure-renovate` skills.
 
 ## Examples
 

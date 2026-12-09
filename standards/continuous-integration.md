@@ -4,7 +4,7 @@ title: Continuous integration
 summary: GitHub Actions workflows check every pull request quickly and repeatably, and hold no more power than they need.
 prefix: CI
 labels: [ci, github, security]
-skills: []
+skills: [create-github-workflow, audit-github-actions]
 status: draft
 ---
 
@@ -73,9 +73,9 @@ that the branch ruleset requires, so it must stay stable.
   [dependencies](./dependencies.md) standard says.
 - Require the jobs by name in the branch ruleset (BP-4), and never require a
   job that runs only on some pull requests (BP-5).
-- Run `actionlint` and `zizmor` on the workflows when they are installed. The
-  `create-github-workflow` and `audit-github-actions` skills will hold the
-  steps.
+- Run `actionlint` and `zizmor` on the workflows. Agents follow the same
+  steps as people, with the `create-github-workflow` and
+  `audit-github-actions` skills.
 
 ## Examples
 
