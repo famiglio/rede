@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/rede",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
   "keywords": [

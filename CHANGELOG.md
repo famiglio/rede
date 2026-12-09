@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.9.0
+
+### Minor Changes
+
+- [#222](https://github.com/famiglio/rede/pull/222) [`6ea92d9`](https://github.com/famiglio/rede/commit/6ea92d9b57c8688d944ecac65a30ff6f33a12498) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add `DOC-17` and `DOC-18` to the documentation standard for keeping project documentation in sync while leaving copied standards, accepted ADRs, and changelogs untouched, and add the `audit-documentation` skill.
+
 ## 0.8.0
 
 ### Minor Changes
