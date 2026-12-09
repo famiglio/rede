@@ -44,13 +44,20 @@ Publish a released version from CI, never from a computer, as the releases stand
    | JSR      | [references/jsr.md](references/jsr.md)   |
    | PyPI     | [references/pypi.md](references/pypi.md) |
 
-3. **Read the contents of the package** and show them to the user (RL-10): no secrets, coverage reports, build leftovers or internal documents.
+3. **Read the contents of the package** and show them to the user using the command for the package's registry (RL-10): no secrets, coverage reports, build leftovers or internal documents.
 
    ```sh
+   # npm
    pnpm pack --dry-run
+   
+   # JSR
+   pnpm dlx jsr publish --dry-run
+   
+   # PyPI
+   rm -rf dist && uv build && python3 -m zipfile -l dist/*.whl && tar tzf dist/*.tar.gz
    ```
 
-4. **Write the publish workflow** with the `create-github-workflow` skill, in its own file, such as `publish-npm.yml` (CI-7): it runs on a `v*` tag, in an environment with required reviewers (CI-14), with `id-token: write` on the publish job only (CI-13), and publishes with trusted publishing and provenance (RL-11).
+4. **Write the publish workflow** from the registry guide in step 2 (`references/npm.md`, `references/jsr.md`, or `references/pypi.md`), in its own file such as `.github/workflows/publish-npm.yml` (CI-7): set top-level `permissions: {}` (CI-8), a stable job `name` and `timeout-minutes` (CI-2), a `v*` tag trigger, an environment with required reviewers (CI-14), `id-token: write` on the publish job only (CI-13), SHA-pinned actions with `persist-credentials: false` (CI-9, CI-10), and trusted publishing with provenance (RL-11). Audit the workflow with the `audit-github-actions` skill and merge it to `main` before pushing any release tag.
 5. **Tell the user the registry settings** to change: the trusted publisher on the registry, for the repository, the workflow file and the environment. Never create or store a registry token.
 6. **Dry-run the publish** in the workflow or on the computer, such as `pnpm publish --dry-run`, `pnpm dlx jsr publish --dry-run` or `uv publish --dry-run`. A new Python package, or a new workflow, goes to TestPyPI first (RL-14).
 7. **Hand over:** a person pushes the tag (RL-9) and approves the environment. Never tag or publish yourself (RL-15).

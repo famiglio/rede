@@ -42,7 +42,7 @@ A release on PyPI cannot be replaced: a version number, once uploaded, is used u
 
    The wheel holds only the package and its `dist-info`. The sdist holds the source, `pyproject.toml`, `README.md`, and the license, but no `.env`, local files, or build leftovers.
 
-3. **Upload to TestPyPI first** when the package or the workflow is new. Add the index to `pyproject.toml`:
+3. **Upload to TestPyPI first** when the package or the workflow is new (RL-14). Add the index to `pyproject.toml` for local dry-runs:
 
    ```toml
    [[tool.uv.index]]
@@ -52,18 +52,43 @@ A release on PyPI cannot be replaced: a version number, once uploaded, is used u
    explicit = true
    ```
 
-   `uv publish --index testpypi --dry-run` checks the files without uploading them.
+   Run `uv publish --index testpypi --dry-run` locally to check the built files, then test the actual upload path and trusted publisher in CI against TestPyPI (without `--dry-run`) before publishing to production PyPI: register a TestPyPI trusted publisher for the `testpypi` GitHub environment, and run the `publish-testpypi` job in step 4 first.
 
-4. **Publish from GitHub Actions with trusted publishing,** never with an API token in a secret (RL-11). On PyPI, add a trusted publisher with the repository, the workflow file name, and the environment `pypi`. Then, following the continuous-integration standard:
+4. **Publish from GitHub Actions with trusted publishing and provenance,** never with an API token in a secret (RL-11). On PyPI (and TestPyPI for step 3), add a trusted publisher with the repository, the workflow file name (`.github/workflows/publish-pypi.yml`), and the environment (`testpypi` or `pypi`). Build with `uv build` and upload with `pypa/gh-action-pypi-publish` so PEP 740 provenance attestations are generated and uploaded automatically (`uv publish` uploads existing attestations but does not generate them on its own). Following the continuous-integration standard (CI-2, CI-7, CI-8, CI-9, CI-10, CI-13, CI-14):
 
    ```yaml
+   name: Publish to PyPI
+
    on:
      push:
        tags: ['v*']
 
+   permissions: {}
+
    jobs:
-     publish:
+     publish-testpypi:
+       name: Publish to TestPyPI
        runs-on: ubuntu-latest
+       timeout-minutes: 10
+       environment: testpypi
+       permissions:
+         contents: read
+         id-token: write
+       steps:
+         - uses: actions/checkout@<commit SHA> # vX.Y.Z
+           with:
+             persist-credentials: false
+         - uses: astral-sh/setup-uv@<commit SHA> # vX.Y.Z
+         - run: uv build
+         - uses: pypa/gh-action-pypi-publish@<commit SHA> # vX.Y.Z
+           with:
+             repository-url: https://test.pypi.org/legacy/
+
+     publish:
+       name: Publish to PyPI
+       needs: publish-testpypi
+       runs-on: ubuntu-latest
+       timeout-minutes: 10
        environment: pypi
        permissions:
          contents: read
@@ -74,10 +99,10 @@ A release on PyPI cannot be replaced: a version number, once uploaded, is used u
              persist-credentials: false
          - uses: astral-sh/setup-uv@<commit SHA> # vX.Y.Z
          - run: uv build
-         - run: uv publish
+         - uses: pypa/gh-action-pypi-publish@<commit SHA> # vX.Y.Z
    ```
 
-   `uv publish` finds the trusted publisher by itself in GitHub Actions. Protect the `pypi` environment with required reviewers, so a person approves each release.
+   Protect the `testpypi` and `pypi` environments with required reviewers, so a person approves each release (RL-15). Once the package and workflow are verified on TestPyPI, you can make `publish-testpypi` optional or keep it as a staging gate.
 
 5. **Check the release** on PyPI: install it in a clean environment and import it.
 

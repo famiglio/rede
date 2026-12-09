@@ -37,6 +37,41 @@ Read this to publish a TypeScript package to JSR.
 
 4. **Use portable file names:** lowercase kebab-case, no `*`, `:`, or `?`.
 
+5. **Configure the publish workflow and trusted publisher** before tagging (RL-11, CI-7). On `jsr.io`, link the GitHub repository in the package settings so JSR accepts GitHub OIDC tokens without storing a secret. Protect the `jsr` environment in GitHub with required reviewers (CI-14), and merge `.github/workflows/publish-jsr.yml` to `main`:
+
+   ```yaml
+   name: Publish to JSR
+
+   on:
+     push:
+       tags: ['v*']
+
+   permissions: {}
+
+   jobs:
+     publish:
+       name: Publish to JSR
+       runs-on: ubuntu-latest
+       timeout-minutes: 10
+       environment: jsr
+       permissions:
+         contents: read
+         id-token: write
+       steps:
+         - uses: actions/checkout@<commit SHA> # vX.Y.Z
+           with:
+             persist-credentials: false
+         - uses: pnpm/action-setup@<commit SHA> # vX.Y.Z
+         - uses: actions/setup-node@<commit SHA> # vX.Y.Z
+           with:
+             node-version-file: .nvmrc
+             cache: pnpm
+         - run: pnpm install --frozen-lockfile
+         - run: pnpm dlx jsr publish
+   ```
+
+   After the release pull request and publish workflow are merged, a person tags the release merge commit on `main` and approves the `jsr` environment (RL-9, RL-15).
+
 ## Verification
 
 ```bash
