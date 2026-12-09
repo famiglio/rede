@@ -18,6 +18,7 @@ export const MANIFESTS: readonly string[] = [
   'plugin.json',
   '.claude-plugin/plugin.json',
   '.antigravity-plugin/plugin.json',
+  '.codex-plugin/plugin.json',
 ];
 
 /**
