@@ -36,9 +36,10 @@ Record the decisions that are hard to reverse in Architecture Decision Records, 
 ## Steps
 
 1. **Check that it needs an ADR:** the choice affects the whole system or is hard to reverse, such as a framework, a database, a public API or a security boundary (DOC-6). A routine fix needs none.
-2. **Find the next number,** with four digits, from `0001`:
+2. **Create `docs/adr/` if needed and find the next number,** with four digits, starting from `0001` when the directory has no ADRs yet:
 
    ```sh
+   mkdir -p docs/adr
    ls docs/adr/ | grep -E '^[0-9]{4}-' | tail -1
    ```
 
@@ -48,14 +49,18 @@ Record the decisions that are hard to reverse in Architecture Decision Records, 
    - **Context:** the problem and its constraints, with numbers where they help.
    - **Decision:** what was decided, in the active voice.
    - **Consequences:** positive, negative and neutral.
-   - **Alternatives considered:** at least one, with the reason it was rejected. Keeping things as they are can be one.
+   - **Alternatives considered:** other options considered (including keeping things as they are) and why they were not chosen.
 6. **Change an accepted decision with a new ADR** (DOC-8). In the old one, change only the status, to `Superseded by ADR NNNN`, with a link to the new ADR, and link the old one from the new one. Never rewrite the old reasons.
-7. **Check** the names and numbers, and the links:
+7. **Check** the names, numbers, relative links (DOC-10), and the project's own quality checks:
 
    ```sh
    ls docs/adr/ | grep -Ev '^(README|[0-9]{4}(-[a-z0-9]+)+)\.md$' || echo "ADR names are fine."
    ls docs/adr/ | grep -oE '^[0-9]{4}' | sort | uniq -d
-   pnpm lint+fmt:check
+   for f in docs/adr/*.md; do
+     grep -oE '\]\([^)#[:space:]]+\)' "$f" | sed 's/^\](\(.*\))$/\1/' | grep -Ev '^(https?:|mailto:)' | while IFS= read -r target; do
+       test -e "docs/adr/$target" || echo "Broken link in $f: $target"
+     done
+   done
    ```
 
-   The second command prints nothing: no number is used twice.
+   The second command prints nothing (no number is used twice), and the link loop prints no broken links. Then run the target project's documented checks with the `run-quality-checks` skill (for example `pnpm lint+fmt:check` in a Node.js project, or the project's lint, format and spelling checks in a Python or other project).
