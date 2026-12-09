@@ -71,12 +71,17 @@ reviewed and copied, unlike settings in a web app.
   pulling them.
 - **PR-13** (must) Keep the CodeRabbit configuration in `.coderabbit.yaml`,
   with `inheritance: true` and the project's standards as review guidelines.
+- **PR-14** (should) Keep path-scoped CodeRabbit v3 review instructions in
+  `.coderabbit/instructions/*.md` when parts of a repository need their own
+  review rules.
 
 ## Adopt it
 
 - Add a `.github/PULL_REQUEST_TEMPLATE.md` with Why, Changes and Checks.
-- Install the CodeRabbit app on the repository, and add `.coderabbit.yaml`
-  with the standards in `reviews.behavior.code_guidelines`.
+- Install the CodeRabbit app on the repository, add `.coderabbit.yaml` with the
+  standards in `reviews.behavior.code_guidelines`, and add path-scoped
+  instructions in `.coderabbit/instructions/*.md` when areas of the repository
+  need their own review rules.
 - A person installs the CodeRabbit CLI where people and agents work, and signs
   in with `coderabbit auth login`.
 - Agents use the `review-pull-request` skill once a person has set up the
@@ -107,6 +112,22 @@ reviews:
       filePatterns:
         - files: 'docs/standards/*.md'
           applyTo: '**'
+```
+
+`.coderabbit/instructions/docs.md`:
+
+```markdown
+---
+id: docs
+name: Documentation
+paths:
+  - 'README.md'
+  - 'docs/**'
+exclude:
+  - 'docs/standards/**'
+---
+
+Check documentation against `docs/standards/documentation.md` (DOC-9, DOC-10).
 ```
 
 Breaks the standard: a pull request with a feature, a refactor and a

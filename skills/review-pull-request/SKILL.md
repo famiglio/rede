@@ -28,6 +28,7 @@ Review pull requests as the pull-requests standard says: small and self-reviewed
 - **PR-11** (must not) Send a diff that holds a secret to an AI review, or spend review credits without approval.
 - **PR-12** (must) Read the commits that a bot pushes to a branch before pulling them.
 - **PR-13** (must) Keep the CodeRabbit configuration in `.coderabbit.yaml`, with `inheritance: true` and the project's standards as review guidelines.
+- **PR-14** (should) Keep path-scoped CodeRabbit v3 review instructions in `.coderabbit/instructions/*.md` when parts of a repository need their own review rules.
 
 <!-- famiglio:requirements:end -->
 
