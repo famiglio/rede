@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
+# CodeRabbit v3 configuration.
+# Docs: https://docs.coderabbit.ai/reference/configuration-v3
+# Organization defaults apply first; inheritance: true merges them (PR-13).
+# Keep path-scoped review rules in .coderabbit/instructions/*.md (PR-14).
+version: 3
+language: en-US
+inheritance: true
+
+reviews:
+  behavior:
+    profile: assertive
+
+    # Skip vendored and generated files. Keep only the patterns that apply.
+    path_filters:
+      # Skills installed from famiglio/spellbook, and the symlinks to them.
+      - '!.agents/skills/**'
+      - '!.claude/skills/**'
+      - '!.openhands/skills/**'
+      # Lock files, written by the package manager and the skills installer.
+      - '!pnpm-lock.yaml'
+      - '!uv.lock'
+      - '!Cargo.lock'
+      - '!go.sum'
+      - '!skills-lock.json'
+
+    # Review changes against the project's agent instructions and adopted standards (PR-13).
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - '**/AGENTS.md'
+        - '**/CLAUDE.md'
+        - files: 'docs/standards/*.md'
+          applyTo: '**'
+        - files: 'docs/adr/*.md'
+          applyTo: '**'
+
+  auto_review:
+    enabled: true
+    drafts: true
+    incremental_review: true
+
+  output:
+    review_details: true
+
+  tools:
+    # Secrets, GitHub Actions, shell, YAML and dependencies.
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    osvScanner:
+      enabled: true
+    # Prettier formats Markdown; markdownlint's line-length rules conflict with it.
+    markdownlint:
+      enabled: false
+    # ESLint and Prettier are used instead of Biome; enable Biome only if adopted.
+    biome:
+      enabled: false
+
+fun:
+  tone_instructions: Write review comments in plain English, with short sentences and the active voice (DOC-9).
