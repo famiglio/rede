@@ -4,7 +4,7 @@ title: Go projects
 summary: Every Go project is a module with a pinned toolchain, formatted with gofmt, linted with golangci-lint, tested with the race detector and checked with govulncheck.
 prefix: GO
 labels: [golang, code, tooling]
-skills: []
+skills: [bootstrap-go-project]
 status: draft
 ---
 
@@ -73,8 +73,8 @@ convention.
   [dependencies](./dependencies.md) standard says.
 - Run each check as its own CI step (CI-4), and list the commands in the
   README (RB-1).
-- Agents follow the same steps as people. The `bootstrap-go-project` skill
-  will hold them.
+- Agents follow the same steps as people, with the `bootstrap-go-project`
+  skill.
 
 | Command               | Use                                            |
 | --------------------- | ---------------------------------------------- |
