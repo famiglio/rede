@@ -4,7 +4,7 @@ title: Input validation
 summary: Untrusted data is checked once, where it enters the system, with strict schemas and limits, so the rest of the code can trust it.
 prefix: IV
 labels: [security, code]
-skills: []
+skills: [validate-input]
 status: draft
 ---
 
@@ -63,8 +63,7 @@ or a file path are how injection and path traversal happen.
   largest page a client can ask for.
 - Test each boundary with wrong types, unknown fields, oversized values and
   paths with `../`.
-- Agents follow the same steps as people. The `validate-input` skill will
-  hold them.
+- Agents follow the same steps as people, with the `validate-input` skill.
 
 ## Examples
 
