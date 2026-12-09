@@ -67,6 +67,10 @@ dependencies mean fewer of all these problems.
   release delay, with the reason and when to remove it.
 - **DP-14** (should) Turn on Dependabot alerts, and keep Renovate the only
   tool that opens updates: no Dependabot version or security updates.
+- **DP-15** (should) Review each dependency change with the Socket Security
+  app, which flags malware, new install scripts, typosquats and new
+  maintainers in pull requests (DP-1, DP-11). A malware alert blocks the
+  merge.
 
 ## Adopt it
 
@@ -74,6 +78,8 @@ dependencies mean fewer of all these problems.
   workspace, in `pnpm-workspace.yaml`.
 - Install the Renovate app on the repository, and add
   `.github/renovate.json5`.
+- Install the [Socket Security](https://github.com/apps/socket-security)
+  app on the repository or the organization.
 - Add `pnpm audit` or `uv audit` to CI, as the
   [continuous integration](./continuous-integration.md) standard says.
 - pnpm 12 can also install Python packages, but the feature is experimental

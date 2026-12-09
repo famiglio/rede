@@ -29,12 +29,13 @@ Let Renovate propose the updates of the dependencies standard, from the template
 - **DP-12** (must not) Merge major updates automatically.
 - **DP-13** (must) Write down every version held back, or let in before the release delay, with the reason and when to remove it.
 - **DP-14** (should) Turn on Dependabot alerts, and keep Renovate the only tool that opens updates: no Dependabot version or security updates.
+- **DP-15** (should) Review each dependency change with the Socket Security app, which flags malware, new install scripts, typosquats and new maintainers in pull requests (DP-1, DP-11). A malware alert blocks the merge.
 
 <!-- famiglio:requirements:end -->
 
 ## Steps
 
-1. **Check the app:** the [Renovate app](https://github.com/apps/renovate) can access the repository, in the repository settings under GitHub Apps. Ask the user to install it otherwise.
+1. **Check the app:** the [Renovate app](https://github.com/apps/renovate) can access the repository, in the repository settings under GitHub Apps. Ask the user to install it otherwise, together with the [Socket Security app](https://github.com/apps/socket-security), which reviews the dependency changes of each update (DP-15).
 2. **Keep one configuration** (DP-9). Look for `renovate.json`, `renovate.json5`, `.github/renovate.json5` and a `renovate` field in `package.json`, and merge them into `.github/renovate.json5`.
 3. **Apply the template** [assets/renovate.json5](assets/renovate.json5): copy it to `.github/renovate.json5` when the repository has no configuration, or merge its settings into the consolidated `.github/renovate.json5` from step 2 so existing project rules and documented exceptions (such as `allowedVersions`, DP-13) stay intact. Keep its parts:
    - `schedule`: once a week (DP-9).

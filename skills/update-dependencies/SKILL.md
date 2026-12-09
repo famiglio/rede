@@ -29,6 +29,7 @@ Change the dependencies of a project in small, reviewed steps from the lock file
 - **DP-12** (must not) Merge major updates automatically.
 - **DP-13** (must) Write down every version held back, or let in before the release delay, with the reason and when to remove it.
 - **DP-14** (should) Turn on Dependabot alerts, and keep Renovate the only tool that opens updates: no Dependabot version or security updates.
+- **DP-15** (should) Review each dependency change with the Socket Security app, which flags malware, new install scripts, typosquats and new maintainers in pull requests (DP-1, DP-11). A malware alert blocks the merge.
 
 <!-- famiglio:requirements:end -->
 
@@ -70,7 +71,8 @@ Change the dependencies of a project in small, reviewed steps from the lock file
    uv sync --locked
    ```
 
-5. **Read the lock file diff,** not only the CI result (DP-11). Look for packages you do not expect, new install scripts, or Python packages that lack wheels:
+5. **Read the Socket Security comment** on the pull request, when the app is installed (DP-15). A malware alert blocks the merge: close the pull request and tell the user. Check each other alert, such as a new install script or a new maintainer, against the lock file diff of the next step.
+6. **Read the lock file diff,** not only the CI result (DP-11). Look for packages you do not expect, new install scripts, or Python packages that lack wheels:
 
    ```sh
    # Node.js (pnpm)
@@ -82,9 +84,9 @@ Change the dependencies of a project in small, reviewed steps from the lock file
 
    Approve a pnpm install script in `allowBuilds` only after reading what it does (DP-3). For Python, check `uv.lock` for `sdist` entries without matching `wheels` (see [references/security.md](references/security.md)).
 
-6. **For a major update,** read the release notes and the migration guide, check the peer dependencies, `engines` or `requires-python`, and change the code, the configuration and the tests on the same branch.
-7. **Write down every version held back,** or let in before the release delay, with the reason and when to remove it, in the Renovate rule's `description` or in an issue (DP-13).
-8. **Check** the frozen install, the audit, and the project's checks and tests:
+7. **For a major update,** read the release notes and the migration guide, check the peer dependencies, `engines` or `requires-python`, and change the code, the configuration and the tests on the same branch.
+8. **Write down every version held back,** or let in before the release delay, with the reason and when to remove it, in the Renovate rule's `description` or in an issue (DP-13).
+9. **Check** the frozen install, the audit, and the project's checks and tests:
 
    ```sh
    # Node.js (pnpm)
