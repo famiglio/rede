@@ -43,7 +43,7 @@ Review pull requests as the pull-requests standard says: small and self-reviewed
    | Someone else's pull request, or an agent's            | [references/review.md](references/review.md)                                                                                                  |
    | Comments or commits of CodeRabbit or another bot      | [references/bot-feedback.md](references/bot-feedback.md)                                                                                      |
 
-2. **Keep the CodeRabbit configuration** in `.coderabbit.yaml`, with `inheritance: true` and the project's standards as review guidelines (PR-13).
+2. **Keep the CodeRabbit configuration** in `.coderabbit.yaml`, with `inheritance: true` and the project's standards as review guidelines (PR-13), and path-scoped instructions in `.coderabbit/instructions/` (PR-14), with the `configure-coderabbit` skill.
 3. **Check** the selected pull request `<N>` (or the current branch when preparing your own pull request):
 
    ```sh
