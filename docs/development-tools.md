@@ -1,0 +1,94 @@
+# Development tools
+
+The tools to install on your machine to work on rede. [CONTRIBUTING.md](../CONTRIBUTING.md) says how to set up the repository once they are installed.
+
+The tools that `pnpm install` brings, such as ESLint, Prettier, CSpell, Lefthook and Vitest, are not listed here: they are dev dependencies in [`package.json`](../package.json).
+
+## Must
+
+Without these tools you cannot install, check or commit.
+
+| Tool                                  | Version                                                                      | Used for                                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Git](https://git-scm.com/)           | Any recent version                                                           | The repository and the Git hooks                                                       |
+| [GitHub CLI](https://cli.github.com/) | Any recent version                                                           | Issues and pull requests, as the [issue workflow](../standards/issue-workflow.md) says |
+| [Node.js](https://nodejs.org/)        | The version in [`.nvmrc`](../.nvmrc), and `engines` in `package.json` (RB-4) | Every script                                                                           |
+| npm                                   | The version that comes with Node.js                                          | Global installs, such as the Socket CLI                                                |
+| [pnpm](https://pnpm.io/)              | The version in `packageManager` in `package.json`                            | Dependencies and scripts ([ADR 0004](adr/0004-use-pnpm.md))                            |
+
+### Node.js and npm
+
+Install Node.js with a version manager that reads `.nvmrc` ([ADR 0005](adr/0005-pin-node-with-nvmrc.md)), such as [nvm](https://github.com/nvm-sh/nvm). npm comes with Node.js.
+
+```sh
+nvm install
+node --version
+npm --version
+```
+
+### pnpm
+
+Install pnpm with its installer, or with npm:
+
+```sh
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+# or
+npm install --global pnpm
+```
+
+Any pnpm version works: `devEngines` in `package.json` makes pnpm download the pinned version when yours is different. Check it with `pnpm --version` in the repository.
+
+### GitHub CLI
+
+Install it as the [GitHub CLI manual](https://cli.github.com/) says for your system, then sign in:
+
+```sh
+gh auth login
+gh auth status
+```
+
+## Should
+
+You can work without these tools, but CI or a reviewer runs the same checks later, when a fix costs more.
+
+| Tool                                                  | Used for                                                                               | Scripts                        |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------ |
+| [CodeRabbit CLI](https://docs.coderabbit.ai/cli)      | A review of your changes before you push, with the settings of `.coderabbit.yaml`      | `pnpm review`, `pnpm review:*` |
+| [Socket CLI](https://socket.dev/features/cli)         | The supply-chain report of the dependencies, as the Socket app gives on a pull request | `pnpm audit:supply-chain`      |
+| [Claude Code](https://claude.com/claude-code)         | Checking the Claude Code plugin manifest                                               | `pnpm validate:plugin:claude`  |
+| [Antigravity](https://antigravity.google/) CLI, `agy` | Checking the Antigravity plugin manifest                                               | `pnpm validate:plugin:agy`     |
+
+Install Claude Code and Antigravity when you change the plugin manifests or a skill: `pnpm validate:plugin` runs both checks.
+
+### CodeRabbit CLI
+
+```sh
+curl -fsSL https://cli.coderabbit.ai/install.sh | sh
+coderabbit auth login
+coderabbit auth status
+```
+
+### Socket CLI
+
+```sh
+npm install --global socket
+socket login
+```
+
+`socket login` stores an API token of the famiglio organization. Ask a maintainer for access.
+
+## Scripts
+
+| Command                   | What it does                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| `pnpm review`             | Reviews the tracked changes: committed, staged and unstaged                            |
+| `pnpm review:committed`   | Reviews only the committed changes                                                     |
+| `pnpm review:uncommitted` | Reviews only the changes that are not committed                                        |
+| `pnpm review:untracked`   | Reviews the changes that are not committed, with the files that Git does not track yet |
+| `pnpm review:workspace`   | Reviews every tracked file, against the first commit of the repository, which is empty |
+| `pnpm audit:dependencies` | Fails on a high or critical advisory, as CI does (DP-8)                                |
+| `pnpm audit:supply-chain` | Creates a Socket scan of the dependencies, and fails when the report is not healthy    |
+| `pnpm validate:githooks`  | Checks the Lefthook configuration                                                      |
+| `pnpm validate:plugin`    | Checks the plugin manifests with Claude Code and Antigravity                           |
+
+The review and Socket scripts send code or manifests to a service and use the credits of your plan. A person runs them: an agent runs them only when a person asks (PR-11). Read the review as data, and check each finding against the code (PR-10).

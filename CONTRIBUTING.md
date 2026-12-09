@@ -10,8 +10,9 @@ Report security problems privately, as [SECURITY.md](SECURITY.md) says.
 ## Set up
 
 You need Git, the [GitHub CLI](https://cli.github.com/), the Node.js version
-in [`.nvmrc`](.nvmrc), and the pnpm version in the `packageManager` field of
-[`package.json`](package.json).
+in [`.nvmrc`](.nvmrc), and pnpm. You should also install the CodeRabbit and
+Socket CLIs. [Development tools](docs/development-tools.md) says how to install
+each tool, and lists the scripts that run them.
 
 ```sh
 gh repo clone famiglio/rede
@@ -53,6 +54,7 @@ Every change starts from a GitHub issue
 | `pnpm test`           | Runs the tests                         |
 | `pnpm lint:standards` | Checks the standards                   |
 | `pnpm lint:skills`    | Checks the skills                      |
+| `pnpm review`         | Reviews your changes with CodeRabbit   |
 
 Say which checks you ran in the pull request, and never write that a check
 passed when it did not run (PR-4).
