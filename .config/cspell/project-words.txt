@@ -8,5 +8,6 @@ govulncheck
 nodenv
 nolint
 pylock
+pypa
 pyupgrade
 WCAG

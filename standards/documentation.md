@@ -4,7 +4,8 @@ title: Documentation
 summary: Conventions live once, in standards with citable requirements, and hard-to-reverse decisions are recorded in ADRs.
 prefix: DOC
 labels: [documentation, workflow]
-skills: [write-standards, write-skills, check-standards, check-skills]
+skills:
+  [write-standards, write-skills, check-standards, check-skills, write-adr]
 status: draft
 ---
 
@@ -89,7 +90,7 @@ made it have moved on, so nobody undoes it by accident.
   `pnpm lint:skills` checks DOC-5, DOC-10, DOC-12, DOC-13, and part of DOC-14
   and DOC-15, for skills. `pnpm lint:check` runs both, with ESLint for
   Markdown and CSpell.
-- Copy the structure of an existing ADR in `docs/adr/` for a new one.
+- Write ADRs with the `write-adr` skill, which holds the ADR template.
 
 ## Examples
 
