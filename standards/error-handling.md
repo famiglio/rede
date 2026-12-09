@@ -4,7 +4,7 @@ title: Error handling
 summary: Errors keep their cause, code handles only the errors it expects, and HTTP APIs return errors in one safe format.
 prefix: EH
 labels: [errors, code]
-skills: []
+skills: [harden-error-handling]
 status: draft
 ---
 
@@ -72,8 +72,8 @@ report to the full details in the logs.
 
 - Test the error responses of an API: the status, the content type, and that
   a `500` holds no internal details.
-- Agents follow the same steps as people. The `harden-error-handling` skill
-  will hold them.
+- Agents follow the same steps as people, with the `harden-error-handling`
+  skill.
 
 | Code         | Meaning                                                    |
 | ------------ | ---------------------------------------------------------- |

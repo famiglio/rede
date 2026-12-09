@@ -4,7 +4,7 @@ title: Testing
 summary: Tests check the behavior that callers depend on, and pass alone and in any order, with Vitest for TypeScript, pytest for Python and Playwright in the browser.
 prefix: TT
 labels: [testing, code]
-skills: []
+skills: [add-tests]
 status: draft
 ---
 
@@ -74,8 +74,7 @@ most flaky tests.
   which has a preset for Vitest and one for Playwright.
 - Run the tests once with the `test` script, `vitest run`, on the computer
   and in CI (QC-13).
-- Agents follow the same steps as people. The `add-tests` skill will hold
-  them.
+- Agents follow the same steps as people, with the `add-tests` skill.
 
 ## Examples
 
