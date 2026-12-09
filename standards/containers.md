@@ -4,7 +4,7 @@ title: Containers
 summary: Images are built in stages from a pinned base, hold only what runs, run as a normal user, and never hold a secret.
 prefix: CT
 labels: [containers, security]
-skills: []
+skills: [create-dockerfile]
 status: draft
 ---
 
@@ -66,8 +66,8 @@ secret in an image is a published secret.
   [runtime configuration](./runtime-configuration.md) standard says.
 - Node.js 25 and later do not ship corepack: install the pnpm version of
   `packageManager` in the build stage.
-- Agents follow the same steps as people. The `create-dockerfile` skill will
-  hold them.
+- Agents follow the same steps as people, with the `create-dockerfile`
+  skill.
 
 ## Examples
 
