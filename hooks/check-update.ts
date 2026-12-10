@@ -188,8 +188,9 @@ const SEMVER_PATTERN =
   /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const PRERELEASE_IDENT_PATTERN = /^(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)$/;
 const NUMERIC_IDENT_PATTERN = /^(?:0|[1-9]\d*)$/;
-const PER_STANDARD_VERSION =
-  /\]\(([a-z0-9-]+)\.md\).*rede v([0-9][0-9A-Za-z.+-]*)/g;
+const STANDARD_LINE_PREFIX = /^\s*-\s+\[[^\]]+\]\(([a-z0-9-]+)\.md\)/;
+const VERSION_TOKEN_PREFIX = /^([0-9][0-9A-Za-z.+-]*)/;
+const REDE_VERSION_MARKER = 'rede v';
 const LEGACY_VERSION = /Adopted from \[rede ([0-9][0-9A-Za-z.+-]*)\]/;
 const STDIN_TIMEOUT_MS = 250;
 
@@ -474,10 +475,18 @@ export function readAdoptedDrift(
   if (content === undefined) return undefined;
 
   const adopted = new Map<string, string>();
-  for (const match of content.matchAll(PER_STANDARD_VERSION)) {
-    const id = match[1];
-    const version = match[2];
-    if (id === undefined || version === undefined) continue;
+  for (const line of content.split('\n')) {
+    const prefixMatch = STANDARD_LINE_PREFIX.exec(line);
+    if (prefixMatch === null) continue;
+    const id = prefixMatch[1];
+    if (id === undefined) continue;
+    const markerIndex = line.lastIndexOf(REDE_VERSION_MARKER);
+    if (markerIndex < prefixMatch[0].length) continue;
+    const versionMatch = VERSION_TOKEN_PREFIX.exec(
+      line.slice(markerIndex + REDE_VERSION_MARKER.length),
+    );
+    const version = versionMatch?.[1];
+    if (version === undefined) continue;
     const valid = parseSemver(version);
     if (valid !== undefined) adopted.set(id, valid.normalized);
   }

@@ -313,6 +313,17 @@ describe('readAdoptedDrift', () => {
     );
     expect(readAdoptedDrift(project, '0.9.0')).toBeUndefined();
   });
+
+  it('scans a large single-line adversarial README in linear time', () => {
+    const project = path.join(folders.root, 'adversarial');
+    writeText(
+      'adversarial/docs/standards/README.md',
+      `- [X](x.md) ${'[X](x.md) '.repeat(24_000)}`,
+    );
+    const startedAt = performance.now();
+    expect(readAdoptedDrift(project, '0.9.0')).toBeUndefined();
+    expect(performance.now() - startedAt).toBeLessThan(200);
+  });
 });
 
 describe('getLatestReleaseVersion', () => {
