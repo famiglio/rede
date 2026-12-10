@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.10.0
+
+### Minor Changes
+
+- [#230](https://github.com/famiglio/rede/pull/230) [`c5739a7`](https://github.com/famiglio/rede/commit/c5739a773a15b475d73c48302341d7f1fee02a90) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add a `SessionStart` update-check hook for Claude Code (`hooks/hooks.json`) and Antigravity (root `hooks.json`) that notifies on startup when a newer `famiglio/rede` release is available (cached for 24 hours, with a 15-minute offline backoff) or when adopted standards in `docs/standards/README.md` lag behind the installed plugin version. Set `REDE_DISABLE_UPDATE_CHECK=1` to opt out. Also align the `description` field across all plugin manifests with `package.json`.
+
 ## 0.9.0
 
 ### Minor Changes
