@@ -1,0 +1,11 @@
+{
+  "rede-update-check": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/check-update.ts --agent antigravity",
+        "timeout": 5
+      }
+    ]
+  }
+}

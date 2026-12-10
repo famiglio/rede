@@ -11,7 +11,7 @@ export default defineConfig({
     include: ['scripts/**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      include: ['scripts/**/*.ts', 'skills/*/scripts/**/*.ts'],
+      include: ['hooks/**/*.ts', 'scripts/**/*.ts', 'skills/*/scripts/**/*.ts'],
       exclude: ['**/*.test.ts'],
       reporter: ['text-summary', 'html'],
     },

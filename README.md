@@ -95,12 +95,22 @@ The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and lo
 - **Adopt the standards in a project:** run `/rede:adopt-famiglio`. It asks which standards to adopt, copies them to `docs/standards/`, and writes the "Always" section of `AGENTS.md`.
 - **Read the standards:** start from the [principles](standards/README.md), then the standard of the task at hand.
 
+## Updates
+
+Claude Code and Antigravity run a `SessionStart` hook (`hooks/check-update.ts`) that checks two things on startup and fails open when offline (requires Node.js 24.2 or later; older runtimes fail open without blocking startup):
+
+1. Whether a newer GitHub release of `famiglio/rede` is available (cached locally for 24 hours).
+2. Whether any standard in `docs/standards/README.md` lags behind the installed plugin version.
+
+Update the plugin with `/plugin marketplace update famiglio` and `/plugin update rede@famiglio` in Claude Code, or `git -C rede pull` and `agy plugin install ./rede` (or `agy plugin import claude`) in Antigravity, then run `/rede:adopt-famiglio` inside each project to update its adopted standards. Set `REDE_DISABLE_UPDATE_CHECK=1` to disable the startup check.
+
 ## What's inside
 
 | Path                                                                                                          | What it holds                                                                                     |
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | [`standards/`](standards/README.md)                                                                           | The standards, one per topic, with numbered requirements                                          |
 | [`skills/`](skills/)                                                                                          | The skills, each derived from one standard                                                        |
+| [`hooks/`](hooks/), [`hooks.json`](hooks.json)                                                                | The `SessionStart` update-check hook and its manifests for Claude Code and Antigravity            |
 | [`docs/`](docs/README.md)                                                                                     | The architecture of rede and the decision records                                                 |
 | `.claude-plugin/`, `.antigravity-plugin/`, `.codex-plugin/`, `.agents/plugins/`, [`plugin.json`](plugin.json) | The plugin manifests of Claude Code, Antigravity, OpenAI Codex and the Agent Plugin specification |
 | [`scripts/`](scripts/)                                                                                        | The checks of the standards and skills, and the repository settings                               |

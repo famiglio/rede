@@ -3,7 +3,7 @@
   "name": "rede",
   "version": "0.9.0",
   "displayName": "Famiglio's Rede",
-  "description": "Famiglio standards, and the skills that apply them.",
+  "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
   "logo": "assets/icon.png",
   "author": {
     "name": "Davide Di Criscito",

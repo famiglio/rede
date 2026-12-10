@@ -9,7 +9,7 @@
     {
       "name": "rede",
       "source": "./",
-      "description": "Famiglio standards, and the skills that apply them."
+      "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin."
     }
   ]
 }

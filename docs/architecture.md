@@ -14,18 +14,19 @@ A convention with no steps to run, such as how to write a commit message, lives 
 
 ## Folders
 
-| Path                                                                                           | What it holds                                                                                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `standards/`                                                                                   | One standard per topic, named with nouns, such as `git-commits.md`, and the index of principles, `README.md`                               |
-| `skills/<name>/`                                                                               | One skill per task, named with a verb, such as `commit-change`: `SKILL.md`, and `references/`, `assets/` and `scripts/` when it needs them |
-| `docs/adr/`                                                                                    | The architecture decision records, numbered in order (DOC-6)                                                                               |
-| `scripts/`                                                                                     | Wrappers that run the scripts of the skills, and their tests                                                                               |
-| `.claude-plugin/`, `.antigravity-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `plugin.json` | The plugin manifests                                                                                                                       |
-| `assets/`                                                                                      | The plugin icons                                                                                                                           |
-| `.agents/skills/`, `.claude/skills/`                                                           | The `spellbook-*` skills that this repository uses, installed from famiglio/spellbook. They are not part of the plugin                     |
-| `.github/`                                                                                     | The CI workflows, the issue forms, the pull request template, the ruleset and the Renovate configuration                                   |
-| `.coderabbit.yaml`, `.coderabbit/`                                                             | The CodeRabbit review settings, which review every change against the standards and the ADRs (PR-13)                                       |
-| `.config/`                                                                                     | The CSpell and Lefthook configurations                                                                                                     |
+| Path                                                                                           | What it holds                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `standards/`                                                                                   | One standard per topic, named with nouns, such as `git-commits.md`, and the index of principles, `README.md`                                             |
+| `skills/<name>/`                                                                               | One skill per task, named with a verb, such as `commit-change`: `SKILL.md`, and `references/`, `assets/` and `scripts/` when it needs them               |
+| `hooks/`, `hooks.json`                                                                         | The `SessionStart` update-check hook (`hooks/check-update.ts`) and its host manifests (`hooks/hooks.json` for Claude Code, `hooks.json` for Antigravity) |
+| `docs/adr/`                                                                                    | The architecture decision records, numbered in order (DOC-6)                                                                                             |
+| `scripts/`                                                                                     | Wrappers that run the scripts of the skills, and their tests                                                                                             |
+| `.claude-plugin/`, `.antigravity-plugin/`, `.codex-plugin/`, `.agents/plugins/`, `plugin.json` | The plugin manifests                                                                                                                                     |
+| `assets/`                                                                                      | The plugin icons                                                                                                                                         |
+| `.agents/skills/`, `.claude/skills/`                                                           | The `spellbook-*` skills that this repository uses, installed from famiglio/spellbook. They are not part of the plugin                                   |
+| `.github/`                                                                                     | The CI workflows, the issue forms, the pull request template, the ruleset and the Renovate configuration                                                 |
+| `.coderabbit.yaml`, `.coderabbit/`                                                             | The CodeRabbit review settings, which review every change against the standards and the ADRs (PR-13)                                                     |
+| `.config/`                                                                                     | The CSpell and Lefthook configurations                                                                                                                   |
 
 ## From a standard to its skills
 
@@ -65,7 +66,9 @@ The repository is the plugin. Each agent reads its own manifest, and all of them
 | `.agents/plugins/marketplace.json` | OpenAI Codex, which installs `rede@famiglio`      |
 | `plugin.json`                      | Agents that follow the Agent Plugin specification |
 
-The plugin holds skills only: no rules, no prompts and no commands. A skill that runs other skills, such as `bootstrap-repository`, is already a `/rede:<skill>` command. The skills that configure a tool through a `@famiglio/*` package, such as `spellbook-eslint-plugin`, come from spellbook instead ([ADR 0003](adr/0003-adopt-spellbook-skills.md)).
+The plugin ships skills and one optional `SessionStart` update-check hook: no rules, no prompts and no commands. A skill that runs other skills, such as `bootstrap-repository`, is already a `/rede:<skill>` command. The skills that configure a tool through a `@famiglio/*` package, such as `spellbook-eslint-plugin`, come from spellbook instead ([ADR 0003](adr/0003-adopt-spellbook-skills.md)).
+
+On session startup, `hooks/check-update.ts` (registered in `hooks/hooks.json` for Claude Code and root `hooks.json` for Antigravity) checks both the installed plugin version against the latest GitHub release of `famiglio/rede` (cached for 24 hours, with a 15-minute backoff on network errors) and the project's adopted standards in `docs/standards/README.md` against the installed plugin version. It fails open on every error and can be turned off with `REDE_DISABLE_UPDATE_CHECK=1`.
 
 ## How a project uses rede
 
