@@ -97,12 +97,12 @@ The skills then answer to `/rede:<skill>`, such as `/rede:commit-change`, and lo
 
 ## Updates
 
-Claude Code and Antigravity run a `SessionStart` hook (`hooks/check-update.ts`) that checks two things on startup and fails open when offline:
+Claude Code and Antigravity run a `SessionStart` hook (`hooks/check-update.ts`) that checks two things on startup and fails open when offline (requires Node.js 24.2 or later; older runtimes fail open without blocking startup):
 
 1. Whether a newer GitHub release of `famiglio/rede` is available (cached locally for 24 hours).
 2. Whether any standard in `docs/standards/README.md` lags behind the installed plugin version.
 
-Update the plugin with `/plugin marketplace update famiglio` and `/plugin update rede@famiglio` in Claude Code, or `git pull` and `agy plugin install ./rede` (or `agy plugin import claude`) in Antigravity, then run `/rede:adopt-famiglio` inside each project to update its adopted standards. Set `REDE_DISABLE_UPDATE_CHECK=1` to disable the startup check.
+Update the plugin with `/plugin marketplace update famiglio` and `/plugin update rede@famiglio` in Claude Code, or `git -C rede pull` and `agy plugin install ./rede` (or `agy plugin import claude`) in Antigravity, then run `/rede:adopt-famiglio` inside each project to update its adopted standards. Set `REDE_DISABLE_UPDATE_CHECK=1` to disable the startup check.
 
 ## What's inside
 

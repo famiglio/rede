@@ -16,11 +16,17 @@
  * `XDG_CACHE_HOME`, and `LOCALAPPDATA`.
  */
 
+import { randomUUID } from 'node:crypto';
 import {
+  closeSync,
   existsSync,
   mkdirSync,
+  openSync,
   readdirSync,
   readFileSync,
+  readSync,
+  renameSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { homedir } from 'node:os';
@@ -145,6 +151,7 @@ export interface UpdateReport {
 interface CacheEntry {
   checkedAt: number;
   version: string | null;
+  retryAfter?: number;
 }
 
 /**
@@ -167,11 +174,22 @@ export const DEFAULT_RETRY_MS = 15 * 60 * 1000;
  */
 export const DEFAULT_TIMEOUT_MS = 2000;
 
+/**
+ * Maximum number of bytes read from `docs/standards/README.md` (256 KiB).
+ */
+export const MAX_README_BYTES = 256 * 1024;
+
+/**
+ * Maximum number of bytes buffered from hook stdin (64 KiB).
+ */
+export const MAX_STDIN_BYTES = 64 * 1024;
+
 const SEMVER_PATTERN =
-  /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/;
+  /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const PRERELEASE_IDENT_PATTERN = /^(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)$/;
 const NUMERIC_IDENT_PATTERN = /^(?:0|[1-9]\d*)$/;
-const PER_STANDARD_VERSION = /\]\(([^)]+)\.md\).*rede v([0-9][0-9A-Za-z.+-]*)/g;
+const PER_STANDARD_VERSION =
+  /\]\(([a-z0-9-]+)\.md\).*rede v([0-9][0-9A-Za-z.+-]*)/g;
 const LEGACY_VERSION = /Adopted from \[rede ([0-9][0-9A-Za-z.+-]*)\]/;
 const STDIN_TIMEOUT_MS = 250;
 
@@ -242,7 +260,10 @@ export function compareSemver(a: string, b: string): number | undefined {
     const isLeftNum = NUMERIC_IDENT_PATTERN.test(leftPart);
     const isRightNum = NUMERIC_IDENT_PATTERN.test(rightPart);
     if (isLeftNum && isRightNum) {
-      return Number(leftPart) < Number(rightPart) ? -1 : 1;
+      if (leftPart.length !== rightPart.length) {
+        return leftPart.length < rightPart.length ? -1 : 1;
+      }
+      return leftPart < rightPart ? -1 : 1;
     }
     if (isLeftNum) return -1;
     if (isRightNum) return 1;
@@ -385,17 +406,62 @@ export function hasAdoptedStandardsFile(projectRoot: string): boolean {
 }
 
 /**
+ * Reads a UTF-8 file up to `maxBytes`, returning `undefined` when the file is
+ * unreadable or exceeds the byte limit (IV-4).
+ * @param filePath Path to read.
+ * @param maxBytes Maximum allowed file size in bytes.
+ * @returns File contents, or `undefined` when oversized or unreadable.
+ */
+function readBoundedUtf8(
+  filePath: string,
+  maxBytes: number,
+): string | undefined {
+  let fd: number | undefined;
+  try {
+    fd = openSync(filePath, 'r');
+    const buffer = Buffer.allocUnsafe(maxBytes + 1);
+    let total = 0;
+    while (total < buffer.length) {
+      const bytesRead = readSync(
+        fd,
+        buffer,
+        total,
+        buffer.length - total,
+        null,
+      );
+      if (bytesRead === 0) break;
+      total += bytesRead;
+    }
+    return total > maxBytes
+      ? undefined
+      : buffer.subarray(0, total).toString('utf8');
+  } catch {
+    return undefined;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // Ignore close errors.
+      }
+    }
+  }
+}
+
+/**
  * Inspects `<projectRoot>/docs/standards/README.md` for adopted standards
  * whose recorded rede version is older than `targetVersion`.
  * Supports both per-standard `(rede vX.Y.Z)` entries and the legacy
  * `Adopted from [rede X.Y.Z]` format.
  * @param projectRoot Resolved workspace root directory.
  * @param targetVersion Target rede version to compare against.
+ * @param maxBytes Maximum README size in bytes before skipping drift checks.
  * @returns Drift summary when one or more standards are behind, or `undefined`.
  */
 export function readAdoptedDrift(
   projectRoot: string,
   targetVersion: string,
+  maxBytes: number = MAX_README_BYTES,
 ): StandardsDrift | undefined {
   const validTarget = parseSemver(targetVersion);
   if (validTarget === undefined) return undefined;
@@ -404,12 +470,8 @@ export function readAdoptedDrift(
   const readmePath = path.join(standardsDir, 'README.md');
   if (!existsSync(readmePath)) return undefined;
 
-  let content: string;
-  try {
-    content = readFileSync(readmePath, 'utf8');
-  } catch {
-    return undefined;
-  }
+  const content = readBoundedUtf8(readmePath, maxBytes);
+  if (content === undefined) return undefined;
 
   const adopted = new Map<string, string>();
   for (const match of content.matchAll(PER_STANDARD_VERSION)) {
@@ -467,6 +529,21 @@ export function readAdoptedDrift(
 }
 
 /**
+ * Checks whether a parsed cache entry is still within its validity window.
+ * Failure backoff entries use their own `retryAfter` deadline independently of
+ * the success `ttlMs`.
+ * @param entry Parsed cache entry.
+ * @param now Current timestamp in milliseconds.
+ * @param ttlMs Success TTL in milliseconds.
+ * @returns `true` when the cached value or backoff is still active.
+ */
+function isCacheFresh(entry: CacheEntry, now: number, ttlMs: number): boolean {
+  if (now < entry.checkedAt) return false;
+  if (entry.retryAfter !== undefined) return now < entry.retryAfter;
+  return now - entry.checkedAt < ttlMs;
+}
+
+/**
  * Reads and validates the on-disk release cache file.
  * @param cacheFile Absolute path to the cache file.
  * @returns Parsed cache entry, or `undefined` when absent or corrupt.
@@ -475,37 +552,68 @@ function readCache(cacheFile: string): CacheEntry | undefined {
   if (!existsSync(cacheFile)) return undefined;
   try {
     const parsed: unknown = JSON.parse(readFileSync(cacheFile, 'utf8'));
-    if (!isRecord(parsed)) return undefined;
+    if (!isRecord(parsed) || !Object.hasOwn(parsed, 'version')) {
+      return undefined;
+    }
     const checkedAt = parsed['checkedAt'];
     if (typeof checkedAt !== 'number' || !Number.isFinite(checkedAt)) {
       return undefined;
     }
+    let retryAfter: number | undefined;
+    if (
+      Object.hasOwn(parsed, 'retryAfter') &&
+      parsed['retryAfter'] !== undefined
+    ) {
+      const rawRetry = parsed['retryAfter'];
+      if (typeof rawRetry !== 'number' || !Number.isFinite(rawRetry)) {
+        return undefined;
+      }
+      retryAfter = rawRetry;
+    }
     const rawVersion = parsed['version'];
-    if (rawVersion === null || rawVersion === undefined) {
-      return { checkedAt, version: null };
+    if (rawVersion === null) {
+      return {
+        checkedAt,
+        version: null,
+        ...(retryAfter !== undefined && { retryAfter }),
+      };
     }
     if (typeof rawVersion !== 'string') return undefined;
     const valid = parseSemver(rawVersion);
     return valid === undefined
       ? undefined
-      : { checkedAt, version: valid.normalized };
+      : {
+          checkedAt,
+          version: valid.normalized,
+          ...(retryAfter !== undefined && { retryAfter }),
+        };
   } catch {
     return undefined;
   }
 }
 
 /**
- * Writes the release cache entry to disk, ignoring write errors so read-only
- * environments fail open.
+ * Atomically writes the release cache entry via a temporary file in the same
+ * directory, ignoring write errors so read-only environments fail open.
  * @param cacheFile Absolute path to the cache file.
  * @param entry Entry to persist.
  */
 function writeCache(cacheFile: string, entry: CacheEntry): void {
+  const dir = path.dirname(cacheFile);
+  const tempFile = path.join(
+    dir,
+    `.${path.basename(cacheFile)}.${String(process.pid)}.${randomUUID()}.tmp`,
+  );
   try {
-    mkdirSync(path.dirname(cacheFile), { recursive: true });
-    writeFileSync(cacheFile, `${JSON.stringify(entry)}\n`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(tempFile, `${JSON.stringify(entry)}\n`);
+    renameSync(tempFile, cacheFile);
   } catch {
-    // Fail open when the cache directory is not writable.
+    try {
+      unlinkSync(tempFile);
+    } catch {
+      // Fail open when the cache directory is not writable.
+    }
   }
 }
 
@@ -526,11 +634,7 @@ export async function getLatestReleaseVersion(
   const fetchImpl = options.fetchImpl ?? fetch;
 
   const cached = readCache(options.cacheFile);
-  if (
-    cached !== undefined &&
-    now >= cached.checkedAt &&
-    now - cached.checkedAt < ttlMs
-  ) {
+  if (cached !== undefined && isCacheFresh(cached, now, ttlMs)) {
     return cached.version ?? undefined;
   }
 
@@ -558,12 +662,24 @@ export async function getLatestReleaseVersion(
       }
     }
   } catch {
-    // Fall through to negative-backoff cache write.
+    // Fall through to conditional negative-backoff cache write.
+  }
+
+  // Avoid clobbering a newer refresh written by a concurrent startup.
+  const currentOnDisk = readCache(options.cacheFile);
+  const wasReplaced =
+    currentOnDisk !== undefined &&
+    (isCacheFresh(currentOnDisk, now, ttlMs) ||
+      (cached === undefined && currentOnDisk.version !== null) ||
+      (cached !== undefined && currentOnDisk.checkedAt > cached.checkedAt));
+  if (wasReplaced) {
+    return currentOnDisk.version ?? previousVersion;
   }
 
   writeCache(options.cacheFile, {
-    checkedAt: now - ttlMs + retryMs,
+    checkedAt: now,
     version: previousVersion ?? null,
+    retryAfter: now + retryMs,
   });
   return previousVersion;
 }
@@ -593,11 +709,11 @@ export function buildHookOutput(
   const updateCommand =
     agent === 'claude'
       ? '`/plugin marketplace update famiglio` and `/plugin update rede@famiglio`'
-      : '`git pull` and `agy plugin install ./rede` (or `agy plugin import claude`)';
+      : '`git -C rede pull` and `agy plugin install ./rede` (or `agy plugin import claude`)';
   const plainUpdateCommand =
     agent === 'claude'
       ? '/plugin marketplace update famiglio and /plugin update rede@famiglio'
-      : 'git pull and agy plugin install ./rede (or agy plugin import claude)';
+      : 'git -C rede pull and agy plugin install ./rede (or agy plugin import claude)';
 
   const plainParts: string[] = [];
   const markdownParts: string[] = [];
@@ -625,7 +741,7 @@ export function buildHookOutput(
       `**Adopted standards behind:** ${String(count)} ${noun} in \`docs/standards/\` are behind \`rede v${drift.targetVersion}\` (oldest \`v${drift.oldestVersion}\`). Run \`/rede:adopt-famiglio\` to update them.`,
     );
     contextParts.push(
-      `${String(count)} adopted ${noun} in docs/standards/ (${drift.outdatedIds.join(', ')}) are behind installed rede v${drift.targetVersion} (oldest v${drift.oldestVersion}). Offer to run /rede:adopt-famiglio to update them.`,
+      `${String(count)} adopted ${noun} in docs/standards/ are behind installed rede v${drift.targetVersion} (oldest v${drift.oldestVersion}). Offer to run /rede:adopt-famiglio to update them.`,
     );
   } else if (hasPluginUpdate && report.hasAdoptedStandards) {
     plainParts.push('then run /rede:adopt-famiglio to update docs/standards/');
@@ -664,19 +780,23 @@ export function buildHookOutput(
 }
 
 /**
- * Reads stdin UTF-8 text without blocking interactive terminals or hanging on
- * unclosed pipes.
+ * Reads stdin UTF-8 text up to `maxBytes` without blocking interactive
+ * terminals or hanging on unclosed pipes (IV-4). Discards buffered input on
+ * timeout or when the byte limit is exceeded.
  * @param stream Input stream to read.
  * @param timeoutMs Maximum wait time in milliseconds.
- * @returns Collected text, or empty string on timeout or TTY.
+ * @param maxBytes Maximum number of bytes to buffer before aborting.
+ * @returns Collected text, or empty string on timeout, overflow, or TTY.
  */
-async function readStdinSafe(
+export async function readStdinSafe(
   stream: Readable & { isTTY?: boolean },
   timeoutMs: number = STDIN_TIMEOUT_MS,
+  maxBytes: number = MAX_STDIN_BYTES,
 ): Promise<string> {
   if (stream.isTTY === true) return '';
   return await new Promise<string>((resolve) => {
     const chunks: Buffer[] = [];
+    let totalBytes = 0;
     let isDone = false;
     const finish = (value: string): void => {
       if (isDone) return;
@@ -689,7 +809,13 @@ async function readStdinSafe(
       resolve(value);
     };
     const onData = (chunk: Buffer | string): void => {
-      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+      const buffer = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+      totalBytes += buffer.length;
+      if (totalBytes > maxBytes) {
+        finish('');
+        return;
+      }
+      chunks.push(buffer);
     };
     const onEnd = (): void => {
       finish(Buffer.concat(chunks).toString('utf8'));
@@ -698,7 +824,7 @@ async function readStdinSafe(
       finish('');
     };
     const timer = setTimeout(() => {
-      finish(Buffer.concat(chunks).toString('utf8'));
+      finish('');
     }, timeoutMs);
     timer.unref();
     stream.on('data', onData);
