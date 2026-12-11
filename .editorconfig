@@ -1,7 +1,6 @@
-# EditorConfig: https://editorconfig.org
-# See docs/adr/0002-adopt-editorconfig.md for the reasoning behind these rules.
+# EditorConfig is awesome: https://editorconfig.org
 
-# Top-level EditorConfig: stop searching parent directories.
+# Top-level EditorConfig
 root=true
 
 # Global defaults for all files
@@ -24,11 +23,6 @@ max_line_length=80
 indent_style=space
 indent_size=2
 
-# Stylesheets and markup
-[*.{css,scss,sass,less,html,htm}]
-indent_style=space
-indent_size=2
-
 # JSON, JSON5, JSONC, and configuration files
 [*.{json,json5,jsonc}]
 indent_style=space
@@ -44,14 +38,9 @@ indent_size=2
 indent_style=space
 indent_size=2
 
-# Markdown documentation: two trailing spaces are a hard line break.
-[*.{md,mdx}]
+# Markdown documentation
+[*.md]
 trim_trailing_whitespace=false
-
-# Patches and diffs: trailing whitespace is part of the content.
-[*.{diff,patch}]
-trim_trailing_whitespace=false
-insert_final_newline=false
 
 # TOML configuration files
 [*.toml]
@@ -69,15 +58,6 @@ indent_size=2
 indent_style=space
 indent_size=2
 
-# Windows batch scripts need CRLF (matches .gitattributes).
-[*.{bat,cmd}]
-end_of_line=crlf
-
-# PowerShell scripts
-[*.{ps1,psm1,psd1}]
-indent_style=space
-indent_size=4
-
 # Rust (rustfmt defaults)
 [*.rs]
 indent_style=space
@@ -85,22 +65,17 @@ indent_size=4
 max_line_length=100
 
 # Python (PEP 8, Ruff defaults)
-[*.{py,pyi}]
+[*.py]
 indent_style=space
 indent_size=4
 max_line_length=88
 
-# Go (gofmt uses tabs)
+# Go (gofmt requires hard tabs)
 [*.go]
 indent_style=tab
 indent_size=4
 
-# Dockerfiles
-[{Dockerfile,*.Dockerfile,Containerfile}]
-indent_style=space
-indent_size=4
-
 # Makefiles require hard tabs
-[{Makefile,GNUmakefile,*.mk}]
+[{Makefile,GNUmakefile,makefile,*.mk}]
 indent_style=tab
 indent_size=4

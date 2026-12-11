@@ -2,7 +2,7 @@ $schema: https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell
 version: '0.2'
 
 import:
-  - '@famiglio/cspell-config'
+  - '@famiglio/cspell-config/configs/recommended'
 
 dictionaryDefinitions:
   - name: project-words
@@ -13,6 +13,10 @@ dictionaries:
   - project-words
 
 ignorePaths:
+  - '.agents/skills/**'
+  - '.changeset/**'
+  - '.claude/skills/**'
   - '.config/cspell/**'
-  - '**/pylock.toml'
-  - '**/pylock.*.toml'
+  - 'docs/standards/**/!(*.local).md'
+  - '**/.coderabbit/instructions/**'
+  - '**/.gitignore'

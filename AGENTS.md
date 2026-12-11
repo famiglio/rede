@@ -26,7 +26,7 @@ and the skills that agents run, in [`skills/`](skills/). Read
 | Commit                 | `pnpm commit`                    |
 | Apply GitHub settings  | `pnpm apply:repository-settings` |
 
-- A person runs `pnpm apply:repository-settings`, never an agent (AG-10).
+- A person runs `pnpm apply:settings:repository`, never an agent (AG-10).
   An agent may run it with `--dry-run`.
 - Write standards with the `write-standards` skill and skills with the
   `write-skills` skill. Standards are the source: skills cite requirement

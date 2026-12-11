@@ -5,3 +5,6 @@ contact_links:
   - name: Report a vulnerability
     url: https://github.com/famiglio/rede/security/advisories/new
     about: Report security problems privately, never in a public issue (SECURITY.md).
+  - name: Contributing guide
+    url: https://github.com/famiglio/rede/blob/main/CONTRIBUTING.md
+    about: Read how to set up the repo and propose a change before opening an issue.
