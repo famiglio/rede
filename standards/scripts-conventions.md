@@ -45,15 +45,15 @@ Bad: documentation that tells people to run `node scripts/node-version.ts`.
 
 ### `check-without-flags`
 
-A script without flags **must** only check, and exit with 1 when it finds a problem. It changes files only with `--fix`, to repair them, or `--update`, to move to newer versions.
+A script without flags **must** only check, and exit with 1 when it finds a problem. It changes files only with `--fix`, whether it repairs them or moves them to newer versions.
 
 **Why:** running it to see what it does is always safe, and CI can use it as a check.
 
 Good:
 
 ```sh
-node scripts/node-version.ts          # only checks
-node scripts/node-version.ts --update # changes the files
+node scripts/node-version.ts       # only checks
+node scripts/node-version.ts --fix # changes the files
 ```
 
 Bad:

@@ -32,7 +32,7 @@ ESLint checks the file name, the `@file` comment and the JSDoc of each function.
 
 ## Tests
 
-Write the tests with [Vitest](https://vitest.dev/), and import what you need from it, such as `import { expect, it } from 'vitest';`. Test that the check changes nothing, and that `--fix` or `--update` writes the right result, in a temporary folder. Run them with `pnpm test`.
+Write the tests with [Vitest](https://vitest.dev/), and import what you need from it, such as `import { expect, it } from 'vitest';`. Test that the check changes nothing, and that `--fix` writes the right result, in a temporary folder. Run them with `pnpm test`.
 
 ## Add a script
 

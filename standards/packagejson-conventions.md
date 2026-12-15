@@ -83,7 +83,7 @@ Good:
   "lint": "pnpm run .cmd:eslint .",
   "lint:fix": "pnpm run .cmd:eslint --fix .",
   "version:node:check": "pnpm run .script:node-version",
-  "version:node:fix": "pnpm run .script:node-version --update"
+  "version:node:fix": "pnpm run .script:node-version --fix"
 }
 ```
 
@@ -125,7 +125,7 @@ Good:
 ```json
 {
   "fmt:fix": "pnpm run .cmd:prettier . --write",
-  "version:node:fix": "pnpm run .script:node-version --update"
+  "version:node:fix": "pnpm run .script:node-version --fix"
 }
 ```
 
@@ -134,7 +134,7 @@ Bad:
 ```json
 {
   "clean-code": "pnpm run .cmd:prettier . --write",
-  "version:node": "pnpm run .script:node-version --update"
+  "version:node": "pnpm run .script:node-version --fix"
 }
 ```
 

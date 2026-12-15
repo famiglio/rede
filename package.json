@@ -59,7 +59,7 @@
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "version:node:check": "pnpm run .script:node-version",
-    "version:node:fix": "pnpm run .script:node-version --update"
+    "version:node:fix": "pnpm run .script:node-version --fix"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

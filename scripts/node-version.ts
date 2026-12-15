@@ -1,7 +1,7 @@
 /**
  * @file Compares the Node.js version of `.nvmrc` and `engines.node` of
  * `package.json` with the latest release. Checks by default; writes both files
- * with `--update`. Looks at every release, or only at LTS ones with `--lts`.
+ * with `--fix`. Looks at every release, or only at LTS ones with `--lts`.
  * Stays in the same major, unless `--allow-major` allows a newer one.
  */
 
@@ -169,8 +169,8 @@ async function main(): Promise<void> {
   const { values } = parseArgs({
     options: {
       'allow-major': { default: false, type: 'boolean' },
+      fix: { default: false, type: 'boolean' },
       lts: { default: false, type: 'boolean' },
-      update: { default: false, short: 'u', type: 'boolean' },
     },
   });
   const root = process.cwd();
@@ -191,7 +191,7 @@ async function main(): Promise<void> {
 
   if (changes.length === 0) {
     console.log(`Node.js ${expected.nvmrc} is up to date.`);
-  } else if (values.update) {
+  } else if (values.fix) {
     writeNodeVersions(root, expected);
     console.log(`Updated:\n  ${changes.join('\n  ')}`);
   } else {
