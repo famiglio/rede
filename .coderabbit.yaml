@@ -32,7 +32,7 @@ reviews:
           applyTo: '**'
         - files: 'standards/README.md'
           applyTo: 'standards/**'
-        - files: 'standards/skills-conventions.md,docs/skills-conventions.md'
+        - files: 'standards/skills-conventions.md'
           applyTo: 'skills/**'
 
   auto_review:
