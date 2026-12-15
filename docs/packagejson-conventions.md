@@ -4,15 +4,15 @@ How rede applies the [package.json standard](../standards/packagejson-convention
 
 ## Actions
 
-| Action     | What it does                                                                     |
-| ---------- | -------------------------------------------------------------------------------- |
-| `lint`     | Analyzes files, or commit messages, and reports problems                         |
-| `fmt`      | Checks the format of the files                                                   |
-| `commit`   | Helps to write a commit                                                          |
-| `validate` | Checks a configuration file with the tool that reads it                          |
-| `update`   | Moves something to a newer version. With `check`, only says whether there is one |
-| `test`     | Runs the tests with Vitest                                                       |
-| `prepare`  | Runs by itself after `pnpm install`. The name is fixed by pnpm                   |
+| Action     | What it does                                                          |
+| ---------- | --------------------------------------------------------------------- |
+| `lint`     | Analyzes files, or commit messages, and reports problems              |
+| `fmt`      | Checks the format of the files                                        |
+| `commit`   | Helps to write a commit                                               |
+| `validate` | Checks a configuration file with the tool that reads it               |
+| `version`  | Checks that a pinned version is the latest, or moves to it with `fix` |
+| `test`     | Runs the tests with Vitest                                            |
+| `prepare`  | Runs by itself after `pnpm install`. The name is fixed by pnpm        |
 
 When you add a script for something else, use the common name for it, such as `build`, and add it to this table.
 

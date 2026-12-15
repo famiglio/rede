@@ -12,11 +12,11 @@ The `scripts` of every `package.json` follow the same pattern. Someone who knows
 
 A script name **must** have the form `action[:modifier][:target]`, in lowercase, with `:` between the parts and `-` between the words of one part.
 
-| Part     | What it says                                           | Examples                      |
-| -------- | ------------------------------------------------------ | ----------------------------- |
-| Action   | What the script does, as a verb                        | `lint`, `test`, `update`      |
-| Modifier | Whether it checks or fixes                             | `check`, `fix`                |
-| Target   | Which files or things it covers. It can have two parts | `js`, `types`, `version:node` |
+| Part     | What it says                                           | Examples                         |
+| -------- | ------------------------------------------------------ | -------------------------------- |
+| Action   | What the script does                                   | `lint`, `fmt`, `test`            |
+| Modifier | Whether it checks or fixes                             | `check`, `fix`                   |
+| Target   | Which files or things it covers. It can have two parts | `js`, `types`, `config:lefthook` |
 
 **Why:** with one order, people can guess a name instead of looking for it.
 
@@ -43,10 +43,10 @@ Bad:
 
 A script that only other scripts call **must** start with a dot, in one of these forms:
 
-| Form                    | What it runs                                       | Example                       |
-| ----------------------- | -------------------------------------------------- | ----------------------------- |
-| `.cmd:<tool>`           | A tool, with the flags that every use of it shares | `.cmd:eslint`                 |
-| `.script:<script-name>` | A file in `scripts/`, named after the file         | `.script:update-node-version` |
+| Form                    | What it runs                                       | Example                |
+| ----------------------- | -------------------------------------------------- | ---------------------- |
+| `.cmd:<tool>`           | A tool, with the flags that every use of it shares | `.cmd:eslint`          |
+| `.script:<script-name>` | A file in `scripts/`, named after the file         | `.script:node-version` |
 
 **Why:** pnpm hides these scripts from the list and refuses to run them directly, so people see only the scripts that are for them.
 
@@ -55,7 +55,7 @@ Good:
 ```json
 {
   ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
-  ".script:update-node-version": "node scripts/update-node-version.ts --lts"
+  ".script:node-version": "node scripts/node-version.ts --lts"
 }
 ```
 
@@ -64,7 +64,7 @@ Bad:
 ```json
 {
   "eslint-base": "pnpm exec eslint --no-warn-ignored",
-  "run-update-node-version": "node scripts/update-node-version.ts --lts"
+  "run-node-version": "node scripts/node-version.ts --lts"
 }
 ```
 
@@ -79,11 +79,11 @@ Good:
 ```json
 {
   ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
-  ".script:update-node-version": "node scripts/update-node-version.ts --lts",
+  ".script:node-version": "node scripts/node-version.ts --lts",
   "lint": "pnpm run .cmd:eslint .",
   "lint:fix": "pnpm run .cmd:eslint --fix .",
-  "update:check:version:node": "pnpm run .script:update-node-version",
-  "update:version:node": "pnpm run .script:update-node-version --update"
+  "version:node:check": "pnpm run .script:node-version",
+  "version:node:fix": "pnpm run .script:node-version --update"
 }
 ```
 
@@ -116,10 +116,7 @@ Bad:
 
 ### `marked-changes`
 
-The name of a script that changes files **must** say so, in one of two ways:
-
-- When the action only checks, such as `lint` or `fmt`, add the `fix` modifier: `fmt:fix`.
-- When the action itself means a change, such as `update`, add nothing. The script that only checks then has the `check` modifier: `update:check:version:node`.
+A script that changes files **must** have the `fix` modifier, whether it repairs them or moves them to newer versions.
 
 **Why:** the name warns people before their files change.
 
@@ -128,8 +125,7 @@ Good:
 ```json
 {
   "fmt:fix": "pnpm run .cmd:prettier . --write",
-  "update:version:node": "pnpm run .script:update-node-version --update",
-  "update:check:version:node": "pnpm run .script:update-node-version"
+  "version:node:fix": "pnpm run .script:node-version --update"
 }
 ```
 
@@ -138,7 +134,7 @@ Bad:
 ```json
 {
   "clean-code": "pnpm run .cmd:prettier . --write",
-  "version:node": "pnpm run .script:update-node-version --update"
+  "version:node": "pnpm run .script:node-version --update"
 }
 ```
 
@@ -190,13 +186,13 @@ A script **must not** have the name of a package manager command, such as `insta
 Good:
 
 ```json
-{ "update:check:version:node": "pnpm run .script:update-node-version" }
+{ "version:node:check": "pnpm run .script:node-version" }
 ```
 
 Bad:
 
 ```json
-{ "version": "pnpm run .script:update-node-version" }
+{ "version": "pnpm run .script:node-version" }
 ```
 
 ### `sorted-by-tool`

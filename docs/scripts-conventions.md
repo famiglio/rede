@@ -13,7 +13,7 @@ Node.js does not check the types: run `pnpm lint:types` to check them.
 
 ## Structure
 
-Start from [`update-node-version.ts`](../scripts/update-node-version.ts) and [its test](../scripts/update-node-version.test.ts). The work is in exported functions. `main` reads the arguments and calls them, and the end of the file runs it:
+Start from [`node-version.ts`](../scripts/node-version.ts) and [its test](../scripts/node-version.test.ts). The work is in exported functions. `main` reads the arguments and calls them, and the end of the file runs it:
 
 ```ts
 if (import.meta.main) {

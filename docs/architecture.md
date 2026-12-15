@@ -28,25 +28,25 @@ flowchart LR
 
 ## Repository layout
 
-| Path                                      | What it holds                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------ |
-| `docs/`                                   | The documentation of rede itself                                                     |
-| `standards/`                              | The standards, and how to write one                                                  |
-| `scripts/`                                | The scripts that automate the work on rede, and their tests                          |
-| `.github/workflows/`                      | The CI workflows                                                                     |
-| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                    |
-| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub               |
-| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week               |
-| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                 |
-| `.vscode/`                                | The shared editor settings and recommended extensions                                |
-| `package.json`                            | The scripts and the development dependencies                                         |
-| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                        |
-| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm update:version:node` |
-| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                            |
-| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                            |
-| `vitest.config.ts`                        | The test configuration                                                               |
-| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`           |
-| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                           |
+| Path                                      | What it holds                                                                     |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `docs/`                                   | The documentation of rede itself                                                  |
+| `standards/`                              | The standards, and how to write one                                               |
+| `scripts/`                                | The scripts that automate the work on rede, and their tests                       |
+| `.github/workflows/`                      | The CI workflows                                                                  |
+| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                 |
+| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub            |
+| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week            |
+| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against              |
+| `.vscode/`                                | The shared editor settings and recommended extensions                             |
+| `package.json`                            | The scripts and the development dependencies                                      |
+| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                     |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:node:fix` |
+| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                         |
+| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                         |
+| `vitest.config.ts`                        | The test configuration                                                            |
+| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`        |
+| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                        |
 
 ## Checks
 

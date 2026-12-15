@@ -17,32 +17,13 @@ A script **must** be a TypeScript file that Node.js runs directly, without a bui
 Good:
 
 ```sh
-node scripts/update-node-version.ts
+node scripts/node-version.ts
 ```
 
 Bad:
 
 ```sh
-tsc scripts/update-node-version.ts && node scripts/update-node-version.js
-```
-
-### `verb-first-name`
-
-The file name **must** start with a verb that says what the script does.
-
-**Why:** a list of scripts then reads as a list of tasks.
-
-Good:
-
-```text
-scripts/sync-labels.ts
-```
-
-Bad:
-
-```text
-scripts/labels.ts
-scripts/utils.ts
+tsc scripts/node-version.ts && node scripts/node-version.js
 ```
 
 ### `package-json-entry`
@@ -55,12 +36,12 @@ Good:
 
 ```json
 {
-  ".script:update-node-version": "node scripts/update-node-version.ts",
-  "update:check:version:node": "pnpm run .script:update-node-version"
+  ".script:node-version": "node scripts/node-version.ts",
+  "version:node:check": "pnpm run .script:node-version"
 }
 ```
 
-Bad: documentation that tells people to run `node scripts/update-node-version.ts`.
+Bad: documentation that tells people to run `node scripts/node-version.ts`.
 
 ### `check-without-flags`
 
@@ -71,14 +52,14 @@ A script without flags **must** only check, and exit with 1 when it finds a prob
 Good:
 
 ```sh
-node scripts/update-node-version.ts          # only checks
-node scripts/update-node-version.ts --update # changes the files
+node scripts/node-version.ts          # only checks
+node scripts/node-version.ts --update # changes the files
 ```
 
 Bad:
 
 ```sh
-node scripts/update-node-version.ts --dry-run # changes the files without the flag
+node scripts/node-version.ts --dry-run # changes the files without the flag
 ```
 
 ### `test-next-to-script`
@@ -90,14 +71,14 @@ A script **must** have a test next to it, with the same name and `.test.ts`. The
 Good:
 
 ```text
-scripts/update-node-version.ts
-scripts/update-node-version.test.ts
+scripts/node-version.ts
+scripts/node-version.test.ts
 ```
 
 Bad:
 
 ```text
-scripts/update-node-version.ts
+scripts/node-version.ts
 tests/node.ts
 ```
 

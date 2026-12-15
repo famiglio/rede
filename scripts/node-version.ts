@@ -180,7 +180,7 @@ async function main(): Promise<void> {
     allowMajor: values['allow-major'],
     lts: values.lts,
   });
-  const command = `pnpm update:version:node${values.lts ? ' --lts' : ''}`;
+  const command = `pnpm version:node:fix${values.lts ? ' --lts' : ''}`;
 
   const changes = [
     current.nvmrc !== expected.nvmrc &&

@@ -39,12 +39,12 @@
       semanticCommitScope: null,
     },
     {
-      description: 'Keep engines.node: it holds only the major, and scripts/update-node-version.ts updates it.',
+      description: 'Keep engines.node: it holds only the major, and scripts/node-version.ts updates it.',
       matchDepTypes: ['engines'],
       enabled: false,
     },
     {
-      description: 'Move to a new Node.js major by hand, with pnpm update:version:node --allow-major, which also changes engines.node.',
+      description: 'Move to a new Node.js major by hand, with pnpm version:node:fix --allow-major, which also changes engines.node.',
       matchManagers: ['nvm'],
       matchUpdateTypes: ['major'],
       enabled: false,
