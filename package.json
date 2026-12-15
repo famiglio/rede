@@ -28,6 +28,7 @@
     "standards"
   ],
   "scripts": {
+    ".cmd:changeset": "pnpm exec changeset",
     ".cmd:commitlint": "pnpm exec commitlint --verbose",
     ".cmd:czg": "pnpm exec czg",
     ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
@@ -41,9 +42,11 @@
     ".script:pnpm-version": "node scripts/pnpm-version.ts",
     ".script:validate-plugin": "node scripts/validate-plugin.ts",
     ".script:validate-skills": "node scripts/validate-skills.ts",
+    "changeset": "pnpm run .cmd:changeset",
     "commit": "pnpm run .cmd:czg",
     "fmt": "pnpm run .cmd:prettier . --check",
     "fmt:fix": "pnpm run .cmd:prettier . --write",
+    "fmt:fix:changelog": "pnpm run .cmd:prettier CHANGELOG.md --write",
     "lint": "pnpm run .cmd:eslint .",
     "lint:commit": "pnpm run .cmd:commitlint --from origin/main --to HEAD",
     "lint:fix": "pnpm run .cmd:eslint --fix .",
@@ -59,6 +62,8 @@
     "lint+fmt:check": "pnpm run lint && pnpm run fmt",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "prepare": "pnpm run .cmd:lefthook install",
+    "release:version": "pnpm run release:version:package && pnpm run version:fix:plugin && pnpm run fmt:fix:changelog",
+    "release:version:package": "pnpm run .cmd:changeset version",
     "test": "pnpm run .cmd:vitest run",
     "test:coverage": "pnpm run .cmd:vitest run --coverage",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
@@ -78,6 +83,8 @@
     "version:fix:pnpm": "pnpm run .script:pnpm-version --fix"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/types": "^21.3.0",
