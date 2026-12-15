@@ -2,7 +2,7 @@
 
 Instructions for AI agents that work on this repository. People start from the [README](README.md).
 
-Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are being written, one at a time. The skills and the plugin manifests are planned, not written. [Architecture](docs/architecture.md) says what exists. Do not describe or use planned parts as if they existed.
+Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The skills and the plugin manifests are planned, not written. [Architecture](docs/architecture.md) says what exists. Do not describe or use planned parts as if they existed.
 
 ## Start of every session
 
@@ -40,11 +40,15 @@ Read the standard that covers the files you change. Names of files follow the [f
 | Data from outside                             | [Input validation](standards/input-validation.md)   |
 | Logs of a service                             | [Logging](standards/logging.md)                     |
 | `package.json` scripts                        | [package.json](standards/packagejson.md)            |
+| `.nvmrc`, other fields of `package.json`      | [Node.js](standards/nodejs.md)                      |
 | Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](standards/dependencies.md)           |
 | `scripts/`                                    | [Scripts](standards/scripts.md)                     |
 | `.github/workflows/`                          | [Workflows](standards/workflows.md)                 |
+| `lefthook.yml`, `eslint.config.js`            | [Quality checks](standards/quality-checks.md)       |
 | `.github/rulesets/`                           | [Branch protection](standards/branch-protection.md) |
 | Documentation                                 | [Documentation](standards/documentation.md)         |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`         | [AI agents](standards/ai-agents.md)                 |
+| `README.md`, `.gitignore`, `.editorconfig`    | [Repository](standards/repository.md)               |
 | Versions, changelog, publishing               | [Releases](standards/releases.md)                   |
 | `standards/`                                  | [Standards](standards/README.md)                    |
 | `skills/` (planned)                           | [Skills](standards/skills.md)                       |

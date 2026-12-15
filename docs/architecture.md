@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the first [standards](../standards/README.md). The skills and the plugin manifests are **not here yet**: the next section describes the intended design, not files that all exist.
+The repository holds its tooling and the [standards](../standards/README.md). The skills and the plugin manifests are **not here yet**: the next section describes the intended design, not files that all exist.
 
 ## Parts (planned)
 
