@@ -84,38 +84,57 @@ In Visual Studio Code, open the repository and accept the recommended extensions
 
 [Pull requests](standards/pull-requests.md) has the rules for the branch, the description, the review and the merge.
 
+### Add a changeset
+
+When your change matters to the people who use rede, such as a standard or a skill that is new or different, add a changeset in the same pull request:
+
+```sh
+pnpm changeset
+```
+
+Choose how much the version grows, as [Releases](standards/releases.md#matching-version) says, and write what changes for the users. Commit the file that it creates in `.changeset/`.
+
+A bot comments on the pull requests without a changeset. Ignore it for tests, CI and the work on this repository itself.
+
 ## Scripts
 
 Run a script with `pnpm <script>`:
 
-| Script                 | What it does                                                                                   | Changes files |
-| ---------------------- | ---------------------------------------------------------------------------------------------- | ------------- |
-| `lint+fmt:check`       | Runs `lint`, then `fmt`                                                                        | No            |
-| `lint+fmt:fix`         | Runs `lint:fix`, then `fmt:fix`                                                                | Yes           |
-| `lint`                 | Checks every file that ESLint supports                                                         | No            |
-| `lint:fix`             | Fixes what ESLint can fix                                                                      | Yes           |
-| `fmt`                  | Checks the format with Prettier                                                                | No            |
-| `fmt:fix`              | Formats every file with Prettier                                                               | Yes           |
-| `lint:types`           | Checks the types of every TypeScript file, tests included                                      | No            |
-| `validate:configs`     | Checks that the configuration files of the tools are valid                                     | No            |
-| `validate:plugin`      | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed | No            |
-| `validate:skills`      | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)        | No            |
-| `version:check`        | Runs every `version:check:<target>` script                                                     | No            |
-| `version:fix`          | Runs every `version:fix:<target>` script except `version:fix:plugin`, one at a time            | Yes           |
-| `version:check:node`   | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major         | No            |
-| `version:fix:node`     | Updates both, within the same major                                                            | Yes           |
-| `version:check:plugin` | Checks that the plugin manifests have the version of `package.json`                            | No            |
-| `version:fix:plugin`   | Writes that version in the manifests                                                           | Yes           |
-| `version:check:pnpm`   | Checks that `packageManager` has the latest release of its pnpm major                          | No            |
-| `version:fix:pnpm`     | Updates it with `pnpm self-update`, within the same major                                      | Yes           |
-| `test`                 | Runs the tests                                                                                 | No            |
-| `test:coverage`        | Runs the tests, and shows how much of the scripts they cover                                   | No            |
-| `lint:commit`          | Checks the messages of the commits that are not in `origin/main` yet                           | No            |
-| `commit`               | Asks questions, writes the commit message, and commits the staged files                        | No            |
+| Script                 | What it does                                                                                      | Changes files |
+| ---------------------- | ------------------------------------------------------------------------------------------------- | ------------- |
+| `lint+fmt:check`       | Runs `lint`, then `fmt`                                                                           | No            |
+| `lint+fmt:fix`         | Runs `lint:fix`, then `fmt:fix`                                                                   | Yes           |
+| `lint`                 | Checks every file that ESLint supports                                                            | No            |
+| `lint:fix`             | Fixes what ESLint can fix                                                                         | Yes           |
+| `fmt`                  | Checks the format with Prettier                                                                   | No            |
+| `fmt:fix`              | Formats every file with Prettier                                                                  | Yes           |
+| `fmt:fix:changelog`    | Formats only `CHANGELOG.md`. `release:version` runs it                                            | Yes           |
+| `lint:types`           | Checks the types of every TypeScript file, tests included                                         | No            |
+| `validate:configs`     | Checks that the configuration files of the tools are valid                                        | No            |
+| `validate:plugin`      | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed    | No            |
+| `validate:skills`      | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)           | No            |
+| `version:check`        | Runs every `version:check:<target>` script                                                        | No            |
+| `version:fix`          | Runs every `version:fix:<target>` script except `version:fix:plugin`, one at a time               | Yes           |
+| `version:check:node`   | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major            | No            |
+| `version:fix:node`     | Updates both, within the same major                                                               | Yes           |
+| `version:check:plugin` | Checks that the plugin manifests have the version of `package.json`                               | No            |
+| `version:fix:plugin`   | Writes that version in the manifests                                                              | Yes           |
+| `version:check:pnpm`   | Checks that `packageManager` has the latest release of its pnpm major                             | No            |
+| `version:fix:pnpm`     | Updates it with `pnpm self-update`, within the same major                                         | Yes           |
+| `test`                 | Runs the tests                                                                                    | No            |
+| `test:coverage`        | Runs the tests, and shows how much of the scripts they cover                                      | No            |
+| `lint:commit`          | Checks the messages of the commits that are not in `origin/main` yet                              | No            |
+| `commit`               | Asks questions, writes the commit message, and commits the staged files                           | No            |
+| `changeset`            | Asks questions, and writes a changeset                                                            | Yes           |
+| `release:version`      | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them | Yes           |
 
 The two `version` scripts for Node.js look only at LTS releases. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
 `version:fix:pnpm` also updates `pnpm-lock.yaml`, and the pnpm of your computer. It never moves to a newer major: a person decides that, after reading the release notes, and adds `--allow-major`.
+
+`release:version:package` is its first step: it changes only `package.json` and `CHANGELOG.md`, and leaves the manifests behind. Run `release:version` instead.
+
+`release:version` asks GitHub for the pull request of each change, so it needs a token in `GITHUB_TOKEN`, with the `read:user` and `repo:status` permissions.
 
 `validate:plugin:claude` and `validate:plugin:agy` check the plugin with only one of the two agents.
 

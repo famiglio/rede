@@ -43,6 +43,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                       |
 | `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                       |
 | `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                         |
+| `.changeset/`                             | The Changesets settings, and the changes that the next release will have                                                     |
 | `.vscode/`                                | The shared editor settings and recommended extensions                                                                        |
 | `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm version:fix:pnpm`              |
 | `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                |
