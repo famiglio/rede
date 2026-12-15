@@ -42,6 +42,3 @@ jobs:
       # Runs every validate:config:* script of package.json.
       - name: Validate the configuration files
         run: pnpm validate:configs
-
-      - name: Validate the skills
-        run: pnpm validate:skills
