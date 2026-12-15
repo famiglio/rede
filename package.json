@@ -34,7 +34,7 @@
     ".cmd:renovate-config-validator": "pnpm --allow-build=re2 dlx --package renovate renovate-config-validator --strict",
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
-    ".script:version-node": "node scripts/version-node.ts --lts",
+    ".script:node-version": "node scripts/node-version.ts --lts",
     "commit": "pnpm run .cmd:czg",
     "fmt": "pnpm run .cmd:prettier . --check",
     "fmt:fix": "pnpm run .cmd:prettier . --write",
@@ -58,8 +58,8 @@
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
-    "version:node": "pnpm run .script:version-node",
-    "version:update:node": "pnpm run .script:version-node --update"
+    "version:check:node": "pnpm run .script:node-version",
+    "version:fix:node": "pnpm run .script:node-version --fix"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

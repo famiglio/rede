@@ -19,7 +19,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 | Fix lint and format   | `pnpm lint+fmt:fix`                      | Yes           |
 | Check types           | `pnpm lint:types`                        | No            |
 | Run all the tests     | `pnpm test`                              | No            |
-| Run one test file     | `pnpm test scripts/version-node.test.ts` | No            |
+| Run one test file     | `pnpm test scripts/node-version.test.ts` | No            |
 | Check tool settings   | `pnpm validate:configs`                  | No            |
 | Check commit messages | `pnpm lint:commit`                       | No            |
 
@@ -28,7 +28,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Before you edit
 
-Read the document that covers the files you change:
+Read the document that covers the files you change, and the standard that it links to. Names of files follow the [file names standard](standards/filenames-conventions.md).
 
 | Files                  | Document                                                    |
 | ---------------------- | ----------------------------------------------------------- |

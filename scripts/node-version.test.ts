@@ -1,5 +1,5 @@
 /**
- * @file Tests the version-node script, with a fixed list of releases and a
+ * @file Tests the node-version script, with a fixed list of releases and a
  * temporary folder.
  */
 
@@ -14,7 +14,7 @@ import {
   planNodeVersion,
   readNodeVersions,
   writeNodeVersions,
-} from './version-node.ts';
+} from './node-version.ts';
 
 const releases: readonly NodeRelease[] = [
   { lts: false, version: 'v29.0.0-alpha.1' },
@@ -93,7 +93,7 @@ describe('the files of a project', () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(tmpdir(), 'version-node-'));
+    root = mkdtempSync(path.join(tmpdir(), 'node-version-'));
     writeFileSync(path.join(root, '.nvmrc'), '24.1.0\n');
     writeFileSync(
       path.join(root, 'package.json'),

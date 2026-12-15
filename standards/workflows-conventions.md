@@ -1,0 +1,205 @@
+---
+summary: GitHub Actions workflows have names that say what they do, and no more power than they need.
+---
+
+# Workflows conventions
+
+A workflow is named after what it does, so a failed run is clear without opening it. It also runs code with access to the repository, so it gets only the power that it needs.
+
+## Rules
+
+### `action-target-name`
+
+A workflow file **must** have the form `action[-target].yml`, with a verb or the name of the task first.
+
+**Why:** workflows with the same action stay together in a list.
+
+Good:
+
+```text
+check-pr-title.yml
+test-coverage.yml
+publish-npm.yml
+```
+
+Bad:
+
+```text
+pr-title-check.yml
+PR_Title.yaml
+```
+
+### `no-generic-name`
+
+A workflow file **must not** have a generic name, or the name of a tool.
+
+**Why:** when `ci.yml` fails, nobody knows what is wrong.
+
+Good:
+
+```text
+check-code-quality.yml
+```
+
+Bad:
+
+```text
+ci.yml
+main.yml
+eslint.yml
+```
+
+### `matching-display-name`
+
+The `name:` of a workflow **must** say the same as its file name, in title case.
+
+**Why:** people find the file from the name that GitHub shows.
+
+Good:
+
+```yaml
+# check-pr-title.yml
+name: Check PR Title
+```
+
+Bad:
+
+```yaml
+# check-pr-title.yml
+name: Lint stuff
+```
+
+### `stable-job-name`
+
+Each job **must** have a short `name:`. When the name of a required check changes, the branch ruleset must change too.
+
+**Why:** the ruleset finds a check by the name of its job. With a wrong name, pull requests wait forever.
+
+Good:
+
+```yaml
+jobs:
+  check:
+    name: PR title
+```
+
+Bad:
+
+```yaml
+jobs:
+  check:
+    runs-on: ubuntu-latest
+```
+
+### `read-only-permissions`
+
+A workflow **must** start with read-only permissions. Only the job that needs more can ask for it.
+
+**Why:** if an attacker controls a step, it cannot change the repository.
+
+Good:
+
+```yaml
+permissions:
+  contents: read
+```
+
+Bad:
+
+```yaml
+permissions: write-all
+```
+
+### `pinned-actions`
+
+An action **must** be pinned to a full commit SHA, with its version in a comment.
+
+**Why:** a tag can be moved to malicious code. A commit cannot.
+
+Good:
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+Bad:
+
+```yaml
+- uses: actions/checkout@v7
+```
+
+### `no-saved-credentials`
+
+`actions/checkout` **must** have `persist-credentials: false`, unless a later step pushes.
+
+**Why:** otherwise every later step can use the token of the repository.
+
+Good:
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  with:
+    persist-credentials: false
+```
+
+Bad:
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+### `text-through-env`
+
+Text that a person wrote, such as the title of a pull request, **must** reach a command through `env:`.
+
+**Why:** written directly in `run:`, a title can contain a command, and the workflow runs it.
+
+Good:
+
+```yaml
+- env:
+    PR_TITLE: ${{ github.event.pull_request.title }}
+  run: echo "$PR_TITLE"
+```
+
+Bad:
+
+```yaml
+- run: echo "${{ github.event.pull_request.title }}"
+```
+
+### `job-timeout`
+
+Each job **must** have `timeout-minutes`.
+
+**Why:** a blocked job otherwise runs for six hours.
+
+Good:
+
+```yaml
+timeout-minutes: 10
+```
+
+Bad: a job with no `timeout-minutes`.
+
+### `every-main-run`
+
+A new run **must** cancel the older runs of the same pull request, and **must not** cancel a run on `main`.
+
+**Why:** old runs of a pull request are a waste, but every commit on `main` needs its own result.
+
+Good:
+
+```yaml
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+```
+
+Bad:
+
+```yaml
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+```
