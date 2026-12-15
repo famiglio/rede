@@ -37,7 +37,7 @@ Read the document that covers the files you change, and the standard that it lin
 | `scripts/`             | [Scripts conventions](standards/scripts-conventions.md)          |
 | `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)           |
 | `standards/`           | [Standards](standards/README.md)                                 |
-| `skills/` (planned)    | [Skills conventions](docs/skills-conventions.md)                 |
+| `skills/` (planned)    | [Skills conventions](standards/skills-conventions.md)            |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
 

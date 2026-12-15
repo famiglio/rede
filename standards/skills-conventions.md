@@ -60,6 +60,56 @@ code-review
 helper
 ```
 
+### `usual-verbs`
+
+The name **must** start with the verb of this table that fits. If none fits, choose a clear verb, and use it for every skill of the same kind.
+
+| Verb        | Use it to                                       | Example                |
+| ----------- | ----------------------------------------------- | ---------------------- |
+| `write`     | Create a text or code from nothing              | `write-tests`          |
+| `review`    | Read work, and give an opinion on it            | `review-pull-request`  |
+| `audit`     | Compare something with rules, and list the gaps | `audit-github-actions` |
+| `configure` | Set up a tool                                   | `configure-renovate`   |
+| `update`    | Move something that exists to a newer state     | `update-dependencies`  |
+| `fix`       | Repair something that is broken                 | `fix-failing-checks`   |
+| `publish`   | Send something to its users                     | `publish-package`      |
+
+**Why:** with one verb for each kind of task, people can guess a name, and know what the skill will do.
+
+Good:
+
+```text
+configure-renovate
+configure-lefthook
+```
+
+Bad:
+
+```text
+configure-renovate
+setup-lefthook
+```
+
+### `specific-object`
+
+The object **must** name the exact thing, in full words.
+
+**Why:** a short or general name does not tell two skills apart.
+
+Good:
+
+```text
+review-pull-request
+configure-renovate
+```
+
+Bad:
+
+```text
+review-pr
+configure-tool
+```
+
 ### `no-plugin-name`
 
 The name **must not** repeat the name of the plugin.
@@ -95,6 +145,72 @@ Bad:
 ```yaml
 description: Helps with pull requests.
 ```
+
+### `tested-description`
+
+Before a skill is merged, someone **must** ask an agent for the task in their own words, without the name of the skill, and see that the agent loads it.
+
+**Why:** it is the only way to know that the description works.
+
+Good: "Can you look at my PR?" loads `review-pull-request`.
+
+Bad: the skill was tried only with `/rede:review-pull-request`.
+
+### `one-skill-per-task`
+
+A task **must** have only one skill. If a skill already covers the task, extend it.
+
+**Why:** with two skills for one task, the agent can choose the wrong one, and people have to update both.
+
+Good:
+
+```text
+review-pull-request
+```
+
+Bad:
+
+```text
+review-pull-request
+review-changes
+```
+
+### `numbered-steps`
+
+`SKILL.md` **must** have a title, and then the task as numbered steps.
+
+**Why:** the agent follows the steps in order, and does not skip one.
+
+Good, in `review-pull-request/SKILL.md`:
+
+```md
+---
+name: review-pull-request
+description: Reviews a pull request for bugs, security problems and missing tests. Use when the user asks to review a PR or a diff, or before a pull request is marked as ready.
+---
+
+# Review a pull request
+
+1. Read the description of the pull request, and the whole diff.
+2. Look for security problems with the [checklist](references/security-checklist.md).
+3. Write the comments with the [template](assets/review-template.md).
+```
+
+Bad:
+
+```md
+Reviews are important. Pay attention to security, and write good comments.
+```
+
+### `short-skill-file`
+
+`SKILL.md` **must** have fewer than 500 lines. Move the details to `references/`.
+
+**Why:** the agent loads the whole file every time, and it takes space from the work itself.
+
+Good: a `SKILL.md` with the steps, and a link to `references/security-checklist.md`.
+
+Bad: a `SKILL.md` of 900 lines, with the whole checklist inside.
 
 ### `standard-folders`
 

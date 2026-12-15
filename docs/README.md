@@ -24,7 +24,7 @@ Read the one that covers the files you change. The pages in this folder link to 
 | `scripts/`                      | [Scripts conventions](../standards/scripts-conventions.md)          |
 | `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)                   |
 | `standards/`                    | [Standards](../standards/README.md)                                 |
-| `skills/` (planned)             | [Skills conventions](skills-conventions.md)                         |
+| `skills/` (planned)             | [Skills conventions](../standards/skills-conventions.md)            |
 
 ## Security
 
