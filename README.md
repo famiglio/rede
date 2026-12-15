@@ -10,6 +10,6 @@ Famiglio's projects take their names from witchcraft. In folklore, a witch's **f
 
 The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
 
-- **Standards** are the code itself: what every project does, and why, in plain English, with numbered requirements that people and agents cite.
+- **Standards** are the code itself: what every project does, and why, in plain English, with named rules that people and agents cite.
 - **Skills** are the spells: the steps of one task, which an agent loads only when it needs them. Each one applies one standard.
 - **`AGENTS.md`** carries the code into every session: the `must` requirements of the standards that a project adopted.
