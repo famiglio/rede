@@ -59,7 +59,7 @@
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
-    "validate:skills": "pnpm run .script:validate-skills . --include-gitignore",
+    "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
     "version:check:node": "pnpm run .script:node-version",
     "version:fix:node": "pnpm run .script:node-version --fix"
   },

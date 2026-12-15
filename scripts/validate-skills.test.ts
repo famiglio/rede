@@ -154,7 +154,11 @@ describe('findSkills', () => {
   });
 
   it('refuses a location that does not exist', () => {
-    expect(() => find(['skils'])).toThrow('"skils" does not match');
+    expect(() => find(['skils'])).toThrow('"skils" is not a file');
+  });
+
+  it('accepts a glob that matches nothing', () => {
+    expect(find(['missing/**'])).toEqual([]);
   });
 
   it.each(['skills/old', './skills/old/', '^skills/old$', 'write-.*'])(
@@ -350,6 +354,6 @@ describe('command line', () => {
     const { status, stderr } = run('missing');
 
     expect(status).toBe(1);
-    expect(stderr).toBe('"missing" does not match any file or folder.\n');
+    expect(stderr).toBe('"missing" is not a file or a folder that exists.\n');
   });
 });

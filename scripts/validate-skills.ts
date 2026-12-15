@@ -299,8 +299,9 @@ export function findSkills(
           cwd: root,
           exclude: (file) => isIgnored(path.resolve(root, file)),
         }).map((file) => path.resolve(root, file));
-    if (matches.length === 0) {
-      throw new Error(`"${location}" does not match any file or folder.`);
+    // A glob can match nothing yet, but a path that is missing is a mistake.
+    if (matches.length === 0 && !/[!()*?[\]{}]/u.test(location)) {
+      throw new Error(`"${location}" is not a file or a folder that exists.`);
     }
 
     // A glob such as "skills/**" matches a folder and everything in it: look
