@@ -69,7 +69,7 @@ lefthook.yaml
 
 ### `standard-uppercase-names`
 
-The well-known files of a repository **must** keep their usual uppercase names: `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`.
+The well-known files of a repository **must** keep their usual uppercase names: `README.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `ARCHITECTURE.md`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`.
 
 **Why:** people look for these names, and GitHub and other tools find the files by them.
 

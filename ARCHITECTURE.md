@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the [standards](../standards/README.md). The [skills](../skills) are being written, one at a time. Only Claude Code has a plugin manifest, and no marketplace lists the plugin yet.
+The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Only Claude Code has a plugin manifest, and no marketplace lists the plugin yet.
 
 ## Parts
 
@@ -26,7 +26,7 @@ flowchart LR
   plugin --> agents[Agents in other projects]
 ```
 
-Skills do not copy the rules. Each one tells the agent which standards to read: first the ones in `docs/standards/` of the project, then the ones of the plugin. [`linked-standards`](../standards/skills.md#linked-standards) has the exact order.
+Skills do not copy the rules. Each one tells the agent which standards to read: first the ones in `docs/standards/` of the project, then the ones of the plugin. [`linked-standards`](standards/skills.md#linked-standards) has the exact order.
 
 ## Repository layout
 
@@ -69,6 +69,6 @@ The same tools run at two points:
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
 
-The [ruleset of `main`](../.github/rulesets/protect-default-branch.json) requires the jobs on GitHub by their names: **Code quality**, **Test coverage**, **PR title**, **Workflows**, **Configs** and **Plugin**. When you change the name of a job, update the ruleset, on GitHub too. Renovate updates the pinned actions, and the version in their comments.
+The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the jobs on GitHub by their names: **Code quality**, **Test coverage**, **PR title**, **Workflows**, **Configs** and **Plugin**. When you change the name of a job, update the ruleset, on GitHub too. Renovate updates the pinned actions, and the version in their comments.
 
 To run ESLint and Prettier on the whole repository, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to fix what can be fixed.

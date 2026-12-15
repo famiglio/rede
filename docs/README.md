@@ -12,7 +12,7 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 ## Understand the project
 
-- [Architecture](architecture.md): what the repository holds, how the parts fit together, and which checks run.
+- [Architecture](../ARCHITECTURE.md): what the repository holds, how the parts fit together, and which checks run.
 
 ## Conventions
 
