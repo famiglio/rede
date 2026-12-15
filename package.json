@@ -1,7 +1,7 @@
 {
   "name": "@famiglio/rede",
   "version": "0.13.1",
-  "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
+  "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the reasons behind them.",
   "keywords": [
     "conventions",
     "standards"
@@ -22,8 +22,7 @@
   },
   "type": "module",
   "files": [
-    "docs/**",
-    "!docs/standards/**/!(*.local).md"
+    "standards"
   ],
   "scripts": {
     ".cmd:commitlint": "pnpm exec commitlint --verbose",
