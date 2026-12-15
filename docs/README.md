@@ -19,6 +19,7 @@ Read the one that covers the files you change. The pages in this folder link to 
 
 | Files                           | Document                                                            |
 | ------------------------------- | ------------------------------------------------------------------- |
+| JavaScript and TypeScript       | [JavaScript conventions](../standards/javascript-conventions.md)    |
 | The `scripts` of `package.json` | [package.json conventions](../standards/packagejson-conventions.md) |
 | `scripts/`                      | [Scripts conventions](../standards/scripts-conventions.md)          |
 | `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)                   |

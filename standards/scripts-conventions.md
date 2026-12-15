@@ -4,7 +4,7 @@ summary: The scripts of a repository are tested TypeScript files that only check
 
 # Scripts conventions
 
-The files in `scripts/` automate the work on a repository. They follow the same rules as the rest of the code, because people trust them to change their files. These rules are for Node.js projects.
+The files in `scripts/` automate the work on a repository. People trust them to change their files, so they follow these rules and the [JavaScript conventions](javascript-conventions.md). These rules are for Node.js projects.
 
 ## Rules
 
@@ -26,45 +26,6 @@ Bad:
 tsc scripts/node-version.ts && node scripts/node-version.js
 ```
 
-### `removable-types`
-
-A script **must** use only TypeScript syntax that disappears with the types. `enum`, `namespace` with code, and parameter properties do not work.
-
-**Why:** Node.js removes the types and runs the rest. It cannot run syntax that has to be translated.
-
-Good:
-
-```ts
-const levels = { high: 2, low: 1 } as const;
-```
-
-Bad:
-
-```ts
-enum Level {
-  Low = 1,
-  High = 2,
-}
-```
-
-### `import-extensions`
-
-A relative import **must** have the extension of the file.
-
-**Why:** Node.js does not guess the extension, so the script stops with an error.
-
-Good:
-
-```ts
-import { readVersion } from './read-version.ts';
-```
-
-Bad:
-
-```ts
-import { readVersion } from './read-version';
-```
-
 ### `checked-types`
 
 The project **must** check the types of its scripts with `lint:types`, tests included.
@@ -78,26 +39,6 @@ Good:
 ```
 
 Bad: a `tsconfig.json` that leaves `scripts/` out.
-
-### `documented-code`
-
-A script **must** start with an `@file` comment that says what it does, and each of its functions must have a JSDoc comment.
-
-**Why:** people read what a script does before they let it change their files.
-
-Good:
-
-```ts
-/**
- * @file Compares the Node.js version of `.nvmrc` with the latest release.
- */
-```
-
-Bad:
-
-```ts
-// version stuff
-```
 
 ### `package-json-entry`
 

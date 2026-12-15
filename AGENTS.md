@@ -32,6 +32,7 @@ Read the document that covers the files you change, and the standard that it lin
 
 | Files                  | Document                                                         |
 | ---------------------- | ---------------------------------------------------------------- |
+| JavaScript, TypeScript | [JavaScript conventions](standards/javascript-conventions.md)    |
 | `package.json` scripts | [package.json conventions](standards/packagejson-conventions.md) |
 | `scripts/`             | [Scripts conventions](standards/scripts-conventions.md)          |
 | `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)           |
