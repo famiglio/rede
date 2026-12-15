@@ -20,15 +20,17 @@ reviews:
       filePatterns:
         - files: 'docs/architecture.md'
           applyTo: '**'
-        - files: 'docs/packagejson-conventions.md'
+        - files: 'standards/packagejson-conventions.md,docs/packagejson-conventions.md'
           applyTo: 'package.json'
-        - files: 'docs/scripts-conventions.md'
+        - files: 'standards/scripts-conventions.md,docs/scripts-conventions.md'
           applyTo: 'scripts/**'
-        - files: 'docs/workflows-conventions.md'
+        - files: 'standards/workflows-conventions.md,docs/workflows-conventions.md'
           applyTo: '.github/workflows/**'
+        - files: 'standards/filenames-conventions.md'
+          applyTo: '**'
         - files: 'standards/README.md'
           applyTo: 'standards/**'
-        - files: 'docs/skills-conventions.md'
+        - files: 'standards/skills-conventions.md,docs/skills-conventions.md'
           applyTo: 'skills/**'
 
   auto_review:

@@ -28,7 +28,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Before you edit
 
-Read the document that covers the files you change:
+Read the document that covers the files you change, and the standard that it links to. Names of files follow the [file names standard](standards/filenames-conventions.md).
 
 | Files                  | Document                                                    |
 | ---------------------- | ----------------------------------------------------------- |

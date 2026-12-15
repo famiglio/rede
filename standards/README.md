@@ -2,9 +2,14 @@
 
 What every Famiglio project does, and why. People read the standards, and the skills apply them.
 
-| Standard                              | Summary                                                                                           |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Commit messages](commit-messages.md) | Every commit message follows Conventional Commits, so that people and tools can read the history. |
+| Standard                                               | Summary                                                                                                                          |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| [Commit messages](commit-messages.md)                  | Every commit message follows Conventional Commits, so that people and tools can read the history.                                |
+| [File names conventions](filenames-conventions.md)     | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                    |
+| [package.json conventions](packagejson-conventions.md) | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.      |
+| [Scripts conventions](scripts-conventions.md)          | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.    |
+| [Skills conventions](skills-conventions.md)            | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one. |
+| [Workflows conventions](workflows-conventions.md)      | GitHub Actions workflows have names that say what they do, and no more power than they need.                                     |
 
 ## Refer to a rule
 
