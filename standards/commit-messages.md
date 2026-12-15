@@ -1,6 +1,5 @@
 ---
 summary: Every commit message follows Conventional Commits, so that people and tools can read the history.
-status: draft
 ---
 
 # Commit messages
