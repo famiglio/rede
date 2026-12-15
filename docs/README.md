@@ -31,6 +31,7 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 
 ## Security
 
+- [Secrets](../standards/secrets.md): how to keep them safe, and what to do when one leaks.
 - [Report a security vulnerability](report-security-vulnerability.md): how to tell the maintainers in private.
 
 ## Add a page
