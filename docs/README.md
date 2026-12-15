@@ -22,6 +22,7 @@ Read the one that covers the files you change:
 | The `scripts` of `package.json` | [package.json conventions](packagejson-conventions.md) |
 | `scripts/`                      | [Scripts conventions](scripts-conventions.md)          |
 | `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)      |
+| `skills/` (planned)             | [Skills conventions](skills-conventions.md)            |
 
 ## Security
 

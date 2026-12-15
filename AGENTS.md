@@ -35,6 +35,7 @@ Read the document that covers the files you change:
 | `package.json` scripts | [package.json conventions](docs/packagejson-conventions.md) |
 | `scripts/`             | [Scripts conventions](docs/scripts-conventions.md)          |
 | `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)      |
+| `skills/` (planned)    | [Skills conventions](docs/skills-conventions.md)            |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
 

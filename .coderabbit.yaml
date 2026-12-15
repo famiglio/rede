@@ -26,6 +26,8 @@ reviews:
           applyTo: 'scripts/**'
         - files: 'docs/workflows-conventions.md'
           applyTo: '.github/workflows/**'
+        - files: 'docs/skills-conventions.md'
+          applyTo: 'skills/**'
 
   auto_review:
     enabled: true
