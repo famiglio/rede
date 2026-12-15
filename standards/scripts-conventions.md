@@ -78,16 +78,16 @@ node scripts/node-version.ts --dry-run # changes the files without the flag
 
 ### `helpful-failure`
 
-The message of a failed check **must** name the command that fixes the problem.
+The message of a failed check **must** say what is wrong, and how to fix it. When `--fix` can do it, tell people to run the script again with `--fix`. Do not name a script of `package.json`.
 
-**Why:** people can fix it at once, without reading the script.
+**Why:** people can fix it at once, without reading the script. The message stays right when a name in `package.json` changes.
 
 Good:
 
 ```text
 Outdated:
   .nvmrc: 26.9.1 -> 26.15.0
-Run pnpm version:fix:node to update.
+Run this script again with --fix to update.
 ```
 
 Bad:
