@@ -16,16 +16,16 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 ## Conventions
 
-The conventions are [standards](../standards/README.md). Read the one that covers the files you change. Names of files follow the [file names standard](../standards/filenames-conventions.md).
+The conventions are [standards](../standards/README.md). Read the one that covers the files you change. Names of files follow the [file names standard](../standards/filenames.md).
 
-| Files                           | Document                                                            |
-| ------------------------------- | ------------------------------------------------------------------- |
-| JavaScript and TypeScript       | [JavaScript conventions](../standards/javascript-conventions.md)    |
-| The `scripts` of `package.json` | [package.json conventions](../standards/packagejson-conventions.md) |
-| `scripts/`                      | [Scripts conventions](../standards/scripts-conventions.md)          |
-| `.github/workflows/`            | [Workflows conventions](../standards/workflows-conventions.md)      |
-| `standards/`                    | [Standards](../standards/README.md)                                 |
-| `skills/` (planned)             | [Skills conventions](../standards/skills-conventions.md)            |
+| Files                           | Document                                    |
+| ------------------------------- | ------------------------------------------- |
+| JavaScript and TypeScript       | [JavaScript](../standards/javascript.md)    |
+| The `scripts` of `package.json` | [package.json](../standards/packagejson.md) |
+| `scripts/`                      | [Scripts](../standards/scripts.md)          |
+| `.github/workflows/`            | [Workflows](../standards/workflows.md)      |
+| `standards/`                    | [Standards](../standards/README.md)         |
+| `skills/` (planned)             | [Skills](../standards/skills.md)            |
 
 ## Security
 

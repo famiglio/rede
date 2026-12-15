@@ -2,7 +2,7 @@
 summary: JavaScript and TypeScript files are ES modules with clear comments and strict types, so that they run without a build and explain themselves.
 ---
 
-# JavaScript conventions
+# JavaScript
 
 These rules are for every JavaScript and TypeScript file that people write, configuration files and tests included. Node.js can then run the files without a build, and a reader understands a file before reading its code.
 

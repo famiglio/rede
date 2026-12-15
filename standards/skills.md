@@ -2,7 +2,7 @@
 summary: Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.
 ---
 
-# Skills conventions
+# Skills
 
 A skill holds the steps of one task for an AI agent. Its name and its description are all that an agent sees before it decides to load it, so they must be clear. These rules also keep a skill working in every agent that supports the [Agent Skills specification](https://agentskills.io/specification).
 

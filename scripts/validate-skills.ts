@@ -1,6 +1,6 @@
 /**
  * @file Validates agent skills against the Agent Skills specification and
- * `standards/skills-conventions.md`. Looks for every `SKILL.md` in the given
+ * `standards/skills.md`. Looks for every `SKILL.md` in the given
  * folders, files or globs, or in the current folder. Only reads files: names
  * and descriptions need a person, so there is no `--fix`.
  *
@@ -52,7 +52,7 @@ export interface Problem {
    */
   readonly message: string;
   /**
-   * `specification`, or the name of a rule of the skills conventions.
+   * `specification`, or the name of a rule of the skills standard.
    */
   readonly rule: string;
 }

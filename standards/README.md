@@ -2,17 +2,17 @@
 
 What every Famiglio project does, and why. People read the standards, and the skills apply them.
 
-| Standard                                               | Summary                                                                                                                                       |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Commit messages](commit-messages.md)                  | Every commit message follows Conventional Commits, so that people and tools can read the history.                                             |
-| [File names conventions](filenames-conventions.md)     | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                 |
-| [JavaScript conventions](javascript-conventions.md)    | JavaScript and TypeScript files are ES modules with clear comments and strict types, so that they run without a build and explain themselves. |
-| [package.json conventions](packagejson-conventions.md) | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.                   |
-| [Pull requests](pull-requests.md)                      | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                            |
-| [Scripts conventions](scripts-conventions.md)          | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.                 |
-| [Skills conventions](skills-conventions.md)            | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.              |
-| [Work on an issue](work-on-issue.md)                   | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                     |
-| [Workflows conventions](workflows-conventions.md)      | GitHub Actions workflows have names that say what they do, and no more power than they need.                                                  |
+| Standard                              | Summary                                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Commit messages](commit-messages.md) | Every commit message follows Conventional Commits, so that people and tools can read the history.                                             |
+| [File names](filenames.md)            | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                 |
+| [JavaScript](javascript.md)           | JavaScript and TypeScript files are ES modules with clear comments and strict types, so that they run without a build and explain themselves. |
+| [package.json](packagejson.md)        | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.                   |
+| [Pull requests](pull-requests.md)     | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                            |
+| [Scripts](scripts.md)                 | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.                 |
+| [Skills](skills.md)                   | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.              |
+| [Work on an issue](work-on-issue.md)  | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                     |
+| [Workflows](workflows.md)             | GitHub Actions workflows have names that say what they do, and no more power than they need.                                                  |
 
 ## Refer to a rule
 

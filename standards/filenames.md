@@ -2,7 +2,7 @@
 summary: Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.
 ---
 
-# File names conventions
+# File names
 
 Files and folders have short, lowercase names that say what they hold. The same name then works on Windows, macOS and Linux, in a URL and in a terminal.
 

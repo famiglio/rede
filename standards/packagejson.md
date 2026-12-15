@@ -2,7 +2,7 @@
 summary: The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.
 ---
 
-# package.json conventions
+# package.json
 
 The `scripts` of every `package.json` follow the same pattern. Someone who knows one project can guess the commands of the others, and the name says whether a script changes files.
 
