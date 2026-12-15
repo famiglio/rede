@@ -37,6 +37,7 @@
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
     ".script:node-version": "node scripts/node-version.ts --lts",
+    ".script:plugin-version": "node scripts/plugin-version.ts",
     ".script:pnpm-version": "node scripts/pnpm-version.ts",
     ".script:validate-plugin": "node scripts/validate-plugin.ts",
     ".script:validate-skills": "node scripts/validate-skills.ts",
@@ -67,11 +68,13 @@
     "validate:plugin:agy": "pnpm run .script:validate-plugin --agent agy",
     "validate:plugin:claude": "pnpm run .script:validate-plugin --agent claude",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
-    "version:check": "pnpm run --parallel --no-bail \"/^version:check:/\"",
+    "version:check": "pnpm run --parallel --no-bail \"/^version:check:(?!plugin$)/\"",
     "version:check:node": "pnpm run .script:node-version",
+    "version:check:plugin": "pnpm run .script:plugin-version",
     "version:check:pnpm": "pnpm run .script:pnpm-version",
-    "version:fix": "pnpm run --sequential \"/^version:fix:/\"",
+    "version:fix": "pnpm run --sequential \"/^version:fix:(?!plugin$)/\"",
     "version:fix:node": "pnpm run .script:node-version --fix",
+    "version:fix:plugin": "pnpm run .script:plugin-version --fix",
     "version:fix:pnpm": "pnpm run .script:pnpm-version --fix"
   },
   "devDependencies": {

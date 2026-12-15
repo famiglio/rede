@@ -30,42 +30,42 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 ## Repository layout
 
-| Path                                      | What it holds                                                                                                   |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                         |
-| `standards/`                              | The standards, and how to write one                                                                             |
-| `skills/`                                 | The agent skills, one folder for each                                                                           |
-| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                             |
-| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin                                                    |
-| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share             |
-| `.github/workflows/`                      | The CI workflows                                                                                                |
-| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                               |
-| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                          |
-| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                          |
-| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                            |
-| `.vscode/`                                | The shared editor settings and recommended extensions                                                           |
-| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm version:fix:pnpm` |
-| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                   |
-| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:fix:node`                               |
-| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                       |
-| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                       |
-| `vitest.config.ts`                        | The test configuration                                                                                          |
-| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                      |
-| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                      |
+| Path                                      | What it holds                                                                                                                |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                      |
+| `standards/`                              | The standards, and how to write one                                                                                          |
+| `skills/`                                 | The agent skills, one folder for each                                                                                        |
+| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                          |
+| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm version:fix:plugin` writes the version of both manifests |
+| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                          |
+| `.github/workflows/`                      | The CI workflows                                                                                                             |
+| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                            |
+| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                       |
+| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                       |
+| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                         |
+| `.vscode/`                                | The shared editor settings and recommended extensions                                                                        |
+| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm version:fix:pnpm`              |
+| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:fix:node`                                            |
+| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                                    |
+| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                                    |
+| `vitest.config.ts`                        | The test configuration                                                                                                       |
+| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                                   |
+| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                                   |
 
 ## Checks
 
 The same tools run at two points:
 
-| When        | What runs                                                                                 | Defined in                                 |
-| ----------- | ----------------------------------------------------------------------------------------- | ------------------------------------------ |
-| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                   | `lefthook.yml`                             |
-| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                  | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm test:coverage`                                                                      | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint, on the title and the commits of a pull request                                | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | actionlint and zizmor, on the workflows                                                   | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:configs`                                                                   | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
+| When        | What runs                                                                                                              | Defined in                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                                                | `lefthook.yml`                             |
+| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                                               | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm test:coverage`                                                                                                   | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint, on the title and the commits of a pull request                                                             | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | actionlint and zizmor, on the workflows                                                                                | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | `pnpm validate:configs`                                                                                                | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:skills`, `pnpm version:check:plugin`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
