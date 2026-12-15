@@ -1,0 +1,288 @@
+/**
+ * @file Compares the pnpm version of `packageManager` in `package.json` with
+ * the latest release, which `pnpm view` gives. Checks by default; updates with
+ * `pnpm self-update` with `--fix`, which changes `pnpm-lock.yaml` too, and the
+ * pnpm of the computer. Stays in the same major, unless `--allow-major` allows
+ * a newer one.
+ */
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+
+import { requireCommand } from './lib/require-command.ts';
+
+/**
+ * The tags of pnpm on the registry, such as `latest` and `latest-12`, with the
+ * version of each.
+ */
+export type DistTags = Readonly<Record<string, string>>;
+
+/**
+ * What the project should declare, and the newer major, if there is one.
+ */
+export interface PnpmVersionPlan {
+  /**
+   * The exact version, such as `12.29.0`.
+   */
+  readonly expected: string;
+  readonly newerMajor: number | undefined;
+}
+
+/**
+ * Which releases to accept.
+ */
+export interface PlanOptions {
+  /**
+   * Whether to move to the newest major.
+   */
+  readonly allowMajor: boolean;
+}
+
+/**
+ * Reads the major of an exact version.
+ *
+ * @param version - A text, such as `12.29.0`.
+ * @returns The major, or `undefined` for a tag, a range or a prerelease.
+ */
+function parseMajor(version: string): number | undefined {
+  const major = /^(\d+)\.\d+\.\d+$/.exec(version)?.[1];
+  return major === undefined ? undefined : Number(major);
+}
+
+/**
+ * Finds the version that the project should declare.
+ *
+ * @param current - What `packageManager` holds now, such as `12.28.0`.
+ * @param tags - What the registry lists, such as `latest-12`.
+ * @param options - Whether a newer major is allowed.
+ * @returns The expected version, never older than the current one, and the
+ * newer major.
+ */
+export function planPnpmVersion(
+  current: string,
+  tags: DistTags,
+  options: PlanOptions,
+): PnpmVersionPlan {
+  const currentMajor = parseMajor(current);
+  if (currentMajor === undefined) {
+    throw new Error(
+      `packageManager must hold an exact version, such as pnpm@12.29.0, not "pnpm@${current}".`,
+    );
+  }
+
+  const newestMajor = parseMajor(tags['latest'] ?? '');
+  if (newestMajor === undefined) {
+    throw new Error('The registry has no "latest" release of pnpm.');
+  }
+
+  const hasNewerMajor = newestMajor > currentMajor;
+  const tag =
+    hasNewerMajor && options.allowMajor ? 'latest' : `latest-${currentMajor}`;
+  const latest = tags[tag];
+  if (latest === undefined || parseMajor(latest) === undefined) {
+    throw new Error(`The registry has no "${tag}" release of pnpm.`);
+  }
+
+  const isOlder = latest.localeCompare(current, 'en', { numeric: true }) < 0;
+  return {
+    expected: isOlder ? current : latest,
+    newerMajor: hasNewerMajor && !options.allowMajor ? newestMajor : undefined,
+  };
+}
+
+/**
+ * Reads the version of pnpm that a project declares.
+ *
+ * @param root - The folder that holds `package.json`.
+ * @returns The version in `packageManager`, without its hash.
+ */
+export function readPnpmVersion(root: string): string {
+  // The project writes this file, and npm defines the types of its fields.
+  const { packageManager } = JSON.parse(
+    readFileSync(path.join(root, 'package.json'), 'utf8'),
+  ) as { packageManager?: string };
+  const version = /^pnpm@([^+]+)/.exec(packageManager ?? '')?.[1];
+  if (version === undefined) {
+    throw new Error(
+      `packageManager in package.json must be pnpm with an exact version, such as pnpm@12.29.0. Found ${packageManager ?? 'nothing'}.`,
+    );
+  }
+  return version;
+}
+
+/**
+ * Checks the tags that `pnpm view` prints.
+ *
+ * @param output - The JSON that the command prints.
+ * @returns The tags, when every one has a version.
+ */
+export function parseDistTags(output: string): DistTags {
+  let data: unknown;
+  try {
+    data = JSON.parse(output);
+  } catch (error) {
+    throw new Error('pnpm view did not print valid JSON.', { cause: error });
+  }
+  if (
+    typeof data === 'object' &&
+    data !== null &&
+    !Array.isArray(data) &&
+    Object.values(data).every((version) => typeof version === 'string')
+  ) {
+    // The checks above prove that it is an object with only texts.
+    return data as DistTags;
+  }
+  throw new Error('pnpm view did not print the tags of pnpm.');
+}
+
+/**
+ * Asks the registry for the tags of pnpm.
+ *
+ * @param root - The folder of the project, whose registry settings apply.
+ * @returns Every tag, with its version.
+ */
+function viewDistTags(root: string): DistTags {
+  const args = ['view', 'pnpm', 'dist-tags', '--json'];
+  const { error, status, stderr, stdout } = spawnSync('pnpm', args, {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 30_000,
+  });
+  if (error) {
+    throw new Error(`Could not run pnpm view: ${error.message}`, {
+      cause: error,
+    });
+  }
+  if (status !== 0) {
+    // With --json, pnpm prints its errors on stdout.
+    throw new Error(`pnpm view failed:\n${`${stderr}${stdout}`.trim()}`);
+  }
+  return parseDistTags(stdout);
+}
+
+/**
+ * Asks pnpm for the version that runs in a project.
+ *
+ * @param root - The folder of the project.
+ * @returns The version, such as `12.29.0`.
+ */
+function readRunningVersion(root: string): string {
+  return execFileSync('pnpm', ['--version'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+}
+
+/**
+ * Updates pnpm in the project and on the computer.
+ *
+ * @param root - The folder of the project.
+ * @param version - The exact version to move to.
+ */
+function selfUpdate(root: string, version: string): void {
+  execFileSync('pnpm', ['self-update', version], {
+    cwd: root,
+    stdio: 'inherit',
+  });
+}
+
+/**
+ * Where a run works, and what it uses.
+ */
+export interface RunOptions {
+  /**
+   * The arguments of the command line.
+   */
+  readonly args: readonly string[];
+  /**
+   * Gives the tags of pnpm. Tests use fixed ones.
+   */
+  readonly loadTags: (root: string) => DistTags;
+  /**
+   * Gives the version of pnpm that runs in the project. Tests use a fixed one.
+   */
+  readonly loadRunning: (root: string) => string;
+  /**
+   * The folder that holds `package.json`.
+   */
+  readonly root: string;
+  /**
+   * Moves the project to a version. Tests do not run pnpm.
+   */
+  readonly update: (root: string, version: string) => void;
+}
+
+/**
+ * Checks the version, or updates it with `--fix`, and prints the result.
+ *
+ * @param options - Where to work, and what to use.
+ * @returns The exit code: 1 when the version is outdated, and stays so.
+ */
+export function run(options: RunOptions): number {
+  const { args, loadRunning, loadTags, root, update } = options;
+  const { values } = parseArgs({
+    args: [...args],
+    options: {
+      'allow-major': { default: false, type: 'boolean' },
+      fix: { default: false, type: 'boolean' },
+    },
+  });
+  const current = readPnpmVersion(root);
+  const running = loadRunning(root);
+  console.log(`pnpm ${running} runs in this project.`);
+  if (running !== current) {
+    console.warn(
+      `packageManager has pnpm@${current} instead. Check that pnpm can switch versions by itself, or install that version.`,
+    );
+  }
+  const { expected, newerMajor } = planPnpmVersion(current, loadTags(root), {
+    allowMajor: values['allow-major'],
+  });
+  const change = `packageManager: pnpm@${current} -> pnpm@${expected}`;
+
+  let exitCode = 0;
+  if (current === expected) {
+    console.log(`pnpm ${expected} is up to date.`);
+  } else if (values.fix) {
+    update(root, expected);
+    const updated = readPnpmVersion(root);
+    if (updated !== expected) {
+      throw new Error(
+        `pnpm self-update left pnpm@${updated} in packageManager, instead of pnpm@${expected}. Read its output above.`,
+      );
+    }
+    console.log(`Updated:\n  ${change}`);
+  } else {
+    console.error(`Outdated:\n  ${change}`);
+    console.error('Run this script again with --fix to update.');
+    exitCode = 1;
+  }
+
+  if (newerMajor !== undefined) {
+    console.warn(
+      `pnpm ${newerMajor} is available. A new major can break things: read its release notes, then run this script again with --fix --allow-major.`,
+    );
+  }
+  return exitCode;
+}
+
+if (import.meta.main) {
+  try {
+    requireCommand('pnpm', {
+      reason: 'The script needs it to find and install the latest release.',
+      url: 'https://pnpm.io/installation',
+    });
+    process.exitCode = run({
+      args: process.argv.slice(2),
+      loadRunning: readRunningVersion,
+      loadTags: viewDistTags,
+      root: process.cwd(),
+      update: selfUpdate,
+    });
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  }
+}
