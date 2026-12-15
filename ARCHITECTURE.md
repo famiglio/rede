@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Only Claude Code has a plugin manifest, and no marketplace lists the plugin yet.
+The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Claude Code and Antigravity have a plugin manifest, and no marketplace lists the plugin yet.
 
 ## Parts
 
@@ -35,6 +35,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `docs/`                                   | The documentation of rede itself                                                                                |
 | `standards/`                              | The standards, and how to write one                                                                             |
 | `skills/`                                 | The agent skills, one folder for each                                                                           |
+| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                             |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin                                                    |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share             |
 | `.github/workflows/`                      | The CI workflows                                                                                                |
@@ -56,15 +57,15 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 The same tools run at two points:
 
-| When        | What runs                                                                | Defined in                                 |
-| ----------- | ------------------------------------------------------------------------ | ------------------------------------------ |
-| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message  | `lefthook.yml`                             |
-| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm test:coverage`                                                     | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint, on the title and the commits of a pull request               | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | actionlint and zizmor, on the workflows                                  | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:configs`                                                  | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills`                                                   | `.github/workflows/validate-plugin.yml`    |
+| When        | What runs                                                                                 | Defined in                                 |
+| ----------- | ----------------------------------------------------------------------------------------- | ------------------------------------------ |
+| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                   | `lefthook.yml`                             |
+| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                  | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm test:coverage`                                                                      | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint, on the title and the commits of a pull request                                | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | actionlint and zizmor, on the workflows                                                   | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | `pnpm validate:configs`                                                                   | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:skills`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
