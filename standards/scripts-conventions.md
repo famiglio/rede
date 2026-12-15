@@ -26,6 +26,79 @@ Bad:
 tsc scripts/node-version.ts && node scripts/node-version.js
 ```
 
+### `removable-types`
+
+A script **must** use only TypeScript syntax that disappears with the types. `enum`, `namespace` with code, and parameter properties do not work.
+
+**Why:** Node.js removes the types and runs the rest. It cannot run syntax that has to be translated.
+
+Good:
+
+```ts
+const levels = { high: 2, low: 1 } as const;
+```
+
+Bad:
+
+```ts
+enum Level {
+  Low = 1,
+  High = 2,
+}
+```
+
+### `import-extensions`
+
+A relative import **must** have the extension of the file.
+
+**Why:** Node.js does not guess the extension, so the script stops with an error.
+
+Good:
+
+```ts
+import { readVersion } from './read-version.ts';
+```
+
+Bad:
+
+```ts
+import { readVersion } from './read-version';
+```
+
+### `checked-types`
+
+The project **must** check the types of its scripts with `lint:types`, tests included.
+
+**Why:** Node.js removes the types without checking them, so a script with a type error still runs.
+
+Good:
+
+```json
+{ "lint:types": "pnpm run .cmd:tsc --project tsconfig.json" }
+```
+
+Bad: a `tsconfig.json` that leaves `scripts/` out.
+
+### `documented-code`
+
+A script **must** start with an `@file` comment that says what it does, and each of its functions must have a JSDoc comment.
+
+**Why:** people read what a script does before they let it change their files.
+
+Good:
+
+```ts
+/**
+ * @file Compares the Node.js version of `.nvmrc` with the latest release.
+ */
+```
+
+Bad:
+
+```ts
+// version stuff
+```
+
 ### `package-json-entry`
 
 A script **must** have one `.script:<script-name>` entry in `package.json`, and the public scripts must call that entry.
@@ -62,9 +135,29 @@ Bad:
 node scripts/node-version.ts --dry-run # changes the files without the flag
 ```
 
+### `helpful-failure`
+
+The message of a failed check **must** name the command that fixes the problem.
+
+**Why:** people can fix it at once, without reading the script.
+
+Good:
+
+```text
+Outdated:
+  .nvmrc: 26.9.1 -> 26.15.0
+Run pnpm version:fix:node to update.
+```
+
+Bad:
+
+```text
+Error: check failed
+```
+
 ### `test-next-to-script`
 
-A script **must** have a test next to it, with the same name and `.test.ts`. The test must not change the files of the repository.
+A script **must** have a test next to it, with the same name and `.test.ts`, written with [Vitest](https://vitest.dev/).
 
 **Why:** a script with a bug can damage many files at once.
 
@@ -82,16 +175,34 @@ scripts/node-version.ts
 tests/node.ts
 ```
 
-### `safe-import`
+### `safe-tests`
 
-Importing a script **must not** run it.
+The test **must** check that the script changes nothing without flags, and that `--fix` writes the right result. It **must** work in a temporary folder, never on the files of the repository.
 
-**Why:** the test imports its functions, and must not start the real work.
+**Why:** these are the two promises of a script, and a test that fails must not leave damage.
 
 Good:
 
 ```ts
-export async function main(): Promise<void> {
+const root = mkdtempSync(path.join(tmpdir(), 'node-version-'));
+```
+
+Bad:
+
+```ts
+const root = process.cwd();
+```
+
+### `safe-import`
+
+The work **must** be in exported functions, and importing a script **must not** run it.
+
+**Why:** the test imports the functions, and must not start the real work.
+
+Good:
+
+```ts
+export function planVersion(current: string): string {
   // ...
 }
 
@@ -103,9 +214,32 @@ if (import.meta.main) {
 Bad:
 
 ```ts
-export async function main(): Promise<void> {
+export function planVersion(current: string): string {
   // ...
 }
 
+await main();
+```
+
+### `readable-errors`
+
+When a script stops with an error, it **must** print only the message, and exit with 1.
+
+**Why:** a list of internal calls hides the one line that people need.
+
+Good:
+
+```ts
+try {
+  await main();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}
+```
+
+Bad:
+
+```ts
 await main();
 ```

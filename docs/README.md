@@ -20,7 +20,7 @@ Read the one that covers the files you change. The pages in this folder link to 
 | Files                           | Document                                                            |
 | ------------------------------- | ------------------------------------------------------------------- |
 | The `scripts` of `package.json` | [package.json conventions](../standards/packagejson-conventions.md) |
-| `scripts/`                      | [Scripts conventions](scripts-conventions.md)                       |
+| `scripts/`                      | [Scripts conventions](../standards/scripts-conventions.md)          |
 | `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)                   |
 | `standards/`                    | [Standards](../standards/README.md)                                 |
 | `skills/` (planned)             | [Skills conventions](skills-conventions.md)                         |
