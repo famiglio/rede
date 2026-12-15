@@ -22,7 +22,7 @@ env:
   LEFTHOOK: 0
   # Renovate reads the next comment, and updates the version below it.
   # renovate: datasource=npm depName=@anthropic-ai/claude-code
-  CLAUDE_CODE_VERSION: 2.1.337
+  CLAUDE_CODE_VERSION: 2.1.346
   # Keep the agy that this run installed.
   AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
 
