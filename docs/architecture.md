@@ -4,9 +4,9 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the [standards](../standards/README.md). The skills and the plugin manifests are **not here yet**: the next section describes the intended design, not files that all exist.
+The repository holds its tooling and the [standards](../standards/README.md). The [skills](../skills) are being written, one at a time. Only Claude Code has a plugin manifest, and no marketplace lists the plugin yet.
 
-## Parts (planned)
+## Parts
 
 Rede packages the Famiglio conventions as an agent plugin. Each part has one reader:
 
@@ -26,12 +26,16 @@ flowchart LR
   plugin --> agents[Agents in other projects]
 ```
 
+Skills do not copy the rules. The plugin holds `standards/` too, and each skill tells the agent which standards to read there.
+
 ## Repository layout
 
 | Path                                      | What it holds                                                                                       |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `docs/`                                   | The documentation of rede itself                                                                    |
 | `standards/`                              | The standards, and how to write one                                                                 |
+| `skills/`                                 | The agent skills, one folder for each                                                               |
+| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin                                        |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share |
 | `.github/workflows/`                      | The CI workflows                                                                                    |
 | `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                   |
@@ -59,7 +63,7 @@ The same tools run at two points:
 | On GitHub   | `pnpm test:coverage`                                                     | `.github/workflows/test-coverage.yml`      |
 | On GitHub   | Commitlint, on the title and the commits of a pull request               | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | actionlint and zizmor, on the workflows                                  | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:configs`                                                  | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:configs`, then `pnpm validate:skills`                     | `.github/workflows/validate-configs.yml`   |
 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.

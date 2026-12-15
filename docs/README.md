@@ -38,7 +38,7 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 | `README.md`, `.gitignore`, `.editorconfig`    | [Repository](../standards/repository.md)               |
 | Versions, changelog, publishing               | [Releases](../standards/releases.md)                   |
 | `standards/`                                  | [Standards](../standards/README.md)                    |
-| `skills/` (planned)                           | [Skills](../standards/skills.md)                       |
+| `skills/`                                     | [Skills](../standards/skills.md)                       |
 
 ## Security
 
