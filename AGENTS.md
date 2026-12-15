@@ -29,16 +29,16 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Before you edit
 
-Read the standard that covers the files you change. Names of files follow the [file names standard](standards/filenames-conventions.md).
+Read the standard that covers the files you change. Names of files follow the [file names standard](standards/filenames.md).
 
-| Files                  | Document                                                         |
-| ---------------------- | ---------------------------------------------------------------- |
-| JavaScript, TypeScript | [JavaScript conventions](standards/javascript-conventions.md)    |
-| `package.json` scripts | [package.json conventions](standards/packagejson-conventions.md) |
-| `scripts/`             | [Scripts conventions](standards/scripts-conventions.md)          |
-| `.github/workflows/`   | [Workflows conventions](standards/workflows-conventions.md)      |
-| `standards/`           | [Standards](standards/README.md)                                 |
-| `skills/` (planned)    | [Skills conventions](standards/skills-conventions.md)            |
+| Files                  | Document                                 |
+| ---------------------- | ---------------------------------------- |
+| JavaScript, TypeScript | [JavaScript](standards/javascript.md)    |
+| `package.json` scripts | [package.json](standards/packagejson.md) |
+| `scripts/`             | [Scripts](standards/scripts.md)          |
+| `.github/workflows/`   | [Workflows](standards/workflows.md)      |
+| `standards/`           | [Standards](standards/README.md)         |
+| `skills/` (planned)    | [Skills](standards/skills.md)            |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
 

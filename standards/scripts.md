@@ -2,9 +2,9 @@
 summary: The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.
 ---
 
-# Scripts conventions
+# Scripts
 
-The files in `scripts/` automate the work on a repository. People trust them to change their files, so they follow these rules and the [JavaScript conventions](javascript-conventions.md). These rules are for Node.js projects.
+The files in `scripts/` automate the work on a repository. People trust them to change their files, so they follow these rules and the [JavaScript standard](javascript.md). These rules are for Node.js projects.
 
 ## Rules
 

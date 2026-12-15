@@ -2,7 +2,7 @@
 summary: GitHub Actions workflows have names that say what they do, and no more power than they need.
 ---
 
-# Workflows conventions
+# Workflows
 
 A workflow is named after what it does, so a failed run is clear without opening it. It also runs code with access to the repository, so it gets only the power that it needs.
 
