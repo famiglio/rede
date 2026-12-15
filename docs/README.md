@@ -21,6 +21,7 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 | Files                           | Document                                    |
 | ------------------------------- | ------------------------------------------- |
 | JavaScript and TypeScript       | [JavaScript](../standards/javascript.md)    |
+| TypeScript, `tsconfig.json`     | [TypeScript](../standards/typescript.md)    |
 | The `scripts` of `package.json` | [package.json](../standards/packagejson.md) |
 | `scripts/`                      | [Scripts](../standards/scripts.md)          |
 | `.github/workflows/`            | [Workflows](../standards/workflows.md)      |

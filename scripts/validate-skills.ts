@@ -241,6 +241,7 @@ function parseSkill(content: string): SkillFile | Problem {
   }
   return {
     body: text.slice(match[0].length),
+    // The check above lets only an object through, and its values stay unknown.
     fields: fields as Record<string, unknown>,
     lines: text.replace(/\n$/u, '').split('\n').length,
   };
@@ -333,6 +334,7 @@ function findPluginName(folder: string): string | undefined {
     for (const manifest of ['.claude-plugin/plugin.json', 'plugin.json']) {
       const file = path.join(current, manifest);
       if (!existsSync(file)) continue;
+      // The type of the name stays unknown until the check below.
       const { name } = JSON.parse(readFileSync(file, 'utf8')) as {
         name?: unknown;
       };

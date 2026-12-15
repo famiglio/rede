@@ -119,6 +119,7 @@ export function planNodeVersion(
  * @returns The declared versions.
  */
 export function readNodeVersions(root: string): NodeVersions {
+  // The project writes this file, and npm defines the types of its fields.
   const manifest = JSON.parse(
     readFileSync(path.join(root, 'package.json'), 'utf8'),
   ) as { engines?: { node?: string } };
@@ -139,6 +140,7 @@ export function writeNodeVersions(
   versions: NodeVersionPlan['expected'],
 ): void {
   const file = path.join(root, 'package.json');
+  // The project writes this file, and npm defines the types of its fields.
   const manifest = JSON.parse(readFileSync(file, 'utf8')) as {
     engines?: Record<string, string>;
   };
@@ -159,6 +161,7 @@ async function fetchReleases(): Promise<NodeRelease[]> {
   if (!response.ok) {
     throw new Error(`${RELEASES_URL} answered ${response.status}.`);
   }
+  // Node.js publishes this list, and every release has these fields.
   return (await response.json()) as NodeRelease[];
 }
 
