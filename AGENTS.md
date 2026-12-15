@@ -2,7 +2,7 @@
 
 Instructions for AI agents that work on this repository. People start from the [README](README.md).
 
-Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The [skills](skills) are being written, one at a time, and only Claude Code has a plugin manifest. [Architecture](ARCHITECTURE.md) says what exists. Do not describe or use planned parts as if they existed.
+Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The [skills](skills) are being written, one at a time, and only Claude Code and Antigravity have a plugin manifest. [Architecture](ARCHITECTURE.md) says what exists. Do not describe or use planned parts as if they existed.
 
 ## Start of every session
 
@@ -22,6 +22,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 | Run one test file     | `pnpm test scripts/node-version.test.ts` | No            |
 | Check tool settings   | `pnpm validate:configs`                  | No            |
 | Check the skills      | `pnpm validate:skills`                   | No            |
+| Check the plugin      | `pnpm validate:plugin`                   | No            |
 | Check commit messages | `pnpm lint:commit`                       | No            |
 
 - Use pnpm, never npm or yarn.
@@ -58,7 +59,7 @@ When you change the structure, the checks or the public scripts, update [Archite
 ## Before you finish
 
 1. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `lefthook.yml` or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
+2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `lefthook.yml` or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:plugin` if you changed a plugin manifest: it needs `claude` and `agy`.
 3. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 4. Report what you ran and what failed. Never say that a check passed if you did not run it.
 

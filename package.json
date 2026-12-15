@@ -22,6 +22,7 @@
   },
   "type": "module",
   "files": [
+    ".antigravity-plugin",
     ".claude-plugin",
     "skills",
     "standards"
@@ -37,6 +38,7 @@
     ".cmd:vitest": "pnpm exec vitest",
     ".script:node-version": "node scripts/node-version.ts --lts",
     ".script:pnpm-version": "node scripts/pnpm-version.ts",
+    ".script:validate-plugin": "node scripts/validate-plugin.ts",
     ".script:validate-skills": "node scripts/validate-skills.ts",
     "commit": "pnpm run .cmd:czg",
     "fmt": "pnpm run .cmd:prettier . --check",
@@ -61,6 +63,9 @@
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
+    "validate:plugin": "pnpm run .script:validate-plugin",
+    "validate:plugin:agy": "pnpm run .script:validate-plugin --agent agy",
+    "validate:plugin:claude": "pnpm run .script:validate-plugin --agent claude",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
     "version:check": "pnpm run --parallel --no-bail \"/^version:check:/\"",
     "version:check:node": "pnpm run .script:node-version",
