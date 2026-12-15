@@ -11,6 +11,7 @@ What every Famiglio project does, and why. People read the standards, and the sk
 | [Pull requests](pull-requests.md)     | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                           |
 | [Scripts](scripts.md)                 | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.                |
 | [Skills](skills.md)                   | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.             |
+| [Testing](testing.md)                 | Tests check what the code does, and give the same result alone, in any order and on every computer, so that people trust them.               |
 | [TypeScript](typescript.md)           | TypeScript files have strict types and only syntax that Node.js can remove, so that they run without a build and the checker finds mistakes. |
 | [Work on an issue](work-on-issue.md)  | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                    |
 | [Workflows](workflows.md)             | GitHub Actions workflows have names that say what they do, and no more power than they need.                                                 |
