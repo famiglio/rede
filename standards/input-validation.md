@@ -113,18 +113,18 @@ await database.query(`SELECT * FROM users WHERE email = '${email}'`);
 
 A value from outside **must not** go into the text of a shell command. Run the program directly, with a list of arguments.
 
-**Why:** a name such as `a.png; rm -rf ~` would run the second command.
+**Why:** a name such as `a.txt; rm -rf ~` would run the second command.
 
 Good:
 
 ```ts
-execFile('convert', ['--', name, 'small.png']);
+execFile('gzip', ['--', name]);
 ```
 
 Bad:
 
 ```ts
-exec(`convert ${name} small.png`);
+exec(`gzip ${name}`);
 ```
 
 ### `signed-webhooks`
