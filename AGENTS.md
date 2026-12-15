@@ -35,6 +35,7 @@ Read the standard that covers the files you change. Names of files follow the [f
 | ---------------------- | ---------------------------------------- |
 | JavaScript, TypeScript | [JavaScript](standards/javascript.md)    |
 | TypeScript             | [TypeScript](standards/typescript.md)    |
+| Code and its tests     | [Testing](standards/testing.md)          |
 | `package.json` scripts | [package.json](standards/packagejson.md) |
 | `scripts/`             | [Scripts](standards/scripts.md)          |
 | `.github/workflows/`   | [Workflows](standards/workflows.md)      |
