@@ -1,17 +1,100 @@
 {
   "name": "@famiglio/rede",
-  "version": "1.0.0",
+  "version": "0.13.1",
   "description": "Counsel for humans and agents: Famiglio standards, and the skills that apply them, packaged as an agent plugin.",
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.29.0",
-      "onFail": "download"
-    }
+  "keywords": [
+    "conventions",
+    "standards"
+  ],
+  "homepage": "https://github.com/famiglio/rede#readme",
+  "bugs": {
+    "url": "https://github.com/famiglio/rede/issues"
   },
-  "packageManager": "pnpm@12.29.0",
-  "type": "module"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/famiglio/rede.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "files": [
+    "docs/**",
+    "!docs/standards/**/!(*.local).md"
+  ],
+  "scripts": {
+    ".cmd:commitlint": "pnpm exec commitlint --verbose",
+    ".cmd:czg": "pnpm exec czg emoji",
+    ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
+    ".cmd:lefthook": "pnpm exec lefthook",
+    ".cmd:prettier": "pnpm exec prettier --ignore-unknown",
+    ".cmd:renovate-config-validator": "pnpm --allow-build=re2 dlx --package renovate renovate-config-validator --strict",
+    ".cmd:tsc": "pnpm exec tsc",
+    ".cmd:vitest": "pnpm exec vitest",
+    ".script:version-node": "node scripts/version-node.ts --lts",
+    "commit": "pnpm run .cmd:czg",
+    "fmt": "pnpm run .cmd:prettier . --check",
+    "fmt:fix": "pnpm run .cmd:prettier . --write",
+    "lint": "pnpm run .cmd:eslint .",
+    "lint:commit": "pnpm run .cmd:commitlint --from origin/main --to HEAD",
+    "lint:fix": "pnpm run .cmd:eslint --fix .",
+    "lint:fix:js": "pnpm run .cmd:eslint --fix \"**/*.{js,cjs,mjs,ts,cts,mts}\"",
+    "lint:fix:json": "pnpm run .cmd:eslint --fix \"**/*.{json,jsonc,json5}\"",
+    "lint:fix:md": "pnpm run .cmd:eslint --fix --no-error-on-unmatched-pattern \"**/*.md\"",
+    "lint:fix:shell": "pnpm run .cmd:eslint --fix --no-error-on-unmatched-pattern \"**/*.{sh,bash}\"",
+    "lint:js": "pnpm run .cmd:eslint \"**/*.{js,cjs,mjs,ts,cts,mts}\"",
+    "lint:json": "pnpm run .cmd:eslint \"**/*.{json,jsonc,json5}\"",
+    "lint:md": "pnpm run .cmd:eslint \"**/*.md\"",
+    "lint:shell": "pnpm run .cmd:eslint --no-error-on-unmatched-pattern \"**/*.{sh,bash}\"",
+    "lint:types": "pnpm run .cmd:tsc --project tsconfig.json",
+    "lint+fmt:check": "pnpm run lint && pnpm run fmt",
+    "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
+    "prepare": "pnpm run .cmd:lefthook install",
+    "test": "pnpm run .cmd:vitest run",
+    "test:coverage": "pnpm run .cmd:vitest run --coverage",
+    "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
+    "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
+    "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
+    "version:node": "pnpm run .script:version-node",
+    "version:update:node": "pnpm run .script:version-node --update"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.0.0",
+    "@eslint/shell": "^0.2.0",
+    "@prettier/plugin-xml": "^3.4.2",
+    "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@7.1.0-beta",
+    "@vitest/coverage-v8": "^5.1.2",
+    "czg": "^1.14.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsdoc": "^65.8.2",
+    "eslint-plugin-node-dependencies": "^2.4.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "globals": "^17.15.0",
+    "lefthook": "^2.3.3",
+    "prettier": "3.10.3",
+    "prettier-plugin-ini": "^1.3.0",
+    "prettier-plugin-packagejson": "^3.1.0",
+    "prettier-plugin-properties": "^0.4.0",
+    "prettier-plugin-sh": "^0.20.2",
+    "prettier-plugin-toml": "^4.1.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.28.0",
+  "engines": {
+    "node": ">=26"
+  }
 }

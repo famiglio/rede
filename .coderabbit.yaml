@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
+# CodeRabbit configuration for this project.
+# Documentation: https://docs.coderabbit.ai/reference/configuration-v3
+version: 3
+language: en-US
+# Use the settings of the organization for everything not set here.
+inheritance: true
+
+reviews:
+  behavior:
+    profile: assertive
+    path_filters:
+      # Written by pnpm.
+      - '!pnpm-lock.yaml'
+
+    # Check each change against the documents that set its rules. Files such as
+    # AGENTS.md and CLAUDE.md are read by default, so they are not listed.
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - files: 'docs/architecture.md'
+          applyTo: '**'
+        - files: 'docs/packagejson-conventions.md'
+          applyTo: 'package.json'
+        - files: 'docs/scripts-conventions.md'
+          applyTo: 'scripts/**'
+        - files: 'docs/workflows-conventions.md'
+          applyTo: '.github/workflows/**'
+
+  auto_review:
+    enabled: true
+    drafts: true
+
+  tools:
+    # Secrets, GitHub Actions, shell, YAML and dependencies.
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+    osvScanner:
+      enabled: true
+    # Prettier formats the Markdown files, and ESLint checks them.
+    markdownlint:
+      enabled: false
+    # The project uses ESLint and Prettier, not Biome.
+    biome:
+      enabled: false

@@ -1,0 +1,65 @@
+# Architecture
+
+How rede is built: what it holds, how the parts fit together, and which checks keep it clean. Update this page in the same change as the structure it describes.
+
+## Status
+
+The repository holds its tooling only. The standards, the skills and the plugin manifests are **not here yet**: the sections marked _planned_ describe the intended design, not files that exist.
+
+## Parts (planned)
+
+Rede packages the Famiglio conventions as an agent plugin. Each part has one reader:
+
+| Part      | For    | Holds                                                   |
+| --------- | ------ | ------------------------------------------------------- |
+| Standards | People | What Famiglio decided and why. The only source of rules |
+| Skills    | Agents | The steps of one task, which apply a standard           |
+| Manifests | Tools  | What an agent reads to load the plugin                  |
+
+Rules flow one way, from a standard to the skills that apply it:
+
+```mermaid
+flowchart LR
+  standards[Standards] --> skills[Skills]
+  skills --> plugin[Agent plugin]
+  manifests[Manifests] --> plugin
+  plugin --> agents[Agents in other projects]
+```
+
+## Repository layout
+
+| Path                                      | What it holds                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| `docs/`                                   | The documentation of rede itself                                                     |
+| `scripts/`                                | The scripts that automate the work on rede, and their tests                          |
+| `.github/workflows/`                      | The CI workflows                                                                     |
+| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                    |
+| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub               |
+| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week               |
+| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                 |
+| `.vscode/`                                | The shared editor settings and recommended extensions                                |
+| `package.json`                            | The scripts and the development dependencies                                         |
+| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                        |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:update:node` |
+| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                            |
+| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                            |
+| `vitest.config.ts`                        | The test configuration                                                               |
+| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                           |
+
+## Checks
+
+The same tools run at two points:
+
+| When        | What runs                                                                | Defined in                                 |
+| ----------- | ------------------------------------------------------------------------ | ------------------------------------------ |
+| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message  | `lefthook.yml`                             |
+| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm test:coverage`                                                     | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint, on the title and the commits of a pull request               | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | actionlint and zizmor, on the workflows                                  | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | `pnpm validate:configs`                                                  | `.github/workflows/validate-configs.yml`   |
+
+- **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
+- **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
+
+To run both on the whole repository, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to fix what can be fixed.
