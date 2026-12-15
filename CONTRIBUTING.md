@@ -32,7 +32,7 @@ Look in the [open issues](https://github.com/famiglio/rede/issues), or [open a n
 - **One topic for each pull request.**
 - **A clear title.** It must follow [Conventional Commits](https://www.conventionalcommits.org/), such as `docs: add a setup guide`, because it becomes the commit on `main`.
 - **Tests** for new behavior and for each bug that you fix, as [Testing](standards/testing.md) says.
-- **Documentation in the same pull request** as the change that it describes.
+- **Documentation in the same pull request** as the change that it describes, written as [Documentation](standards/documentation.md) says.
 
 A maintainer reviews the pull request and merges it with a squash merge. CodeRabbit, an AI reviewer, may comment too: if you think that it is wrong, say why and move on.
 

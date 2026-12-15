@@ -18,16 +18,23 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 The conventions are [standards](../standards/README.md). Read the one that covers the files you change. Names of files follow the [file names standard](../standards/filenames.md).
 
-| Files                           | Document                                    |
-| ------------------------------- | ------------------------------------------- |
-| JavaScript and TypeScript       | [JavaScript](../standards/javascript.md)    |
-| TypeScript, `tsconfig.json`     | [TypeScript](../standards/typescript.md)    |
-| Code and its tests              | [Testing](../standards/testing.md)          |
-| The `scripts` of `package.json` | [package.json](../standards/packagejson.md) |
-| `scripts/`                      | [Scripts](../standards/scripts.md)          |
-| `.github/workflows/`            | [Workflows](../standards/workflows.md)      |
-| `standards/`                    | [Standards](../standards/README.md)         |
-| `skills/` (planned)             | [Skills](../standards/skills.md)            |
+| Files                                         | Document                                               |
+| --------------------------------------------- | ------------------------------------------------------ |
+| JavaScript and TypeScript                     | [JavaScript](../standards/javascript.md)               |
+| TypeScript, `tsconfig.json`                   | [TypeScript](../standards/typescript.md)               |
+| Code and its tests                            | [Testing](../standards/testing.md)                     |
+| Errors                                        | [Error handling](../standards/error-handling.md)       |
+| Data from outside                             | [Input validation](../standards/input-validation.md)   |
+| Logs of a service                             | [Logging](../standards/logging.md)                     |
+| The `scripts` of `package.json`               | [package.json](../standards/packagejson.md)            |
+| Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](../standards/dependencies.md)           |
+| `scripts/`                                    | [Scripts](../standards/scripts.md)                     |
+| `.github/workflows/`                          | [Workflows](../standards/workflows.md)                 |
+| `.github/rulesets/`                           | [Branch protection](../standards/branch-protection.md) |
+| Documentation                                 | [Documentation](../standards/documentation.md)         |
+| Versions, changelog, publishing               | [Releases](../standards/releases.md)                   |
+| `standards/`                                  | [Standards](../standards/README.md)                    |
+| `skills/` (planned)                           | [Skills](../standards/skills.md)                       |
 
 ## Security
 

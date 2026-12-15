@@ -31,20 +31,25 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 Read the standard that covers the files you change. Names of files follow the [file names standard](standards/filenames.md).
 
-| Files                  | Document                                 |
-| ---------------------- | ---------------------------------------- |
-| JavaScript, TypeScript | [JavaScript](standards/javascript.md)    |
-| TypeScript             | [TypeScript](standards/typescript.md)    |
-| Code and its tests     | [Testing](standards/testing.md)          |
-| `package.json` scripts | [package.json](standards/packagejson.md) |
-| `scripts/`             | [Scripts](standards/scripts.md)          |
-| `.github/workflows/`   | [Workflows](standards/workflows.md)      |
-| `standards/`           | [Standards](standards/README.md)         |
-| `skills/` (planned)    | [Skills](standards/skills.md)            |
+| Files                                         | Document                                            |
+| --------------------------------------------- | --------------------------------------------------- |
+| JavaScript, TypeScript                        | [JavaScript](standards/javascript.md)               |
+| TypeScript                                    | [TypeScript](standards/typescript.md)               |
+| Code and its tests                            | [Testing](standards/testing.md)                     |
+| Errors                                        | [Error handling](standards/error-handling.md)       |
+| Data from outside                             | [Input validation](standards/input-validation.md)   |
+| Logs of a service                             | [Logging](standards/logging.md)                     |
+| `package.json` scripts                        | [package.json](standards/packagejson.md)            |
+| Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](standards/dependencies.md)           |
+| `scripts/`                                    | [Scripts](standards/scripts.md)                     |
+| `.github/workflows/`                          | [Workflows](standards/workflows.md)                 |
+| `.github/rulesets/`                           | [Branch protection](standards/branch-protection.md) |
+| Documentation                                 | [Documentation](standards/documentation.md)         |
+| Versions, changelog, publishing               | [Releases](standards/releases.md)                   |
+| `standards/`                                  | [Standards](standards/README.md)                    |
+| `skills/` (planned)                           | [Skills](standards/skills.md)                       |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
-
-Write documentation in plain English: short sentences, active voice, and no claim that you did not check.
 
 ## Before you finish
 
@@ -58,7 +63,7 @@ Write documentation in plain English: short sentences, active voice, and no clai
 Read [Work on an issue](standards/work-on-issue.md) before you plan, and [Pull requests](standards/pull-requests.md) before you create a branch. In short:
 
 - Work on a branch named `<type>/<issue>-<slug>`, or `<type>/<slug>` without an issue, never on `main`.
-- Put one logical change in each commit. Stage files by name, and read `git diff --cached` first.
+- Follow [Git commits](standards/git-commits.md): one logical change in each commit. Stage files by name, and read `git diff --cached` first.
 - Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/), such as `docs: add a setup guide`.
 - Open pull requests as drafts, with the [template](.github/PULL_REQUEST_TEMPLATE.md) and one `Closes` line for each issue, if there are any.
 

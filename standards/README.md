@@ -2,20 +2,28 @@
 
 What every Famiglio project does, and why. People read the standards, and the skills apply them.
 
-| Standard                              | Summary                                                                                                                                      |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Commit messages](commit-messages.md) | Every commit message follows Conventional Commits, so that people and tools can read the history.                                            |
-| [File names](filenames.md)            | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                |
-| [JavaScript](javascript.md)           | JavaScript and TypeScript files are ES modules with clear comments, so that they run everywhere and explain themselves.                      |
-| [package.json](packagejson.md)        | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.                  |
-| [Pull requests](pull-requests.md)     | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                           |
-| [Scripts](scripts.md)                 | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.                |
-| [Secrets](secrets.md)                 | Secrets stay out of Git, logs and browsers, and one that leaks is replaced at once, so that a mistake does little damage.                    |
-| [Skills](skills.md)                   | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.             |
-| [Testing](testing.md)                 | Tests check what the code does, and give the same result alone, in any order and on every computer, so that people trust them.               |
-| [TypeScript](typescript.md)           | TypeScript files have strict types and only syntax that Node.js can remove, so that they run without a build and the checker finds mistakes. |
-| [Work on an issue](work-on-issue.md)  | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                    |
-| [Workflows](workflows.md)             | GitHub Actions workflows have names that say what they do, and no more power than they need.                                                 |
+| Standard                                  | Summary                                                                                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Branch protection](branch-protection.md) | The default branch accepts only reviewed pull requests with passed checks, so that it always works.                                          |
+| [Commit messages](commit-messages.md)     | Every commit message follows Conventional Commits, so that people and tools can read the history.                                            |
+| [Dependencies](dependencies.md)           | A project has few dependencies, installs exact versions, and reads each update, so that code from strangers does not surprise it.            |
+| [Documentation](documentation.md)         | Documentation is written in plain English, says only what is true, and changes together with the code, so that people can trust it.          |
+| [Error handling](error-handling.md)       | Errors keep their cause, are handled or passed on, and tell people what to do, so that problems are found quickly.                           |
+| [File names](filenames.md)                | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                |
+| [Git commits](git-commits.md)             | A commit holds one change, chosen and read before it is saved, so that the history is safe and easy to follow.                               |
+| [Input validation](input-validation.md)   | Data from outside is checked once, where it enters, so that the rest of the code can trust it.                                               |
+| [JavaScript](javascript.md)               | JavaScript and TypeScript files are ES modules with clear comments, so that they run everywhere and explain themselves.                      |
+| [Logging](logging.md)                     | Services write logs that tools can search, with the same fields everywhere and no private data, so that we can find out what happened.       |
+| [package.json](packagejson.md)            | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.                  |
+| [Pull requests](pull-requests.md)         | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                           |
+| [Releases](releases.md)                   | A version number says what changes for the users, and every release is approved by a person and published from CI.                           |
+| [Scripts](scripts.md)                     | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.                |
+| [Secrets](secrets.md)                     | Secrets stay out of Git, logs and browsers, and one that leaks is replaced at once, so that a mistake does little damage.                    |
+| [Skills](skills.md)                       | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.             |
+| [Testing](testing.md)                     | Tests check what the code does, and give the same result alone, in any order and on every computer, so that people trust them.               |
+| [TypeScript](typescript.md)               | TypeScript files have strict types and only syntax that Node.js can remove, so that they run without a build and the checker finds mistakes. |
+| [Work on an issue](work-on-issue.md)      | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                    |
+| [Workflows](workflows.md)                 | GitHub Actions workflows have names that say what they do, and no more power than they need.                                                 |
 
 ## Refer to a rule
 
