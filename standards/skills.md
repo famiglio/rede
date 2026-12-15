@@ -70,6 +70,7 @@ The name **must** start with the verb of this table that fits. If none fits, cho
 | `review`    | Read work, and give an opinion on it            | `review-pull-request`  |
 | `audit`     | Compare something with rules, and list the gaps | `audit-github-actions` |
 | `configure` | Set up a tool                                   | `configure-renovate`   |
+| `install`   | Copy files of the plugin to a project           | `install-standards`    |
 | `update`    | Move something that exists to a newer state     | `update-dependencies`  |
 | `fix`       | Repair something that is broken                 | `fix-failing-checks`   |
 | `publish`   | Send something to its users                     | `publish-package`      |
