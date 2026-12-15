@@ -9,7 +9,7 @@ Famiglio's projects take their names from witchcraft. In folklore, a witch's **f
 The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
 
 - **Standards** are the code itself: what every project does, and why, in plain English, with named rules that people and agents cite.
-- **Skills**, which are planned, are the spells: the steps of one task, which an agent loads only when it needs them.
+- **Skills** are the spells: the steps of one task, which an agent loads only when it needs them.
 
 ## What rede is
 
@@ -17,7 +17,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-The next step is an [Agent Plugin](https://agent-plugins.org/specification) for Claude Code and Antigravity, with skills that apply the standards. The skills and the plugin are planned, and **not here yet**.
+This repository is also a plugin for Claude Code, with [skills](skills) that apply the standards. The skills are being written, one at a time, and no marketplace lists the plugin yet. To try it, run `claude --plugin-dir` with the path of your copy of rede.
 
 ## Read the standards
 

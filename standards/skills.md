@@ -245,6 +245,44 @@ Good: `SKILL.md` links to both `security-checklist.md` and `test-checklist.md`.
 
 Bad: `SKILL.md` links to `security-checklist.md`, which links to `test-checklist.md`.
 
+### `linked-standards`
+
+A skill that applies a standard **must** tell the agent to read it, and **must not** copy its rules. The agent looks for the standard in this order:
+
+| File                                            | What it has                                                 |
+| ----------------------------------------------- | ----------------------------------------------------------- |
+| `docs/standards/<standard>.local.md`            | The changes of the project. They win over the other files   |
+| `docs/standards/<standard>.md`                  | The standard that the project installed                     |
+| `${CLAUDE_PLUGIN_ROOT}/standards/<standard>.md` | The standard of the plugin, only if the project has no copy |
+
+The skill must also say in words where the folder of the plugin is, and let the agent read it with `allowed-tools`.
+
+**Why:** a project can change a rule, and its choice wins. A copy inside the skill becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin, and the words help the agents that do not.
+
+Good:
+
+```md
+---
+name: write-commit
+description: Writes Git commits that hold one change each. Use when the user asks to commit.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
+---
+
+# Write a commit
+
+1. See which standards the project has: `ls docs/standards`.
+2. Read the `git-commits` standard:
+   - If the project has `docs/standards/git-commits.md`, read it, and not the one of the plugin.
+   - If it does not, read `${CLAUDE_PLUGIN_ROOT}/standards/git-commits.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
+   - If the project has `docs/standards/git-commits.local.md`, read it too. It wins where the two differ.
+```
+
+Bad:
+
+```md
+1. Read `standards/git-commits.md`.
+```
+
 ### `english-names`
 
 Names and descriptions **must** be in English.

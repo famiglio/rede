@@ -22,6 +22,8 @@
   },
   "type": "module",
   "files": [
+    ".claude-plugin",
+    "skills",
     "standards"
   ],
   "scripts": {

@@ -2,7 +2,7 @@
 
 Instructions for AI agents that work on this repository. People start from the [README](README.md).
 
-Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The skills and the plugin manifests are planned, not written. [Architecture](docs/architecture.md) says what exists. Do not describe or use planned parts as if they existed.
+Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The [skills](skills) are being written, one at a time, and only Claude Code has a plugin manifest. [Architecture](docs/architecture.md) says what exists. Do not describe or use planned parts as if they existed.
 
 ## Start of every session
 
@@ -51,14 +51,14 @@ Read the standard that covers the files you change. Names of files follow the [f
 | `README.md`, `.gitignore`, `.editorconfig`    | [Repository](standards/repository.md)               |
 | Versions, changelog, publishing               | [Releases](standards/releases.md)                   |
 | `standards/`                                  | [Standards](standards/README.md)                    |
-| `skills/` (planned)                           | [Skills](standards/skills.md)                       |
+| `skills/`                                     | [Skills](standards/skills.md)                       |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
 
 ## Before you finish
 
 1. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `lefthook.yml` or `.github/renovate.json5`.
+2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `lefthook.yml` or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`.
 3. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 4. Report what you ran and what failed. Never say that a check passed if you did not run it.
 
