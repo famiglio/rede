@@ -2,6 +2,17 @@
 
 > Counsel for humans and agents.
 
+## Philosophy
+
+Famiglio's projects take their names from witchcraft. In folklore, a witch's **familiar**, _famiglio_ in Italian, is a spirit that helps the witch and acts for them: what an AI agent is to a developer. Famiglio's rede teaches these familiars their craft, and [spellbook](https://github.com/famiglio/spellbook) holds the packages they work with.
+
+The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
+
+- **Standards** are the code itself: what every project does, and why, in plain English, with named rules that people and agents cite.
+- **Skills**, which are planned, are the spells: the steps of one task, which an agent loads only when it needs them.
+
+## What rede is
+
 The standards of the Famiglio projects: what every project does, and why. They are for the people and the AI agents who work on these projects, and for anyone who wants to use them.
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
@@ -37,15 +48,6 @@ Then read:
 - [Set up a development environment](docs/development-environment.md), for each step in detail and all the scripts.
 - [Contributing](CONTRIBUTING.md), to report a problem, suggest an idea or send a change.
 - [Security](SECURITY.md), to report a vulnerability in private.
-
-## Philosophy
-
-Famiglio's projects take their names from witchcraft. In folklore, a witch's **familiar**, _famiglio_ in Italian, is a spirit that helps the witch and acts for them: what an AI agent is to a developer. Famiglio's rede teaches these familiars their craft, and [spellbook](https://github.com/famiglio/spellbook) holds the packages they work with.
-
-The name **Rede** has two sources. In Old English, _rǣd_ means "counsel". In witchcraft, the **Wiccan Rede** is the short code that witches follow: "An it harm none, do what ye will." This repository is the rede of the familiars:
-
-- **Standards** are the code itself: what every project does, and why, in plain English, with named rules that people and agents cite.
-- **Skills**, which are planned, are the spells: the steps of one task, which an agent loads only when it needs them.
 
 ## License
 
