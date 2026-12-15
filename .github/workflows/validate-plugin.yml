@@ -20,8 +20,8 @@ concurrency:
 env:
   # The Git hooks are not needed in CI.
   LEFTHOOK: 0
-  # Renovate does not see this line: update it by hand, to a version older than
-  # the release delay of pnpm.
+  # Renovate reads the next comment, and updates the version below it.
+  # renovate: datasource=npm depName=@anthropic-ai/claude-code
   CLAUDE_CODE_VERSION: 2.1.337
   # Keep the agy that this run installed.
   AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
