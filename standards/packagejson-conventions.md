@@ -24,9 +24,9 @@ Good:
 
 ```json
 {
-  "lint": "eslint .",
-  "lint:fix": "eslint --fix .",
-  "lint:fix:js": "eslint --fix \"**/*.js\""
+  "lint": "pnpm run .cmd:eslint .",
+  "lint:fix": "pnpm run .cmd:eslint --fix .",
+  "lint:fix:js": "pnpm run .cmd:eslint --fix \"**/*.js\""
 }
 ```
 
@@ -34,8 +34,65 @@ Bad:
 
 ```json
 {
-  "lint:js:fix": "eslint --fix \"**/*.js\"",
-  "lintMarkdown": "eslint \"**/*.md\""
+  "lint:js:fix": "pnpm run .cmd:eslint --fix \"**/*.js\"",
+  "lintMarkdown": "pnpm run .cmd:eslint \"**/*.md\""
+}
+```
+
+### `hidden-scripts`
+
+A script that only other scripts call **must** start with a dot, in one of these forms:
+
+| Form                    | What it runs                                       | Example                       |
+| ----------------------- | -------------------------------------------------- | ----------------------------- |
+| `.cmd:<tool>`           | A tool, with the flags that every use of it shares | `.cmd:eslint`                 |
+| `.script:<script-name>` | A file in `scripts/`, named after the file         | `.script:update-node-version` |
+
+**Why:** pnpm hides these scripts from the list and refuses to run them directly, so people see only the scripts that are for them.
+
+Good:
+
+```json
+{
+  ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
+  ".script:update-node-version": "node scripts/update-node-version.ts --lts"
+}
+```
+
+Bad:
+
+```json
+{
+  "eslint-base": "pnpm exec eslint --no-warn-ignored",
+  "run-update-node-version": "node scripts/update-node-version.ts --lts"
+}
+```
+
+### `central-commands`
+
+A public script **must** call the hidden script of its tool or file, and add only its own arguments. It **must not** repeat the command or the shared flags.
+
+**Why:** each command is written once. To change a flag, the tool or the path of a file, you edit one line, and no script is forgotten.
+
+Good:
+
+```json
+{
+  ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
+  ".script:update-node-version": "node scripts/update-node-version.ts --lts",
+  "lint": "pnpm run .cmd:eslint .",
+  "lint:fix": "pnpm run .cmd:eslint --fix .",
+  "update:check:version:node": "pnpm run .script:update-node-version",
+  "update:version:node": "pnpm run .script:update-node-version --update"
+}
+```
+
+Bad, because the two scripts already have different flags:
+
+```json
+{
+  "lint": "eslint --no-warn-ignored .",
+  "lint:fix": "eslint --fix ."
 }
 ```
 
@@ -48,13 +105,13 @@ A `lint`, `fmt` or `validate` script without a modifier **must not** change file
 Good:
 
 ```json
-{ "fmt": "prettier . --check" }
+{ "fmt": "pnpm run .cmd:prettier . --check" }
 ```
 
 Bad:
 
 ```json
-{ "fmt": "prettier . --write" }
+{ "fmt": "pnpm run .cmd:prettier . --write" }
 ```
 
 ### `marked-changes`
@@ -70,9 +127,9 @@ Good:
 
 ```json
 {
-  "fmt:fix": "prettier . --write",
-  "update:version:node": "node scripts/update-node-version.ts --update",
-  "update:check:version:node": "node scripts/update-node-version.ts"
+  "fmt:fix": "pnpm run .cmd:prettier . --write",
+  "update:version:node": "pnpm run .script:update-node-version --update",
+  "update:check:version:node": "pnpm run .script:update-node-version"
 }
 ```
 
@@ -80,8 +137,8 @@ Bad:
 
 ```json
 {
-  "clean-code": "prettier . --write",
-  "version:node": "node scripts/update-node-version.ts --update"
+  "clean-code": "pnpm run .cmd:prettier . --write",
+  "version:node": "pnpm run .script:update-node-version --update"
 }
 ```
 
@@ -113,40 +170,15 @@ Good:
 
 ```json
 {
-  "lint:types": "tsc",
-  "validate:config:lefthook": "lefthook validate"
+  "lint:types": "pnpm run .cmd:tsc",
+  "validate:config:lefthook": "pnpm run .cmd:lefthook validate"
 }
 ```
 
 Bad:
 
 ```json
-{ "lint:tsc": "tsc" }
-```
-
-### `internal-scripts`
-
-A script that only other scripts call **must** start with a dot: `.cmd:<tool>` for a tool, and `.script:<script-name>` for a file in `scripts/`.
-
-**Why:** pnpm hides these scripts, so people see only the ones for them. The flags that every use shares are written once.
-
-Good:
-
-```json
-{
-  ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
-  "lint": "pnpm run .cmd:eslint .",
-  "lint:fix": "pnpm run .cmd:eslint --fix ."
-}
-```
-
-Bad:
-
-```json
-{
-  "eslint-base": "pnpm exec eslint --no-warn-ignored",
-  "lint": "pnpm run eslint-base ."
-}
+{ "lint:tsc": "pnpm run .cmd:tsc" }
 ```
 
 ### `no-command-names`
@@ -158,13 +190,13 @@ A script **must not** have the name of a package manager command, such as `insta
 Good:
 
 ```json
-{ "update:check:version:node": "node scripts/update-node-version.ts" }
+{ "update:check:version:node": "pnpm run .script:update-node-version" }
 ```
 
 Bad:
 
 ```json
-{ "version": "node scripts/update-node-version.ts" }
+{ "version": "pnpm run .script:update-node-version" }
 ```
 
 ### `sorted-by-tool`
