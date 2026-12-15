@@ -16,7 +16,7 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 ## Conventions
 
-The conventions are [standards](../standards/README.md). Read the one that covers the files you change. Names of files follow the [file names standard](../standards/filenames.md).
+The conventions are [standards](../standards/README.md). Read the one that covers the files you change. This table has only the ones for the files of rede. Names of files follow the [file names standard](../standards/filenames.md).
 
 | Files                                         | Document                                               |
 | --------------------------------------------- | ------------------------------------------------------ |
@@ -27,11 +27,15 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 | Data from outside                             | [Input validation](../standards/input-validation.md)   |
 | Logs of a service                             | [Logging](../standards/logging.md)                     |
 | The `scripts` of `package.json`               | [package.json](../standards/packagejson.md)            |
+| `.nvmrc`, other fields of `package.json`      | [Node.js](../standards/nodejs.md)                      |
 | Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](../standards/dependencies.md)           |
 | `scripts/`                                    | [Scripts](../standards/scripts.md)                     |
 | `.github/workflows/`                          | [Workflows](../standards/workflows.md)                 |
+| `lefthook.yml`, `eslint.config.js`            | [Quality checks](../standards/quality-checks.md)       |
 | `.github/rulesets/`                           | [Branch protection](../standards/branch-protection.md) |
 | Documentation                                 | [Documentation](../standards/documentation.md)         |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`         | [AI agents](../standards/ai-agents.md)                 |
+| `README.md`, `.gitignore`, `.editorconfig`    | [Repository](../standards/repository.md)               |
 | Versions, changelog, publishing               | [Releases](../standards/releases.md)                   |
 | `standards/`                                  | [Standards](../standards/README.md)                    |
 | `skills/` (planned)                           | [Skills](../standards/skills.md)                       |

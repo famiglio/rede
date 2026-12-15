@@ -158,6 +158,68 @@ Bad:
 - run: pnpm lint && pnpm fmt
 ```
 
+### `usual-triggers`
+
+A workflow that checks the project **must** run on every pull request, and on each push to `main`. A check of the pull request itself, such as its title, does not run on `main`.
+
+**Why:** a check that runs on every branch runs twice, and one that skips `main` does not show when it breaks.
+
+Good:
+
+```yaml
+on:
+  pull_request:
+  push:
+    branches: [main]
+```
+
+Bad:
+
+```yaml
+on: [push, pull_request]
+```
+
+### `no-untrusted-code`
+
+A workflow that starts on `pull_request_target` **must not** download or run the code of the pull request.
+
+**Why:** it can read the secrets of the repository, and anyone can open a pull request.
+
+Good:
+
+```yaml
+on: pull_request
+```
+
+Bad:
+
+```yaml
+on: pull_request_target
+
+jobs:
+  test:
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+```
+
+### `protected-deploys`
+
+Publishing and deploying **must** have their own workflow, with a GitHub environment that has its own secrets and asks a person for approval.
+
+**Why:** a check can then never reach production, by mistake or on purpose.
+
+Good:
+
+```yaml
+jobs:
+  publish:
+    environment: npm
+```
+
+Bad: the workflow that runs the tests also publishes the package.
+
 ### `read-only-permissions`
 
 A workflow **must** start with read-only permissions. Only the job that needs more can ask for it.
