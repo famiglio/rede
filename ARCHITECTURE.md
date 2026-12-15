@@ -32,7 +32,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 | Path                                      | What it holds                                                                                                   |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `docs/`                                   | The documentation of rede itself                                                                                |
+| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                         |
 | `standards/`                              | The standards, and how to write one                                                                             |
 | `skills/`                                 | The agent skills, one folder for each                                                                           |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                             |

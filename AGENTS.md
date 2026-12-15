@@ -32,30 +32,31 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 Read the standard that covers the files you change. Names of files follow the [file names standard](standards/filenames.md).
 
-| Files                                         | Document                                            |
-| --------------------------------------------- | --------------------------------------------------- |
-| JavaScript, TypeScript                        | [JavaScript](standards/javascript.md)               |
-| TypeScript                                    | [TypeScript](standards/typescript.md)               |
-| Code and its tests                            | [Testing](standards/testing.md)                     |
-| Errors                                        | [Error handling](standards/error-handling.md)       |
-| Data from outside                             | [Input validation](standards/input-validation.md)   |
-| Logs of a service                             | [Logging](standards/logging.md)                     |
-| `package.json` scripts                        | [package.json](standards/packagejson.md)            |
-| `.nvmrc`, other fields of `package.json`      | [Node.js](standards/nodejs.md)                      |
-| Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](standards/dependencies.md)           |
-| `scripts/`                                    | [Scripts](standards/scripts.md)                     |
-| `.github/workflows/`                          | [Workflows](standards/workflows.md)                 |
-| `lefthook.yml`, `eslint.config.js`            | [Quality checks](standards/quality-checks.md)       |
-| `.github/rulesets/`                           | [Branch protection](standards/branch-protection.md) |
-| Documentation                                 | [Documentation](standards/documentation.md)         |
-| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`         | [AI agents](standards/ai-agents.md)                 |
-| `README.md`, `.gitignore`, `.editorconfig`    | [Repository](standards/repository.md)               |
-| `SECURITY.md`                                 | [Vulnerabilities](standards/vulnerabilities.md)     |
-| Versions, changelog, publishing               | [Releases](standards/releases.md)                   |
-| `standards/`                                  | [Standards](standards/README.md)                    |
-| `skills/`                                     | [Skills](standards/skills.md)                       |
+| Files                                         | Document                                                        |
+| --------------------------------------------- | --------------------------------------------------------------- |
+| JavaScript, TypeScript                        | [JavaScript](standards/javascript.md)                           |
+| TypeScript                                    | [TypeScript](standards/typescript.md)                           |
+| Code and its tests                            | [Testing](standards/testing.md)                                 |
+| Errors                                        | [Error handling](standards/error-handling.md)                   |
+| Data from outside                             | [Input validation](standards/input-validation.md)               |
+| Logs of a service                             | [Logging](standards/logging.md)                                 |
+| `package.json` scripts                        | [package.json](standards/packagejson.md)                        |
+| `.nvmrc`, other fields of `package.json`      | [Node.js](standards/nodejs.md)                                  |
+| Dependencies, `pnpm-workspace.yaml`, Renovate | [Dependencies](standards/dependencies.md)                       |
+| `scripts/`                                    | [Scripts](standards/scripts.md)                                 |
+| `.github/workflows/`                          | [Workflows](standards/workflows.md)                             |
+| `lefthook.yml`, `eslint.config.js`            | [Quality checks](standards/quality-checks.md)                   |
+| `.github/rulesets/`                           | [Branch protection](standards/branch-protection.md)             |
+| Documentation                                 | [Documentation](standards/documentation.md)                     |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`         | [AI agents](standards/ai-agents.md)                             |
+| `README.md`, `.gitignore`, `.editorconfig`    | [Repository](standards/repository.md)                           |
+| `CONTRIBUTING.md`                             | [Development environment](standards/development-environment.md) |
+| `SECURITY.md`                                 | [Vulnerabilities](standards/vulnerabilities.md)                 |
+| Versions, changelog, publishing               | [Releases](standards/releases.md)                               |
+| `standards/`                                  | [Standards](standards/README.md)                                |
+| `skills/`                                     | [Skills](standards/skills.md)                                   |
 
-When you change the structure, the checks or the public scripts, update [Architecture](ARCHITECTURE.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
+When you change the structure, the checks or the public scripts, update [Architecture](ARCHITECTURE.md) and the [scripts in CONTRIBUTING.md](CONTRIBUTING.md#scripts) in the same change.
 
 ## Before you finish
 
