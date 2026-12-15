@@ -166,19 +166,41 @@ async function fetchReleases(): Promise<NodeRelease[]> {
 }
 
 /**
- * Runs the script from the command line.
+ * Where a run works, and what it uses.
  */
-async function main(): Promise<void> {
+export interface RunOptions {
+  /**
+   * The arguments of the command line.
+   */
+  readonly args: readonly string[];
+  /**
+   * Gives the list of releases. Tests use a fixed one.
+   */
+  readonly loadReleases: () => Promise<readonly NodeRelease[]>;
+  /**
+   * The folder that holds `.nvmrc` and `package.json`.
+   */
+  readonly root: string;
+}
+
+/**
+ * Checks the versions, or updates them with `--fix`, and prints the result.
+ *
+ * @param options - Where to work, and what to use.
+ * @returns The exit code: 1 when a version is outdated, and stays so.
+ */
+export async function run(options: RunOptions): Promise<number> {
+  const { args, loadReleases, root } = options;
   const { values } = parseArgs({
+    args: [...args],
     options: {
       'allow-major': { default: false, type: 'boolean' },
       fix: { default: false, type: 'boolean' },
       lts: { default: false, type: 'boolean' },
     },
   });
-  const root = process.cwd();
   const current = readNodeVersions(root);
-  const releases = await fetchReleases();
+  const releases = await loadReleases();
   const { expected, newerMajor } = planNodeVersion(current.nvmrc, releases, {
     allowMajor: values['allow-major'],
     lts: values.lts,
@@ -191,6 +213,7 @@ async function main(): Promise<void> {
       `engines.node: ${current.engines ?? 'missing'} -> ${expected.engines}`,
   ].filter((change) => change !== false);
 
+  let exitCode = 0;
   if (changes.length === 0) {
     console.log(`Node.js ${expected.nvmrc} is up to date.`);
   } else if (values.fix) {
@@ -199,10 +222,10 @@ async function main(): Promise<void> {
   } else {
     console.error(`Outdated:\n  ${changes.join('\n  ')}`);
     console.error('Run this script again with --fix to update.');
-    process.exitCode = 1;
+    exitCode = 1;
   }
 
-  if (newerMajor === undefined) return;
+  if (newerMajor === undefined) return exitCode;
   const isLts = releases.some(
     (release) =>
       release.lts !== false && parseMajor(release.version) === newerMajor,
@@ -210,11 +233,16 @@ async function main(): Promise<void> {
   console.warn(
     `Node.js ${newerMajor} is available${isLts ? ' (LTS)' : ', but it is not LTS yet'}. A new major can break things: read its release notes, then run this script again with --fix --allow-major.`,
   );
+  return exitCode;
 }
 
 if (import.meta.main) {
   try {
-    await main();
+    process.exitCode = await run({
+      args: process.argv.slice(2),
+      loadReleases: fetchReleases,
+      root: process.cwd(),
+    });
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

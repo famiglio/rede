@@ -7,12 +7,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   type NodeRelease,
   planNodeVersion,
   readNodeVersions,
+  run,
   writeNodeVersions,
 } from './node-version.ts';
 
@@ -27,6 +28,15 @@ const releases: readonly NodeRelease[] = [
 
 const every = { allowMajor: false, lts: false };
 const onlyLts = { allowMajor: false, lts: true };
+
+/**
+ * Gives the fixed list of releases, instead of downloading it.
+ *
+ * @returns The releases.
+ */
+function loadReleases(): Promise<readonly NodeRelease[]> {
+  return Promise.resolve(releases);
+}
 
 describe('planNodeVersion', () => {
   it('finds the latest minor and patch of the same major', () => {
@@ -121,6 +131,69 @@ describe('the files of a project', () => {
       engines: { node: '>=26', pnpm: '>=12' },
       name: 'x',
       private: true,
+    });
+  });
+
+  describe('run', () => {
+    const log = vi.spyOn(console, 'log');
+    const error = vi.spyOn(console, 'error');
+    const warn = vi.spyOn(console, 'warn');
+
+    beforeEach(() => {
+      for (const spy of [log, error, warn]) {
+        spy.mockReset().mockReturnValue();
+      }
+    });
+
+    it('changes nothing without --fix, and says how to fix', async () => {
+      const manifest = readFileSync(path.join(root, 'package.json'), 'utf8');
+
+      expect(await run({ args: ['--lts'], loadReleases, root })).toBe(1);
+      expect(readFileSync(path.join(root, '.nvmrc'), 'utf8')).toBe('24.1.0\n');
+      expect(readFileSync(path.join(root, 'package.json'), 'utf8')).toBe(
+        manifest,
+      );
+      expect(error.mock.calls).toEqual([
+        ['Outdated:\n  .nvmrc: 24.1.0 -> 24.24.0'],
+        ['Run this script again with --fix to update.'],
+      ]);
+    });
+
+    it('updates within the same major with --fix', async () => {
+      const args = ['--lts', '--fix'];
+
+      expect(await run({ args, loadReleases, root })).toBe(0);
+      expect(readNodeVersions(root)).toEqual({
+        engines: '>=24',
+        nvmrc: '24.24.0',
+      });
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('Node.js 26 is available (LTS).'),
+      );
+    });
+
+    it('moves to a newer major only with --allow-major', async () => {
+      const args = ['--lts', '--fix', '--allow-major'];
+
+      expect(await run({ args, loadReleases, root })).toBe(0);
+      expect(readNodeVersions(root)).toEqual({
+        engines: '>=26',
+        nvmrc: '26.15.0',
+      });
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    it('passes when the versions are up to date', async () => {
+      writeNodeVersions(root, { engines: '>=26', nvmrc: '26.15.0' });
+
+      expect(await run({ args: ['--lts'], loadReleases, root })).toBe(0);
+      expect(log).toHaveBeenCalledWith('Node.js 26.15.0 is up to date.');
+    });
+
+    it('refuses an unknown flag', async () => {
+      await expect(
+        run({ args: ['--update'], loadReleases, root }),
+      ).rejects.toThrow('--update');
     });
   });
 });
