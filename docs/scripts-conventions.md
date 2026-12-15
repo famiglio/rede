@@ -37,6 +37,6 @@ Write the tests with [Vitest](https://vitest.dev/), and import what you need fro
 ## Add a script
 
 1. Write `scripts/<script-name>.ts` and its test.
-2. Add `.script:<script-name>` to `package.json`, then the public scripts that call it. [package.json conventions](packagejson-conventions.md) says how.
+2. Add `.script:<script-name>` to `package.json`, then the public scripts that call it. [package.json conventions](../standards/packagejson-conventions.md) says how.
 3. Run `pnpm lint+fmt:fix`, `pnpm lint:types` and `pnpm test`.
 4. Add the public scripts to the table in [Set up a development environment](development-environment.md#scripts).

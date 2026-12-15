@@ -39,6 +39,33 @@ Bad:
 }
 ```
 
+### `usual-actions`
+
+A script **must** use the action of this table that fits. If none fits, use the common name for the task, such as `build` or `dev`.
+
+| Action     | What it does                                                          |
+| ---------- | --------------------------------------------------------------------- |
+| `lint`     | Analyzes files, or commit messages, and reports problems              |
+| `fmt`      | Checks the format of the files                                        |
+| `test`     | Runs the tests                                                        |
+| `validate` | Checks a configuration file with the tool that reads it               |
+| `version`  | Checks that a pinned version is the latest, or moves to it with `fix` |
+| `commit`   | Helps to write a commit                                               |
+
+**Why:** the same task has the same name in every project.
+
+Good:
+
+```json
+{ "fmt": "pnpm run .cmd:prettier . --check" }
+```
+
+Bad:
+
+```json
+{ "prettify": "pnpm run .cmd:prettier . --check" }
+```
+
 ### `hidden-scripts`
 
 A script that only other scripts call **must** start with a dot, in one of these forms:
@@ -154,6 +181,72 @@ Bad:
 
 ```json
 { "all": "pnpm run lint:fix && pnpm run fmt:fix" }
+```
+
+### `complete-lint`
+
+`lint` **must** cover every file that the `lint:<target>` scripts cover. Only two scripts stay out of it: `lint:types`, which checks the types, and `lint:commit`, which reads commits.
+
+**Why:** one command tells whether the files are clean, and no file is forgotten.
+
+Good:
+
+```json
+{
+  "lint": "pnpm run .cmd:eslint .",
+  "lint:md": "pnpm run .cmd:eslint \"**/*.md\""
+}
+```
+
+Bad, because `lint` forgets the Markdown files:
+
+```json
+{
+  "lint": "pnpm run .cmd:eslint \"**/*.js\"",
+  "lint:md": "pnpm run .cmd:eslint \"**/*.md\""
+}
+```
+
+### `group-scripts`
+
+A script that runs a whole group **must** have the plural of the target, and find the scripts of the group by their name.
+
+**Why:** a new script joins the group by itself, and nobody has to remember to add it.
+
+Good:
+
+```json
+{
+  "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
+  "validate:configs": "pnpm run \"/^validate:config:/\""
+}
+```
+
+Bad:
+
+```json
+{
+  "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
+  "validate:all": "pnpm run validate:config:lefthook"
+}
+```
+
+### `quoted-patterns`
+
+A file pattern **must** be in double quotes.
+
+**Why:** without them the shell expands the pattern, and it can miss the files in deeper folders. Single quotes do not work on Windows.
+
+Good:
+
+```json
+{ "lint:md": "pnpm run .cmd:eslint \"**/*.md\"" }
+```
+
+Bad:
+
+```json
+{ "lint:md": "pnpm run .cmd:eslint **/*.md" }
 ```
 
 ### `target-not-tool`

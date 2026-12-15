@@ -15,15 +15,15 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 ## Conventions
 
-Read the one that covers the files you change. Each page links to the standard that has the rules, and adds what is specific to this repository. Names of files follow the [file names standard](../standards/filenames-conventions.md).
+Read the one that covers the files you change. The pages in this folder link to the standard that has the rules, and add what is specific to this repository. Names of files follow the [file names standard](../standards/filenames-conventions.md).
 
-| Files                           | Document                                               |
-| ------------------------------- | ------------------------------------------------------ |
-| The `scripts` of `package.json` | [package.json conventions](packagejson-conventions.md) |
-| `scripts/`                      | [Scripts conventions](scripts-conventions.md)          |
-| `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)      |
-| `standards/`                    | [Standards](../standards/README.md)                    |
-| `skills/` (planned)             | [Skills conventions](skills-conventions.md)            |
+| Files                           | Document                                                            |
+| ------------------------------- | ------------------------------------------------------------------- |
+| The `scripts` of `package.json` | [package.json conventions](../standards/packagejson-conventions.md) |
+| `scripts/`                      | [Scripts conventions](scripts-conventions.md)                       |
+| `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)                   |
+| `standards/`                    | [Standards](../standards/README.md)                                 |
+| `skills/` (planned)             | [Skills conventions](skills-conventions.md)                         |
 
 ## Security
 

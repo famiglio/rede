@@ -30,13 +30,13 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 Read the document that covers the files you change, and the standard that it links to. Names of files follow the [file names standard](standards/filenames-conventions.md).
 
-| Files                  | Document                                                    |
-| ---------------------- | ----------------------------------------------------------- |
-| `package.json` scripts | [package.json conventions](docs/packagejson-conventions.md) |
-| `scripts/`             | [Scripts conventions](docs/scripts-conventions.md)          |
-| `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)      |
-| `standards/`           | [Standards](standards/README.md)                            |
-| `skills/` (planned)    | [Skills conventions](docs/skills-conventions.md)            |
+| Files                  | Document                                                         |
+| ---------------------- | ---------------------------------------------------------------- |
+| `package.json` scripts | [package.json conventions](standards/packagejson-conventions.md) |
+| `scripts/`             | [Scripts conventions](docs/scripts-conventions.md)               |
+| `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)           |
+| `standards/`           | [Standards](standards/README.md)                                 |
+| `skills/` (planned)    | [Skills conventions](docs/skills-conventions.md)                 |
 
 When you change the structure, the checks or the public scripts, update [Architecture](docs/architecture.md) and [Set up a development environment](docs/development-environment.md#scripts) in the same change.
 
