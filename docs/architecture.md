@@ -45,6 +45,7 @@ flowchart LR
 | `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                            |
 | `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                            |
 | `vitest.config.ts`                        | The test configuration                                                               |
+| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`           |
 | `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                           |
 
 ## Checks

@@ -34,9 +34,9 @@ It has these parts, in this order:
 ````md
 ### `short-lines`
 
-The first line **must** have at most 72 characters, and every other line at most 100.
+Every line **must** have at most 100 characters.
 
-**Why:** GitHub and Git tools cut longer titles.
+**Why:** long lines are cut, or hard to read, on GitHub and in a terminal.
 
 Good:
 
@@ -47,7 +47,7 @@ fix: stop the menu from closing on scroll
 Bad:
 
 ```text
-fix: stop the menu from closing when someone scrolls the page on a phone with a small screen
+fix: stop the menu from closing when someone scrolls the page on a phone with a small screen and a slow connection
 ```
 ````
 

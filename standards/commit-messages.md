@@ -63,17 +63,38 @@ chore: keep the theme after a reload
 
 ### `listed-scope`
 
-A scope **must** be in the list of the project's Commitlint configuration. If the project has no list, leave the scope out.
+A project **must** define its scopes in both `commitlint.config.mjs` and `cz.config.mjs`, and a message **must not** use any other scope. The scope is optional.
 
-**Why:** when everyone invents scopes, the same part of the project gets three names.
+**Why:** when everyone invents scopes, the same part of the project gets three names. With one list, Commitlint refuses a wrong scope, and czg offers the right ones.
 
-Good, in a project that lists `button`:
+Write the list once, in `commitlint.config.mjs`:
+
+```js
+export const scopes = ['button', 'menu'];
+
+export default {
+  extends: ['@commitlint/config-conventional'],
+  rules: { 'scope-enum': [2, 'always', scopes] },
+};
+```
+
+Then use it in `cz.config.mjs`:
+
+```js
+import { scopes } from './commitlint.config.mjs';
+
+export default { scopes, allowCustomScopes: false };
+```
+
+In a monorepo, you can use [`@famiglio/commitlint-config`](https://www.npmjs.com/package/@famiglio/commitlint-config) and [`@famiglio/cz-config`](https://www.npmjs.com/package/@famiglio/cz-config) instead. They use the names of the workspace packages as scopes, and add `release`.
+
+Good, with the list above:
 
 ```text
 fix(button): show the focus ring
 ```
 
-Bad, in a project with no list:
+Bad, with the same list:
 
 ```text
 fix(buttons-and-stuff): show the focus ring
@@ -99,9 +120,9 @@ docs: Explained how to report a bug.
 
 ### `short-lines`
 
-The first line **must** have at most 72 characters, and every other line at most 100.
+Every line **must** have at most 100 characters.
 
-**Why:** GitHub and Git tools cut longer titles.
+**Why:** long lines are cut, or hard to read, on GitHub and in a terminal.
 
 Good:
 
@@ -112,7 +133,7 @@ fix: stop the menu from closing on scroll
 Bad:
 
 ```text
-fix: stop the menu from closing when someone scrolls the page on a phone with a small screen
+fix: stop the menu from closing when someone scrolls the page on a phone with a small screen and a slow connection
 ```
 
 ### `marked-breaking-change`
