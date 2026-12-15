@@ -350,6 +350,31 @@ describe('command line', () => {
     expect(readdirSync(path.dirname(file))).toEqual(['SKILL.md']);
   });
 
+  it('asks to install Git only when it needs it', () => {
+    writeSkill('skills/review-code');
+    const options = {
+      cwd: root,
+      encoding: 'utf8',
+      env: { PATH: root },
+    } as const;
+    const node = process.execPath;
+    const withGit = spawnSync(node, [script, '--include-gitignore'], options);
+    const withoutGit = spawnSync(node, [script], options);
+
+    expect(withGit.status).toBe(1);
+    expect(withGit.stderr).toMatch(/^The command "git" is not installed/u);
+    expect(withoutGit.status).toBe(0);
+  });
+
+  it('refuses --include-gitignore outside a Git repository', () => {
+    const { status, stderr } = run('--include-gitignore');
+
+    expect(status).toBe(1);
+    expect(stderr).toBe(
+      '--include-gitignore works only in a Git repository.\n',
+    );
+  });
+
   it('prints only the message of an error', () => {
     const { status, stderr } = run('missing');
 

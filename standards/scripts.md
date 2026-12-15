@@ -184,3 +184,31 @@ Bad:
 ```ts
 await main();
 ```
+
+### `checked-commands`
+
+Before it does any work, a script **must** check that the external commands that it needs are installed. If one is missing, the script stops, and says which one, why it needs it, and where to get it.
+
+**Why:** people know at once what to install. Without the check, the script stops halfway, with an error such as `spawnSync git ENOENT`.
+
+Good:
+
+```ts
+requireCommand('git', {
+  reason: 'The script needs it to list the changed files.',
+  url: 'https://git-scm.com/downloads',
+});
+const files = execFileSync('git', ['diff', '--name-only']);
+```
+
+Bad:
+
+```ts
+const files = execFileSync('git', ['diff', '--name-only']);
+```
+
+## Exceptions
+
+- `checked-commands` is not for Node.js itself, or for the packages in `package.json`: `pnpm install` installs them.
+- If only one flag needs a command, the script checks for it only when people use that flag.
+- A helper that only other scripts import goes in `scripts/lib/`. It has a test next to it, but no entry in `package.json` and no flags.
