@@ -247,9 +247,17 @@ Bad: `SKILL.md` links to `security-checklist.md`, which links to `test-checklist
 
 ### `linked-standards`
 
-A skill that applies a standard **must** tell the agent to read it, at `${CLAUDE_PLUGIN_ROOT}/standards/`, and say in words where that folder is. It **must not** copy the rules. Its `allowed-tools` must let the agent read that folder.
+A skill that applies a standard **must** tell the agent to read it, and **must not** copy its rules. The agent looks for the standard in this order:
 
-**Why:** a copy becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin, and the words help the agents that do not. With only a relative path, an agent can look in the project of the user. Without the permission, Claude Code can refuse to read a file outside that project.
+| File                                            | What it has                                                 |
+| ----------------------------------------------- | ----------------------------------------------------------- |
+| `docs/standards/<standard>.local.md`            | The changes of the project. They win over the other files   |
+| `docs/standards/<standard>.md`                  | The standard that the project installed                     |
+| `${CLAUDE_PLUGIN_ROOT}/standards/<standard>.md` | The standard of the plugin, only if the project has no copy |
+
+The skill must also say in words where the folder of the plugin is, and let the agent read it with `allowed-tools`.
+
+**Why:** a project can change a rule, and its choice wins. A copy inside the skill becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin, and the words help the agents that do not.
 
 Good:
 
@@ -262,7 +270,11 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
 # Write a commit
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/standards/git-commits.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
+1. See which standards the project has: `ls docs/standards`.
+2. Read the `git-commits` standard:
+   - If the project has `docs/standards/git-commits.md`, read it, and not the one of the plugin.
+   - If it does not, read `${CLAUDE_PLUGIN_ROOT}/standards/git-commits.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
+   - If the project has `docs/standards/git-commits.local.md`, read it too. It wins where the two differ.
 ```
 
 Bad:

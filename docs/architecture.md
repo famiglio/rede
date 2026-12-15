@@ -26,7 +26,7 @@ flowchart LR
   plugin --> agents[Agents in other projects]
 ```
 
-Skills do not copy the rules. The plugin holds `standards/` too, and each skill tells the agent which standards to read there.
+Skills do not copy the rules. Each one tells the agent which standards to read: first the ones in `docs/standards/` of the project, then the ones of the plugin. [`linked-standards`](../standards/skills.md#linked-standards) has the exact order.
 
 ## Repository layout
 
