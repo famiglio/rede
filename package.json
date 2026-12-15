@@ -62,8 +62,10 @@
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
+    "version:check": "pnpm run --parallel --no-bail \"/^version:check:/\"",
     "version:check:node": "pnpm run .script:node-version",
     "version:check:pnpm": "pnpm run .script:pnpm-version",
+    "version:fix": "pnpm run --sequential \"/^version:fix:/\"",
     "version:fix:node": "pnpm run .script:node-version --fix",
     "version:fix:pnpm": "pnpm run .script:pnpm-version --fix"
   },

@@ -72,6 +72,8 @@ Run a script with `pnpm <script>`:
 | `lint:types`         | Checks the types of every TypeScript file, tests included                                  | No            |
 | `validate:configs`   | Checks that the configuration files of the tools are valid                                 | No            |
 | `validate:skills`    | Checks every `SKILL.md` in `skills/` against the [skills standard](../standards/skills.md) | No            |
+| `version:check`      | Runs every `version:check:<target>` script                                                 | No            |
+| `version:fix`        | Runs every `version:fix:<target>` script, one at a time                                    | Yes           |
 | `version:check:node` | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major     | No            |
 | `version:fix:node`   | Updates both, within the same major                                                        | Yes           |
 | `version:check:pnpm` | Checks that `packageManager` has the latest release of its pnpm major                      | No            |
