@@ -14,7 +14,7 @@ A script name **must** have the form `action[:modifier][:target]`, in lowercase,
 
 | Part     | What it says                                           | Examples                         |
 | -------- | ------------------------------------------------------ | -------------------------------- |
-| Action   | What the script does                                   | `lint`, `fmt`, `test`            |
+| Action   | What the script does                                   | `lint`, `fmt`, `version`         |
 | Modifier | Whether it checks or fixes                             | `check`, `fix`                   |
 | Target   | Which files or things it covers. It can have two parts | `js`, `types`, `config:lefthook` |
 
@@ -82,8 +82,8 @@ Good:
   ".script:node-version": "node scripts/node-version.ts --lts",
   "lint": "pnpm run .cmd:eslint .",
   "lint:fix": "pnpm run .cmd:eslint --fix .",
-  "version:node:check": "pnpm run .script:node-version",
-  "version:node:fix": "pnpm run .script:node-version --fix"
+  "version:check:node": "pnpm run .script:node-version",
+  "version:fix:node": "pnpm run .script:node-version --fix"
 }
 ```
 
@@ -125,7 +125,7 @@ Good:
 ```json
 {
   "fmt:fix": "pnpm run .cmd:prettier . --write",
-  "version:node:fix": "pnpm run .script:node-version --fix"
+  "version:fix:node": "pnpm run .script:node-version --fix"
 }
 ```
 
@@ -186,7 +186,7 @@ A script **must not** have the name of a package manager command, such as `insta
 Good:
 
 ```json
-{ "version:node:check": "pnpm run .script:node-version" }
+{ "version:check:node": "pnpm run .script:node-version" }
 ```
 
 Bad:

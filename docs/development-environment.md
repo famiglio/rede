@@ -71,8 +71,8 @@ Run a script with `pnpm <script>`:
 | `fmt:fix`            | Formats every file with Prettier                                                       | Yes           |
 | `lint:types`         | Checks the types of every TypeScript file, tests included                              | No            |
 | `validate:configs`   | Checks that the configuration files of the tools are valid                             | No            |
-| `version:node:check` | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major | No            |
-| `version:node:fix`   | Updates both, within the same major                                                    | Yes           |
+| `version:check:node` | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major | No            |
+| `version:fix:node`   | Updates both, within the same major                                                    | Yes           |
 | `test`               | Runs the tests                                                                         | No            |
 | `test:coverage`      | Runs the tests, and shows how much of the scripts they cover                           | No            |
 | `lint:commit`        | Checks the messages of the commits that are not in `origin/main` yet                   | No            |

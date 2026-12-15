@@ -44,7 +44,7 @@
       enabled: false,
     },
     {
-      description: 'Move to a new Node.js major by hand, with pnpm version:node:fix --allow-major, which also changes engines.node.',
+      description: 'Move to a new Node.js major by hand, with pnpm version:fix:node --allow-major, which also changes engines.node.',
       matchManagers: ['nvm'],
       matchUpdateTypes: ['major'],
       enabled: false,

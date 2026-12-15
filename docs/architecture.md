@@ -41,7 +41,7 @@ flowchart LR
 | `.vscode/`                                | The shared editor settings and recommended extensions                             |
 | `package.json`                            | The scripts and the development dependencies                                      |
 | `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                     |
-| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:node:fix` |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm version:fix:node` |
 | `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                         |
 | `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                         |
 | `vitest.config.ts`                        | The test configuration                                                            |

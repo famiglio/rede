@@ -37,7 +37,7 @@ Good:
 ```json
 {
   ".script:node-version": "node scripts/node-version.ts",
-  "version:node:check": "pnpm run .script:node-version"
+  "version:check:node": "pnpm run .script:node-version"
 }
 ```
 
