@@ -1,0 +1,126 @@
+/**
+ * @file Tests the version-node script, with a fixed list of releases and a
+ * temporary folder.
+ */
+
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import {
+  type NodeRelease,
+  planNodeVersion,
+  readNodeVersions,
+  writeNodeVersions,
+} from './version-node.ts';
+
+const releases: readonly NodeRelease[] = [
+  { lts: false, version: 'v29.0.0-alpha.1' },
+  { lts: false, version: 'v27.1.0' },
+  { lts: 'Lithium', version: 'v26.9.1' },
+  { lts: 'Lithium', version: 'v26.15.0' },
+  { lts: false, version: 'v26.1.0' },
+  { lts: 'Krypton', version: 'v24.24.0' },
+];
+
+const every = { allowMajor: false, lts: false };
+const onlyLts = { allowMajor: false, lts: true };
+
+describe('planNodeVersion', () => {
+  it('finds the latest minor and patch of the same major', () => {
+    expect(planNodeVersion('26.9.1', releases, every).expected).toEqual({
+      engines: '>=26',
+      nvmrc: '26.15.0',
+    });
+  });
+
+  it('reports the newest major of any kind, without prereleases', () => {
+    expect(planNodeVersion('24.1.0', releases, every)).toEqual({
+      expected: { engines: '>=24', nvmrc: '24.24.0' },
+      newerMajor: 27,
+    });
+  });
+
+  it('reports only a newer LTS major with lts', () => {
+    expect(planNodeVersion('24.1.0', releases, onlyLts).newerMajor).toBe(26);
+    expect(
+      planNodeVersion('26.1.0', releases, onlyLts).newerMajor,
+    ).toBeUndefined();
+  });
+
+  it('moves to the newest major with allowMajor', () => {
+    const options = { allowMajor: true, lts: false };
+
+    expect(planNodeVersion('24.1.0', releases, options)).toEqual({
+      expected: { engines: '>=27', nvmrc: '27.1.0' },
+      newerMajor: undefined,
+    });
+  });
+
+  it('moves to the newest LTS major with lts and allowMajor', () => {
+    const options = { allowMajor: true, lts: true };
+
+    expect(planNodeVersion('24.1.0', releases, options).expected).toEqual({
+      engines: '>=26',
+      nvmrc: '26.15.0',
+    });
+  });
+
+  it('never moves back to an older LTS major', () => {
+    const options = { allowMajor: true, lts: true };
+
+    expect(() => planNodeVersion('27.0.0', releases, options)).toThrow(
+      'Node.js 27 has no LTS release.',
+    );
+  });
+
+  it('refuses an alias in .nvmrc', () => {
+    expect(() => planNodeVersion('lts/*', releases, every)).toThrow(
+      'exact version',
+    );
+  });
+
+  it('refuses a major without releases', () => {
+    expect(() => planNodeVersion('99.0.0', releases, every)).toThrow(
+      'Node.js 99 has no release.',
+    );
+  });
+});
+
+describe('the files of a project', () => {
+  let root: string;
+
+  beforeEach(() => {
+    root = mkdtempSync(path.join(tmpdir(), 'version-node-'));
+    writeFileSync(path.join(root, '.nvmrc'), '24.1.0\n');
+    writeFileSync(
+      path.join(root, 'package.json'),
+      '{"name":"x","engines":{"node":">=24","pnpm":">=12"},"private":true}',
+    );
+  });
+
+  afterEach(() => {
+    rmSync(root, { recursive: true });
+  });
+
+  it('reads both versions', () => {
+    expect(readNodeVersions(root)).toEqual({
+      engines: '>=24',
+      nvmrc: '24.1.0',
+    });
+  });
+
+  it('writes both versions and keeps the other fields', () => {
+    writeNodeVersions(root, { engines: '>=26', nvmrc: '26.15.0' });
+
+    expect(readFileSync(path.join(root, '.nvmrc'), 'utf8')).toBe('26.15.0\n');
+    const manifest = readFileSync(path.join(root, 'package.json'), 'utf8');
+    expect(JSON.parse(manifest)).toEqual({
+      engines: { node: '>=26', pnpm: '>=12' },
+      name: 'x',
+      private: true,
+    });
+  });
+});
