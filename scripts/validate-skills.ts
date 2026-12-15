@@ -5,7 +5,8 @@
  * and descriptions need a person, so there is no `--fix`.
  *
  * Skips what `--ignore` matches (a path, or a regular expression when no such
- * path exists) and, with `--include-gitignore`, what Git ignores.
+ * path exists) and, with `--include-gitignore`, what Git ignores. Only that
+ * flag needs the `git` command.
  *
  * @see {@link https://agentskills.io/specification | Agent Skills specification}
  */
@@ -22,6 +23,8 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { parseDocument } from 'yaml';
+
+import { requireCommand } from './lib/require-command.ts';
 
 const SKILL_FILE = 'SKILL.md';
 const SKILL_FOLDERS = new Set(['assets', 'references', 'scripts']);
@@ -149,7 +152,7 @@ function listGitIgnored(root: string): Set<string> {
     const files = list.split('\0').filter((file) => file !== '');
     return new Set(files.map((file) => path.resolve(top, file)));
   } catch {
-    throw new Error('--include-gitignore needs Git, and a Git repository.');
+    throw new Error('--include-gitignore works only in a Git repository.');
   }
 }
 
@@ -621,6 +624,13 @@ function main(): void {
       'include-gitignore': { default: false, type: 'boolean' },
     },
   });
+  if (values['include-gitignore']) {
+    requireCommand('git', {
+      reason: '--include-gitignore needs it to know which files to skip.',
+      url: 'https://git-scm.com/downloads',
+    });
+  }
+
   const root = process.cwd();
   const isIgnored = createIgnore({
     ignore: values.ignore,
