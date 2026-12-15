@@ -53,12 +53,12 @@ Write documentation in plain English: short sentences, active voice, and no clai
 
 ## Git and GitHub
 
-[Work on an issue](docs/work-on-issue.md) has the whole workflow. In short:
+Read [Work on an issue](standards/work-on-issue.md) before you plan, and [Pull requests](standards/pull-requests.md) before you create a branch. In short:
 
-- Work on a branch named `<type>/<issue>-<slug>`, never on `main`.
+- Work on a branch named `<type>/<issue>-<slug>`, or `<type>/<slug>` without an issue, never on `main`.
 - Put one logical change in each commit. Stage files by name, and read `git diff --cached` first.
 - Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/), such as `docs: add a setup guide`.
-- Open pull requests as drafts, with the [template](.github/PULL_REQUEST_TEMPLATE.md) and one `Closes` line for each issue.
+- Open pull requests as drafts, with the [template](.github/PULL_REQUEST_TEMPLATE.md) and one `Closes` line for each issue, if there are any.
 
 ## Ask a person first
 

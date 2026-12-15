@@ -8,11 +8,27 @@ Look in the [open issues](https://github.com/famiglio/rede/issues) first. If nob
 
 **Never open a public issue for a security problem.** [Report it privately](docs/report-security-vulnerability.md).
 
+## Choose an issue
+
+Use the labels of the [open issues](https://github.com/famiglio/rede/issues) to choose:
+
+| Label                                                                              | Meaning                                          |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [`good first issue`](https://github.com/famiglio/rede/labels/good%20first%20issue) | A good start if you are new to rede              |
+| [`help wanted`](https://github.com/famiglio/rede/labels/help%20wanted)             | The maintainers would like someone to take it    |
+| [`bug`](https://github.com/famiglio/rede/labels/bug)                               | Something does not work                          |
+| [`accessibility`](https://github.com/famiglio/rede/labels/accessibility)           | A barrier for people with disabilities           |
+| [`documentation`](https://github.com/famiglio/rede/labels/documentation)           | The documentation is wrong or incomplete         |
+| [`enhancement`](https://github.com/famiglio/rede/labels/enhancement)               | A new feature or an improvement                  |
+| [`question`](https://github.com/famiglio/rede/labels/question)                     | Needs more information before anyone works on it |
+
+A maintainer assigns the issue to you after you claim it in a comment.
+
 ## Make a change
 
 1. [Set up a development environment](docs/development-environment.md).
-2. Choose an issue and say in a comment that you are working on it. For a large change, wait for a maintainer to agree before you start.
-3. Create a branch from an up-to-date `main`, named `<type>/<issue>-<slug>`, such as `feat/14-dark-theme`.
+2. [Choose an issue](#choose-an-issue), and say in a comment that you are working on it. A small change does not need an issue. For a large one, wait for a maintainer to agree before you start.
+3. Create a branch from an up-to-date `main`, named `<type>/<issue>-<slug>`, such as `feat/14-dark-theme`, or `<type>/<slug>` without an issue.
 4. Make the change. The [documentation](docs/README.md#conventions) lists the conventions for each kind of file.
 5. Run the checks:
 
@@ -25,7 +41,7 @@ Look in the [open issues](https://github.com/famiglio/rede/issues) first. If nob
 6. Stage the files, and commit them with `pnpm commit`.
 7. Push the branch, and open a draft pull request. Mark it as ready when the checks pass.
 
-[Work on an issue](docs/work-on-issue.md) explains each step in full.
+Two standards have all the rules: [Work on an issue](standards/work-on-issue.md) and [Pull requests](standards/pull-requests.md).
 
 ## What we look for
 
