@@ -180,7 +180,6 @@ async function main(): Promise<void> {
     allowMajor: values['allow-major'],
     lts: values.lts,
   });
-  const command = `pnpm version:fix:node${values.lts ? ' --lts' : ''}`;
 
   const changes = [
     current.nvmrc !== expected.nvmrc &&
@@ -196,9 +195,7 @@ async function main(): Promise<void> {
     console.log(`Updated:\n  ${changes.join('\n  ')}`);
   } else {
     console.error(`Outdated:\n  ${changes.join('\n  ')}`);
-    console.error(
-      `Run ${command}${values['allow-major'] ? ' --allow-major' : ''} to update.`,
-    );
+    console.error('Run this script again with --fix to update.');
     process.exitCode = 1;
   }
 
@@ -208,7 +205,7 @@ async function main(): Promise<void> {
       release.lts !== false && parseMajor(release.version) === newerMajor,
   );
   console.warn(
-    `Node.js ${newerMajor} is available${isLts ? ' (LTS)' : ', but it is not LTS yet'}. A new major can break things: read its release notes, then run ${command} --allow-major.`,
+    `Node.js ${newerMajor} is available${isLts ? ' (LTS)' : ', but it is not LTS yet'}. A new major can break things: read its release notes, then run this script again with --fix --allow-major.`,
   );
 }
 

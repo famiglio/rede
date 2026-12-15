@@ -20,6 +20,8 @@ reviews:
       filePatterns:
         - files: 'docs/architecture.md'
           applyTo: '**'
+        - files: 'standards/javascript-conventions.md'
+          applyTo: '**/*.js,**/*.mjs,**/*.cjs,**/*.ts,**/*.mts,**/*.cts'
         - files: 'standards/packagejson-conventions.md'
           applyTo: 'package.json'
         - files: 'standards/scripts-conventions.md'
