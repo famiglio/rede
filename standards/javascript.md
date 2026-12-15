@@ -1,10 +1,12 @@
 ---
-summary: JavaScript and TypeScript files are ES modules with clear comments and strict types, so that they run without a build and explain themselves.
+summary: JavaScript and TypeScript files are ES modules with clear comments, so that they run everywhere and explain themselves.
 ---
 
 # JavaScript
 
-These rules are for every JavaScript and TypeScript file that people write, configuration files and tests included. Node.js can then run the files without a build, and a reader understands a file before reading its code.
+These rules are for every JavaScript and TypeScript file that people write, configuration files and tests included. The files then run in Node.js, in browsers and in other tools, and a reader understands a file before reading its code.
+
+TypeScript files follow the rules of [TypeScript](typescript.md) too.
 
 ## Rules
 
@@ -16,7 +18,7 @@ A file **must** start with an `@file` comment that says what it is for.
 
 Good:
 
-```ts
+```js
 /**
  * @file Compares the Node.js version of `.nvmrc` with the latest release.
  */
@@ -24,37 +26,65 @@ Good:
 
 Bad:
 
-```ts
+```js
 // version stuff
 ```
 
 ### `documented-functions`
 
-Each function, class, interface and type that has a name **must** have a JSDoc comment that starts with a sentence about what it does or is.
+Each function and class that has a name **must** have a JSDoc comment that starts with a sentence about what it does or is.
 
 **Why:** editors show this comment wherever the code is used.
 
 Good:
 
-```ts
+```js
 /**
  * Reads the major of an exact version.
  *
- * @param version - A version, such as `26.15.0`.
- * @returns The major, or `undefined` for a range.
+ * @param {string} version - A version, such as `26.15.0`.
+ * @returns {number | undefined} The major, or `undefined` for a range.
  */
-function parseMajor(version: string): number | undefined {
+function parseMajor(version) {
   // ...
 }
 ```
 
 Bad:
 
-```ts
+```js
 /** parseMajor */
-function parseMajor(version: string): number | undefined {
+function parseMajor(version) {
   // ...
 }
+```
+
+### `types-in-jsdoc`
+
+In a JavaScript file, the JSDoc comment of a function **must** have the types of its parameters and of its result.
+
+**Why:** JavaScript has no other place for them, and editors use them to find mistakes.
+
+Good:
+
+```js
+/**
+ * Counts the files of a folder.
+ *
+ * @param {string} folder - The path of the folder.
+ * @returns {number} How many files it has.
+ */
+```
+
+Bad:
+
+```js
+/**
+ * Counts the files of a folder.
+ *
+ * @param folder - The path of the folder.
+ * @returns How many files it has.
+ */
 ```
 
 ### `no-history-comments`
@@ -65,7 +95,7 @@ A comment **must not** hold authors, dates, versions or a list of changes.
 
 Good:
 
-```ts
+```js
 /**
  * @file Reads the settings of the theme.
  */
@@ -73,33 +103,11 @@ Good:
 
 Bad:
 
-```ts
+```js
 /**
  * @file Reads the settings of the theme.
  * @author Ada
  * @version 1.2, fixed the colors
- */
-```
-
-### `no-repeated-types`
-
-In TypeScript, a JSDoc comment **must not** repeat the types.
-
-**Why:** the code already has them, and two copies can disagree.
-
-Good:
-
-```ts
-/**
- * @param port - The first port to try.
- */
-```
-
-Bad:
-
-```ts
-/**
- * @param {number} port - The first port to try.
  */
 ```
 
@@ -111,10 +119,10 @@ A file **must** be an ES module. `require()` and `module.exports` are only for a
 
 Good:
 
-```ts
+```js
 import { parse } from 'yaml';
 
-export function readSettings(): Settings {
+export function readSettings() {
   // ...
 }
 ```
@@ -153,99 +161,45 @@ The import of a module that is part of Node.js **must** have the `node:` prefix.
 
 Good:
 
-```ts
+```js
 import { readFileSync } from 'node:fs';
 ```
 
 Bad:
 
-```ts
+```js
 import { readFileSync } from 'fs';
 ```
 
-### `removable-types`
+### `no-import-effects`
 
-TypeScript code **must** use only syntax that disappears with the types. `enum`, `namespace` with code, and parameter properties are not allowed.
+Importing a file **must not** start any work, such as writing files or calling a server. Only the file that people run does it, behind `import.meta.main`.
 
-**Why:** Node.js removes the types and runs the rest. It cannot run syntax that has to be translated.
-
-Good:
-
-```ts
-const levels = { high: 2, low: 1 } as const;
-```
-
-Bad:
-
-```ts
-enum Level {
-  Low = 1,
-  High = 2,
-}
-```
-
-### `explicit-export-types`
-
-An exported function **must** have a return type.
-
-**Why:** a change inside the function cannot change what other files receive without an error.
+**Why:** tests and other files can then import the functions safely.
 
 Good:
 
-```ts
-export function countFiles(folder: string): number {
+```js
+export async function publish() {
   // ...
 }
+
+if (import.meta.main) {
+  await publish();
+}
 ```
 
 Bad:
 
-```ts
-export function countFiles(folder: string) {
+```js
+export async function publish() {
   // ...
 }
-```
 
-### `type-imports`
-
-The import of a type **must** use `import type`, or `type` before its name.
-
-**Why:** Node.js removes the import with the types. Otherwise it looks for a value that does not exist.
-
-Good:
-
-```ts
-import type { Settings } from './settings.ts';
-```
-
-Bad:
-
-```ts
-import { Settings } from './settings.ts';
-```
-
-### `no-any`
-
-TypeScript code **must not** use `any`. Use `unknown`, and check the value before you use it.
-
-**Why:** `any` turns off the type checker for everything that the value touches.
-
-Good:
-
-```ts
-function readName(value: unknown): string {
-  return typeof value === 'string' ? value : '';
-}
-```
-
-Bad:
-
-```ts
-function readName(value: any): string {
-  return value.name;
-}
+await publish();
 ```
 
 ## Exceptions
 
-Generated files, such as build output, do not follow these rules.
+- Generated files, such as build output, do not follow these rules.
+- `import.meta.main` needs Node.js 24.2 or later. With an older version, put the work in a file that nothing imports.

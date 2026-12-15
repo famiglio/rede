@@ -4,7 +4,7 @@ summary: The scripts of a repository are tested TypeScript files that only check
 
 # Scripts
 
-The files in `scripts/` automate the work on a repository. People trust them to change their files, so they follow these rules and the [JavaScript standard](javascript.md). These rules are for Node.js projects.
+The files in `scripts/` automate the work on a repository. People trust them to change their files, so they follow these rules, [JavaScript](javascript.md) and [TypeScript](typescript.md). These rules are for Node.js projects.
 
 ## Rules
 
