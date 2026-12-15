@@ -2,7 +2,7 @@
 
 > Counsel for humans and agents.
 
-The Famiglio standards, and the skills that apply them, packaged as an [Agent Plugin](https://agent-plugins.org/specification) for Claude Code and Antigravity. People read the standards; agents load the skills, which cite the requirements of the standards by ID, such as `CM-6`.
+The Famiglio standards, and the skills that apply them, packaged as an [Agent Plugin](https://agent-plugins.org/specification) for Claude Code and Antigravity. People read the standards; agents load the skills, which cite the rules of the standards by name, such as `commit-messages/short-lines`.
 
 ## Philosophy
 

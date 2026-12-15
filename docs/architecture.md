@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling only. The standards, the skills and the plugin manifests are **not here yet**: the sections marked _planned_ describe the intended design, not files that exist.
+The repository holds its tooling and the first [standards](../standards/README.md). The skills and the plugin manifests are **not here yet**: the next section describes the intended design, not files that all exist.
 
 ## Parts (planned)
 
@@ -31,6 +31,7 @@ flowchart LR
 | Path                                      | What it holds                                                                        |
 | ----------------------------------------- | ------------------------------------------------------------------------------------ |
 | `docs/`                                   | The documentation of rede itself                                                     |
+| `standards/`                              | The standards, and how to write one                                                  |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests                          |
 | `.github/workflows/`                      | The CI workflows                                                                     |
 | `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                    |

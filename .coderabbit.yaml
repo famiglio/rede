@@ -26,6 +26,8 @@ reviews:
           applyTo: 'scripts/**'
         - files: 'docs/workflows-conventions.md'
           applyTo: '.github/workflows/**'
+        - files: 'standards/README.md'
+          applyTo: 'standards/**'
         - files: 'docs/skills-conventions.md'
           applyTo: 'skills/**'
 
