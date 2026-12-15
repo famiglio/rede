@@ -33,7 +33,7 @@ Read the document that covers the files you change, and the standard that it lin
 | Files                  | Document                                                         |
 | ---------------------- | ---------------------------------------------------------------- |
 | `package.json` scripts | [package.json conventions](standards/packagejson-conventions.md) |
-| `scripts/`             | [Scripts conventions](docs/scripts-conventions.md)               |
+| `scripts/`             | [Scripts conventions](standards/scripts-conventions.md)          |
 | `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)           |
 | `standards/`           | [Standards](standards/README.md)                                 |
 | `skills/` (planned)    | [Skills conventions](docs/skills-conventions.md)                 |
