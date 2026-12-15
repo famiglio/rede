@@ -28,14 +28,14 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Before you edit
 
-Read the document that covers the files you change, and the standard that it links to. Names of files follow the [file names standard](standards/filenames-conventions.md).
+Read the standard that covers the files you change. Names of files follow the [file names standard](standards/filenames-conventions.md).
 
 | Files                  | Document                                                         |
 | ---------------------- | ---------------------------------------------------------------- |
 | JavaScript, TypeScript | [JavaScript conventions](standards/javascript-conventions.md)    |
 | `package.json` scripts | [package.json conventions](standards/packagejson-conventions.md) |
 | `scripts/`             | [Scripts conventions](standards/scripts-conventions.md)          |
-| `.github/workflows/`   | [Workflows conventions](docs/workflows-conventions.md)           |
+| `.github/workflows/`   | [Workflows conventions](standards/workflows-conventions.md)      |
 | `standards/`           | [Standards](standards/README.md)                                 |
 | `skills/` (planned)    | [Skills conventions](standards/skills-conventions.md)            |
 

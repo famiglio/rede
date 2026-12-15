@@ -33,6 +33,8 @@ It has these parts, in this order:
 3. **Rules.**
 4. **Exceptions,** only if there are any.
 
+Add it to the table above. If it covers some kinds of files, add it to `code_guidelines` in [`.coderabbit.yaml`](../.coderabbit.yaml) too, so that the reviews check them.
+
 ### Write a rule
 
 ````md
