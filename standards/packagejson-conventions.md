@@ -12,11 +12,11 @@ The `scripts` of every `package.json` follow the same pattern. Someone who knows
 
 A script name **must** have the form `action[:modifier][:target]`, in lowercase, with `:` between the parts and `-` between the words of one part.
 
-| Part     | What it says                    | Examples              |
-| -------- | ------------------------------- | --------------------- |
-| Action   | What the script does            | `lint`, `fmt`, `test` |
-| Modifier | How it changes the action       | `fix`, `update`       |
-| Target   | Which files or things it covers | `js`, `types`, `node` |
+| Part     | What it says                                           | Examples                      |
+| -------- | ------------------------------------------------------ | ----------------------------- |
+| Action   | What the script does, as a verb                        | `lint`, `test`, `update`      |
+| Modifier | Whether it checks or fixes                             | `check`, `fix`                |
+| Target   | Which files or things it covers. It can have two parts | `js`, `types`, `version:node` |
 
 **Why:** with one order, people can guess a name instead of looking for it.
 
@@ -41,7 +41,7 @@ Bad:
 
 ### `check-by-default`
 
-A `lint`, `fmt`, `validate` or `version` script without a modifier **must not** change files, and must fail when it finds a problem.
+A `lint`, `fmt` or `validate` script without a modifier **must not** change files, and must fail when it finds a problem.
 
 **Why:** people and CI can run it without risk.
 
@@ -59,7 +59,10 @@ Bad:
 
 ### `marked-changes`
 
-A script that repairs files **must** have the `fix` modifier, and one that moves to newer versions **must** have the `update` modifier.
+The name of a script that changes files **must** say so, in one of two ways:
+
+- When the action only checks, such as `lint` or `fmt`, add the `fix` modifier: `fmt:fix`.
+- When the action itself means a change, such as `update`, add nothing. The script that only checks then has the `check` modifier: `update:check:version:node`.
 
 **Why:** the name warns people before their files change.
 
@@ -68,14 +71,18 @@ Good:
 ```json
 {
   "fmt:fix": "prettier . --write",
-  "version:update:node": "node scripts/version-node.ts --update"
+  "update:version:node": "node scripts/update-node-version.ts --update",
+  "update:check:version:node": "node scripts/update-node-version.ts"
 }
 ```
 
 Bad:
 
 ```json
-{ "clean-code": "prettier . --write" }
+{
+  "clean-code": "prettier . --write",
+  "version:node": "node scripts/update-node-version.ts --update"
+}
 ```
 
 ### `joined-actions`
@@ -151,13 +158,13 @@ A script **must not** have the name of a package manager command, such as `insta
 Good:
 
 ```json
-{ "version:node": "node scripts/version-node.ts" }
+{ "update:check:version:node": "node scripts/update-node-version.ts" }
 ```
 
 Bad:
 
 ```json
-{ "version": "node scripts/version-node.ts" }
+{ "version": "node scripts/update-node-version.ts" }
 ```
 
 ### `sorted-by-tool`

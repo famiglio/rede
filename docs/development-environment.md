@@ -61,24 +61,24 @@ In Visual Studio Code, open the repository and accept the recommended extensions
 
 Run a script with `pnpm <script>`:
 
-| Script                | What it does                                                                           | Changes files |
-| --------------------- | -------------------------------------------------------------------------------------- | ------------- |
-| `lint+fmt:check`      | Runs `lint`, then `fmt`                                                                | No            |
-| `lint+fmt:fix`        | Runs `lint:fix`, then `fmt:fix`                                                        | Yes           |
-| `lint`                | Checks every file that ESLint supports                                                 | No            |
-| `lint:fix`            | Fixes what ESLint can fix                                                              | Yes           |
-| `fmt`                 | Checks the format with Prettier                                                        | No            |
-| `fmt:fix`             | Formats every file with Prettier                                                       | Yes           |
-| `lint:types`          | Checks the types of every TypeScript file, tests included                              | No            |
-| `validate:configs`    | Checks that the configuration files of the tools are valid                             | No            |
-| `version:node`        | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major | No            |
-| `version:update:node` | Updates both, within the same major                                                    | Yes           |
-| `test`                | Runs the tests                                                                         | No            |
-| `test:coverage`       | Runs the tests, and shows how much of the scripts they cover                           | No            |
-| `lint:commit`         | Checks the messages of the commits that are not in `origin/main` yet                   | No            |
-| `commit`              | Asks questions, writes the commit message, and commits the staged files                | No            |
+| Script                      | What it does                                                                           | Changes files |
+| --------------------------- | -------------------------------------------------------------------------------------- | ------------- |
+| `lint+fmt:check`            | Runs `lint`, then `fmt`                                                                | No            |
+| `lint+fmt:fix`              | Runs `lint:fix`, then `fmt:fix`                                                        | Yes           |
+| `lint`                      | Checks every file that ESLint supports                                                 | No            |
+| `lint:fix`                  | Fixes what ESLint can fix                                                              | Yes           |
+| `fmt`                       | Checks the format with Prettier                                                        | No            |
+| `fmt:fix`                   | Formats every file with Prettier                                                       | Yes           |
+| `lint:types`                | Checks the types of every TypeScript file, tests included                              | No            |
+| `validate:configs`          | Checks that the configuration files of the tools are valid                             | No            |
+| `update:check:version:node` | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major | No            |
+| `update:version:node`       | Updates both, within the same major                                                    | Yes           |
+| `test`                      | Runs the tests                                                                         | No            |
+| `test:coverage`             | Runs the tests, and shows how much of the scripts they cover                           | No            |
+| `lint:commit`               | Checks the messages of the commits that are not in `origin/main` yet                   | No            |
+| `commit`                    | Asks questions, writes the commit message, and commits the staged files                | No            |
 
-The two `version` scripts look only at LTS releases of Node.js. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
+The two `update` scripts look only at LTS releases of Node.js. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
 `lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. [package.json conventions](packagejson-conventions.md) explains the names.
 
