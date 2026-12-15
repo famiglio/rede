@@ -27,7 +27,7 @@
   ],
   "scripts": {
     ".cmd:commitlint": "pnpm exec commitlint --verbose",
-    ".cmd:czg": "pnpm exec czg emoji",
+    ".cmd:czg": "pnpm exec czg",
     ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
     ".cmd:lefthook": "pnpm exec lefthook",
     ".cmd:prettier": "pnpm exec prettier --ignore-unknown",
