@@ -18,7 +18,7 @@ reviews:
     code_guidelines:
       enabled: true
       filePatterns:
-        - files: 'docs/architecture.md'
+        - files: 'ARCHITECTURE.md'
           applyTo: '**'
         - files: 'standards/javascript.md'
           applyTo: '**/*.js,**/*.mjs,**/*.cjs,**/*.ts,**/*.mts,**/*.cts'

@@ -106,4 +106,4 @@ When a hook blocks a commit, fix the problem that it reports, stage the files, a
 3. Stage the files and run `pnpm commit`, or write the message yourself, such as `docs: add a setup guide`.
 4. Push the branch and open a pull request. GitHub runs the lint, type and format checks, and the tests.
 
-[Work on an issue](../standards/work-on-issue.md) and [Pull requests](../standards/pull-requests.md) have all the rules for these steps. [Architecture](architecture.md) explains what each file and folder is for.
+[Work on an issue](../standards/work-on-issue.md) and [Pull requests](../standards/pull-requests.md) have all the rules for these steps. [Architecture](../ARCHITECTURE.md) explains what each file and folder is for.
