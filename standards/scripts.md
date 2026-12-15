@@ -116,23 +116,25 @@ scripts/node-version.ts
 tests/node.ts
 ```
 
-### `safe-tests`
+### `tested-flags`
 
-The test **must** check that the script changes nothing without flags, and that `--fix` writes the right result. It **must** work in a temporary folder, never on the files of the repository.
+The tests of a script **must** check that it changes nothing without flags, and that `--fix` writes the right result. The other rules for tests are in [Testing](testing.md).
 
-**Why:** these are the two promises of a script, and a test that fails must not leave damage.
+**Why:** these are the two promises of a script.
 
 Good:
 
 ```ts
-const root = mkdtempSync(path.join(tmpdir(), 'node-version-'));
+it('changes nothing without flags', () => {
+  // ...
+});
+
+it('updates the version with --fix', () => {
+  // ...
+});
 ```
 
-Bad:
-
-```ts
-const root = process.cwd();
-```
+Bad: the tests only check that `--fix` ends without an error.
 
 ### `safe-import`
 
