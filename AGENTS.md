@@ -21,6 +21,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 | Run all the tests     | `pnpm test`                              | No            |
 | Run one test file     | `pnpm test scripts/node-version.test.ts` | No            |
 | Check tool settings   | `pnpm validate:configs`                  | No            |
+| Check the skills      | `pnpm validate:skills`                   | No            |
 | Check commit messages | `pnpm lint:commit`                       | No            |
 
 - Use pnpm, never npm or yarn.
