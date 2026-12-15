@@ -150,6 +150,36 @@ export function writeNodeVersions(
 }
 
 /**
+ * Says whether a value is a release.
+ *
+ * @param value - Any value.
+ * @returns Whether it has the fields of a release.
+ */
+function isRelease(value: unknown): value is NodeRelease {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'version' in value &&
+    typeof value.version === 'string' &&
+    'lts' in value &&
+    (value.lts === false || typeof value.lts === 'string')
+  );
+}
+
+/**
+ * Checks the list of releases that nodejs.org sends.
+ *
+ * @param data - The content of the answer.
+ * @returns The same list, when every release is valid.
+ */
+export function parseReleases(data: unknown): NodeRelease[] {
+  if (Array.isArray(data) && data.length > 0 && data.every(isRelease)) {
+    return data;
+  }
+  throw new Error(`${RELEASES_URL} did not send a list of releases.`);
+}
+
+/**
  * Downloads the list of releases.
  *
  * @returns Every release, prereleases included, newest first.
@@ -161,8 +191,7 @@ async function fetchReleases(): Promise<NodeRelease[]> {
   if (!response.ok) {
     throw new Error(`${RELEASES_URL} answered ${response.status}.`);
   }
-  // Node.js publishes this list, and every release has these fields.
-  return (await response.json()) as NodeRelease[];
+  return parseReleases(await response.json());
 }
 
 /**

@@ -32,6 +32,7 @@ function isExecutable(file: string): boolean {
     accessSync(file, constants.X_OK);
     return statSync(file).isFile();
   } catch {
+    // The file is missing, or this person cannot run it: try the next folder.
     return false;
   }
 }

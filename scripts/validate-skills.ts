@@ -151,8 +151,10 @@ function listGitIgnored(root: string): Set<string> {
     );
     const files = list.split('\0').filter((file) => file !== '');
     return new Set(files.map((file) => path.resolve(top, file)));
-  } catch {
-    throw new Error('--include-gitignore works only in a Git repository.');
+  } catch (error) {
+    throw new Error('--include-gitignore works only in a Git repository.', {
+      cause: error,
+    });
   }
 }
 
@@ -179,9 +181,10 @@ function createIgnoreRule(value: string, root: string): IsIgnored {
       }
       return false;
     };
-  } catch {
+  } catch (error) {
     throw new Error(
       `--ignore "${value}" is not a path that exists, or a valid regular expression.`,
+      { cause: error },
     );
   }
 }

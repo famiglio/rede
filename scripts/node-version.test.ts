@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   type NodeRelease,
+  parseReleases,
   planNodeVersion,
   readNodeVersions,
   run,
@@ -32,7 +33,7 @@ const onlyLts = { allowMajor: false, lts: true };
 /**
  * Gives the fixed list of releases, instead of downloading it.
  *
- * @returns The releases.
+ * @returns The same list for every test.
  */
 function loadReleases(): Promise<readonly NodeRelease[]> {
   return Promise.resolve(releases);
@@ -96,6 +97,24 @@ describe('planNodeVersion', () => {
     expect(() => planNodeVersion('99.0.0', releases, every)).toThrow(
       'Node.js 99 has no release.',
     );
+  });
+});
+
+describe('parseReleases', () => {
+  it('accepts a list of releases, with other fields too', () => {
+    const data = [{ date: '2026-12-01', lts: false, version: 'v27.1.0' }];
+
+    expect(parseReleases(data)).toEqual(data);
+  });
+
+  it.each([
+    ['an object', {}],
+    ['an empty list', []],
+    ['a list with nothing in it', [null]],
+    ['a release without a version', [{ lts: false }]],
+    ['a release with a wrong lts', [{ lts: true, version: 'v27.1.0' }]],
+  ])('refuses %s', (_, data) => {
+    expect(() => parseReleases(data)).toThrow('did not send a list');
   });
 });
 
