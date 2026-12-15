@@ -14,6 +14,8 @@ Include what you can of:
 - what an attacker could do with it
 - a fix, if you have one to suggest
 
+Remove real passwords, tokens and personal data from your examples.
+
 ## What happens next
 
 - We acknowledge your report within **3 business days**.

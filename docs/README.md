@@ -36,6 +36,7 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 | Documentation                                 | [Documentation](../standards/documentation.md)         |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`         | [AI agents](../standards/ai-agents.md)                 |
 | `README.md`, `.gitignore`, `.editorconfig`    | [Repository](../standards/repository.md)               |
+| `SECURITY.md`                                 | [Vulnerabilities](../standards/vulnerabilities.md)     |
 | Versions, changelog, publishing               | [Releases](../standards/releases.md)                   |
 | `standards/`                                  | [Standards](../standards/README.md)                    |
 | `skills/`                                     | [Skills](../standards/skills.md)                       |
@@ -43,7 +44,8 @@ The conventions are [standards](../standards/README.md). Read the one that cover
 ## Security
 
 - [Secrets](../standards/secrets.md): how to keep them safe, and what to do when one leaks.
-- [Report a security vulnerability](report-security-vulnerability.md): how to tell the maintainers in private.
+- [Security policy](../SECURITY.md): how to report a vulnerability to the maintainers in private.
+- [Vulnerabilities](../standards/vulnerabilities.md): what the maintainers do with a report.
 
 ## Add a page
 

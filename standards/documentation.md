@@ -38,7 +38,6 @@ Good:
 
 ```text
 docs/development-environment.md
-docs/report-security-vulnerability.md
 ```
 
 Bad:
