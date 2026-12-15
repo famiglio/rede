@@ -80,7 +80,7 @@ Run a script with `pnpm <script>`:
 
 The two `version` scripts look only at LTS releases of Node.js. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
-`lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. [package.json conventions](packagejson-conventions.md) explains the names.
+`lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. [package.json conventions](../standards/packagejson-conventions.md) explains the names.
 
 ### Git hooks
 
