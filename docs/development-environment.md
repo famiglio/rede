@@ -74,12 +74,16 @@ Run a script with `pnpm <script>`:
 | `validate:skills`    | Checks every `SKILL.md` in `skills/` against the [skills standard](../standards/skills.md) | No            |
 | `version:check:node` | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major     | No            |
 | `version:fix:node`   | Updates both, within the same major                                                        | Yes           |
+| `version:check:pnpm` | Checks that `packageManager` has the latest release of its pnpm major                      | No            |
+| `version:fix:pnpm`   | Updates it with `pnpm self-update`, within the same major                                  | Yes           |
 | `test`               | Runs the tests                                                                             | No            |
 | `test:coverage`      | Runs the tests, and shows how much of the scripts they cover                               | No            |
 | `lint:commit`        | Checks the messages of the commits that are not in `origin/main` yet                       | No            |
 | `commit`             | Asks questions, writes the commit message, and commits the staged files                    | No            |
 
-The two `version` scripts look only at LTS releases of Node.js. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
+The two `version` scripts for Node.js look only at LTS releases. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
+
+`version:fix:pnpm` also updates `pnpm-lock.yaml`, and the pnpm of your computer. It never moves to a newer major: a person decides that, after reading the release notes, and adds `--allow-major`.
 
 `lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. The [package.json standard](../standards/packagejson.md) explains the names.
 

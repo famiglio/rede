@@ -36,6 +36,7 @@
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
     ".script:node-version": "node scripts/node-version.ts --lts",
+    ".script:pnpm-version": "node scripts/pnpm-version.ts",
     ".script:validate-skills": "node scripts/validate-skills.ts",
     "commit": "pnpm run .cmd:czg",
     "fmt": "pnpm run .cmd:prettier . --check",
@@ -62,7 +63,9 @@
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
     "version:check:node": "pnpm run .script:node-version",
-    "version:fix:node": "pnpm run .script:node-version --fix"
+    "version:check:pnpm": "pnpm run .script:pnpm-version",
+    "version:fix:node": "pnpm run .script:node-version --fix",
+    "version:fix:pnpm": "pnpm run .script:pnpm-version --fix"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
