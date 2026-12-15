@@ -23,6 +23,12 @@ This repository is also a plugin for Claude Code, with [skills](skills) that app
 
 Start from the [list of the standards](standards/README.md), which groups them by topic.
 
+## Use them in your project
+
+With the plugin loaded in Claude Code, ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
+
+To change a rule, do not edit the copy: write the change in `docs/standards/<standard>.local.md`. It wins over the standard, and an update never touches it.
+
 ## Work on rede
 
 You need [Git](https://git-scm.com/downloads), [pnpm](https://pnpm.io/installation), and Node.js in the version that [`.nvmrc`](.nvmrc) names.
