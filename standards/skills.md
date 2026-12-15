@@ -245,6 +245,32 @@ Good: `SKILL.md` links to both `security-checklist.md` and `test-checklist.md`.
 
 Bad: `SKILL.md` links to `security-checklist.md`, which links to `test-checklist.md`.
 
+### `linked-standards`
+
+A skill that applies a standard **must** tell the agent to read it, at `${CLAUDE_PLUGIN_ROOT}/standards/`, and say in words where that folder is. It **must not** copy the rules. Its `allowed-tools` must let the agent read that folder.
+
+**Why:** a copy becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin, and the words help the agents that do not. With only a relative path, an agent can look in the project of the user. Without the permission, Claude Code can refuse to read a file outside that project.
+
+Good:
+
+```md
+---
+name: write-commit
+description: Writes Git commits that hold one change each. Use when the user asks to commit.
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
+---
+
+# Write a commit
+
+1. Read `${CLAUDE_PLUGIN_ROOT}/standards/git-commits.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
+```
+
+Bad:
+
+```md
+1. Read `standards/git-commits.md`.
+```
+
 ### `english-names`
 
 Names and descriptions **must** be in English.
