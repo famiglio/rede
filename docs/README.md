@@ -15,14 +15,14 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 
 ## Conventions
 
-Read the one that covers the files you change. The pages in this folder link to the standard that has the rules, and add what is specific to this repository. Names of files follow the [file names standard](../standards/filenames-conventions.md).
+The conventions are [standards](../standards/README.md). Read the one that covers the files you change. Names of files follow the [file names standard](../standards/filenames-conventions.md).
 
 | Files                           | Document                                                            |
 | ------------------------------- | ------------------------------------------------------------------- |
 | JavaScript and TypeScript       | [JavaScript conventions](../standards/javascript-conventions.md)    |
 | The `scripts` of `package.json` | [package.json conventions](../standards/packagejson-conventions.md) |
 | `scripts/`                      | [Scripts conventions](../standards/scripts-conventions.md)          |
-| `.github/workflows/`            | [Workflows conventions](workflows-conventions.md)                   |
+| `.github/workflows/`            | [Workflows conventions](../standards/workflows-conventions.md)      |
 | `standards/`                    | [Standards](../standards/README.md)                                 |
 | `skills/` (planned)             | [Skills conventions](../standards/skills-conventions.md)            |
 
@@ -32,4 +32,4 @@ Read the one that covers the files you change. The pages in this folder link to 
 
 ## Add a page
 
-Name the file in lowercase with `-` between words, and link it from this page. If it sets rules for some files, add it to `code_guidelines` in [`.coderabbit.yaml`](../.coderabbit.yaml) too, so that the reviews check them.
+Name the file in lowercase with `-` between words, and link it from this page. Do not write conventions here: they go in a [standard](../standards/README.md#write-a-standard).

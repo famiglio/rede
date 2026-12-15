@@ -64,4 +64,6 @@ The same tools run at two points:
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
 
-To run both on the whole repository, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to fix what can be fixed.
+The [ruleset of `main`](../.github/rulesets/protect-default-branch.json) requires the jobs on GitHub by their names: **Code quality**, **Test coverage**, **PR title**, **Workflows** and **Configs**. When you change the name of a job, update the ruleset, on GitHub too. Renovate updates the pinned actions, and the version in their comments.
+
+To run ESLint and Prettier on the whole repository, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to fix what can be fixed.

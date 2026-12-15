@@ -26,7 +26,7 @@ reviews:
           applyTo: 'package.json'
         - files: 'standards/scripts-conventions.md'
           applyTo: 'scripts/**'
-        - files: 'standards/workflows-conventions.md,docs/workflows-conventions.md'
+        - files: 'standards/workflows-conventions.md'
           applyTo: '.github/workflows/**'
         - files: 'standards/filenames-conventions.md'
           applyTo: '**'

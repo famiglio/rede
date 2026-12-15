@@ -29,6 +29,32 @@ pr-title-check.yml
 PR_Title.yaml
 ```
 
+### `usual-actions`
+
+A file name **must** start with the action of this table that fits. If none fits, choose a clear one, and use it for every workflow of the same kind.
+
+| Action     | What it does                                              | Example                  |
+| ---------- | --------------------------------------------------------- | ------------------------ |
+| `check`    | Finds problems in code, text or workflows                 | `check-code-quality.yml` |
+| `test`     | Runs the tests                                            | `test-coverage.yml`      |
+| `validate` | Checks configuration files with the tools that read them  | `validate-configs.yml`   |
+| `deploy`   | Puts a version online. The target is the environment      | `deploy-staging.yml`     |
+| `publish`  | Sends a package to a registry. The target is the registry | `publish-npm.yml`        |
+
+**Why:** the same kind of workflow has the same name in every project.
+
+Good:
+
+```text
+publish-npm.yml
+```
+
+Bad:
+
+```text
+release-to-npm.yml
+```
+
 ### `no-generic-name`
 
 A workflow file **must not** have a generic name, or the name of a tool.
@@ -89,6 +115,47 @@ Bad:
 jobs:
   check:
     runs-on: ubuntu-latest
+```
+
+### `project-scripts`
+
+When a script of `package.json` does what a step needs, the step **must** call that script, and not repeat its command.
+
+**Why:** the same check runs on a computer and on GitHub, so people can find a problem before they push.
+
+Good:
+
+```yaml
+- name: Lint
+  run: pnpm lint
+```
+
+Bad:
+
+```yaml
+- name: Lint
+  run: pnpm exec eslint .
+```
+
+### `one-step-per-check`
+
+Each check **must** have its own step, with a name.
+
+**Why:** the step that fails says what is wrong, without reading the log.
+
+Good:
+
+```yaml
+- name: Lint
+  run: pnpm lint
+- name: Format
+  run: pnpm fmt
+```
+
+Bad:
+
+```yaml
+- run: pnpm lint && pnpm fmt
 ```
 
 ### `read-only-permissions`
