@@ -26,6 +26,20 @@ gh pr list
 
 Bad: a second plan for a dark theme, while the first one is still open.
 
+### `no-duplicate-issue`
+
+Before you open an issue, you **must** look for one about the same problem or idea, closed issues included. If there is one, add what you know in a comment.
+
+**Why:** everything about a problem stays in one place.
+
+Good:
+
+```sh
+gh issue list --state all --search "dark theme"
+```
+
+Bad: three issues about the same broken link.
+
 ### `agreed-large-change`
 
 A large change **must** have an issue that a maintainer agreed to before the work starts. A change is large when it needs more than one pull request, or changes how people use the project.
@@ -48,7 +62,7 @@ Bad: an issue called "Anyone can read the tokens of other users".
 
 ### `clear-issue`
 
-An issue **must** have a title that is an order, and a body that says what to change, why, and how to check the result.
+An issue **must** have a title that is an order, and a body that says what to change, why, and how to check the result. Use the forms of the repository, if there are any.
 
 **Why:** someone who was not in the conversation can do the work.
 
@@ -70,6 +84,26 @@ Bad:
 The colors are not great.
 ```
 
+### `usual-labels`
+
+An issue **must** have the label of this table that fits:
+
+| Label              | Use it for                                           |
+| ------------------ | ---------------------------------------------------- |
+| `bug`              | Something that does not work                         |
+| `accessibility`    | A barrier for people with disabilities               |
+| `documentation`    | Documentation that is wrong or incomplete            |
+| `enhancement`      | A new feature or an improvement                      |
+| `question`         | An issue that needs more information before the work |
+| `good first issue` | A good start for someone who is new to the project   |
+| `help wanted`      | Work that the maintainers would like to give away    |
+
+**Why:** people find the work that they can do, and the same label means the same thing in every project.
+
+Good: `documentation` and `good first issue`, on a page with a broken link.
+
+Bad: a new label `docs-problem`, next to `documentation`.
+
 ### `plan-issue`
 
 Work with more than one step **must** have one issue for each step, and a plan issue with a task list that links them.
@@ -89,7 +123,7 @@ Bad: one issue for the colors, the switch, the settings and the documentation.
 
 ### `claim-first`
 
-Before you start an issue, you **must** say in a comment that you are working on it, and when you expect to finish.
+Before you start an issue, you **must** say in a comment that you are working on it, and when you expect to finish. A maintainer then assigns it to you.
 
 **Why:** other people choose something else, and know when to ask.
 
