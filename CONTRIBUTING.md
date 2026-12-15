@@ -6,7 +6,7 @@ Thank you for your help. You can report a bug, suggest an idea, improve the docu
 
 Look in the [open issues](https://github.com/famiglio/rede/issues), or [open a new one](https://github.com/famiglio/rede/issues/new/choose) with one of the forms. [Work on an issue](standards/work-on-issue.md) has the rules for writing, choosing and claiming an issue, and explains the labels.
 
-**Never open a public issue for a security problem.** [Report it privately](docs/report-security-vulnerability.md).
+**Never open a public issue for a security problem.** [Report it privately](SECURITY.md).
 
 ## Make a change
 

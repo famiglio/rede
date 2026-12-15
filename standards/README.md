@@ -53,10 +53,11 @@ What every Famiglio project does, and why. People read the standards, and the sk
 
 ## Keep it safe
 
-| Standard                                          | Summary                                                                                                                   |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [Secrets](secrets.md)                             | Secrets stay out of Git, logs and browsers, and one that leaks is replaced at once, so that a mistake does little damage. |
-| [Runtime configuration](runtime-configuration.md) | A program is built once, and reads its settings from the environment when it starts, where it checks them all.            |
+| Standard                                          | Summary                                                                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Secrets](secrets.md)                             | Secrets stay out of Git, logs and browsers, and one that leaks is replaced at once, so that a mistake does little damage.    |
+| [Vulnerabilities](vulnerabilities.md)             | People can report a vulnerability in private, get an answer on time, and hear about it in public only when the fix is ready. |
+| [Runtime configuration](runtime-configuration.md) | A program is built once, and reads its settings from the environment when it starts, where it checks them all.               |
 
 ## Refer to a rule
 

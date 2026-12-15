@@ -58,6 +58,8 @@ reviews:
           applyTo: '**'
         - files: 'standards/secrets.md'
           applyTo: '**'
+        - files: 'standards/vulnerabilities.md'
+          applyTo: 'SECURITY.md'
         - files: 'standards/README.md'
           applyTo: 'standards/**'
         - files: 'standards/skills.md'
