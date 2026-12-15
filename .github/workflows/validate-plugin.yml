@@ -67,6 +67,9 @@ jobs:
       - name: Validate the skills
         run: pnpm validate:skills
 
+      - name: Check the version of the manifests
+        run: pnpm version:check:plugin
+
       - name: Validate the plugin with Claude Code
         run: pnpm validate:plugin:claude
 

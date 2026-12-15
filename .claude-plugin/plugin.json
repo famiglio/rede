@@ -1,7 +1,11 @@
 {
   "name": "rede",
+  "version": "0.13.1",
   "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the skills that apply them.",
-  "author": { "name": "Davide Di Criscito", "url": "https://dcdavidev.me" },
+  "author": {
+    "name": "Davide Di Criscito",
+    "url": "https://dcdavidev.me"
+  },
   "homepage": "https://github.com/famiglio/rede#readme",
   "repository": "https://github.com/famiglio/rede",
   "license": "MIT"
