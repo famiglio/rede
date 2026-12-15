@@ -58,6 +58,8 @@ reviews:
           applyTo: '**'
         - files: 'standards/secrets.md'
           applyTo: '**'
+        - files: 'standards/development-environment.md'
+          applyTo: 'CONTRIBUTING.md'
         - files: 'standards/vulnerabilities.md'
           applyTo: 'SECURITY.md'
         - files: 'standards/README.md'

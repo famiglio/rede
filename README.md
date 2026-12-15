@@ -51,8 +51,7 @@ You need [Git](https://git-scm.com/downloads), [pnpm](https://pnpm.io/installati
 
 Then read:
 
-- [Set up a development environment](docs/development-environment.md), for each step in detail and all the scripts.
-- [Contributing](CONTRIBUTING.md), to report a problem, suggest an idea or send a change.
+- [Contributing](CONTRIBUTING.md), to set up each step in detail, see all the scripts, report a problem or send a change.
 - [Security](SECURITY.md), to report a vulnerability in private.
 
 ## License

@@ -15,18 +15,19 @@ What every Famiglio project does, and why. People read the standards, and the sk
 
 ## Set up a repository
 
-| Standard                                  | Summary                                                                                                                                |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [Repository](repository.md)               | Every repository has the same basic files, so that a new person can understand it, set it up and change it safely.                     |
-| [Branch protection](branch-protection.md) | The default branch accepts only reviewed pull requests with passed checks, so that it always works.                                    |
-| [Workflows](workflows.md)                 | GitHub Actions workflows have names that say what they do, and no more power than they need.                                           |
-| [Quality checks](quality-checks.md)       | The same checks run on every computer, before each commit and in CI, so that problems are found early and by everyone in the same way. |
-| [Dependencies](dependencies.md)           | A project has few dependencies, installs exact versions, and reads each update, so that code from strangers does not surprise it.      |
-| [package.json](packagejson.md)            | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.            |
-| [Scripts](scripts.md)                     | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.          |
-| [Skills](skills.md)                       | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.       |
-| [Monorepos](monorepos.md)                 | The packages of one repository have clear borders, the same commands, and one version of each shared dependency.                       |
-| [Releases](releases.md)                   | A version number says what changes for the users, and every release is approved by a person and published from CI.                     |
+| Standard                                              | Summary                                                                                                                                |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [Repository](repository.md)                           | Every repository has the same basic files, so that a new person can understand it, set it up and change it safely.                     |
+| [Development environment](development-environment.md) | A new person can set up a project by following one short guide, and knows at once that everything works.                               |
+| [Branch protection](branch-protection.md)             | The default branch accepts only reviewed pull requests with passed checks, so that it always works.                                    |
+| [Workflows](workflows.md)                             | GitHub Actions workflows have names that say what they do, and no more power than they need.                                           |
+| [Quality checks](quality-checks.md)                   | The same checks run on every computer, before each commit and in CI, so that problems are found early and by everyone in the same way. |
+| [Dependencies](dependencies.md)                       | A project has few dependencies, installs exact versions, and reads each update, so that code from strangers does not surprise it.      |
+| [package.json](packagejson.md)                        | The scripts of package.json share one naming pattern, so that anyone can guess a command and know whether it changes files.            |
+| [Scripts](scripts.md)                                 | The scripts of a repository are tested TypeScript files that only check by default, so that anyone can run them without risk.          |
+| [Skills](skills.md)                                   | Agent skills are named with a verb and an object, and describe when to use them, so that people and agents choose the right one.       |
+| [Monorepos](monorepos.md)                             | The packages of one repository have clear borders, the same commands, and one version of each shared dependency.                       |
+| [Releases](releases.md)                               | A version number says what changes for the users, and every release is approved by a person and published from CI.                     |
 
 ## Write code
 
