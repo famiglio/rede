@@ -8,6 +8,9 @@
     ':maintainLockFilesWeekly',
     // Pin the GitHub Actions to a commit SHA, with the version in a comment.
     'helpers:pinGitHubActionDigests',
+    // Update the *_VERSION variables of the workflows that have a "# renovate:"
+    // comment above them.
+    'customManagers:githubActionsVersions',
   ],
   // Times are in UTC.
   schedule: ['before 6am on monday'],
@@ -63,7 +66,7 @@
     },
     {
       description: 'Workflow updates use the "ci" commit type.',
-      matchManagers: ['github-actions'],
+      matchFileNames: ['.github/workflows/**'],
       semanticCommitType: 'ci',
     },
     {
