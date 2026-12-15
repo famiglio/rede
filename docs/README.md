@@ -5,9 +5,10 @@ How to work on rede. For what rede is, read the [main README](../README.md).
 ## Start here
 
 1. [Set up a development environment](development-environment.md): install the tools, clone the repository and run the checks.
-2. [Work on an issue](work-on-issue.md): choose an issue, claim it, and deliver it in a pull request.
+2. [Work on an issue](../standards/work-on-issue.md): plan the work, claim an issue and finish it.
+3. [Open a pull request](../standards/pull-requests.md): name the branch, describe the change and get a review.
 
-[Contribute to rede](../CONTRIBUTING.md) is the short version of both.
+[Contribute to rede](../CONTRIBUTING.md) is the short version of all three.
 
 ## Understand the project
 

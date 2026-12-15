@@ -35,9 +35,11 @@ reviews:
         - files: 'standards/skills-conventions.md'
           applyTo: 'skills/**'
 
+  # Start when the pull request is marked as ready: see `draft-first` in
+  # standards/pull-requests.md.
   auto_review:
     enabled: true
-    drafts: true
+    drafts: false
 
   tools:
     # Secrets, GitHub Actions, shell, YAML and dependencies.
