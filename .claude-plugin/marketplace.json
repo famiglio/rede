@@ -1,0 +1,15 @@
+{
+  "name": "famiglio",
+  "owner": {
+    "name": "Famiglio",
+    "url": "https://github.com/famiglio"
+  },
+  "description": "The agent plugins of Famiglio.",
+  "plugins": [
+    {
+      "name": "rede",
+      "source": "./",
+      "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the skills that apply them."
+    }
+  ]
+}
