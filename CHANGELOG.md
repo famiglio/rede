@@ -1,5 +1,15 @@
 # @famiglio/rede
 
+## 0.16.0
+
+### Minor Changes
+
+- [#92](https://github.com/famiglio/rede/pull/92) [`a98c39c`](https://github.com/famiglio/rede/commit/a98c39c6951898b43b73662fa279e8b04169fb28) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `audit-documentation` skill, which compares what the documentation says with the code, the scripts and the settings, and lists what is wrong or missing.
+
+- [#89](https://github.com/famiglio/rede/pull/89) [`230f3a4`](https://github.com/famiglio/rede/commit/230f3a43978a010d0f7cabb8dede5c46237738ac) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `audit-github-actions` skill, which compares the workflows of a project with the `workflows` standard, and lists what is dangerous or wrong.
+
+- [#90](https://github.com/famiglio/rede/pull/90) [`9bd743f`](https://github.com/famiglio/rede/commit/9bd743fe1b90dbc7f4d61fd8766add58129c04a7) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `audit-repository` skill, which compares the basic files and the settings of a repository with the standards, and lists what is missing or wrong.
+
 ## 0.15.0
 
 ### Minor Changes
