@@ -69,6 +69,8 @@ The same tools run at two points:
 | On GitHub   | `pnpm validate:configs`                                                                                                | `.github/workflows/validate-configs.yml`   |
 | On GitHub   | `pnpm validate:skills`, `pnpm version:check:plugin`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
 
+After each push to `main`, `.github/workflows/release-plugin.yml` opens the version pull request, or tags the version that was merged. [Contributing](CONTRIBUTING.md#release-a-new-version) has the steps.
+
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
 
