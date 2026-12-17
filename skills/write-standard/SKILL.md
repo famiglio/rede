@@ -43,4 +43,4 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
 10. See if the project follows the new rules. Do not correct the rest of the project in the same change: list what breaks them for the user, as separate work.
 
-11. Run the checks of the project, and see that the links work. Then tell the user which rules you wrote or changed, which ones you decided alone, and what does not follow them yet. Do not commit, unless the user asked for it.
+11. Run the checks of the project, such as `pnpm validate:standards` in rede, and see that the links work. Then tell the user which rules you wrote or changed, which ones you decided alone, and what does not follow them yet. Do not commit, unless the user asked for it.
