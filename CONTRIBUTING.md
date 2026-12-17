@@ -123,7 +123,7 @@ Run a script with `pnpm <script>`:
 | `validate:plugin`      | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed            | No            |
 | `validate:skills`      | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)                   | No            |
 | `validate:standards`   | Checks the format of the [standards](standards/README.md), and that the rules that other files name exist | No            |
-| `version:check`        | Runs every `version:check:<target>` script                                                                | No            |
+| `version:check`        | Runs every `version:check:<target>` script except `version:check:plugin`                                  | No            |
 | `version:fix`          | Runs every `version:fix:<target>` script except `version:fix:plugin`, one at a time                       | Yes           |
 | `version:check:node`   | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major                    | No            |
 | `version:fix:node`     | Updates both, within the same major                                                                       | Yes           |
@@ -137,6 +137,8 @@ Run a script with `pnpm <script>`:
 | `commit`               | Asks questions, writes the commit message, and commits the staged files                                   | No            |
 | `changeset`            | Asks questions, and writes a changeset                                                                    | Yes           |
 | `release:version`      | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them         | Yes           |
+
+`validate:configs` lets one package, `re2`, run its install script. Renovate reads regular expressions with it: without it, the check accepts some that Renovate then refuses.
 
 The two `version` scripts for Node.js look only at LTS releases. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
