@@ -1,5 +1,15 @@
 # @famiglio/rede
 
+## 0.19.0
+
+### Minor Changes
+
+- [#116](https://github.com/famiglio/rede/pull/116) [`9ecebf8`](https://github.com/famiglio/rede/commit/9ecebf831b1b3e2d1a402ea9fc9a2ad1dcb07f88) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `encrypt-env-file` skill, which encrypts the `.env` files that a team shares, and keeps the private keys out of Git.
+
+- [#117](https://github.com/famiglio/rede/pull/117) [`011578e`](https://github.com/famiglio/rede/commit/011578e641cfbea9366596783b9205f365fc9737) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `prepare-release` skill, which chooses the version from what changes for the users, and writes the changelog in a pull request.
+
+- [#114](https://github.com/famiglio/rede/pull/114) [`b819101`](https://github.com/famiglio/rede/commit/b819101bb568e8a446f343e2becac046771fda17) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `replace-leaked-secret` skill, which guides the answer to a leaked secret: first a new one, then the cleanup.
+
 ## 0.18.0
 
 ### Minor Changes
