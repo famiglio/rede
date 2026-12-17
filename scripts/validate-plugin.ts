@@ -8,6 +8,7 @@
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 
+import { commandCall } from './lib/command-call.ts';
 import { requireCommand } from './lib/require-command.ts';
 
 /**
@@ -63,7 +64,9 @@ export function selectAgents(args: readonly string[]): Agent[] {
  * @returns Whether the plugin is valid.
  */
 function isValidFor(agent: Agent): boolean {
-  const { error, status } = spawnSync(agent, ['plugin', 'validate', '.'], {
+  const { args, file, shell } = commandCall(agent, ['plugin', 'validate', '.']);
+  const { error, status } = spawnSync(file, args, {
+    shell,
     stdio: ['ignore', 'inherit', 'inherit'],
   });
   if (error) {

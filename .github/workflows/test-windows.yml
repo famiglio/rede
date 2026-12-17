@@ -22,18 +22,25 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
-      - name: Where is pnpm
-        run: where.exe pnpm
-      - name: Check the versions of Node.js and pnpm
+      - name: Run all the tests
+        run: pnpm test --reporter=verbose
+      - name: Check the versions
         if: ${{ !cancelled() }}
         run: pnpm version:check
-      - name: Install Claude Code with the official installer
+      - name: Update pnpm
         if: ${{ !cancelled() }}
         run: |
-          irm https://claude.ai/install.ps1 | iex
-          "$HOME\.local\bin" >> $env:GITHUB_PATH
-      - name: Validate the plugin with Claude Code
+          pnpm version:fix:pnpm
+          git diff --stat
+      - name: Validate with claude from npm
         if: ${{ !cancelled() }}
         run: |
+          npm install --global @anthropic-ai/claude-code@2.1.337
           where.exe claude
           pnpm validate:plugin:claude
+      - name: A plugin that is not valid must fail
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          echo '{"name": 3}' > .claude-plugin/plugin.json
+          if pnpm validate:plugin:claude; then echo "::error::It passed."; exit 1; fi
