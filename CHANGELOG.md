@@ -1,5 +1,13 @@
 # @famiglio/rede
 
+## 0.18.0
+
+### Minor Changes
+
+- [#107](https://github.com/famiglio/rede/pull/107) [`ca5b82e`](https://github.com/famiglio/rede/commit/ca5b82e1ad0785ecabc8efaa98778ebd46f55b13) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `configure-coderabbit` skill, which sets up the AI reviews, so that they follow the standards of the project.
+
+- [#108](https://github.com/famiglio/rede/pull/108) [`52b2bd2`](https://github.com/famiglio/rede/commit/52b2bd27ef783aedaf6192371b479d275da751db) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-github-workflow` skill, which writes a workflow that runs the checks or another task, with safe permissions and pinned actions.
+
 ## 0.17.0
 
 ### Minor Changes
