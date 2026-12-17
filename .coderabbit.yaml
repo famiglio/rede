@@ -67,8 +67,8 @@ reviews:
         - files: 'standards/skills.md'
           applyTo: 'skills/**'
 
-  # Start when the pull request is marked as ready: see `draft-first` in
-  # standards/pull-requests.md.
+  # Start when the pull request is marked as ready: see
+  # `pull-requests/draft-first`.
   auto_review:
     enabled: true
     drafts: false

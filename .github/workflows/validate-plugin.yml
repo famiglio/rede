@@ -1,7 +1,7 @@
 name: Validate Plugin
 
-# Checks the plugin manifests and the skills, also the way Claude Code and
-# Antigravity load them. Neither of the two needs to sign in.
+# Checks the plugin manifests, the skills and the standards, also the way
+# Claude Code and Antigravity load them. Neither of the two needs to sign in.
 
 on:
   push:
@@ -66,6 +66,9 @@ jobs:
 
       - name: Validate the skills
         run: pnpm validate:skills
+
+      - name: Validate the standards
+        run: pnpm validate:standards
 
       - name: Check the version of the manifests
         run: pnpm version:check:plugin
