@@ -32,7 +32,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
    ```sh
    gh pr checks
-   gh run view < run > --log-failed
+   gh run view 123456 --log-failed
    ```
 
    If the user asked only for the results, give them, and stop here.
