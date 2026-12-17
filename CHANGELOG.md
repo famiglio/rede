@@ -1,5 +1,15 @@
 # @famiglio/rede
 
+## 0.17.0
+
+### Minor Changes
+
+- [#103](https://github.com/famiglio/rede/pull/103) [`4f88829`](https://github.com/famiglio/rede/commit/4f888290b045e451f3db65ab9c00246b852f9cfe) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `configure-branch-ruleset` skill, which protects the main branch with a ruleset that is kept in a file, and applies it only after a yes.
+
+- [#104](https://github.com/famiglio/rede/pull/104) [`f62c656`](https://github.com/famiglio/rede/commit/f62c65683bde759b4668f9b7bfec27c7592ab130) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `configure-lefthook` skill, which sets up the Git hooks that check the staged files and the commit message.
+
+- [#106](https://github.com/famiglio/rede/pull/106) [`5471d4b`](https://github.com/famiglio/rede/commit/5471d4b0853e6defe447de264bc6013bcd1d6caa) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `configure-renovate` skill, which sets up the pull requests that update the dependencies, with a delay and groups.
+
 ## 0.16.0
 
 ### Minor Changes
