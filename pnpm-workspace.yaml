@@ -2,4 +2,4 @@ allowedDeprecatedVersions:
   mvdan-sh: 0.10.1 # Required by `@eslint/shell`
 
 allowBuilds:
-  lefthook: true # Required by lefthook
+  lefthook: true # It installs the Git hooks.
