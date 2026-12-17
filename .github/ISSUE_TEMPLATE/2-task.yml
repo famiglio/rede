@@ -1,5 +1,6 @@
 name: Task
 description: Propose one change, or one step of a plan.
+labels: [enhancement]
 body:
   - type: markdown
     attributes:

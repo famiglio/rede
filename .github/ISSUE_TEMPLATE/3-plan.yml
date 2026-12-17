@@ -1,5 +1,6 @@
 name: Plan
 description: List the steps of work that needs more than one issue.
+labels: [enhancement]
 title: 'Plan: '
 body:
   - type: markdown
