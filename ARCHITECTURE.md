@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Claude Code and Antigravity have a plugin manifest, and no marketplace lists the plugin yet.
+The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Claude Code and Antigravity have a plugin manifest. Only Claude Code can install the plugin from a marketplace.
 
 ## Parts
 
@@ -37,6 +37,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `skills/`                                 | The agent skills, one folder for each                                                                                        |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                          |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm version:fix:plugin` writes the version of both manifests |
+| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it               |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                          |
 | `.github/workflows/`                      | The CI workflows                                                                                                             |
 | `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                            |

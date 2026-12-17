@@ -138,6 +138,8 @@ The two `version` scripts for Node.js look only at LTS releases. Add `--allow-ma
 
 `validate:plugin:claude` and `validate:plugin:agy` check the plugin with only one of the two agents.
 
+To try your changes to the plugin in Claude Code before they are on `main`, run `claude --plugin-dir ../rede` in the folder of another project, with the path of your copy.
+
 `lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. The [package.json standard](standards/packagejson.md) explains the names.
 
 ## Git hooks
