@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.20.0
+
+### Minor Changes
+
+- [#118](https://github.com/famiglio/rede/pull/118) [`f1ff701`](https://github.com/famiglio/rede/commit/f1ff70141b7bbe6dbf495e9dc241d76d733bfc57) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `publish-package` skill, which prepares the publishing to npm or PyPI from GitHub Actions, without a token, and leaves the approval to a person.
+
 ## 0.19.0
 
 ### Minor Changes
