@@ -118,7 +118,6 @@ Run a script with `pnpm <script>`:
 | `lint:fix`             | Fixes what ESLint can fix                                                                                 | Yes           |
 | `fmt`                  | Checks the format with Prettier                                                                           | No            |
 | `fmt:fix`              | Formats every file with Prettier                                                                          | Yes           |
-| `fmt:fix:changelog`    | Formats only `CHANGELOG.md`. `release:version` runs it                                                    | Yes           |
 | `lint:types`           | Checks the types of every TypeScript file, tests included                                                 | No            |
 | `validate:configs`     | Checks that the configuration files of the tools are valid                                                | No            |
 | `validate:plugin`      | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed            | No            |
