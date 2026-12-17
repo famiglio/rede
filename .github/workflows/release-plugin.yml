@@ -85,6 +85,10 @@ jobs:
     name: Tag and release
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # One release at a time, so two pushes cannot race to tag the same version.
+    concurrency:
+      group: ${{ github.workflow }}-release
+      cancel-in-progress: false
     permissions:
       # Creates the tag and the GitHub release.
       contents: write
@@ -106,8 +110,8 @@ jobs:
           fi
 
           version=$(jq --raw-output .version package.json)
-          if git ls-remote --exit-code --tags origin "refs/tags/v${version}" > /dev/null; then
-            echo "Nothing to release: v${version} has a tag already."
+          if gh release view "v${version}" > /dev/null 2>&1; then
+            echo "Nothing to release: v${version} has a release already."
             exit 0
           fi
 
@@ -118,4 +122,12 @@ jobs:
             echo "::error::CHANGELOG.md has no notes for ${version}."
             exit 1
           fi
-          gh release create "v${version}" --target "$GITHUB_SHA" --title "v${version}" --notes-file "$notes"
+          err="${RUNNER_TEMP}/release.err"
+          if ! gh release create "v${version}" --target "$GITHUB_SHA" --title "v${version}" --notes-file "$notes" 2> "$err"; then
+            if grep -qiE 'already[_ ]exists' "$err"; then
+              echo "Nothing to release: v${version} has a release already."
+              exit 0
+            fi
+            cat "$err" >&2
+            exit 1
+          fi
