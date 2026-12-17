@@ -40,7 +40,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
    claude -p "<request>" --plugin-dir "<folder of the plugin>" --output-format stream-json --verbose
    ```
 
-   - Run it in the folder of the small project. Leave out `--plugin-dir` if the skill is in `.claude/skills/` of that project.
+   - Run it in the folder of the small project. If the skill is not in a plugin, copy its whole folder to `.claude/skills/` of the small project, and leave out `--plugin-dir`.
    - Give only the permissions that the task needs, with `--allowedTools`. Never turn off all the permission checks. Allow the skill too, such as `"Skill(rede:write-skill)"`: without it, the log shows that the agent chose the skill, but the agent never gets the steps.
    - Nothing may reach real people or services: use a local Git remote, and a fake command in the place of one such as `gh`.
    - Read which skill the agent loaded, what it did, and the files that it left. Do not trust only its last message.
