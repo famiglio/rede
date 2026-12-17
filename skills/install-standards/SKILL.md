@@ -40,13 +40,13 @@ The list of the standards in `AGENTS.md` says from which version of rede each co
    diff docs/standards/git-commits.md "${CLAUDE_PLUGIN_ROOT}/standards/git-commits.md"
    ```
 
-   A difference is either an older version of the standard, or an edit of the project. The text alone does not say which, because a new version can also rewrite or remove lines. Look at the history:
+   A difference is either an older version of the standard, or an edit of the project. The text alone does not say which, because a new version can also rewrite or remove lines. Look at the history, and then at the newest commit that `git log` lists, here `1a2b3c4`:
 
    ```sh
    git rev-parse --is-shallow-repository
    git status --short docs/standards/git-commits.md
    git log --follow --oneline -- docs/standards/git-commits.md
-   git show commit of that list docs/standards/git-commits.md AGENTS.md < last > --
+   git show 1a2b3c4 -- docs/standards/git-commits.md AGENTS.md
    ```
 
    - **Nobody edited it** if the file has no changes outside a commit, and its last commit is the one that added it, or one that also changed its version in `AGENTS.md`. Replace it without a question: the old text stays in Git.
