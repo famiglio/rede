@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.15.0
+
+### Minor Changes
+
+- [#84](https://github.com/famiglio/rede/pull/84) [`2e00b17`](https://github.com/famiglio/rede/commit/2e00b17f00b7d06f966af2fe798b28191d1853fc) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-adr` skill, which records a decision that is hard to undo, with its reasons and what else was considered, and replaces an old record without rewriting it.
+
 ## 0.14.0
 
 ### Minor Changes
