@@ -30,8 +30,6 @@ export default defineConfig([
       '**/*.d.ts',
       '**/.agents/**',
       '**/.claude/**',
-      '**/AGENTS.md',
-      '**/CLAUDE.md',
       '**/skills-lock.json',
     ],
     'rede/ignores',
