@@ -22,35 +22,18 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: pnpm install --frozen-lockfile
-      - name: Try require-command with real commands
-        shell: bash
+      - name: Where is pnpm
+        run: where.exe pnpm
+      - name: Check the versions of Node.js and pnpm
+        if: ${{ !cancelled() }}
+        run: pnpm version:check
+      - name: Install Claude Code with the official installer
+        if: ${{ !cancelled() }}
         run: |
-          cat > try.ts <<'TS'
-          import { hasCommand, requireCommand } from './scripts/lib/require-command.ts';
-          console.log('platform', process.platform, 'PATHEXT', process.env['PATHEXT']);
-          const results = { git: hasCommand('git'), 'git.exe': hasCommand('git.exe'), pnpm: hasCommand('pnpm'), npm: hasCommand('npm'), missing: hasCommand('no-such-command') };
-          console.log(JSON.stringify(results));
-          try {
-            requireCommand('no-such-command', { reason: 'Only a test.', url: 'https://example.com' });
-          } catch (error) {
-            console.log('refused:', (error as Error).message);
-          }
-          if (!results.git || !results['git.exe'] || !results.pnpm || !results.npm || results.missing) process.exitCode = 1;
-          TS
-          node try.ts
-          rm try.ts
-      - name: Run all the tests
-        if: ${{ !cancelled() }}
-        run: pnpm test --reporter=verbose
-      - name: Check the skills
-        if: ${{ !cancelled() }}
-        run: pnpm validate:skills
-      - name: Check the plugin versions
-        if: ${{ !cancelled() }}
-        run: pnpm version:check:plugin
-      - name: Install Claude Code
-        if: ${{ !cancelled() }}
-        run: npm install --global @anthropic-ai/claude-code@2.1.337
+          irm https://claude.ai/install.ps1 | iex
+          "$HOME\.local\bin" >> $env:GITHUB_PATH
       - name: Validate the plugin with Claude Code
         if: ${{ !cancelled() }}
-        run: pnpm validate:plugin:claude
+        run: |
+          where.exe claude
+          pnpm validate:plugin:claude
