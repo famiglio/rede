@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { commandCall } from './lib/command-call.ts';
 import { requireCommand } from './lib/require-command.ts';
 
 /**
@@ -144,10 +145,16 @@ export function parseDistTags(output: string): DistTags {
  * @returns Every tag, with its version.
  */
 function viewDistTags(root: string): DistTags {
-  const args = ['view', 'pnpm', 'dist-tags', '--json'];
-  const { error, status, stderr, stdout } = spawnSync('pnpm', args, {
+  const { args, file, shell } = commandCall('pnpm', [
+    'view',
+    'pnpm',
+    'dist-tags',
+    '--json',
+  ]);
+  const { error, status, stderr, stdout } = spawnSync(file, args, {
     cwd: root,
     encoding: 'utf8',
+    shell,
     timeout: 30_000,
   });
   if (error) {
@@ -169,9 +176,11 @@ function viewDistTags(root: string): DistTags {
  * @returns The version, such as `12.29.0`.
  */
 function readRunningVersion(root: string): string {
-  return execFileSync('pnpm', ['--version'], {
+  const { args, file, shell } = commandCall('pnpm', ['--version']);
+  return execFileSync(file, args, {
     cwd: root,
     encoding: 'utf8',
+    shell,
   }).trim();
 }
 
@@ -182,8 +191,10 @@ function readRunningVersion(root: string): string {
  * @param version - The exact version to move to.
  */
 function selfUpdate(root: string, version: string): void {
-  execFileSync('pnpm', ['self-update', version], {
+  const { args, file, shell } = commandCall('pnpm', ['self-update', version]);
+  execFileSync(file, args, {
     cwd: root,
+    shell,
     stdio: 'inherit',
   });
 }
