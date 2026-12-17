@@ -1,0 +1,33 @@
+# @famiglio/rede
+
+## 0.14.0
+
+### Minor Changes
+
+- [#43](https://github.com/famiglio/rede/pull/43) [`b0d0852`](https://github.com/famiglio/rede/commit/b0d0852fa386769ad3435e42efb76f7dfc54a345) Thanks [@dcdavidev](https://github.com/dcdavidev)! - The plugin works in Antigravity too. The README says how to load it.
+
+- [#63](https://github.com/famiglio/rede/pull/63) [`ae7653e`](https://github.com/famiglio/rede/commit/ae7653e14e203952ce3a888a004693df8a94e0f0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `continue-plan` skill, which chooses the next free step of an open plan, claims it, finishes it, and says when the work stops.
+
+- [#58](https://github.com/famiglio/rede/pull/58) [`a3ec201`](https://github.com/famiglio/rede/commit/a3ec201a746b31df6c624f851fc6bfb91dbcfcc4) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `fix-failing-checks` skill, which runs the checks of a project and fixes each failure at its cause, as the `quality-checks` standard says.
+
+- [#65](https://github.com/famiglio/rede/pull/65) [`dd3b28a`](https://github.com/famiglio/rede/commit/dd3b28acde8e77ea8c32fd84869dd4d9c4cdcde0) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Install the plugin in Claude Code from the `famiglio` marketplace, with `claude plugin install rede --marketplace famiglio/rede`.
+
+- [#48](https://github.com/famiglio/rede/pull/48) [`73b9e87`](https://github.com/famiglio/rede/commit/73b9e87eeec5160a112e232b052be55b7396c2e3) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `plan-work` skill, which splits work into GitHub issues as the `work-on-issue` standard says.
+
+- [#50](https://github.com/famiglio/rede/pull/50) [`be8b60b`](https://github.com/famiglio/rede/commit/be8b60bca06e6e84d3095867209cdd6955b86a18) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `review-pull-request` skill, which looks for wrong results, security problems and missing tests, and labels its findings as the `pull-requests` standard says.
+
+- [#67](https://github.com/famiglio/rede/pull/67) [`ae2676b`](https://github.com/famiglio/rede/commit/ae2676bc4c1961fe70d64d2317d7e7689eb240e1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `install-standards` writes the version of rede next to each standard that it lists in `AGENTS.md`, and gives the versions when you ask which standards a project has.
+
+- [#60](https://github.com/famiglio/rede/pull/60) [`a8e03b0`](https://github.com/famiglio/rede/commit/a8e03b0c620017b399163d1c28cdb600ebe6e640) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `update-dependencies` skill, which adds, updates or removes packages as the `dependencies` standard says, and leaves major updates to a person.
+
+- [#46](https://github.com/famiglio/rede/pull/46) [`81cf50a`](https://github.com/famiglio/rede/commit/81cf50ae23931f546b9ce91824f99bd42f94790c) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-pull-request` skill, which opens a draft pull request as the `pull-requests` standard says.
+
+- [#62](https://github.com/famiglio/rede/pull/62) [`adcab74`](https://github.com/famiglio/rede/commit/adcab74878bf0f62ed69fbb53dd6c478a6a457f1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-skill` skill, which writes or changes a skill as the `skills` standard says, and tests it with a real agent.
+
+- [#61](https://github.com/famiglio/rede/pull/61) [`281d3f8`](https://github.com/famiglio/rede/commit/281d3f8b1097951971c2da61488e1df240fe7141) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-standard` skill, which writes or changes a standard in the format of rede.
+
+- [#57](https://github.com/famiglio/rede/pull/57) [`5fdcfb6`](https://github.com/famiglio/rede/commit/5fdcfb614529f3f5c08fe9c7a88ec752cc30ecde) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-tests` skill, which writes tests as the `testing` standard says, and proves that they can fail.
+
+### Patch Changes
+
+- [#69](https://github.com/famiglio/rede/pull/69) [`acb79c3`](https://github.com/famiglio/rede/commit/acb79c36324ab6100c7eb7cc659a86416b1c31c2) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `install-standards` updates a standard that nobody edited without a question, also when the new version rewrites some lines.
