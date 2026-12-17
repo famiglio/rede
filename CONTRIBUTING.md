@@ -96,6 +96,16 @@ Choose how much the version grows, as [Releases](standards/releases.md#matching-
 
 A bot comments on the pull requests without a changeset. Ignore it for tests, CI and the work on this repository itself.
 
+### Release a new version
+
+A workflow prepares each release, and a person approves it:
+
+1. When `main` has changesets, the `famiglio-herald` app opens a pull request with the new version and the changelog, and updates it after each push.
+2. Read its changelog, then merge it. The merge is the release: Claude Code installs the plugin from `main`.
+3. The workflow creates the tag and the GitHub release. If it fails, run it again.
+
+The workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
+
 ## Scripts
 
 Run a script with `pnpm <script>`:
@@ -137,6 +147,8 @@ The two `version` scripts for Node.js look only at LTS releases. Add `--allow-ma
 `release:version` asks GitHub for the pull request of each change, so it needs a token in `GITHUB_TOKEN`, with the `read:user` and `repo:status` permissions.
 
 `validate:plugin:claude` and `validate:plugin:agy` check the plugin with only one of the two agents.
+
+To try your changes to the plugin in Claude Code before they are on `main`, run `claude --plugin-dir ../rede` in the folder of another project, with the path of your copy.
 
 `lint:js`, `lint:json`, `lint:md` and `lint:shell` check one kind of file. To fix it, put `fix` before the kind, as in `lint:fix:md`. The [package.json standard](standards/packagejson.md) explains the names.
 

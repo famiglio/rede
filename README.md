@@ -17,7 +17,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-This repository is also a plugin for Claude Code and Antigravity, with [skills](skills) that apply the standards. The skills are being written, one at a time, and no marketplace lists the plugin yet.
+This repository is also a plugin for Claude Code and Antigravity, with [skills](skills) that apply the standards. The skills are being written, one at a time.
 
 ## Read the standards
 
@@ -25,17 +25,24 @@ Start from the [list of the standards](standards/README.md), which groups them b
 
 ## Use them in your project
 
-First, load the plugin from your copy of rede. In the folder of your project:
+First, install the plugin:
 
-- **Claude Code**: run `claude --plugin-dir ../rede`, with the path of your copy.
-- **Antigravity**: copy the plugin to `.agents/plugins/rede`, then start `agy`. Do not commit this folder:
+- **Claude Code**: run this command in a terminal. It also adds the `famiglio` marketplace, which this repository holds:
+
+  ```sh
+  claude plugin install rede --marketplace famiglio/rede
+  ```
+
+  To update it later, run `claude plugin marketplace update famiglio`, then `claude plugin update rede@famiglio`.
+
+- **Antigravity**: get a copy of rede, and copy the plugin from it to `.agents/plugins/rede` of your project. Do not commit this folder:
 
   ```sh
   mkdir -p .agents/plugins/rede
   cp -r ../rede/.antigravity-plugin ../rede/skills ../rede/standards .agents/plugins/rede/
   ```
 
-Then ask the agent to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
+Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
 To change a rule, do not edit the copy: write the change in `docs/standards/<standard>.local.md`. It wins over the standard, and an update never touches it.
 
