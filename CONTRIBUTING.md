@@ -96,6 +96,16 @@ Choose how much the version grows, as [Releases](standards/releases.md#matching-
 
 A bot comments on the pull requests without a changeset. Ignore it for tests, CI and the work on this repository itself.
 
+### Release a new version
+
+A workflow prepares each release, and a person approves it:
+
+1. When `main` has changesets, the `famiglio-herald` app opens a pull request with the new version and the changelog, and updates it after each push.
+2. Read its changelog, then merge it. The merge is the release: Claude Code installs the plugin from `main`.
+3. The workflow creates the tag and the GitHub release. If it fails, run it again.
+
+The workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
+
 ## Scripts
 
 Run a script with `pnpm <script>`:
