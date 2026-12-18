@@ -61,7 +61,8 @@ The files that are already in the folder can be the work of someone else: never 
 7. Install the tools as development dependencies:
 
    ```sh
-   pnpm add --save-dev typescript @types/node vitest @vitest/coverage-v8 \
+   pnpm add --save-dev typescript@npm:@typescript/typescript6@^6.0.2 \
+     @typescript/native@npm:typescript@7.1.0-beta @types/node vitest @vitest/coverage-v8 \
      eslint @eslint/js @eslint/json @eslint/markdown typescript-eslint globals \
      eslint-plugin-unicorn eslint-plugin-jsdoc eslint-plugin-simple-import-sort \
      eslint-plugin-node-dependencies eslint-plugin-prettier eslint-config-prettier \
@@ -70,7 +71,7 @@ The files that are already in the folder can be the work of someone else: never 
 
    - If pnpm says that a package wants to run an install script, do not approve it by yourself: tell the user which package and what its script does, and add it to `allowBuilds` with the reason only after a yes.
    - If pnpm says that no version is old enough for `minimumReleaseAge`, wait, or ask the user. Do not lower the delay.
-   - Check the peer dependencies with `pnpm peers check`. If the newest `typescript` is too new for `typescript-eslint`, install the newest version that it supports, such as `pnpm add --save-dev typescript@~6.0.0`.
+   - The two TypeScript packages are on purpose: `tsc` comes from `@typescript/native`, the fast TypeScript 7, and checks the types, while `typescript` stays on TypeScript 6, the version whose API `typescript-eslint` supports. Check that `pnpm exec tsc --version` prints 7, and that `pnpm peers check` finds no problem.
 
 8. Write the first code and its test, so that every check has a file to read:
    - `src/index.ts`, with an `@file` comment and one small exported function, documented as the `javascript` and `typescript` standards say.
