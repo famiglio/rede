@@ -4,10 +4,15 @@
  * `pnpm self-update` with `--fix`, which changes `pnpm-lock.yaml` too, and the
  * pnpm of the computer. Stays in the same major, unless `--allow-major` allows
  * a newer one.
+ *
+ * The check never writes `pnpm-lock.yaml`. But when the file has no
+ * `packageManagerDependencies`, `pnpm run` adds them as it starts, before this
+ * script, as every pnpm command does that switches to `packageManager`.
  */
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -139,12 +144,43 @@ export function parseDistTags(output: string): DistTags {
 }
 
 /**
+ * Reads the pnpm version from `npm_config_user_agent`.
+ *
+ * @param userAgent - A value such as `pnpm/12.29.0 npm/? node/? linux x64`.
+ * @returns The version, or `undefined` when another package manager ran.
+ */
+export function parseUserAgent(userAgent = ''): string | undefined {
+  return /^pnpm\/(\d+\.\d+\.\d+(?:-[\w.-]+)?)\b/.exec(userAgent)?.[1];
+}
+
+/**
+ * Builds an environment where pnpm neither switches versions nor edits
+ * `pnpm-lock.yaml` with `packageManagerDependencies` during read-only checks.
+ *
+ * @param env - The base environment.
+ * @returns A copy with package manager version management disabled.
+ */
+function readOnlyPnpmEnv(
+  env: NodeJS.ProcessEnv = process.env,
+): NodeJS.ProcessEnv {
+  return {
+    ...env,
+    npm_config_manage_package_manager_versions: 'false',
+    pnpm_config_manage_package_manager_versions: 'false',
+  };
+}
+
+/**
  * Asks the registry for the tags of pnpm.
  *
  * @param root - The folder of the project, whose registry settings apply.
+ * @param env - The environment variables for the pnpm command.
  * @returns Every tag, with its version.
  */
-function viewDistTags(root: string): DistTags {
+export function viewDistTags(
+  root: string,
+  env: NodeJS.ProcessEnv = process.env,
+): DistTags {
   const { args, file, shell } = commandCall('pnpm', [
     'view',
     'pnpm',
@@ -154,6 +190,7 @@ function viewDistTags(root: string): DistTags {
   const { error, status, stderr, stdout } = spawnSync(file, args, {
     cwd: root,
     encoding: 'utf8',
+    env: readOnlyPnpmEnv(env),
     shell,
     timeout: 30_000,
   });
@@ -170,16 +207,21 @@ function viewDistTags(root: string): DistTags {
 }
 
 /**
- * Asks pnpm for the version that runs in a project.
+ * Finds the pnpm version that runs this script, without editing the project.
  *
- * @param root - The folder of the project.
+ * @param env - The environment variables to inspect and pass to pnpm.
  * @returns The version, such as `12.29.0`.
  */
-function readRunningVersion(root: string): string {
+export function readRunningVersion(
+  env: NodeJS.ProcessEnv = process.env,
+): string {
+  const fromAgent = parseUserAgent(env['npm_config_user_agent']);
+  if (fromAgent !== undefined) return fromAgent;
   const { args, file, shell } = commandCall('pnpm', ['--version']);
   return execFileSync(file, args, {
-    cwd: root,
+    cwd: tmpdir(),
     encoding: 'utf8',
+    env: readOnlyPnpmEnv(env),
     shell,
   }).trim();
 }
@@ -287,8 +329,8 @@ if (import.meta.main) {
     });
     process.exitCode = run({
       args: process.argv.slice(2),
-      loadRunning: readRunningVersion,
-      loadTags: viewDistTags,
+      loadRunning: () => readRunningVersion(),
+      loadTags: (root) => viewDistTags(root),
       root: process.cwd(),
       update: selfUpdate,
     });
