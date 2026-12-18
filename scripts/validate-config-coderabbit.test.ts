@@ -20,6 +20,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   CODERABBIT_FILE,
+  prepareCoderabbitCall,
   resolveConfigArgs,
   run,
 } from './validate-config-coderabbit.ts';
@@ -63,13 +64,13 @@ describe('validate-config-coderabbit', () => {
     const posixBin = path.join(binDir, 'coderabbit');
     writeFileSync(
       posixBin,
-      `#!/bin/sh\nprintf 'ran coderabbit %s\\n' "$*"\nexit ${exitCode}\n`,
+      `#!/bin/sh\nprintf 'ran coderabbit'\nfor arg in "$@"; do printf ' [%s]' "$arg"; done\nprintf '\\n'\nexit ${exitCode}\n`,
       { mode: 0o755 },
     );
     const winBin = path.join(binDir, 'coderabbit.cmd');
     writeFileSync(
       winBin,
-      `@echo off\r\necho ran coderabbit %*\r\nexit /b ${exitCode}\r\n`,
+      `@echo off\r\nsetlocal enabledelayedexpansion\r\nset "out=ran coderabbit"\r\nfor %%A in (%*) do set "out=!out! [%%~A]"\r\necho !out!\r\nexit /b ${exitCode}\r\n`,
     );
   };
 
@@ -130,6 +131,36 @@ describe('validate-config-coderabbit', () => {
       ]);
     });
 
+    // Backslashes are literal filename characters only on POSIX systems.
+    it.skipIf(process.platform === 'win32')(
+      'preserves literal backslashes in POSIX filenames',
+      () => {
+        const backslashFile = String.raw`config\coderabbit.yaml`;
+        writeFileSync(path.join(root, backslashFile), configContent);
+
+        expect(resolveConfigArgs([backslashFile], 'linux')).toEqual([
+          'config',
+          'validate',
+          backslashFile,
+        ]);
+      },
+    );
+
+    // Backslashes are path separators on Windows and must normalize to `/`.
+    it.skipIf(process.platform === 'win32')(
+      'normalizes backslashes to forward slashes when targeting win32',
+      () => {
+        const backslashFile = String.raw`config\coderabbit.yaml`;
+        writeFileSync(path.join(root, backslashFile), configContent);
+
+        expect(resolveConfigArgs([backslashFile], 'win32')).toEqual([
+          'config',
+          'validate',
+          'config/coderabbit.yaml',
+        ]);
+      },
+    );
+
     it('refuses when .coderabbit.yaml is missing', () => {
       expect(() => resolveConfigArgs([])).toThrow(
         '".coderabbit.yaml" is not a file that exists.',
@@ -178,6 +209,44 @@ describe('validate-config-coderabbit', () => {
       expect(() => resolveConfigArgs(['a.yaml', 'b.yaml'])).toThrow(
         'Pass at most one configuration file to validate.',
       );
+    });
+  });
+
+  describe('prepareCoderabbitCall', () => {
+    it('passes spaces, Unicode, and literal backslashes directly on POSIX without a shell', () => {
+      const args = [
+        'config',
+        'validate',
+        String.raw`custom config/règles\v3.yaml`,
+      ];
+
+      expect(prepareCoderabbitCall(args, 'linux')).toEqual({
+        args,
+        file: 'coderabbit',
+        shell: false,
+      });
+    });
+
+    it('uses commandCall shell execution on Windows for safe arguments', () => {
+      expect(
+        prepareCoderabbitCall(
+          ['config', 'validate', 'config/coderabbit.yml'],
+          'win32',
+        ),
+      ).toEqual({
+        args: [],
+        file: 'coderabbit config validate config/coderabbit.yml',
+        shell: true,
+      });
+    });
+
+    it('rejects shell-unsafe characters on Windows', () => {
+      expect(() =>
+        prepareCoderabbitCall(
+          ['config', 'validate', 'custom config.yaml'],
+          'win32',
+        ),
+      ).toThrow('is not safe in a shell');
     });
   });
 
@@ -243,7 +312,7 @@ describe('validate-config-coderabbit', () => {
       );
 
       expect(status).toBe(0);
-      expect(stdout.trim()).toBe('ran coderabbit config validate');
+      expect(stdout.trim()).toBe('ran coderabbit [config] [validate]');
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
@@ -260,10 +329,31 @@ describe('validate-config-coderabbit', () => {
 
       expect(status).toBe(0);
       expect(stdout.trim()).toBe(
-        'ran coderabbit config validate config/coderabbit.yml',
+        'ran coderabbit [config] [validate] [config/coderabbit.yml]',
       );
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
+
+    // Windows uses shell execution via commandCall, which rejects spaces.
+    it.skipIf(process.platform === 'win32')(
+      'passes a POSIX configuration file path containing a space as one argument',
+      () => {
+        const configPath = path.join(root, 'custom config.yaml');
+        writeFileSync(configPath, configContent);
+        installFakeCoderabbit(0);
+
+        const { status, stdout } = runCli(
+          ['custom config.yaml'],
+          `${binDir}${path.delimiter}${process.env['PATH'] ?? ''}`,
+        );
+
+        expect(status).toBe(0);
+        expect(stdout.trim()).toBe(
+          'ran coderabbit [config] [validate] [custom config.yaml]',
+        );
+        expect(readFileSync(configPath, 'utf8')).toBe(configContent);
+      },
+    );
 
     it('exits with 1 when coderabbit fails and leaves .coderabbit.yaml unchanged', () => {
       const configPath = path.join(root, CODERABBIT_FILE);

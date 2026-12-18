@@ -10,7 +10,7 @@ import { realpathSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { commandCall } from './lib/command-call.ts';
+import { type CommandCall, commandCall } from './lib/command-call.ts';
 import { requireCommand } from './lib/require-command.ts';
 import { resolveInsideCwd } from './lib/safe-path.ts';
 
@@ -62,9 +62,13 @@ function isNotFound(error: unknown): boolean {
  * and builds the arguments for `coderabbit`.
  *
  * @param positionals - The positional arguments from the command line.
+ * @param platform - The system that runs the script.
  * @returns The arguments to pass to `coderabbit`.
  */
-export function resolveConfigArgs(positionals: readonly string[]): string[] {
+export function resolveConfigArgs(
+  positionals: readonly string[],
+  platform: NodeJS.Platform = process.platform,
+): string[] {
   if (positionals.length > 1) {
     throw new Error('Pass at most one configuration file to validate.');
   }
@@ -89,10 +93,29 @@ export function resolveConfigArgs(positionals: readonly string[]): string[] {
   }
   if (file === undefined) return ['config', 'validate'];
 
-  const relativePath = path
-    .relative(realpathSync(process.cwd()), resolved)
-    .replaceAll('\\', '/');
+  const rawRelative = path.relative(realpathSync(process.cwd()), resolved);
+  const relativePath =
+    platform === 'win32' ? rawRelative.replaceAll('\\', '/') : rawRelative;
   return ['config', 'validate', relativePath];
+}
+
+/**
+ * Prepares the `coderabbit` invocation. Uses direct argument execution on
+ * POSIX so validated filesystem paths with spaces, Unicode, or literal
+ * backslashes work safely without a shell; keeps `commandCall` shell guards
+ * on Windows.
+ *
+ * @param args - The arguments for `coderabbit`.
+ * @param platform - The system that runs the script.
+ * @returns The command invocation for `spawnSync`.
+ */
+export function prepareCoderabbitCall(
+  args: readonly string[],
+  platform: NodeJS.Platform = process.platform,
+): CommandCall {
+  return platform === 'win32'
+    ? commandCall(CODERABBIT_COMMAND, args, platform)
+    : { args: [...args], file: CODERABBIT_COMMAND, shell: false };
 }
 
 /**
@@ -103,7 +126,7 @@ export function resolveConfigArgs(positionals: readonly string[]): string[] {
  * @returns The exit code of `coderabbit`, or 1 when a signal stopped it.
  */
 export function runCoderabbit(args: readonly string[]): number {
-  const { args: callArgs, file, shell } = commandCall(CODERABBIT_COMMAND, args);
+  const { args: callArgs, file, shell } = prepareCoderabbitCall(args);
   const result = spawnSync(file, callArgs, {
     shell,
     stdio: ['ignore', 'inherit', 'inherit'],
