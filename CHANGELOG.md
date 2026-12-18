@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.25.0
+
+### Minor Changes
+
+- [#150](https://github.com/famiglio/rede/pull/150) [`0e58e76`](https://github.com/famiglio/rede/commit/0e58e76453d9e9204c93bea58251010446f8a46f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Replace the `version` action with `sync` in the `packagejson` standard, add `sync` to `packagejson/check-by-default`, and allow singular group names in `packagejson/group-scripts`.
+
 ## 0.24.0
 
 ### Minor Changes
