@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "rede",
+  "version": "0.25.1",
+  "displayName": "Famiglio Rede",
+  "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the skills that apply them.",
+  "author": {
+    "name": "Davide Di Criscito",
+    "url": "https://dcdavidev.me"
+  },
+  "homepage": "https://github.com/famiglio/rede#readme",
+  "repository": "https://github.com/famiglio/rede",
+  "license": "MIT",
+  "keywords": [
+    "agent-plugins",
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "claude-code-plugin",
+    "conventions",
+    "developer-experience",
+    "famiglio",
+    "rules",
+    "skills",
+    "standards"
+  ]
+}

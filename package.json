@@ -4,7 +4,17 @@
   "private": true,
   "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the reasons behind them.",
   "keywords": [
+    "agent-plugins",
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "claude-code-plugin",
     "conventions",
+    "developer-experience",
+    "famiglio",
+    "rules",
+    "skills",
     "standards"
   ],
   "homepage": "https://github.com/famiglio/rede#readme",
@@ -25,6 +35,7 @@
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "plugin.json",
     "skills",
     "standards"
   ],
