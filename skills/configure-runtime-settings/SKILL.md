@@ -1,6 +1,6 @@
 ---
 name: configure-runtime-settings
-description: Adds, renames or checks the settings of a program, such as environment variables, with one module that reads them all when it starts and stops if one is missing or wrong. Use when the user asks to add an env var, a flag or a setting, even only one, to rename or check one, to put the configuration in one place, to stop building once for each environment or asking for NODE_ENV, or because the program starts and then fails as a variable is missing or wrong. Not for encrypting or sharing an .env file, for a secret that has leaked, or for the settings of a tool such as ESLint.
+description: Adds or renames the settings of a program, such as environment variables, with one module that reads them all when it starts and stops if one is missing or wrong. Use when the user asks to add an env var, a flag or a setting, even only one, to rename or check one, to put the configuration in one place, to stop building once for each environment or asking for NODE_ENV, or because the program starts and then fails as a variable is missing or wrong. Not for encrypting or sharing an .env file, for a secret that has leaked, or for the settings of a tool such as ESLint.
 license: MIT
 compatibility: Needs a shell that can start the program. The examples use Node.js.
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
