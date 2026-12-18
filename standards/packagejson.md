@@ -51,6 +51,8 @@ A script **must** use the action of this table that fits. If none fits, use the 
 | `validate` | Checks a configuration file with the tool that reads it               |
 | `version`  | Checks that a pinned version is the latest, or moves to it with `fix` |
 | `commit`   | Helps to write a commit                                               |
+| `note`     | Writes a note about a change, such as a changeset                     |
+| `bump`     | Raises the version and writes the changelog                           |
 
 **Why:** the same task has the same name in every project.
 
@@ -300,4 +302,5 @@ Bad: people sort the scripts by hand, each in their own way.
 
 ## Exceptions
 
-Scripts that the package manager runs by itself, such as `prepare`, keep the name that it requires.
+- Scripts that the package manager runs by itself, such as `prepare`, keep the name that it requires.
+- Actions whose name already says that they write or change files, such as `note`, `bump`, `build` or `clean`, do not need `marked-changes`: they have no check-only mode, so the `fix` modifier adds nothing.
