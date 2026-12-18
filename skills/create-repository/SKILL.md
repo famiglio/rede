@@ -77,10 +77,14 @@ The files of a repository that exists can be the work of someone else: never ove
 
 12. Commit the files on a branch, with the `write-commit` skill, if the user asked for it. In a new repository without commits, the first commit can go on `main`, because there is nothing to protect yet.
 
-13. Ask before you create the repository on GitHub, or change one of its settings: each of them needs its own yes, and a public repository can be read by anyone at once. After a yes:
+13. Ask before you create the repository on GitHub, or change one of its settings: each of them needs its own yes, and a public repository can be read by anyone at once. After a yes, pass `--push` only when the repository has at least one commit (`gh` refuses `--push` when there are none):
 
     ```sh
+    # With commits
     gh repo create "<owner>/<name>" --private --source . --push
+    
+    # Without commits
+    gh repo create "<owner>/<name>" --private --source .
     ```
 
 14. Tell the user which files you added, which ones were there and stayed as they were, and what is left. These skills do the next parts, if the project needs them:
