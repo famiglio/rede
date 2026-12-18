@@ -64,7 +64,11 @@ The files that are already in the folder can be the work of someone else: never 
 
 7. Write the first code and its test. A library returns a `Result` instead of calling `unwrap()`, as `rust/no-unwrap` says. A program keeps the cause of each error, such as with `anyhow`. Add a crate only with `cargo add`, and only if the code needs it. Write a `#[cfg(test)]` module, or a file in `tests/`, which tests what the code returns.
 
-8. Add `target/` to `.gitignore`, if it is not there. Keep `Cargo.lock` in Git, also for a library, as `rust/locked-build` says. If `.gitignore` lists it, ask before you remove that line.
+8. Add `target/` to `.gitignore`, if it is not there. Keep `Cargo.lock` in Git, also for a library, as `rust/locked-build` says. If `.gitignore` lists it, ask before you remove that line. Cargo writes `Cargo.lock` only at the first build, and the checks with `--locked` refuse to create it, so write it now:
+
+   ```sh
+   cargo generate-lockfile
+   ```
 
 9. Set up cargo-deny, as `rust/checked-crates` says. It is a program on the computer: if `cargo deny --version` fails, ask the user before you install it with `cargo install --locked cargo-deny`. Then:
 
