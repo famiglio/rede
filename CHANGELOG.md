@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.22.0
+
+### Minor Changes
+
+- [#125](https://github.com/famiglio/rede/pull/125) [`c2ac581`](https://github.com/famiglio/rede/commit/c2ac58164868e69a777ce08ce6b044d713328db1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `create-node-project` skill, which turns a new repository into a Node.js and TypeScript project with pinned versions, strict TypeScript, ESLint, Prettier, Vitest, the scripts and one command for all the checks.
+
 ## 0.21.0
 
 ### Minor Changes
