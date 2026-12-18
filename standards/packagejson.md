@@ -14,7 +14,7 @@ A script name **must** have the form `action[:modifier][:target]`, in lowercase,
 
 | Part     | What it says                                           | Examples                         |
 | -------- | ------------------------------------------------------ | -------------------------------- |
-| Action   | What the script does                                   | `lint`, `fmt`, `version`         |
+| Action   | What the script does                                   | `lint`, `fmt`, `sync`            |
 | Modifier | Whether it checks or fixes                             | `check`, `fix`                   |
 | Target   | Which files or things it covers. It can have two parts | `js`, `types`, `config:lefthook` |
 
@@ -43,16 +43,16 @@ Bad:
 
 A script **must** use the action of this table that fits. If none fits, use the common name for the task, such as `build` or `dev`.
 
-| Action     | What it does                                                          |
-| ---------- | --------------------------------------------------------------------- |
-| `lint`     | Analyzes files, or commit messages, and reports problems              |
-| `fmt`      | Checks the format of the files                                        |
-| `test`     | Runs the tests                                                        |
-| `validate` | Checks a configuration file with the tool that reads it               |
-| `version`  | Checks that a pinned version is the latest, or moves to it with `fix` |
-| `commit`   | Helps to write a commit                                               |
-| `note`     | Writes a note about a change, such as a changeset                     |
-| `bump`     | Raises the version and writes the changelog                           |
+| Action     | What it does                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| `lint`     | Analyzes files, or commit messages, and reports problems                                    |
+| `fmt`      | Checks the format of the files                                                              |
+| `test`     | Runs the tests                                                                              |
+| `validate` | Checks a configuration file with the tool that reads it                                     |
+| `sync`     | Checks that pinned versions or derived files match their source, or updates them with `fix` |
+| `commit`   | Helps to write a commit                                                                     |
+| `note`     | Writes a note about a change, such as a changeset                                           |
+| `bump`     | Raises the version and writes the changelog                                                 |
 
 **Why:** the same task has the same name in every project.
 
@@ -72,10 +72,10 @@ Bad:
 
 A script that only other scripts call **must** start with a dot, in one of these forms:
 
-| Form                    | What it runs                                       | Example                |
-| ----------------------- | -------------------------------------------------- | ---------------------- |
-| `.cmd:<tool>`           | A tool, with the flags that every use of it shares | `.cmd:eslint`          |
-| `.script:<script-name>` | A file in `scripts/`, named after the file         | `.script:node-version` |
+| Form                    | What it runs                                       | Example                     |
+| ----------------------- | -------------------------------------------------- | --------------------------- |
+| `.cmd:<tool>`           | A tool, with the flags that every use of it shares | `.cmd:eslint`               |
+| `.script:<script-name>` | A file in `scripts/`, named after the file         | `.script:sync-node-version` |
 
 **Why:** pnpm hides these scripts from the list and refuses to run them directly, so people see only the scripts that are for them.
 
@@ -84,7 +84,7 @@ Good:
 ```json
 {
   ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
-  ".script:node-version": "node scripts/node-version.ts --lts"
+  ".script:sync-node-version": "node scripts/sync-node-version.ts --lts"
 }
 ```
 
@@ -93,7 +93,7 @@ Bad:
 ```json
 {
   "eslint-base": "pnpm exec eslint --no-warn-ignored",
-  "run-node-version": "node scripts/node-version.ts --lts"
+  "run-sync-node-version": "node scripts/sync-node-version.ts --lts"
 }
 ```
 
@@ -108,11 +108,11 @@ Good:
 ```json
 {
   ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
-  ".script:node-version": "node scripts/node-version.ts --lts",
+  ".script:sync-node-version": "node scripts/sync-node-version.ts --lts",
   "lint": "pnpm run .cmd:eslint .",
   "lint:fix": "pnpm run .cmd:eslint --fix .",
-  "version:check:node": "pnpm run .script:node-version",
-  "version:fix:node": "pnpm run .script:node-version --fix"
+  "sync:version:node": "pnpm run .script:sync-node-version",
+  "sync:fix:version:node": "pnpm run .script:sync-node-version --fix"
 }
 ```
 
@@ -127,7 +127,7 @@ Bad, because the two scripts already have different flags:
 
 ### `check-by-default`
 
-A `lint`, `fmt` or `validate` script without a modifier **must not** change files, and must fail when it finds a problem.
+A `lint`, `fmt`, `validate` or `sync` script without a modifier **must not** change files, and must fail when it finds a problem.
 
 **Why:** people and CI can run it without risk.
 
@@ -154,7 +154,7 @@ Good:
 ```json
 {
   "fmt:fix": "pnpm run .cmd:prettier . --write",
-  "version:fix:node": "pnpm run .script:node-version --fix"
+  "sync:fix:version:node": "pnpm run .script:sync-node-version --fix"
 }
 ```
 
@@ -163,7 +163,7 @@ Bad:
 ```json
 {
   "clean-code": "pnpm run .cmd:prettier . --write",
-  "version:node": "pnpm run .script:node-version --fix"
+  "sync:version:node": "pnpm run .script:sync-node-version --fix"
 }
 ```
 
@@ -211,7 +211,7 @@ Bad, because `lint` forgets the Markdown files:
 
 ### `group-scripts`
 
-A script that runs a whole group **must** have the plural of the target, and find the scripts of the group by their name.
+A script that runs a whole group **must** name the shared target, in the plural or singular, and find the scripts of the group by their name.
 
 **Why:** a new script joins the group by itself, and nobody has to remember to add it.
 
@@ -220,7 +220,9 @@ Good:
 ```json
 {
   "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
-  "validate:configs": "pnpm run \"/^validate:config:/\""
+  "validate:configs": "pnpm run \"/^validate:config:/\"",
+  "sync:version:node": "pnpm run .script:sync-node-version",
+  "sync:version": "pnpm run \"/^sync:version:/\""
 }
 ```
 
@@ -281,13 +283,13 @@ A script **must not** have the name of a package manager command, such as `insta
 Good:
 
 ```json
-{ "version:check:node": "pnpm run .script:node-version" }
+{ "sync:version:node": "pnpm run .script:sync-node-version" }
 ```
 
 Bad:
 
 ```json
-{ "version": "pnpm run .script:node-version" }
+{ "version": "pnpm run .script:sync-node-version" }
 ```
 
 ### `sorted-by-tool`

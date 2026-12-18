@@ -1,5 +1,5 @@
 /**
- * @file Tests the pnpm-version script, with fixed tags and a temporary folder.
+ * @file Tests the sync-pnpm-version script, with fixed tags and a temporary folder.
  * Never runs pnpm.
  */
 
@@ -15,7 +15,7 @@ import {
   planPnpmVersion,
   readPnpmVersion,
   run,
-} from './pnpm-version.ts';
+} from './sync-pnpm-version.ts';
 
 const tags: DistTags = {
   latest: '12.29.0',
@@ -138,7 +138,7 @@ describe('the files of a project', () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(tmpdir(), 'pnpm-version-'));
+    root = mkdtempSync(path.join(tmpdir(), 'sync-pnpm-version-'));
     writeManifest(root, 'pnpm@11.0.0');
   });
 

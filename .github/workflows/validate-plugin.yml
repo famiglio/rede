@@ -71,7 +71,7 @@ jobs:
         run: pnpm validate:standards
 
       - name: Check the version of the manifests
-        run: pnpm version:check:plugin
+        run: pnpm sync:version:plugin
 
       - name: Validate the plugin with Claude Code
         run: pnpm validate:plugin:claude

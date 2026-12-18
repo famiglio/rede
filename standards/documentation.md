@@ -97,7 +97,7 @@ A command or an example **must** work when people copy it. Run it before you pub
 Good:
 
 ```sh
-pnpm test scripts/node-version.test.ts
+pnpm test scripts/sync-node-version.test.ts
 ```
 
 Bad:

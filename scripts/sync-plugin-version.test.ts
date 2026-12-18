@@ -1,5 +1,5 @@
 /**
- * @file Tests the plugin-version script, with manifests in a temporary folder.
+ * @file Tests the sync-plugin-version script, with manifests in a temporary folder.
  */
 
 import {
@@ -14,7 +14,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MANIFESTS, run, setVersion } from './plugin-version.ts';
+import { MANIFESTS, run, setVersion } from './sync-plugin-version.ts';
 
 const [antigravity, claude] = MANIFESTS;
 
@@ -69,7 +69,7 @@ describe('run', () => {
 
   beforeEach(() => {
     for (const spy of [log, error]) spy.mockReset().mockReturnValue();
-    root = mkdtempSync(path.join(tmpdir(), 'plugin-version-'));
+    root = mkdtempSync(path.join(tmpdir(), 'sync-plugin-version-'));
     write('package.json', '{"name":"x","version":"1.4.0"}');
     write(antigravity, '{"name":"x","license":"MIT"}');
     write(claude, '{"name":"x","version":"1.3.0"}');
