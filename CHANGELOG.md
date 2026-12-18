@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.26.0
+
+### Minor Changes
+
+- [#160](https://github.com/famiglio/rede/pull/160) [`b65e80b`](https://github.com/famiglio/rede/commit/b65e80bafac046a3769f3f6a634dd599e20a976c) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add an Agent Plugins manifest (`plugin.json`) at the root of the repository, keep its version synced with `package.json`, and update `install-standards` to read it as a fallback.
+
 ## 0.25.1
 
 ### Patch Changes
