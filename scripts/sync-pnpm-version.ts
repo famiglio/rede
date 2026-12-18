@@ -4,6 +4,10 @@
  * `pnpm self-update` with `--fix`, which changes `pnpm-lock.yaml` too, and the
  * pnpm of the computer. Stays in the same major, unless `--allow-major` allows
  * a newer one.
+ *
+ * The check never writes `pnpm-lock.yaml`. But when the file has no
+ * `packageManagerDependencies`, `pnpm run` adds them as it starts, before this
+ * script, as every pnpm command does that switches to `packageManager`.
  */
 
 import { execFileSync, spawnSync } from 'node:child_process';
