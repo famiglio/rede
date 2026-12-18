@@ -51,7 +51,7 @@ A tool **must** change the version and the changelog, in a pull request. Use Cha
 Good:
 
 ```sh
-pnpm changeset version
+pnpm exec changeset version
 ```
 
 Bad: someone changes the version in `package.json` by hand, and forgets the changelog.
