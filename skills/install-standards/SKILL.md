@@ -3,7 +3,7 @@ name: install-standards
 description: Installs the Famiglio standards that the user chooses in docs/standards/ of a project, or updates the ones that are there, and keeps the changes of the project. Use when the user asks to install, add, adopt or update the Famiglio or rede standards, or asks which of them, or which version, the project has.
 license: MIT
 compatibility: Needs a shell with cp and diff.
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**) Read(/${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json) Read(/${CLAUDE_PLUGIN_ROOT}/.antigravity-plugin/plugin.json)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**) Read(/${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json) Read(/${CLAUDE_PLUGIN_ROOT}/.antigravity-plugin/plugin.json) Read(/${CLAUDE_PLUGIN_ROOT}/plugin.json)
 ---
 
 # Install the standards
@@ -17,7 +17,7 @@ The list of the standards in `AGENTS.md` says from which version of rede each co
 
 ## Steps
 
-1. Read the list of the standards in `${CLAUDE_PLUGIN_ROOT}/standards/README.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill. Read the `version` of the plugin too, in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, or in `.antigravity-plugin/plugin.json` if that file is missing.
+1. Read the list of the standards in `${CLAUDE_PLUGIN_ROOT}/standards/README.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill. Read the `version` of the plugin too, in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, or in `.antigravity-plugin/plugin.json` or `plugin.json` if that file is missing.
 
 2. See what the project has. Work in its main folder:
 
