@@ -35,12 +35,20 @@ First, install the plugin:
 
   To update it later, run `claude plugin marketplace update famiglio`, then `claude plugin update rede@famiglio`.
 
-- **Antigravity**: get a copy of rede, and copy the plugin from it to `.agents/plugins/rede` of your project. Do not commit this folder:
+- **Antigravity**: run this command in a terminal. It installs the plugin in `~/.gemini/config/plugins/rede/`, across the Antigravity CLI, App and IDE:
 
   ```sh
-  mkdir -p .agents/plugins/rede
-  cp -r ../rede/.antigravity-plugin ../rede/skills ../rede/standards .agents/plugins/rede/
+  agy plugin install https://github.com/famiglio/rede
   ```
+
+  To install from a local clone instead (pass `--branch` to `git clone` for a specific branch or tag):
+
+  ```sh
+  git clone --depth 1 https://github.com/famiglio/rede.git
+  agy plugin install ./rede
+  ```
+
+  Run `agy plugin list` to check that it is active, or `agy plugin validate https://github.com/famiglio/rede` to check the plugin manifest and files. To install it for one project only, place the folder in `.agents/plugins/rede/` of that project instead, and do not commit it.
 
 Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
