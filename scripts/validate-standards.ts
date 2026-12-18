@@ -361,11 +361,14 @@ function checkReferences(
 
   return lines.flatMap((line, index) => {
     const messages: string[] = [];
+    // The title after the target can be in "", '' or ().
     for (const { groups } of line.matchAll(
-      /\]\((?<target>[^\s#)]*)(?:#(?<anchor>[^\s)]+))?\)/gu,
+      /\]\((?<target>[^\s#)]*)(?:#(?<anchor>[^\s)]+))?(?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*\)/gu,
     )) {
       const anchor = groups?.['anchor'];
       const target = groups?.['target'] ?? '';
+      const isUrl = /^(?:[a-z][\d+.a-z-]*:|\/\/)/iu.test(target);
+      if (isUrl) continue;
       const linked =
         target === ''
           ? file
