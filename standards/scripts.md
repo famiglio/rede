@@ -17,13 +17,13 @@ A script **must** be a TypeScript file that Node.js runs directly, without a bui
 Good:
 
 ```sh
-node scripts/node-version.ts
+node scripts/sync-node-version.ts
 ```
 
 Bad:
 
 ```sh
-tsc scripts/node-version.ts && node scripts/node-version.js
+tsc scripts/sync-node-version.ts && node scripts/sync-node-version.js
 ```
 
 ### `checked-types`
@@ -50,12 +50,12 @@ Good:
 
 ```json
 {
-  ".script:node-version": "node scripts/node-version.ts",
-  "version:check:node": "pnpm run .script:node-version"
+  ".script:sync-node-version": "node scripts/sync-node-version.ts",
+  "sync:version:node": "pnpm run .script:sync-node-version"
 }
 ```
 
-Bad: documentation that tells people to run `node scripts/node-version.ts`.
+Bad: documentation that tells people to run `node scripts/sync-node-version.ts`.
 
 ### `check-without-flags`
 
@@ -66,14 +66,14 @@ A script without flags **must** only check, and exit with 1 when it finds a prob
 Good:
 
 ```sh
-node scripts/node-version.ts       # only checks
-node scripts/node-version.ts --fix # changes the files
+node scripts/sync-node-version.ts       # only checks
+node scripts/sync-node-version.ts --fix # changes the files
 ```
 
 Bad:
 
 ```sh
-node scripts/node-version.ts --dry-run # changes the files without the flag
+node scripts/sync-node-version.ts --dry-run # changes the files without the flag
 ```
 
 ### `helpful-failure`
@@ -105,14 +105,14 @@ A script **must** have a test next to it, with the same name and `.test.ts`, wri
 Good:
 
 ```text
-scripts/node-version.ts
-scripts/node-version.test.ts
+scripts/sync-node-version.ts
+scripts/sync-node-version.test.ts
 ```
 
 Bad:
 
 ```text
-scripts/node-version.ts
+scripts/sync-node-version.ts
 tests/node.ts
 ```
 

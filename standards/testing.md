@@ -191,7 +191,7 @@ A test **must** write its files in a temporary folder of the system, and delete 
 Good:
 
 ```ts
-const root = mkdtempSync(path.join(tmpdir(), 'node-version-'));
+const root = mkdtempSync(path.join(tmpdir(), 'sync-node-version-'));
 ```
 
 Bad:
