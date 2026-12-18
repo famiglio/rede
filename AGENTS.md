@@ -20,7 +20,7 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 | Check types           | `pnpm lint:types`                             | No            |
 | Run all the tests     | `pnpm test`                                   | No            |
 | Run one test file     | `pnpm test scripts/sync-node-version.test.ts` | No            |
-| Check tool settings   | `pnpm validate:configs`                       | No            |
+| Check tool settings   | `pnpm validate:config`                        | No            |
 | Check the skills      | `pnpm validate:skills`                        | No            |
 | Check the standards   | `pnpm validate:standards`                     | No            |
 | Check the plugin      | `pnpm validate:plugin`                        | No            |
@@ -62,7 +62,7 @@ When you change the structure, the checks or the public scripts, update [Archite
 ## Before you finish
 
 1. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `lefthook.yml` or `.github/renovate.json5`, and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. Run `pnpm validate:plugin` if you changed a plugin manifest: it needs `claude` and `agy`.
+2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:config` too if you changed `.coderabbit.yaml`, `lefthook.yml` or `.github/renovate.json5` (`validate:config:coderabbit` needs `coderabbit`), and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. Run `pnpm validate:plugin` if you changed a plugin manifest: it needs `claude` and `agy`.
 3. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 4. Report what you ran and what failed. Never say that a check passed if you did not run it.
 
