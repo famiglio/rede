@@ -138,7 +138,7 @@ Run a script with `pnpm <script>`:
 | `note:change`             | Asks questions, and writes a changeset                                                                                    | Yes           |
 | `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                         | Yes           |
 
-`validate:config` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets one package, `re2`, run its install script. Renovate reads regular expressions with it: without it, the check accepts some that Renovate then refuses.
+`validate:config` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
 
 `sync:version:node` and `sync:fix:version:node` look only at LTS releases. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
