@@ -48,7 +48,7 @@ First, install the plugin:
   agy plugin install ./rede
   ```
 
-  Run `agy plugin list` to check that it is active, or `agy plugin validate https://github.com/famiglio/rede` to check the plugin manifest and files. To install it for one project only, place the folder in `.agents/plugins/rede/` of that project instead, and do not commit it.
+  Run `agy plugin list` to check that it is active. To check the plugin manifest and files, run `agy plugin validate https://github.com/famiglio/rede`, or `agy plugin validate ./rede` for a local clone. To install it for one project only, place the folder in `.agents/plugins/rede/` of that project instead, and do not commit it.
 
 Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
