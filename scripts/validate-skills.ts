@@ -399,7 +399,8 @@ function checkName(name: unknown, folder: string): Problem[] {
       `"${name}" must be a verb and its object, such as "review-code".`,
     );
   }
-  if (/^(?!bring$|ping$|string$).+ing$/u.test(words[0] ?? '')) {
+  // A gerund has a vowel before "ing": "reviewing" does, but "spring" does not.
+  if (/[aeiouy].*ing$/u.test(words[0] ?? '')) {
     add(
       'verb-and-object',
       `"${name}" must start with an imperative verb, such as "review", not "reviewing".`,
@@ -534,6 +535,54 @@ function checkBody(skill: SkillFile, prose: string): Problem[] {
 }
 
 /**
+ * Writes the label of a link in one form: Markdown ignores its case and spaces.
+ *
+ * @param label - The label, without its brackets.
+ * @returns The label to compare.
+ */
+function toLabel(label: string): string {
+  return label.trim().replaceAll(/\s+/gu, ' ').toLowerCase();
+}
+
+/**
+ * Lists where the links of a text lead.
+ *
+ * @param prose - The text, without its code blocks.
+ * @returns The paths and the URLs, without their anchors. A definition such as
+ * `[list]: references/list.md` counts only when a link uses it.
+ */
+function listLinks(prose: string): Set<string> {
+  const definitions = new Map<string, string>();
+  const text = prose
+    // Inline code has no links. It keeps its words, because it can be a label.
+    .replaceAll(
+      /(?<![\\`])(?<ticks>`+)(?!`)(?:(?!\n[\t ]*\n)[\s\S])*?(?<!`)\k<ticks>(?!`)/gu,
+      (code) => code.replaceAll(/[[\]]/gu, ''),
+    )
+    .replaceAll(
+      /^\[(?<label>[^\]]+)\]:\s*<?(?<target>[^\s#>]+).*$/gmu,
+      (_, label: string, target: string) => {
+        definitions.set(toLabel(label), target);
+        return '';
+      },
+    );
+
+  const targets = Array.from(
+    text.matchAll(/\]\(\s*<?(?<target>[^\s#)>]+)/gu),
+    ({ groups }) => groups?.['target'] ?? '',
+  );
+  // `[text][label]`, `[label][]` and `[label]`, but not `[text](target)`.
+  for (const { groups } of text.matchAll(
+    /\[(?<first>[^[\]]+)\](?:\[(?<second>[^[\]]*)\]|(?!\())/gu,
+  )) {
+    const label = groups?.['second'] || groups?.['first'] || '';
+    const target = definitions.get(toLabel(label));
+    if (target !== undefined) targets.push(target);
+  }
+  return new Set(targets.map((target) => path.posix.normalize(target)));
+}
+
+/**
  * Checks the files next to a `SKILL.md`, and the links to its references.
  *
  * @param folder - The folder of the skill.
@@ -559,14 +608,7 @@ function checkFiles(
     });
   }
 
-  const links = prose.matchAll(
-    /\]\(\s*<?(?<a>[^\s#)>]+)|^\[[^\]]+\]:\s*<?(?<b>[^\s#>]+)/gmu,
-  );
-  const linked = new Set(
-    Array.from(links, ({ groups }) =>
-      path.posix.normalize(groups?.['a'] ?? groups?.['b'] ?? ''),
-    ),
-  );
+  const linked = listLinks(prose);
   const references = path.join(folder, 'references');
   const files = existsSync(references) ? listFiles(references, isIgnored) : [];
   for (const file of files) {

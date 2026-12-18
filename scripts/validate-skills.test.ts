@@ -234,6 +234,17 @@ describe('validateSkill', () => {
     expect(brokenRules(writeSkill(name))).toEqual([rule]);
   });
 
+  it.each(['spring-clean', 'bring-code', 'ping-server', 'sling-code'])(
+    'accepts the name %s, whose verb only ends like a gerund',
+    (name) => {
+      expect(brokenRules(writeSkill(name))).toEqual([]);
+    },
+  );
+
+  it('refuses a gerund whose only other vowel is a y', () => {
+    expect(brokenRules(writeSkill('trying-code'))).toEqual(['verb-and-object']);
+  });
+
   it('refuses a name that is not the name of the folder', () => {
     const fields = `name: write-tests\ndescription: ${description}`;
 
@@ -318,6 +329,51 @@ describe('validateSkill', () => {
     write('review-code/references/list.md');
 
     expect(brokenRules(file)).toEqual(['direct-references']);
+  });
+
+  it.each([
+    ['inline code', 'Write `[list](references/list.md)`.'],
+    ['longer inline code', 'Write ``a ` [list](references/list.md)``.'],
+    ['inline code on two lines', 'Write `a\n[list](references/list.md)`.'],
+    ['a definition without a use', '[list]: references/list.md'],
+    [
+      'a definition whose label is only the text of another link',
+      '[list](https://example.org)\n\n[list]: references/list.md',
+    ],
+    [
+      'a definition that only inline code uses',
+      'Write `[list]`.\n\n[list]: references/list.md',
+    ],
+  ])('refuses a reference with a link only in %s', (_, text) => {
+    const file = writeSkill('review-code', { text: `${body}\n${text}\n` });
+    write('review-code/references/list.md');
+
+    expect(brokenRules(file)).toEqual(['direct-references']);
+  });
+
+  it.each([
+    ['a link', 'Read [it](references/list.md).'],
+    ['a link with code as its text', 'Read [`list`](references/list.md).'],
+    ['a link between inline code', 'Use `a`, [it](references/list.md), `b`.'],
+    [
+      'a link after a backtick that opens nothing',
+      'A ` here.\n\nRead [it](references/list.md).\n\nA ` there.',
+    ],
+    [
+      'a full reference',
+      'Read [it][The  List].\n\n[the list]: references/list.md',
+    ],
+    ['a collapsed reference', 'Read [it][].\n\n[it]: references/list.md'],
+    ['a short reference', 'Read [it].\n\n[it]: references/list.md'],
+    [
+      'a reference with code as its label',
+      'Read [`it`].\n\n[`it`]: references/list.md',
+    ],
+  ])('accepts a reference with %s', (_, text) => {
+    const file = writeSkill('review-code', { text: `${body}\n${text}\n` });
+    write('review-code/references/list.md');
+
+    expect(brokenRules(file)).toEqual([]);
   });
 
   it('refuses a file name with the wrong case', () => {
