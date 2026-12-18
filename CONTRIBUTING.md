@@ -89,7 +89,7 @@ In Visual Studio Code, open the repository and accept the recommended extensions
 When your change matters to the people who use rede, such as a standard or a skill that is new or different, add a changeset in the same pull request:
 
 ```sh
-pnpm changeset
+pnpm note:change
 ```
 
 Choose how much the version grows, as [Releases](standards/releases.md#matching-version) says, and write what changes for the users. Commit the file that it creates in `.changeset/`.
@@ -135,8 +135,8 @@ Run a script with `pnpm <script>`:
 | `test:coverage`        | Runs the tests, and shows how much of the scripts they cover                                              | No            |
 | `lint:commit`          | Checks the messages of the commits that are not in `origin/main` yet                                      | No            |
 | `commit`               | Asks questions, writes the commit message, and commits the staged files                                   | No            |
-| `changeset`            | Asks questions, and writes a changeset                                                                    | Yes           |
-| `release:version`      | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them         | Yes           |
+| `note:change`          | Asks questions, and writes a changeset                                                                    | Yes           |
+| `bump:version`         | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them         | Yes           |
 
 `validate:configs` lets one package, `re2`, run its install script. Renovate reads regular expressions with it: without it, the check accepts some that Renovate then refuses.
 
@@ -144,9 +144,7 @@ The two `version` scripts for Node.js look only at LTS releases. Add `--allow-ma
 
 `version:fix:pnpm` also updates `pnpm-lock.yaml`, and the pnpm of your computer. It never moves to a newer major: a person decides that, after reading the release notes, and adds `--allow-major`.
 
-`release:version:package` is its first step: it changes only `package.json` and `CHANGELOG.md`, and leaves the manifests behind. Run `release:version` instead.
-
-`release:version` asks GitHub for the pull request of each change, so it needs a token in `GITHUB_TOKEN`, with the `read:user` and `repo:status` permissions.
+`bump:version` asks GitHub for the pull request of each change, so it needs a token in `GITHUB_TOKEN`, with the `read:user` and `repo:status` permissions.
 
 `validate:plugin:claude` and `validate:plugin:agy` check the plugin with only one of the two agents.
 
