@@ -236,11 +236,42 @@ describe('validateStandards', () => {
     ],
     ['an anchor', 'See [it](standards/colors.md#light-theme).', '#light-theme'],
     ['a standard', 'See [it](./standards/sounds.md).', 'standards/sounds.md'],
+    [
+      'an anchor, in a link with a title',
+      'See [it](standards/colors.md#light-theme "Colors").',
+      '#light-theme',
+    ],
+    [
+      'a standard, in a link with a title in single quotes',
+      "See [it](standards/sounds.md 'Sounds').",
+      'standards/sounds.md',
+    ],
+    [
+      'a standard, in a link with a title in parentheses',
+      'See [it](standards/sounds.md (Sounds)).',
+      'standards/sounds.md',
+    ],
   ])('refuses a reference to %s that does not exist', (_, text, message) => {
     write('AGENTS.md', `# Agents\n\n${text}\n`);
 
     expect(validate()).toEqual([expect.stringContaining(message)]);
     expect(validate()[0]).toMatch(/^AGENTS\.md:3: /u);
+  });
+
+  it.each([
+    'https://example.org/guide.md',
+    'HTTPS://example.org/guide.md#start',
+    '//example.org/guide.md',
+  ])('does not take %s for a standard', (url) => {
+    write('standards/colors.md', `${standard}\nSee [Guide](${url}).\n`);
+
+    expect(validate()).toEqual([]);
+  });
+
+  it('accepts a link with a title to an anchor that exists', () => {
+    write('README.md', 'See [it](standards/colors.md#dark-theme "Colors").\n');
+
+    expect(validate()).toEqual([]);
   });
 
   it('checks the rules that the exceptions name', () => {
