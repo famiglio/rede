@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Claude Code and Antigravity have a plugin manifest. Only Claude Code can install the plugin from a marketplace.
+The repository holds its tooling and the [standards](standards/README.md). The [skills](skills) are being written, one at a time. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Only Claude Code can install the plugin from a marketplace.
 
 ## Parts
 
@@ -30,30 +30,31 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 ## Repository layout
 
-| Path                                      | What it holds                                                                                                                     |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                           |
-| `standards/`                              | The standards, and how to write one                                                                                               |
-| `skills/`                                 | The agent skills, one folder for each                                                                                             |
-| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                               |
-| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of both manifests |
-| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it                    |
-| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                               |
-| `.github/workflows/`                      | The CI workflows                                                                                                                  |
-| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                                 |
-| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                            |
-| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                            |
-| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                              |
-| `.changeset/`                             | The Changesets settings, and the changes that the next release will have                                                          |
-| `.vscode/`                                | The shared editor settings and recommended extensions                                                                             |
-| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm sync:fix:version:pnpm`              |
-| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                     |
-| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm sync:fix:version:node`                                            |
-| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                                         |
-| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                                         |
-| `vitest.config.ts`                        | The test configuration                                                                                                            |
-| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                                        |
-| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                                        |
+| Path                                      | What it holds                                                                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                                |
+| `standards/`                              | The standards, and how to write one                                                                                                    |
+| `skills/`                                 | The agent skills, one folder for each                                                                                                  |
+| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                    |
+| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests |
+| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it                         |
+| `plugin.json`                             | The Agent Plugins manifest at the root of the repository, for clients that follow the Agent Plugins format                             |
+| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                                    |
+| `.github/workflows/`                      | The CI workflows                                                                                                                       |
+| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                                      |
+| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                                 |
+| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                                 |
+| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                                   |
+| `.changeset/`                             | The Changesets settings, and the changes that the next release will have                                                               |
+| `.vscode/`                                | The shared editor settings and recommended extensions                                                                                  |
+| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm sync:fix:version:pnpm`                   |
+| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                          |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm sync:fix:version:node`                                                 |
+| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                                              |
+| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                                              |
+| `vitest.config.ts`                        | The test configuration                                                                                                                 |
+| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                                             |
+| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                                             |
 
 ## Checks
 

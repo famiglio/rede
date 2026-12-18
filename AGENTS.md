@@ -2,7 +2,7 @@
 
 Instructions for AI agents that work on this repository. People start from the [README](README.md).
 
-Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The [skills](skills) are being written, one at a time, and only Claude Code and Antigravity have a plugin manifest. [Architecture](ARCHITECTURE.md) says what exists. Do not describe or use planned parts as if they existed.
+Rede packages the Famiglio standards, and the skills that apply them, as an agent plugin. The [standards](standards/README.md) are written. The [skills](skills) are being written, one at a time, and Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. [Architecture](ARCHITECTURE.md) says what exists. Do not describe or use planned parts as if they existed.
 
 ## Start of every session
 
