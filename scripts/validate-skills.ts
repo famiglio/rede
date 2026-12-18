@@ -1,8 +1,8 @@
 /**
  * @file Validates agent skills against the Agent Skills specification and
- * `standards/skills.md`. Looks for every `SKILL.md` in the given
- * folders, files or globs, or in the current folder. Only reads files: names
- * and descriptions need a person, so there is no `--fix`.
+ * `standards/skills.md`. Looks for every `SKILL.md` in `skills/` by default,
+ * or in the given folders, files or globs inside the current folder. Only
+ * reads files: names and descriptions need a person, so there is no `--fix`.
  *
  * Skips what `--ignore` matches (a path, or a regular expression when no such
  * path exists) and, with `--include-gitignore`, what Git ignores. Only that
@@ -16,7 +16,7 @@ import {
   existsSync,
   globSync,
   readdirSync,
-  readFileSync,
+  realpathSync,
   statSync,
 } from 'node:fs';
 import path from 'node:path';
@@ -25,8 +25,10 @@ import { parseArgs } from 'node:util';
 import { parseDocument } from 'yaml';
 
 import { requireCommand } from './lib/require-command.ts';
+import { isInside, readInsideCwd, resolveInsideCwd } from './lib/safe-path.ts';
 
 const SKILL_FILE = 'SKILL.md';
+const PLUGIN_MANIFESTS = ['.claude-plugin/plugin.json', 'plugin.json'] as const;
 const SKILL_FOLDERS = new Set(['assets', 'references', 'scripts']);
 const FIELDS = new Set([
   'allowed-tools',
@@ -74,17 +76,14 @@ interface SkillFile {
  */
 export interface IgnoreOptions {
   /**
-   * Paths, or regular expressions for the paths relative to `root`.
+   * Paths, or regular expressions for the paths relative to the current
+   * folder.
    */
   readonly ignore: readonly string[];
   /**
    * Whether to skip what Git ignores too.
    */
   readonly includeGitignore: boolean;
-  /**
-   * The folder where the command runs.
-   */
-  readonly root: string;
 }
 
 /**
@@ -111,32 +110,20 @@ function compareText(a: string, b: string): number {
 }
 
 /**
- * Says whether a path is a folder, or something inside it.
+ * Lists the files and folders that Git ignores in the repository of the
+ * current folder.
  *
- * @param folder - The absolute path of the folder.
- * @param file - The absolute path to look at.
- * @returns Whether the folder holds the path.
- */
-function isInside(folder: string, file: string): boolean {
-  return file === folder || file.startsWith(folder + path.sep);
-}
-
-/**
- * Lists the files and folders that Git ignores in the repository of a folder.
- *
- * @param root - A folder of the repository.
  * @returns Their absolute paths. An ignored folder stands for its content.
  */
-function listGitIgnored(root: string): Set<string> {
+function listGitIgnored(): Set<string> {
   const options = {
-    cwd: root,
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
     stdio: 'pipe',
   } as const;
   try {
     const up = execFileSync('git', ['rev-parse', '--show-cdup'], options);
-    const top = path.resolve(root, up.trim());
+    const top = path.resolve(up.trim());
     const list = execFileSync(
       'git',
       [
@@ -159,25 +146,38 @@ function listGitIgnored(root: string): Set<string> {
 }
 
 /**
- * Builds the test of one `--ignore` value.
+ * Builds the test of one `--ignore` value inside the current folder.
  *
  * @param value - A path, or a regular expression when no such path exists. The
  * expression also skips what is inside a folder that it matches.
- * @param root - The folder where the command runs.
  * @returns The test.
  */
-function createIgnoreRule(value: string, root: string): IsIgnored {
-  const target = path.resolve(root, value);
-  if (existsSync(target)) return (file) => isInside(target, file);
+function createIgnoreRule(value: string): IsIgnored {
+  const rawBase = path.resolve(process.cwd());
+  const base = realpathSync(rawBase);
+  const target = path.resolve(rawBase, value);
+  if (!isInside(rawBase, target) && !isInside(base, target)) {
+    throw new Error(`--ignore "${value}" must stay inside the current folder.`);
+  }
+  if (existsSync(target)) {
+    const realTarget = realpathSync(target);
+    if (!isInside(base, realTarget)) {
+      throw new Error(
+        `--ignore "${value}" must stay inside the current folder.`,
+      );
+    }
+    return (file) => isInside(realTarget, file) || isInside(target, file);
+  }
   try {
     const pattern = new RegExp(value, 'u');
     return (file) => {
+      const activeRoot = isInside(base, file) ? base : rawBase;
       for (
         let current = file;
-        current !== root && isInside(root, current);
+        current !== activeRoot && isInside(activeRoot, current);
         current = path.dirname(current)
       ) {
-        if (pattern.test(toRelative(root, current))) return true;
+        if (pattern.test(toRelative(activeRoot, current))) return true;
       }
       return false;
     };
@@ -196,9 +196,9 @@ function createIgnoreRule(value: string, root: string): IsIgnored {
  * @returns The test. It always skips the `.git` folder.
  */
 export function createIgnore(options: IgnoreOptions): IsIgnored {
-  const { ignore, includeGitignore, root } = options;
-  const rules = ignore.map((value) => createIgnoreRule(value, root));
-  const gitIgnored = includeGitignore ? listGitIgnored(root) : new Set();
+  const { ignore, includeGitignore } = options;
+  const rules = ignore.map((value) => createIgnoreRule(value));
+  const gitIgnored = includeGitignore ? listGitIgnored() : new Set();
 
   return (file) => {
     const isSkipped = rules.some((isIgnored) => isIgnored(file));
@@ -257,14 +257,14 @@ function parseSkill(content: string): SkillFile | Problem {
  * Says whether a file is a skill. A file such as `skill.md` is one only when
  * its frontmatter has a name: it can also be a page about skills.
  *
- * @param file - The path of the file.
+ * @param file - The path of the file, inside the current folder.
  * @returns Whether to validate it.
  */
 function isSkillFile(file: string): boolean {
   const name = path.basename(file);
   if (name === SKILL_FILE) return true;
   if (name.toLowerCase() !== SKILL_FILE.toLowerCase()) return false;
-  const skill = parseSkill(readFileSync(file, 'utf8'));
+  const skill = parseSkill(readInsideCwd(file));
   return 'fields' in skill && 'name' in skill.fields;
 }
 
@@ -285,27 +285,30 @@ function listFiles(folder: string, isIgnored: IsIgnored): string[] {
 }
 
 /**
- * Finds the skills in some locations.
+ * Finds the skills in some locations inside the current folder.
  *
- * @param locations - Folders, files or globs, relative to `root`.
- * @param root - The folder where the command runs.
+ * @param locations - Folders, files or globs, relative to the current folder.
  * @param isIgnored - Says which paths to skip.
  * @returns The absolute paths of the `SKILL.md` files, sorted.
  */
 export function findSkills(
   locations: readonly string[],
-  root: string,
   isIgnored: IsIgnored,
 ): string[] {
+  const rawBase = path.resolve(process.cwd());
+  const base = realpathSync(rawBase);
   const found = new Set<string>();
   for (const location of locations) {
-    const target = path.resolve(root, location);
+    const target = path.resolve(rawBase, location);
+    if (!isInside(rawBase, target) && !isInside(base, target)) {
+      throw new Error(`"${location}" must stay inside the current folder.`);
+    }
     const matches = existsSync(target)
-      ? [target]
+      ? [resolveInsideCwd(location)]
       : globSync(location, {
-          cwd: root,
-          exclude: (file) => isIgnored(path.resolve(root, file)),
-        }).map((file) => path.resolve(root, file));
+          cwd: base,
+          exclude: (file) => isIgnored(path.resolve(base, file)),
+        }).map((file) => resolveInsideCwd(file));
     // A glob can match nothing yet, but a path that is missing is a mistake.
     if (matches.length === 0 && !/[!()*?[\]{}]/u.test(location)) {
       throw new Error(`"${location}" is not a file or a folder that exists.`);
@@ -330,24 +333,29 @@ export function findSkills(
 }
 
 /**
- * Finds the name of the plugin that holds a skill.
+ * Finds the name of the plugin that holds a skill inside the current folder.
  *
  * @param folder - The folder of the skill.
- * @returns The name in the nearest plugin manifest of the repository.
+ * @returns The name in the nearest plugin manifest inside the current folder.
  */
 function findPluginName(folder: string): string | undefined {
-  for (let current = folder; ; current = path.dirname(current)) {
-    for (const manifest of ['.claude-plugin/plugin.json', 'plugin.json']) {
+  const base = realpathSync(process.cwd());
+  const start = resolveInsideCwd(folder);
+  for (let current = start; ; current = path.dirname(current)) {
+    for (const manifest of PLUGIN_MANIFESTS) {
       const file = path.join(current, manifest);
       if (!existsSync(file)) continue;
       // The type of the name stays unknown until the check below.
-      const { name } = JSON.parse(readFileSync(file, 'utf8')) as {
+      const { name } = JSON.parse(readInsideCwd(file)) as {
         name?: unknown;
       };
       return typeof name === 'string' ? name : undefined;
     }
-    const isTop = existsSync(path.join(current, '.git'));
-    if (isTop || current === path.dirname(current)) return undefined;
+    const isTop =
+      current === base ||
+      existsSync(path.join(current, '.git')) ||
+      current === path.dirname(current);
+    if (isTop) return undefined;
   }
 }
 
@@ -623,9 +631,9 @@ function checkFiles(
 }
 
 /**
- * Validates one skill.
+ * Validates one skill inside the current folder.
  *
- * @param file - The absolute path of its `SKILL.md`.
+ * @param file - The path of its `SKILL.md`, inside the current folder.
  * @param isIgnored - Says which paths to skip.
  * @returns The problems. Empty when the skill is valid.
  */
@@ -633,16 +641,17 @@ export function validateSkill(
   file: string,
   isIgnored: IsIgnored = () => false,
 ): Problem[] {
-  const folder = path.dirname(file);
+  const resolved = resolveInsideCwd(file);
+  const folder = path.dirname(resolved);
   const problems: Problem[] = [];
-  if (path.basename(file) !== SKILL_FILE) {
+  if (path.basename(resolved) !== SKILL_FILE) {
     problems.push({
       message: `The file must be named exactly ${SKILL_FILE}.`,
       rule: 'standard-folders',
     });
   }
 
-  const skill = parseSkill(readFileSync(file, 'utf8'));
+  const skill = parseSkill(readInsideCwd(resolved));
   if ('rule' in skill) return [...problems, skill];
   const prose = skill.body.replaceAll(
     /^ {0,3}(?<fence>`{3,}|~{3,}).*?^ {0,3}\k<fence>[`~]*[\t ]*$/gmsu,
@@ -676,21 +685,20 @@ function main(): void {
     });
   }
 
-  const root = process.cwd();
+  const base = realpathSync(process.cwd());
   const isIgnored = createIgnore({
     ignore: values.ignore,
     includeGitignore: values['include-gitignore'],
-    root,
   });
-  const locations = positionals.length === 0 ? ['.'] : positionals;
-  const skills = findSkills(locations, root, isIgnored);
+  const locations = positionals.length === 0 ? ['skills'] : positionals;
+  const skills = findSkills(locations, isIgnored);
 
   let invalid = 0;
   for (const skill of skills) {
     const problems = validateSkill(skill, isIgnored);
     if (problems.length === 0) continue;
     invalid += 1;
-    console.error(toRelative(root, skill));
+    console.error(toRelative(base, skill));
     for (const { message, rule } of problems) {
       console.error(`  ${rule}: ${message}`);
     }

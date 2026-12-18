@@ -9,7 +9,9 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -52,16 +54,23 @@ We choose colors that everyone can read.
 
 ${rule}`;
 
+const originalCwd = process.cwd();
 const temporary = mkdtempSync(path.join(tmpdir(), 'validate-standards-'));
-const root = path.join(temporary, 'project');
+const realTemporary = realpathSync(temporary);
+const root = path.join(realTemporary, 'project');
+const outside = path.join(realTemporary, 'outside');
 
 beforeEach(() => {
+  mkdirSync(root, { recursive: true });
+  process.chdir(root);
   write('standards/README.md', index);
   write('standards/colors.md', standard);
 });
 
 afterEach(() => {
+  process.chdir(originalCwd);
   rmSync(root, { recursive: true });
+  rmSync(outside, { force: true, recursive: true });
 });
 
 afterAll(() => {
@@ -69,26 +78,58 @@ afterAll(() => {
 });
 
 /**
- * Writes a file, with its folders.
+ * Writes a file inside the current working folder, with its parent folders.
  *
- * @param file - The path, relative to the temporary folder.
+ * @param file - The path, relative to the current folder.
  * @param content - The text to write.
  */
 function write(file: string, content: string): void {
-  const target = path.join(root, file);
-  mkdirSync(path.dirname(target), { recursive: true });
+  const cwd = path.resolve(process.cwd());
+  const base = realpathSync(cwd);
+  const candidate = path.resolve(cwd, file);
+  const lexical = path.relative(cwd, candidate);
+  if (lexical === '' || lexical.startsWith('..') || path.isAbsolute(lexical)) {
+    throw new Error(`"${file}" must stay inside "${cwd}".`);
+  }
+  mkdirSync(path.dirname(candidate), { recursive: true });
+  const realDir = realpathSync(path.dirname(candidate));
+  const target = path.join(realDir, path.basename(candidate));
+  const relative = path.relative(base, target);
+  const prefix = base.endsWith(path.sep) ? base : base + path.sep;
+  if (
+    relative === '' ||
+    relative.startsWith('..') ||
+    path.isAbsolute(relative) ||
+    !target.startsWith(prefix)
+  ) {
+    throw new Error(`"${file}" must stay inside "${base}".`);
+  }
   writeFileSync(target, content);
 }
 
 /**
- * Validates the temporary folder.
+ * Validates the current folder.
  *
  * @returns Each problem, as the script prints it.
  */
 function validate(): string[] {
-  return validateStandards(root).problems.map(
+  return validateStandards().problems.map(
     ({ file, line, message }) => `${file}:${line}: ${message}`,
   );
+}
+
+/**
+ * Runs the script in a given folder.
+ *
+ * @param cwd - The folder where the command runs.
+ * @param args - The arguments of the command line.
+ * @returns The exit code and the output.
+ */
+function runIn(cwd: string, ...args: string[]): SpawnSyncReturns<string> {
+  return spawnSync(process.execPath, [script, ...args], {
+    cwd,
+    encoding: 'utf8',
+  });
 }
 
 /**
@@ -98,15 +139,12 @@ function validate(): string[] {
  * @returns The exit code and the output.
  */
 function run(...args: string[]): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], {
-    cwd: root,
-    encoding: 'utf8',
-  });
+  return runIn(root, ...args);
 }
 
 describe('validateStandards', () => {
   it('accepts a standard with every part', () => {
-    expect(validateStandards(root)).toEqual({ count: 1, problems: [] });
+    expect(validateStandards()).toEqual({ count: 1, problems: [] });
   });
 
   it('accepts exceptions after the rules, and Windows line endings', () => {
@@ -306,6 +344,15 @@ describe('validateStandards', () => {
 
     expect(validate()).toEqual([]);
   });
+
+  it('refuses a symlinked standard that points outside the current folder', () => {
+    mkdirSync(outside, { recursive: true });
+    const external = path.join(outside, 'secret.md');
+    writeFileSync(external, standard);
+    symlinkSync(external, path.join(root, 'standards', 'secret.md'));
+
+    expect(() => validateStandards()).toThrow('must stay inside');
+  });
 });
 
 describe('the script', () => {
@@ -318,6 +365,18 @@ describe('the script', () => {
     expect(readFileSync(path.join(root, 'standards/colors.md'), 'utf8')).toBe(
       standard,
     );
+  });
+
+  it('works when invoked from a subfolder', () => {
+    const sub = path.join(root, 'packages', 'pkg-a');
+    mkdirSync(path.join(sub, 'standards'), { recursive: true });
+    writeFileSync(path.join(sub, 'standards', 'README.md'), index);
+    writeFileSync(path.join(sub, 'standards', 'colors.md'), standard);
+
+    const { status, stdout } = runIn(sub);
+
+    expect(status).toBe(0);
+    expect(stdout).toBe('Every standard is valid (1).\n');
   });
 
   it('fails with the place of the problem, and how to fix it', () => {
@@ -336,7 +395,9 @@ describe('the script', () => {
     const { status, stderr } = run();
 
     expect(status).toBe(1);
-    expect(stderr).toContain('standards/README.md does not exist');
+    expect(stderr).toContain(
+      'standards/README.md does not exist in the current folder.',
+    );
     expect(stderr).not.toContain('    at ');
   });
 
