@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.21.0
+
+### Minor Changes
+
+- [#122](https://github.com/famiglio/rede/pull/122) [`cf16ffe`](https://github.com/famiglio/rede/commit/cf16ffe7d592cdc819165253e447a0e97bac5753) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `create-repository` skill, which gives a new repository the basic files of the standards, such as the README, the license, `AGENTS.md`, `.gitignore` and the pinned versions, without overwriting the files that are there.
+
 ## 0.20.0
 
 ### Minor Changes
