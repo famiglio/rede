@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.24.0
+
+### Minor Changes
+
+- [#148](https://github.com/famiglio/rede/pull/148) [`281c4d8`](https://github.com/famiglio/rede/commit/281c4d8538c1ddbcd73c710e045883f7fd4b049f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `note` and `bump` actions to the `packagejson` standard, and exempt actions that always write or change files from `packagejson/marked-changes`.
+
 ## 0.23.0
 
 ### Minor Changes
