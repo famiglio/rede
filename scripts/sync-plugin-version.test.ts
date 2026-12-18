@@ -22,13 +22,28 @@ import {
   setVersion,
 } from './sync-plugin-version.ts';
 
-const [antigravity, claude] = MANIFESTS;
+const [antigravity, claude, agentPlugins] = MANIFESTS;
+const SCHEMA = 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json';
 
 describe('setVersion', () => {
   it('adds the version right after the name', () => {
     const fields = setVersion({ license: 'MIT', name: 'x' }, '1.4.0');
 
     expect(Object.entries(fields)).toEqual([
+      ['name', 'x'],
+      ['version', '1.4.0'],
+      ['license', 'MIT'],
+    ]);
+  });
+
+  it('keeps $schema first, followed by name and version', () => {
+    const fields = setVersion(
+      { $schema: SCHEMA, license: 'MIT', name: 'x', version: '1.2.0' },
+      '1.4.0',
+    );
+
+    expect(Object.entries(fields)).toEqual([
+      ['$schema', SCHEMA],
       ['name', 'x'],
       ['version', '1.4.0'],
       ['license', 'MIT'],
@@ -70,6 +85,10 @@ function write(file: 'package.json' | ManifestFile, content: string): void {
       writeFileSync('package.json', content);
       break;
     }
+    case 'plugin.json': {
+      writeFileSync('plugin.json', content);
+      break;
+    }
   }
 }
 
@@ -90,6 +109,9 @@ function read(file: 'package.json' | ManifestFile): string {
     case 'package.json': {
       return readFileSync('package.json', 'utf8');
     }
+    case 'plugin.json': {
+      return readFileSync('plugin.json', 'utf8');
+    }
   }
 }
 
@@ -107,6 +129,7 @@ describe('run', () => {
     write('package.json', '{"name":"x","version":"1.4.0"}');
     write(antigravity, '{"name":"x","license":"MIT"}');
     write(claude, '{"name":"x","version":"1.3.0"}');
+    write(agentPlugins, `{"$schema":"${SCHEMA}","name":"x","version":"1.2.0"}`);
   });
 
   afterEach(() => {
@@ -118,9 +141,12 @@ describe('run', () => {
     expect(run([])).toBe(1);
     expect(read(antigravity)).toBe('{"name":"x","license":"MIT"}');
     expect(read(claude)).toBe('{"name":"x","version":"1.3.0"}');
+    expect(read(agentPlugins)).toBe(
+      `{"$schema":"${SCHEMA}","name":"x","version":"1.2.0"}`,
+    );
     expect(error.mock.calls).toEqual([
       [
-        `Different from package.json:\n  ${antigravity}: missing -> 1.4.0\n  ${claude}: 1.3.0 -> 1.4.0`,
+        `Different from package.json:\n  ${antigravity}: missing -> 1.4.0\n  ${claude}: 1.3.0 -> 1.4.0\n  ${agentPlugins}: 1.2.0 -> 1.4.0`,
       ],
       ['Run this script again with --fix to update.'],
     ]);
@@ -132,6 +158,9 @@ describe('run', () => {
       '{\n  "name": "x",\n  "version": "1.4.0",\n  "license": "MIT"\n}\n',
     );
     expect(JSON.parse(read(claude))).toEqual({ name: 'x', version: '1.4.0' });
+    expect(read(agentPlugins)).toBe(
+      `{\n  "$schema": "${SCHEMA}",\n  "name": "x",\n  "version": "1.4.0"\n}\n`,
+    );
     expect(run([])).toBe(0);
   });
 
@@ -143,7 +172,7 @@ describe('run', () => {
     expect(read(claude)).toBe(manifest);
   });
 
-  it('warns when one manifest is missing and syncs the present one without creating the missing one', () => {
+  it('warns when one manifest is missing and syncs the present ones without creating the missing one', () => {
     rmSync('.claude-plugin', { recursive: true });
 
     expect(run([])).toBe(1);
@@ -151,7 +180,9 @@ describe('run', () => {
       `Skipping ${claude}: file does not exist in the current folder.`,
     );
     expect(error.mock.calls).toEqual([
-      [`Different from package.json:\n  ${antigravity}: missing -> 1.4.0`],
+      [
+        `Different from package.json:\n  ${antigravity}: missing -> 1.4.0\n  ${agentPlugins}: 1.2.0 -> 1.4.0`,
+      ],
       ['Run this script again with --fix to update.'],
     ]);
 
@@ -161,12 +192,18 @@ describe('run', () => {
       name: 'x',
       version: '1.4.0',
     });
+    expect(JSON.parse(read(agentPlugins))).toEqual({
+      $schema: SCHEMA,
+      name: 'x',
+      version: '1.4.0',
+    });
     expect(existsSync(claude)).toBe(false);
   });
 
   it('fails when no plugin manifest exists in the current folder', () => {
     rmSync('.antigravity-plugin', { recursive: true });
     rmSync('.claude-plugin', { recursive: true });
+    rmSync('plugin.json');
 
     expect(() => run([])).toThrow(
       'No plugin manifest found in the current folder.',

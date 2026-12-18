@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util';
 export const MANIFESTS = [
   '.antigravity-plugin/plugin.json',
   '.claude-plugin/plugin.json',
+  'plugin.json',
 ] as const;
 
 /**
@@ -54,6 +55,9 @@ function hasManifest(file: ManifestFile): boolean {
     case '.claude-plugin/plugin.json': {
       return existsSync('.claude-plugin/plugin.json');
     }
+    case 'plugin.json': {
+      return existsSync('plugin.json');
+    }
   }
 }
 
@@ -75,6 +79,9 @@ function readFileText(file: 'package.json' | ManifestFile): string {
     case 'package.json': {
       return readFileSync('package.json', 'utf8');
     }
+    case 'plugin.json': {
+      return readFileSync('plugin.json', 'utf8');
+    }
   }
 }
 
@@ -93,6 +100,10 @@ function writeManifestText(file: ManifestFile, content: string): void {
     }
     case '.claude-plugin/plugin.json': {
       writeFileSync('.claude-plugin/plugin.json', content);
+      break;
+    }
+    case 'plugin.json': {
+      writeFileSync('plugin.json', content);
       break;
     }
   }
@@ -125,15 +136,20 @@ function readFields(file: 'package.json' | ManifestFile): Fields {
 }
 
 /**
- * Sets the version of a manifest, right after its name.
+ * Sets the version of a manifest, right after its `$schema` (if any) and name.
  *
  * @param manifest - The fields of the manifest.
  * @param version - What to write, such as `1.4.0`.
  * @returns The new fields. The others keep their order.
  */
 export function setVersion(manifest: Fields, version: string): Fields {
-  const { name, version: _, ...others } = manifest;
-  return { ...(name !== undefined && { name }), version, ...others };
+  const { $schema, name, version: _, ...others } = manifest;
+  return {
+    ...($schema !== undefined && { $schema }),
+    ...(name !== undefined && { name }),
+    version,
+    ...others,
+  };
 }
 
 /**
