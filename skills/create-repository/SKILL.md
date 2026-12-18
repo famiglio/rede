@@ -80,7 +80,7 @@ The files of a repository that exists can be the work of someone else: never ove
 13. Ask before you create the repository on GitHub, or change one of its settings: each of them needs its own yes, and a public repository can be read by anyone at once. After a yes:
 
     ```sh
-    gh repo create --source . --push < owner > / < name > --private
+    gh repo create "<owner>/<name>" --private --source . --push
     ```
 
 14. Tell the user which files you added, which ones were there and stayed as they were, and what is left. These skills do the next parts, if the project needs them:
