@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.25.1
+
+### Patch Changes
+
+- [#153](https://github.com/famiglio/rede/pull/153) [`7e921ac`](https://github.com/famiglio/rede/commit/7e921ac07cac6f707fcbed2b93a46551b8683b38) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Omit `--push` from `gh repo create` in the `create-repository` skill when the repository has no commits yet.
+
 ## 0.25.0
 
 ### Minor Changes
