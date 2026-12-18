@@ -84,6 +84,7 @@ The files of a repository that exists can be the work of someone else: never ove
     ```
 
 14. Tell the user which files you added, which ones were there and stayed as they were, and what is left. These skills do the next parts, if the project needs them:
+    - `create-node-project`, `create-monorepo`, `create-python-project`, `create-go-project` or `create-rust-project` adds the code and its tools.
     - `configure-branch-ruleset` protects the main branch.
     - `configure-lefthook` checks each commit.
     - `configure-renovate` updates the dependencies.

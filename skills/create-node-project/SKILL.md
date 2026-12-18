@@ -32,7 +32,7 @@ The files that are already in the folder can be the work of someone else: never 
 
    - If the basic files of the repository are missing, such as `.gitignore`, `LICENSE`, `.nvmrc` or `AGENTS.md`, use the `create-repository` skill first, then come back here.
    - If there is a `package.json` with dependencies or code already, the project is not new: add only what the user asks for, and say that `audit-repository` lists the gaps.
-   - If the user wants several packages in one repository, this skill does not cover it: say so.
+   - If the user wants several packages in one repository, use the `create-monorepo` skill instead.
    - If Node.js or pnpm is missing, stop, and tell the user how to install them.
 
 4. Ask the user what you cannot see, in one message: the name, a description of one sentence, and if the package will be published on npm or stays private. Take the license from `LICENSE`.
