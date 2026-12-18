@@ -3,6 +3,7 @@
  */
 
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -14,7 +15,12 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MANIFESTS, run, setVersion } from './sync-plugin-version.ts';
+import {
+  type ManifestFile,
+  MANIFESTS,
+  run,
+  setVersion,
+} from './sync-plugin-version.ts';
 
 const [antigravity, claude] = MANIFESTS;
 
@@ -41,46 +47,75 @@ describe('setVersion', () => {
   });
 });
 
+/**
+ * Writes `package.json` or a plugin manifest in the current folder, creating
+ * its parent folder if needed.
+ *
+ * @param file - The file to write.
+ * @param content - The text to write.
+ */
+function write(file: 'package.json' | ManifestFile, content: string): void {
+  switch (file) {
+    case '.antigravity-plugin/plugin.json': {
+      mkdirSync('.antigravity-plugin', { recursive: true });
+      writeFileSync('.antigravity-plugin/plugin.json', content);
+      break;
+    }
+    case '.claude-plugin/plugin.json': {
+      mkdirSync('.claude-plugin', { recursive: true });
+      writeFileSync('.claude-plugin/plugin.json', content);
+      break;
+    }
+    case 'package.json': {
+      writeFileSync('package.json', content);
+      break;
+    }
+  }
+}
+
+/**
+ * Reads `package.json` or a plugin manifest in the current folder.
+ *
+ * @param file - The file to read.
+ * @returns Its text.
+ */
+function read(file: 'package.json' | ManifestFile): string {
+  switch (file) {
+    case '.antigravity-plugin/plugin.json': {
+      return readFileSync('.antigravity-plugin/plugin.json', 'utf8');
+    }
+    case '.claude-plugin/plugin.json': {
+      return readFileSync('.claude-plugin/plugin.json', 'utf8');
+    }
+    case 'package.json': {
+      return readFileSync('package.json', 'utf8');
+    }
+  }
+}
+
 describe('run', () => {
+  const originalCwd = process.cwd();
   const log = vi.spyOn(console, 'log');
   const error = vi.spyOn(console, 'error');
+  const warn = vi.spyOn(console, 'warn');
   let root: string;
 
-  /**
-   * Writes a file of the project, with its folder.
-   *
-   * @param file - The path, relative to the project.
-   * @param content - The text to write.
-   */
-  const write = (file: string, content: string): void => {
-    const target = path.join(root, file);
-    mkdirSync(path.dirname(target), { recursive: true });
-    writeFileSync(target, content);
-  };
-
-  /**
-   * Reads a file of the project.
-   *
-   * @param file - The path, relative to the project.
-   * @returns Its text.
-   */
-  const read = (file: string): string =>
-    readFileSync(path.join(root, file), 'utf8');
-
   beforeEach(() => {
-    for (const spy of [log, error]) spy.mockReset().mockReturnValue();
+    for (const spy of [log, error, warn]) spy.mockReset().mockReturnValue();
     root = mkdtempSync(path.join(tmpdir(), 'sync-plugin-version-'));
+    process.chdir(root);
     write('package.json', '{"name":"x","version":"1.4.0"}');
     write(antigravity, '{"name":"x","license":"MIT"}');
     write(claude, '{"name":"x","version":"1.3.0"}');
   });
 
   afterEach(() => {
+    process.chdir(originalCwd);
     rmSync(root, { recursive: true });
   });
 
   it('changes nothing without --fix, and says how to fix', () => {
-    expect(run([], root)).toBe(1);
+    expect(run([])).toBe(1);
     expect(read(antigravity)).toBe('{"name":"x","license":"MIT"}');
     expect(read(claude)).toBe('{"name":"x","version":"1.3.0"}');
     expect(error.mock.calls).toEqual([
@@ -92,20 +127,58 @@ describe('run', () => {
   });
 
   it('writes the version in every manifest with --fix', () => {
-    expect(run(['--fix'], root)).toBe(0);
+    expect(run(['--fix'])).toBe(0);
     expect(read(antigravity)).toBe(
       '{\n  "name": "x",\n  "version": "1.4.0",\n  "license": "MIT"\n}\n',
     );
     expect(JSON.parse(read(claude))).toEqual({ name: 'x', version: '1.4.0' });
-    expect(run([], root)).toBe(0);
+    expect(run([])).toBe(0);
   });
 
   it('does not write a manifest that has the right version', () => {
     const manifest = '{"version":"1.4.0","name":"x"}';
     write(claude, manifest);
 
-    expect(run(['--fix'], root)).toBe(0);
+    expect(run(['--fix'])).toBe(0);
     expect(read(claude)).toBe(manifest);
+  });
+
+  it('warns when one manifest is missing and syncs the present one without creating the missing one', () => {
+    rmSync('.claude-plugin', { recursive: true });
+
+    expect(run([])).toBe(1);
+    expect(warn).toHaveBeenCalledWith(
+      `Skipping ${claude}: file does not exist in the current folder.`,
+    );
+    expect(error.mock.calls).toEqual([
+      [`Different from package.json:\n  ${antigravity}: missing -> 1.4.0`],
+      ['Run this script again with --fix to update.'],
+    ]);
+
+    expect(run(['--fix'])).toBe(0);
+    expect(JSON.parse(read(antigravity))).toEqual({
+      license: 'MIT',
+      name: 'x',
+      version: '1.4.0',
+    });
+    expect(existsSync(claude)).toBe(false);
+  });
+
+  it('fails when no plugin manifest exists in the current folder', () => {
+    rmSync('.antigravity-plugin', { recursive: true });
+    rmSync('.claude-plugin', { recursive: true });
+
+    expect(() => run([])).toThrow(
+      'No plugin manifest found in the current folder.',
+    );
+  });
+
+  it('fails when package.json is missing', () => {
+    rmSync('package.json');
+
+    expect(() => run([])).toThrow(
+      'package.json does not exist in the current folder.',
+    );
   });
 
   it.each(['{"name":"x"}', '{"version":""}', '{"version":14}'])(
@@ -113,9 +186,7 @@ describe('run', () => {
     (content) => {
       write('package.json', content);
 
-      expect(() => run(['--fix'], root)).toThrow(
-        'package.json must have a version',
-      );
+      expect(() => run(['--fix'])).toThrow('package.json must have a version');
     },
   );
 
@@ -124,18 +195,12 @@ describe('run', () => {
     (content) => {
       write(claude, content);
 
-      expect(() => run(['--fix'], root)).toThrow(claude);
+      expect(() => run(['--fix'])).toThrow(claude);
       expect(read(antigravity)).not.toContain('version');
     },
   );
 
-  it('names a manifest that is missing', () => {
-    rmSync(path.join(root, claude));
-
-    expect(() => run([], root)).toThrow(`Could not read ${claude}`);
-  });
-
   it('refuses an unknown flag', () => {
-    expect(() => run(['--update'], root)).toThrow('--update');
+    expect(() => run(['--update'])).toThrow('--update');
   });
 });

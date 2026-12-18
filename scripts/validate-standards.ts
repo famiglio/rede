@@ -1,15 +1,17 @@
 /**
- * @file Validates the standards in `standards/` against the format that
- * `standards/README.md` describes, and checks that the rules that the documents
- * and the settings of the project name exist. Only reads files: a missing reason or
- * example needs a person, so there is no `--fix`.
+ * @file Validates the standards in `standards/` of the current folder against
+ * the format that `standards/README.md` describes, and checks that the rules
+ * that the documents and the settings of the project name exist. Only reads
+ * files: a missing reason or example needs a person, so there is no `--fix`.
  */
 
-import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { parseDocument } from 'yaml';
+
+import { readInsideCwd } from './lib/safe-path.ts';
 
 const FOLDER = 'standards';
 const INDEX = `${FOLDER}/README.md`;
@@ -19,7 +21,7 @@ const INDEX = `${FOLDER}/README.md`;
  */
 export interface Problem {
   /**
-   * The path of the file, relative to the project, with `/`.
+   * The path of the file, relative to the current folder, with `/`.
    */
   readonly file: string;
   readonly line: number;
@@ -53,17 +55,13 @@ interface Page {
 }
 
 /**
- * Reads a Markdown file.
+ * Reads a Markdown file inside the current folder.
  *
- * @param root - The folder of the project.
- * @param file - The path of the file, relative to `root`.
+ * @param file - The path of the file, relative to the current folder.
  * @returns The page, without its code blocks.
  */
-function readPage(root: string, file: string): Page {
-  const text = readFileSync(path.join(root, file), 'utf8').replaceAll(
-    '\r\n',
-    '\n',
-  );
+function readPage(file: string): Page {
+  const text = readInsideCwd(file).replaceAll('\r\n', '\n');
   const lines = text
     .replaceAll(
       /^ *(?<fence>`{3,}|~{3,}).*\n(?:.*\n)*? *\k<fence>[`~]*[\t ]*$/gmu,
@@ -345,13 +343,11 @@ function checkExceptions(page: Page): Problem[] {
  *
  * @param page - A document of the project, or a file with settings.
  * @param standards - The pages of the standards folder, by path.
- * @param root - The folder of the project.
  * @returns The problems.
  */
 function checkReferences(
   page: Page,
   standards: ReadonlyMap<string, Page>,
-  root: string,
 ): Problem[] {
   const { file, lines } = page;
   const hasAnchor = (target: string, anchor: string): boolean =>
@@ -389,7 +385,7 @@ function checkReferences(
       const standard = groups?.['standard'] ?? '';
       const target = `${FOLDER}/${standard}.md`;
       // `skills/plan-work` can be the path of a folder, and not a rule.
-      const isPath = existsSync(path.join(root, standard, rule));
+      const isPath = existsSync(path.join(standard, rule));
       const page = standards.get(target);
       if (isPath || page === undefined || hasRule(page, rule)) continue;
       messages.push(`${target} has no rule with the name \`${rule}\`.`);
@@ -399,25 +395,22 @@ function checkReferences(
 }
 
 /**
- * Validates the standards of a project, and what refers to them.
+ * Validates the standards in the current folder, and what refers to them.
  *
- * @param root - The folder of the project.
  * @returns How many standards there are, and the problems, sorted by file.
  */
-export function validateStandards(root: string): {
+export function validateStandards(): {
   count: number;
   problems: Problem[];
 } {
-  if (!existsSync(path.join(root, INDEX))) {
-    throw new Error(
-      `${INDEX} does not exist. Run this script in the main folder of the project.`,
-    );
+  if (!existsSync(INDEX)) {
+    throw new Error(`${INDEX} does not exist in the current folder.`);
   }
-  const folder = readdirSync(path.join(root, FOLDER))
+  const folder = readdirSync(FOLDER)
     .filter((name) => name.endsWith('.md'))
-    .map((name) => readPage(root, `${FOLDER}/${name}`));
+    .map((name) => readPage(`${FOLDER}/${name}`));
   const pages = new Map(folder.map((page) => [page.file, page] as const));
-  const index = readIndex(readPage(root, INDEX));
+  const index = readIndex(readPage(INDEX));
   const standards = folder.filter(({ file }) => file !== INDEX);
 
   const problems = standards.flatMap((page) => [
@@ -430,13 +423,12 @@ export function validateStandards(root: string): {
   const documents = globSync(
     ['**/*.md', '.coderabbit.yaml', '.github/**/*.{md,yaml,yml}'],
     {
-      cwd: root,
       exclude: ['**/node_modules', '.changeset', 'CHANGELOG.md'],
     },
   ).map((file) => file.replaceAll(path.sep, '/'));
   for (const file of documents) {
-    const page = pages.get(file) ?? readPage(root, file);
-    problems.push(...checkReferences(page, pages, root));
+    const page = pages.get(file) ?? readPage(file);
+    problems.push(...checkReferences(page, pages));
   }
   return {
     count: standards.length,
@@ -452,7 +444,7 @@ export function validateStandards(root: string): {
 function main(): void {
   // Refuses every flag and argument: there are none.
   parseArgs({ options: {} });
-  const { count, problems } = validateStandards(process.cwd());
+  const { count, problems } = validateStandards();
   if (problems.length === 0) {
     console.log(`Every standard is valid (${count}).`);
     return;

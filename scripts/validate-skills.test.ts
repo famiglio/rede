@@ -14,6 +14,7 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,15 +29,22 @@ const description =
   'Reviews a pull request for bugs. Use when the user asks to review a PR.';
 const body = '# Review code\n\n1. Read the whole diff.\n';
 
+const originalCwd = process.cwd();
 const temporary = mkdtempSync(path.join(tmpdir(), 'validate-skills-'));
-const root = path.join(realpathSync(temporary), 'project');
+const realTemporary = realpathSync(temporary);
+const root = path.join(realTemporary, 'project');
+const outside = path.join(realTemporary, 'outside');
 
 beforeEach(() => {
   mkdirSync(root);
+  process.chdir(root);
 });
 
 afterEach(() => {
+  process.chdir(originalCwd);
   rmSync(root, { recursive: true });
+  rmSync(outside, { force: true, recursive: true });
+  rmSync(path.join(realTemporary, 'plugin.json'), { force: true });
 });
 
 afterAll(() => {
@@ -44,15 +52,33 @@ afterAll(() => {
 });
 
 /**
- * Writes a file, with its folders.
+ * Writes a file inside the current working folder, with its parent folders.
  *
- * @param file - The path, relative to the temporary folder.
+ * @param file - The path, relative to the current folder.
  * @param content - The text to write. Empty by default.
  * @returns The absolute path.
  */
 function write(file: string, content = ''): string {
-  const target = path.join(root, file);
-  mkdirSync(path.dirname(target), { recursive: true });
+  const cwd = path.resolve(process.cwd());
+  const base = realpathSync(cwd);
+  const candidate = path.resolve(cwd, file);
+  const lexical = path.relative(cwd, candidate);
+  if (lexical === '' || lexical.startsWith('..') || path.isAbsolute(lexical)) {
+    throw new Error(`"${file}" must stay inside "${cwd}".`);
+  }
+  mkdirSync(path.dirname(candidate), { recursive: true });
+  const realDir = realpathSync(path.dirname(candidate));
+  const target = path.join(realDir, path.basename(candidate));
+  const relative = path.relative(base, target);
+  const prefix = base.endsWith(path.sep) ? base : base + path.sep;
+  if (
+    relative === '' ||
+    relative.startsWith('..') ||
+    path.isAbsolute(relative) ||
+    !target.startsWith(prefix)
+  ) {
+    throw new Error(`"${file}" must stay inside "${base}".`);
+  }
   writeFileSync(target, content);
   return target;
 }
@@ -94,9 +120,8 @@ function find(
   const isIgnored = createIgnore({
     ignore,
     includeGitignore: shouldUseGitignore,
-    root,
   });
-  return findSkills(locations, root, isIgnored).map((file) =>
+  return findSkills(locations, isIgnored).map((file) =>
     path.relative(root, file).replaceAll(path.sep, '/'),
   );
 }
@@ -112,16 +137,27 @@ function brokenRules(file: string): string[] {
 }
 
 /**
+ * Runs the script in a given folder.
+ *
+ * @param cwd - The folder where the command runs.
+ * @param args - The arguments of the command line.
+ * @returns The exit code and the output.
+ */
+function runIn(cwd: string, ...args: string[]): SpawnSyncReturns<string> {
+  return spawnSync(process.execPath, [script, ...args], {
+    cwd,
+    encoding: 'utf8',
+  });
+}
+
+/**
  * Runs the script in the temporary folder.
  *
  * @param args - The arguments of the command line.
  * @returns The exit code and the output.
  */
 function run(...args: string[]): SpawnSyncReturns<string> {
-  return spawnSync(process.execPath, [script, ...args], {
-    cwd: root,
-    encoding: 'utf8',
-  });
+  return runIn(root, ...args);
 }
 
 describe('findSkills', () => {
@@ -200,6 +236,38 @@ describe('findSkills', () => {
 
     expect(find(['wrong'])).toEqual(['wrong/write-docs/skill.md']);
   });
+
+  it.each(['..', '../outside', '../*', outside])(
+    'refuses a location outside the current folder: %s',
+    (location) => {
+      mkdirSync(outside, { recursive: true });
+
+      expect(() => find([location])).toThrow('must stay inside');
+    },
+  );
+
+  it('refuses a symlink inside the current folder that points outside', () => {
+    mkdirSync(outside, { recursive: true });
+    symlinkSync(outside, path.join(root, 'link-outside'));
+
+    expect(() => find(['link-outside'])).toThrow('must stay inside');
+  });
+
+  it.each(['../outside', outside])(
+    'refuses an --ignore path outside the current folder: %s',
+    (ignore) => {
+      mkdirSync(outside, { recursive: true });
+
+      expect(() => find(['.'], [ignore])).toThrow('must stay inside');
+    },
+  );
+
+  it('refuses an --ignore symlink that points outside the current folder', () => {
+    mkdirSync(outside, { recursive: true });
+    symlinkSync(outside, path.join(root, 'link-outside'));
+
+    expect(() => find(['.'], ['link-outside'])).toThrow('must stay inside');
+  });
 });
 
 describe('validateSkill', () => {
@@ -216,8 +284,12 @@ describe('validateSkill', () => {
   });
 
   it('accepts Windows line endings', () => {
-    const file = writeSkill('review-code');
-    writeFileSync(file, readFileSync(file, 'utf8').replaceAll('\n', '\r\n'));
+    writeSkill('review-code');
+    const crlf = readFileSync(
+      path.join(root, 'review-code/SKILL.md'),
+      'utf8',
+    ).replaceAll('\n', '\r\n');
+    const file = write('review-code/SKILL.md', crlf);
 
     expect(validateSkill(file)).toEqual([]);
   });
@@ -384,10 +456,61 @@ describe('validateSkill', () => {
 
     expect(brokenRules(file)).toEqual(['standard-folders']);
   });
+
+  it('refuses a SKILL.md outside the current folder', () => {
+    const externalFile = path.join(outside, 'SKILL.md');
+    mkdirSync(outside, { recursive: true });
+    writeFileSync(
+      externalFile,
+      `---\nname: outside\ndescription: ${description}\n---\n${body}`,
+    );
+
+    expect(() => validateSkill('../outside/SKILL.md')).toThrow(
+      'must stay inside',
+    );
+    expect(() => validateSkill(externalFile)).toThrow('must stay inside');
+  });
+
+  it('refuses a symlinked SKILL.md that points outside the current folder', () => {
+    const externalFile = path.join(outside, 'SKILL.md');
+    const linkFolder = path.join(root, 'review-code');
+    mkdirSync(outside, { recursive: true });
+    mkdirSync(linkFolder, { recursive: true });
+    writeFileSync(
+      externalFile,
+      `---\nname: review-code\ndescription: ${description}\n---\n${body}`,
+    );
+    const linkFile = path.join(linkFolder, 'SKILL.md');
+    symlinkSync(externalFile, linkFile);
+
+    expect(() => validateSkill(linkFile)).toThrow('must stay inside');
+  });
+
+  it('refuses a symlinked plugin manifest that points outside the current folder', () => {
+    const externalManifest = path.join(outside, 'plugin.json');
+    const pluginFolder = path.join(root, '.claude-plugin');
+    mkdirSync(outside, { recursive: true });
+    mkdirSync(pluginFolder, { recursive: true });
+    writeFileSync(externalManifest, '{ "name": "rede" }');
+    symlinkSync(externalManifest, path.join(pluginFolder, 'plugin.json'));
+
+    expect(() => validateSkill(writeSkill('skills/write-rede-commit'))).toThrow(
+      'must stay inside',
+    );
+  });
+
+  it('does not read a plugin manifest above the current folder', () => {
+    writeFileSync(
+      path.join(realTemporary, 'plugin.json'),
+      '{ "name": "rede" }',
+    );
+
+    expect(validateSkill(writeSkill('skills/write-rede-commit'))).toEqual([]);
+  });
 });
 
 describe('command line', () => {
-  it('exits with 0 when every skill is valid', () => {
+  it('exits with 0 when every skill in skills/ is valid', () => {
     writeSkill('skills/review-code');
     const { status, stdout } = run();
 
@@ -397,12 +520,13 @@ describe('command line', () => {
 
   it('exits with 1, names the rule, and changes nothing', () => {
     const file = writeSkill('skills/review');
-    const content = readFileSync(file, 'utf8');
+    const skillPath = path.join(root, 'skills/review/SKILL.md');
+    const content = readFileSync(skillPath, 'utf8');
     const { status, stderr } = run('skills/**');
 
     expect(status).toBe(1);
     expect(stderr).toContain('skills/review/SKILL.md\n  verb-and-object: ');
-    expect(readFileSync(file, 'utf8')).toBe(content);
+    expect(readFileSync(skillPath, 'utf8')).toBe(content);
     expect(readdirSync(path.dirname(file))).toEqual(['SKILL.md']);
   });
 
@@ -423,6 +547,7 @@ describe('command line', () => {
   });
 
   it('refuses --include-gitignore outside a Git repository', () => {
+    writeSkill('skills/review-code');
     const { status, stderr } = run('--include-gitignore');
 
     expect(status).toBe(1);
@@ -436,5 +561,28 @@ describe('command line', () => {
 
     expect(status).toBe(1);
     expect(stderr).toBe('"missing" is not a file or a folder that exists.\n');
+  });
+
+  it('works when invoked from a subfolder of a Git repository', () => {
+    execFileSync('git', ['init', '--quiet'], { cwd: root });
+    writeSkill('packages/pkg-a/skills/review-code');
+    const { status, stdout } = runIn(path.join(root, 'packages/pkg-a'));
+
+    expect(status).toBe(0);
+    expect(stdout).toBe('Every skill is valid (1).\n');
+  });
+
+  it('fails when the default skills folder does not exist', () => {
+    const { status, stderr } = run();
+
+    expect(status).toBe(1);
+    expect(stderr).toBe('"skills" is not a file or a folder that exists.\n');
+  });
+
+  it('refuses a location outside the current folder', () => {
+    const { status, stderr } = run('..');
+
+    expect(status).toBe(1);
+    expect(stderr).toContain('must stay inside');
   });
 });

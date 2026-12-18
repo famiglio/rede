@@ -1,12 +1,12 @@
 /**
  * @file Compares the Node.js version of `.nvmrc` and `engines.node` of
- * `package.json` with the latest release. Checks by default; writes both files
- * with `--fix`. Looks at every release, or only at LTS ones with `--lts`.
- * Stays in the same major, unless `--allow-major` allows a newer one.
+ * `package.json` in the current folder with the latest release. Checks by
+ * default; writes or creates both with `--fix`. Looks at every release, or
+ * only at LTS ones with `--lts`. Stays in the same major, unless
+ * `--allow-major` allows a newer one.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const RELEASES_URL = 'https://nodejs.org/dist/index.json';
@@ -34,9 +34,9 @@ export interface NodeVersions {
    */
   readonly engines: string | undefined;
   /**
-   * The content of `.nvmrc`, such as `26.15.0`.
+   * The content of `.nvmrc`, such as `26.15.0`, or `undefined` when missing.
    */
-  readonly nvmrc: string;
+  readonly nvmrc: string | undefined;
 }
 
 /**
@@ -62,6 +62,46 @@ export interface PlanOptions {
 }
 
 /**
+ * Says whether an error means that a file does not exist.
+ *
+ * @param error - Any thrown value.
+ * @returns Whether its code is `ENOENT`.
+ */
+function isNotFound(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    error.code === 'ENOENT'
+  );
+}
+
+/**
+ * Reads `package.json` in the current folder as a JSON object.
+ *
+ * @returns The parsed fields of `package.json`.
+ */
+function readPackageJson(): Record<string, unknown> {
+  let data: unknown;
+  try {
+    data = JSON.parse(readFileSync('package.json', 'utf8'));
+  } catch (error) {
+    if (isNotFound(error)) {
+      throw new Error('package.json does not exist in the current folder.', {
+        cause: error,
+      });
+    }
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Could not read package.json: ${reason}`, { cause: error });
+  }
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+    throw new Error('package.json must hold a JSON object.');
+  }
+  // The check above ensures `data` is a non-null, non-array object.
+  return data as Record<string, unknown>;
+}
+
+/**
  * Reads the major of an exact version.
  *
  * @param version - A version, such as `26.15.0` or `v26.15.0`.
@@ -75,16 +115,34 @@ function parseMajor(version: string): number | undefined {
 /**
  * Finds the versions that the project should declare.
  *
- * @param nvmrc - The current version of `.nvmrc`.
+ * @param nvmrc - The current version of `.nvmrc`, or `undefined` when missing.
  * @param releases - The releases of Node.js, in any order.
  * @param options - Which releases to accept.
  * @returns The expected versions, and the newer major.
  */
 export function planNodeVersion(
-  nvmrc: string,
+  nvmrc: string | undefined,
   releases: readonly NodeRelease[],
   options: PlanOptions,
 ): NodeVersionPlan {
+  const exactVersions = releases
+    .filter((release) => !options.lts || release.lts !== false)
+    .map((release) => release.version.replace(/^v/, ''))
+    .filter((version) => parseMajor(version) !== undefined)
+    .toSorted((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+
+  if (nvmrc === undefined) {
+    const latest = exactVersions.at(-1);
+    const target = latest === undefined ? undefined : parseMajor(latest);
+    if (latest === undefined || target === undefined) {
+      throw new Error(`Node.js has no ${options.lts ? 'LTS ' : ''}release.`);
+    }
+    return {
+      expected: { engines: `>=${target}`, nvmrc: latest },
+      newerMajor: undefined,
+    };
+  }
+
   const current = parseMajor(nvmrc);
   if (current === undefined) {
     throw new Error(
@@ -92,11 +150,9 @@ export function planNodeVersion(
     );
   }
 
-  const versions = releases
-    .filter((release) => !options.lts || release.lts !== false)
-    .map((release) => release.version.replace(/^v/, ''))
-    .filter((version) => (parseMajor(version) ?? 0) >= current)
-    .toSorted((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const versions = exactVersions.filter(
+    (version) => (parseMajor(version) ?? 0) >= current,
+  );
   const newest = parseMajor(versions.at(-1) ?? '') ?? current;
   const target = options.allowMajor ? newest : current;
   const latest = versions.findLast((version) => parseMajor(version) === target);
@@ -113,40 +169,52 @@ export function planNodeVersion(
 }
 
 /**
- * Reads the versions that a project declares.
+ * Reads the versions that a project declares in the current folder.
  *
- * @param root - The folder that holds `.nvmrc` and `package.json`.
  * @returns The declared versions.
  */
-export function readNodeVersions(root: string): NodeVersions {
-  // The project writes this file, and npm defines the types of its fields.
-  const manifest = JSON.parse(
-    readFileSync(path.join(root, 'package.json'), 'utf8'),
-  ) as { engines?: { node?: string } };
-  return {
-    engines: manifest.engines?.node,
-    nvmrc: readFileSync(path.join(root, '.nvmrc'), 'utf8').trim(),
-  };
+export function readNodeVersions(): NodeVersions {
+  const manifest = readPackageJson();
+  const rawEngines = manifest['engines'];
+  const engines =
+    typeof rawEngines === 'object' &&
+    rawEngines !== null &&
+    !Array.isArray(rawEngines) &&
+    // The checks above prove `rawEngines` is a non-null, non-array object.
+    typeof (rawEngines as Record<string, unknown>)['node'] === 'string'
+      ? // The check above proves `rawEngines['node']` is a string.
+        ((rawEngines as Record<string, unknown>)['node'] as string)
+      : undefined;
+
+  let nvmrc: string | undefined;
+  try {
+    nvmrc = readFileSync('.nvmrc', 'utf8').trim();
+  } catch (error) {
+    // Without .nvmrc, the script checks or creates it from the latest release.
+    if (!isNotFound(error)) throw error;
+  }
+  return { engines, nvmrc };
 }
 
 /**
- * Writes the versions of a project, and keeps the rest of `package.json`.
+ * Writes the versions of a project in the current folder, and keeps the rest
+ * of `package.json`.
  *
- * @param root - The folder that holds `.nvmrc` and `package.json`.
  * @param versions - The versions to write.
  */
-export function writeNodeVersions(
-  root: string,
-  versions: NodeVersionPlan['expected'],
-): void {
-  const file = path.join(root, 'package.json');
-  // The project writes this file, and npm defines the types of its fields.
-  const manifest = JSON.parse(readFileSync(file, 'utf8')) as {
-    engines?: Record<string, string>;
-  };
-  manifest.engines = { ...manifest.engines, node: versions.engines };
-  writeFileSync(file, `${JSON.stringify(manifest, undefined, 2)}\n`);
-  writeFileSync(path.join(root, '.nvmrc'), `${versions.nvmrc}\n`);
+export function writeNodeVersions(versions: NodeVersionPlan['expected']): void {
+  const manifest = readPackageJson();
+  const rawEngines = manifest['engines'];
+  const existingEngines =
+    typeof rawEngines === 'object' &&
+    rawEngines !== null &&
+    !Array.isArray(rawEngines)
+      ? // The checks above prove `rawEngines` is a plain object.
+        (rawEngines as Record<string, unknown>)
+      : {};
+  manifest['engines'] = { ...existingEngines, node: versions.engines };
+  writeFileSync('package.json', `${JSON.stringify(manifest, undefined, 2)}\n`);
+  writeFileSync('.nvmrc', `${versions.nvmrc}\n`);
 }
 
 /**
@@ -206,20 +274,16 @@ export interface RunOptions {
    * Gives the list of releases. Tests use a fixed one.
    */
   readonly loadReleases: () => Promise<readonly NodeRelease[]>;
-  /**
-   * The folder that holds `.nvmrc` and `package.json`.
-   */
-  readonly root: string;
 }
 
 /**
  * Checks the versions, or updates them with `--fix`, and prints the result.
  *
- * @param options - Where to work, and what to use.
+ * @param options - What the run uses.
  * @returns The exit code: 1 when a version is outdated, and stays so.
  */
 export async function run(options: RunOptions): Promise<number> {
-  const { args, loadReleases, root } = options;
+  const { args, loadReleases } = options;
   const { values } = parseArgs({
     args: [...args],
     options: {
@@ -228,7 +292,7 @@ export async function run(options: RunOptions): Promise<number> {
       lts: { default: false, type: 'boolean' },
     },
   });
-  const current = readNodeVersions(root);
+  const current = readNodeVersions();
   const releases = await loadReleases();
   const { expected, newerMajor } = planNodeVersion(current.nvmrc, releases, {
     allowMajor: values['allow-major'],
@@ -237,7 +301,7 @@ export async function run(options: RunOptions): Promise<number> {
 
   const changes = [
     current.nvmrc !== expected.nvmrc &&
-      `.nvmrc: ${current.nvmrc} -> ${expected.nvmrc}`,
+      `.nvmrc: ${current.nvmrc ?? 'missing'} -> ${expected.nvmrc}`,
     current.engines !== expected.engines &&
       `engines.node: ${current.engines ?? 'missing'} -> ${expected.engines}`,
   ].filter((change) => change !== false);
@@ -246,7 +310,7 @@ export async function run(options: RunOptions): Promise<number> {
   if (changes.length === 0) {
     console.log(`Node.js ${expected.nvmrc} is up to date.`);
   } else if (values.fix) {
-    writeNodeVersions(root, expected);
+    writeNodeVersions(expected);
     console.log(`Updated:\n  ${changes.join('\n  ')}`);
   } else {
     console.error(`Outdated:\n  ${changes.join('\n  ')}`);
@@ -270,7 +334,6 @@ if (import.meta.main) {
     process.exitCode = await run({
       args: process.argv.slice(2),
       loadReleases: fetchReleases,
-      root: process.cwd(),
     });
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);

@@ -64,9 +64,10 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
    * @param name - The name of the command.
    * @param exitCode - How it ends.
    */
-  const install = (name: string, exitCode: number): void => {
+  const install = (name: 'agy' | 'claude', exitCode: number): void => {
+    const target = path.join(bin, name === 'agy' ? 'agy' : 'claude');
     writeFileSync(
-      path.join(bin, name),
+      target,
       `#!/bin/sh\necho "ran ${name} $*"\nexit ${exitCode}\n`,
       { mode: 0o755 },
     );
