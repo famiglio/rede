@@ -39,6 +39,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Runs every validate:config:* script of package.json.
-      - name: Validate the configuration files
-        run: pnpm validate:configs
+      # Required by validate:config:coderabbit command.
+      - name: Install CodeRabbit CLI
+        run: |
+          curl -fsSL https://cli.coderabbit.ai/install.sh | sh
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+
+      - name: Validate coderabbit config file
+        run: pnpm validate:config:coderabbit
+
+      - name: Validate lefthook config file
+        run: pnpm validate:config:lefthook
+
+      - name: Validate renovate config file
+        run: pnpm validate:config:renovate
