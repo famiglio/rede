@@ -67,11 +67,10 @@ reviews:
         - files: 'standards/skills.md'
           applyTo: 'skills/**'
 
-  # Start when the pull request is marked as ready: see
-  # `pull-requests/draft-first`.
+  # Review draft pull requests too, so feedback arrives before marking ready.
   auto_review:
     enabled: true
-    drafts: false
+    drafts: true
 
   tools:
     # Secrets, GitHub Actions, shell, YAML and dependencies.
