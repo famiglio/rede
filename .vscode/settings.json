@@ -73,9 +73,9 @@
   // Package manager
   "npm.packageManager": "pnpm",
 
-  // Git (matches @famiglio/commitlint-config line limits)
+  // Git (matches the 100 characters that commitlint allows on every line)
   "git.inputValidation": true,
-  "git.inputValidationSubjectLength": 72,
+  "git.inputValidationSubjectLength": 100,
   "git.inputValidationLength": 100,
 
   // Language Specific Formatters
