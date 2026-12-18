@@ -1,5 +1,15 @@
 # @famiglio/rede
 
+## 0.23.0
+
+### Minor Changes
+
+- [#132](https://github.com/famiglio/rede/pull/132) [`53baccd`](https://github.com/famiglio/rede/commit/53baccd5f0e72314732f487dd2fdc9a5e09885d4) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `create-monorepo`, `create-python-project`, `create-go-project` and `create-rust-project` skills. Each one turns a new repository into a project of its kind, with pinned versions, strict checks, one command for the lint and the format, and a first test.
+
+### Patch Changes
+
+- [#131](https://github.com/famiglio/rede/pull/131) [`308e365`](https://github.com/famiglio/rede/commit/308e36562ca9f6eec6f0b641023494cb202def7e) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Fix the `gh repo create` command in the `create-repository` skill, which had broken spaces around the owner and the name.
+
 ## 0.22.0
 
 ### Minor Changes
