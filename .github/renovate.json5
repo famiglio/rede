@@ -16,6 +16,20 @@
   schedule: ['before 6am on monday'],
   labels: ['dependencies'],
 
+  // Keep Renovate's defaults (ignorePaths replaces them) and skip the
+  // Dockerfile template, which uses <version> and <digest> placeholders.
+  ignorePaths: [
+    '**/node_modules/**',
+    '**/bower_components/**',
+    '**/vendor/**',
+    '**/examples/**',
+    '**/__tests__/**',
+    '**/test/**',
+    '**/tests/**',
+    '**/__fixtures__/**',
+    'skills/write-dockerfile/assets/node-pnpm.dockerfile',
+  ],
+
   // Titles and commits must pass Commitlint, for example
   // "build: update eslint to v10.18.0".
   semanticCommits: 'enabled',
