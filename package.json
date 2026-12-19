@@ -95,7 +95,12 @@
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "validate:plugin:agy": "pnpm run .script:validate-plugin --agent agy",
+    "validate:plugin:auggie": "pnpm run .script:validate-plugin --agent auggie",
     "validate:plugin:claude": "pnpm run .script:validate-plugin --agent claude",
+    "validate:plugin:codex": "pnpm run .script:validate-plugin --agent codex",
+    "validate:plugin:copilot": "pnpm run .script:validate-plugin --agent copilot",
+    "validate:plugin:grok": "pnpm run .script:validate-plugin --agent grok",
+    "validate:plugin:pi": "pnpm run .script:validate-plugin --agent pi",
     "validate:plugins": "pnpm run .script:validate-plugin",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
     "validate:standards": "pnpm run .script:validate-standards"

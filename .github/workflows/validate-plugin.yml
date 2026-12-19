@@ -1,7 +1,7 @@
 name: Validate Plugin
 
-# Checks the plugin manifests, the skills and the standards, also the way
-# Claude Code and Antigravity load them. Neither of the two needs to sign in.
+# Checks the plugin manifests, the skills and the standards, also the way the
+# agents load them. No agent needs to sign in for it.
 
 on:
   push:
@@ -20,9 +20,17 @@ concurrency:
 env:
   # The Git hooks are not needed in CI.
   LEFTHOOK: 0
-  # Renovate reads the next comment, and updates the version below it.
+  # Renovate reads the comment above each version, and updates it.
+  # renovate: datasource=npm depName=@augmentcode/auggie
+  AUGGIE_VERSION: 1.3.0
   # renovate: datasource=npm depName=@anthropic-ai/claude-code
   CLAUDE_CODE_VERSION: 2.1.337
+  # renovate: datasource=npm depName=@openai/codex
+  CODEX_VERSION: 0.179.0
+  # renovate: datasource=npm depName=@github/copilot
+  COPILOT_VERSION: 1.0.120
+  # renovate: datasource=npm depName=@earendil-works/pi-coding-agent
+  PI_VERSION: 1.10.0
   # Keep the agy that this run installed.
   AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
 
@@ -51,10 +59,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The version is pinned in CLAUDE_CODE_VERSION. A devDependency would
-      # download Claude Code in every pnpm install, for one check.
+      # The versions are pinned in env. A devDependency would download every
+      # agent in each pnpm install, for one check.
       - name: Install Claude Code
         run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" # zizmor: ignore[adhoc-packages]
+
+      - name: Install Codex
+        run: npm install --global "@openai/codex@${CODEX_VERSION}" # zizmor: ignore[adhoc-packages]
+
+      - name: Install GitHub Copilot CLI
+        run: npm install --global "@github/copilot@${COPILOT_VERSION}" # zizmor: ignore[adhoc-packages]
+
+      - name: Install Auggie
+        run: npm install --global "@augmentcode/auggie@${AUGGIE_VERSION}" # zizmor: ignore[adhoc-packages]
+
+      - name: Install Pi
+        run: npm install --global "@earendil-works/pi-coding-agent@${PI_VERSION}" # zizmor: ignore[adhoc-packages]
 
       # Not pinned: the official installer always installs the latest agy, and
       # checks it against a checksum from the same server. Pin it when agy
@@ -78,3 +98,15 @@ jobs:
 
       - name: Validate the plugin with Antigravity
         run: pnpm validate:plugin:agy
+
+      - name: Validate the plugin with Codex
+        run: pnpm validate:plugin:codex
+
+      - name: Validate the plugin with GitHub Copilot CLI
+        run: pnpm validate:plugin:copilot
+
+      - name: Validate the plugin with Auggie
+        run: pnpm validate:plugin:auggie
+
+      - name: Validate the plugin with Pi
+        run: pnpm validate:plugin:pi
