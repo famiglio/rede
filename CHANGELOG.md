@@ -1,5 +1,15 @@
 # @famiglio/rede
 
+## 0.30.0
+
+### Minor Changes
+
+- [#186](https://github.com/famiglio/rede/pull/186) [`f683ecf`](https://github.com/famiglio/rede/commit/f683ecf4ec77d20c94a77ff8af2e4f2b898081f1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add an OpenCode plugin, and say how to install rede in Codex, GitHub Copilot CLI, Grok Build, Auggie, Pi and OpenCode.
+
+### Patch Changes
+
+- [#186](https://github.com/famiglio/rede/pull/186) [`f683ecf`](https://github.com/famiglio/rede/commit/f683ecf4ec77d20c94a77ff8af2e4f2b898081f1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Let Codex install the plugin: it refused the version of the Agent Plugins schema that the manifest declared.
+
 ## 0.29.0
 
 ### Minor Changes
