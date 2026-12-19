@@ -46,12 +46,13 @@
     ".cmd:eslint": "pnpm exec eslint --no-warn-ignored",
     ".cmd:lefthook": "pnpm exec lefthook",
     ".cmd:prettier": "pnpm exec prettier --ignore-unknown",
-    ".cmd:renovate-config-validator": "pnpm --allow-build=re2 dlx --package renovate renovate-config-validator --strict",
+    ".cmd:renovate-config-validator": "pnpm --allow-build=core-js-pure,dtrace-provider,protobufjs,re2 dlx --package renovate renovate-config-validator --strict",
     ".cmd:tsc": "pnpm exec tsc",
     ".cmd:vitest": "pnpm exec vitest",
     ".script:sync-node-version": "node scripts/sync-node-version.ts --lts",
     ".script:sync-plugin-version": "node scripts/sync-plugin-version.ts",
     ".script:sync-pnpm-version": "node scripts/sync-pnpm-version.ts",
+    ".script:validate-config-coderabbit": "node scripts/validate-config-coderabbit.ts",
     ".script:validate-plugin": "node scripts/validate-plugin.ts",
     ".script:validate-skills": "node scripts/validate-skills.ts",
     ".script:validate-standards": "node scripts/validate-standards.ts",
@@ -85,9 +86,10 @@
     "sync:version:pnpm": "pnpm run .script:sync-pnpm-version",
     "test": "pnpm run .cmd:vitest run",
     "test:coverage": "pnpm run .cmd:vitest run --coverage",
+    "validate:config": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
+    "validate:config:coderabbit": "pnpm run .script:validate-config-coderabbit",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
-    "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "validate:plugin": "pnpm run .script:validate-plugin",
     "validate:plugin:agy": "pnpm run .script:validate-plugin --agent agy",
     "validate:plugin:claude": "pnpm run .script:validate-plugin --agent claude",
@@ -129,7 +131,7 @@
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=26"
   }

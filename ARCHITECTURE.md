@@ -67,7 +67,7 @@ The same tools run at two points:
 | On GitHub   | `pnpm test:coverage`                                                                                                                             | `.github/workflows/test-coverage.yml`      |
 | On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                       | `.github/workflows/check-pr-title.yml`     |
 | On GitHub   | actionlint and zizmor, on the workflows                                                                                                          | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:configs`                                                                                                                          | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                           | `.github/workflows/validate-configs.yml`   |
 | On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
 
 After each push to `main`, `.github/workflows/release-plugin.yml` opens the version pull request, or tags the version that was merged. [Contributing](CONTRIBUTING.md#release-a-new-version) has the steps.
