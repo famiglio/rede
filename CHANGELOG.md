@@ -1,5 +1,13 @@
 # @famiglio/rede
 
+## 0.32.0
+
+### Minor Changes
+
+- [#199](https://github.com/famiglio/rede/pull/199) [`cb6826f`](https://github.com/famiglio/rede/commit/cb6826faa0842217556a8c5be17d3d9a1a66a538) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add a hook that refuses `git commit` and `git push` with `--no-verify`, and `git push` with `--force`, in Claude Code. The agent gets the reason, and must ask you. `--force-with-lease` still works. Set `REDE_HOOKS=off` to stop the hooks of rede.
+
+- [#197](https://github.com/famiglio/rede/pull/197) [`c6d2f17`](https://github.com/famiglio/rede/commit/c6d2f17ae653c2d29063aa83c34980a5b34e8729) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add a hook that runs when a session starts in Claude Code. If the project has `docs/standards/`, it tells the agent to read the right standard before it edits a file. It needs Node.js. Set `REDE_HOOKS=off` to stop it.
+
 ## 0.31.0
 
 ### Minor Changes
