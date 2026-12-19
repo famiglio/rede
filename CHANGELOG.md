@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.27.0
+
+### Minor Changes
+
+- [#164](https://github.com/famiglio/rede/pull/164) [`6641bee`](https://github.com/famiglio/rede/commit/6641bee2799b0323c083ef1a7d2194cc9df77a29) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `configure-logging`, `fix-error-handling`, `write-code-comments`, `fix-accessibility`, `configure-runtime-settings` and `write-dockerfile` skills. Each one applies its standard to a project that exists: the logs of a service, its errors, the comments of the code, the barriers in a web interface, the settings from the environment, and the container image.
+
 ## 0.26.0
 
 ### Minor Changes
