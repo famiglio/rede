@@ -115,5 +115,5 @@ git push --force
 
 ## Exceptions
 
-- `pnpm-lock.yaml` and other lock files are generated, but they must be in Git: see [Dependencies](dependencies.md#committed-lock-file).
+- `pnpm-lock.yaml`, `uv.lock`, `Cargo.lock`, `go.mod`, `go.sum` and other lock or module files are updated by tools, but they must be in Git: see [Dependencies](dependencies.md#committed-lock-file) and [Go](go.md#tidy-modules).
 - On a branch that only you use, you can change the history before the review.

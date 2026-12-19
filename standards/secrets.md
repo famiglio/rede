@@ -71,7 +71,9 @@ Good:
 
 ```sh
 dotenvx encrypt -f .env.production
-git add .env.production
+# Check that every value starts with "encrypted:", then stage the file
+# (use -f when .gitignore ignores .env.*, or allow !.env.production there).
+git add -f .env.production
 ```
 
 Bad:

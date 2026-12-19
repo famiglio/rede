@@ -197,6 +197,8 @@ strict = true
 testpaths = ['tests']
 ```
 
+Native `[tool.pytest]` requires pytest 9 or later. On pytest 8, use `[tool.pytest.ini_options]` with `addopts = ['--strict-markers', '--strict-config']` instead.
+
 Bad:
 
 ```python

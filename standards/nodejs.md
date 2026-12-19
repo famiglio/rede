@@ -17,7 +17,7 @@ These rules are about the base of a Node.js project: the versions, and the main 
 Good:
 
 ```text
-26.15.0
+26.15.1
 ```
 
 Bad:

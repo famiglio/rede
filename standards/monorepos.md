@@ -30,7 +30,7 @@ libs/misc/button-new
 
 ### `shared-catalog`
 
-A version that several packages use **must** be in the catalog of `pnpm-workspace.yaml`.
+A dependency that several packages share **must** have its version in the catalog of `pnpm-workspace.yaml`, and each package **must** use `catalog:` instead of a direct version.
 
 **Why:** all the packages use the same version, and an update changes one line.
 
@@ -40,6 +40,10 @@ Good:
 # pnpm-workspace.yaml
 catalog:
   react: ^19.2.0
+```
+
+```json
+{ "dependencies": { "react": "catalog:" } }
 ```
 
 Bad: `button` uses React 19, and `menu` still uses React 18.

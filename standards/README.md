@@ -1,6 +1,6 @@
 # Standards
 
-What every Famiglio project does, and why. People read the standards, and the skills apply them.
+What every Famiglio project does, and why. People read the standards, and the skills apply the tasks they cover.
 
 ## Work together
 

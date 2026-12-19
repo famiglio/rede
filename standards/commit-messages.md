@@ -12,7 +12,7 @@ The same rules apply to the title of a pull request, because a squash merge turn
 
 ### `conventional-format`
 
-A message **must** start with a type, an optional scope, a colon and a summary: `<type>(<scope>): <summary>`.
+A message **must** start with a type, an optional scope, an optional `!` for a breaking change, a colon and a summary: `<type>(<scope>)!: <summary>` (leaving out `(<scope>)` and `!` when they do not apply).
 
 **Why:** tools read the type and the scope from this exact shape.
 
