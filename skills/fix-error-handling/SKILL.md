@@ -26,7 +26,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 5. Find the problems. A search finds only the easy ones, such as these in JavaScript and TypeScript:
 
    ```sh
-   git grep -nE "catch *(\([^)]*\))? *\{ *\}|\.catch\( *\(\w*\) *=> *(\{ *\}|null|undefined)|throw +['\"\`]|process\.exit\(" -- '*.js' '*.mjs' '*.ts' '*.tsx'
+   git grep --untracked -nE "catch *(\([^)]*\))? *\{ *\}|\.catch\( *\(\w*\) *=> *(\{ *\}|null|undefined)|throw +['\"\`]|process\.exit\(" -- '*.[jt]s' '*.[cm][jt]s' '*.[jt]sx'
    ```
 
    Then read each `catch`, each `throw`, each promise that nobody waits for, and each error handler. For each one, ask: who sees this error, with which cause, and how many times? In an API, look at the handler for errors, the one for unknown routes, and what the framework answers without them.
@@ -42,15 +42,15 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
    If the user asked for commits, make one for each fix.
 
-9. For an API, put the answer of the errors in one handler. Give the errors that you expect their own status and text. Everything else is a `500` with a general title and an ID, and the log has the whole error with the same ID. Never copy `error.message` into an answer if you do not know where the error comes from: it can have SQL, a path or a value of another user.
+9. For an API, put the answer of the errors in one handler, with the statuses and the form that the standard asks for. If the API follows another published format, such as GraphQL, use the errors of that format. An answer has only a text that you wrote for the people who use the API. Never copy `error.message` into it if you do not know where the error comes from: it can have SQL, a path or a value of another user.
 
-10. For a command, let the error reach the top, and set `process.exitCode = 1` there. `process.exit()` can stop the program before it has written everything.
+10. For a command, let the error reach the top, and make it fail there in the way of its language. In Node.js, set `process.exitCode = 1`: `process.exit()` can stop the program before it has written everything. In Go, only `main` calls `os.Exit(1)`, because it skips each `defer`.
 
-11. Check the real result, and not only the tests. For an API, send it a request that fails for each kind of error, and one for a route that does not exist, and read the status, the `Content-Type` and the body. For a command, make it fail, and print its exit code:
+11. Check the real result, and not only the tests. For an API, send it a request that fails for each kind of error, and one for a route that does not exist, and read the status, the `Content-Type` and the body. For a command, start it as its users do, with an input that makes it fail, and print its exit code. Read the message too: it must come from the program, because a wrong path to the program also gives an exit code that is not 0. Here the command is `pnpm start`, and the route and the file do not exist:
 
     ```sh
     curl -si http://localhost:3000/does-not-exist
-    node src/cli.js missing-file.json
+    pnpm start missing-file.json
     echo "exit code: $?"
     ```
 

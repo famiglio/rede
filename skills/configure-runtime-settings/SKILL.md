@@ -19,19 +19,19 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
    - If it does not, read `${CLAUDE_PLUGIN_ROOT}/standards/<standard>.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
    - If the project has `docs/standards/<standard>.local.md`, read it too. It has the changes of the project, and wins where the two differ.
 
-3. Find where the program reads its settings, and where it asks for the name of the environment. For Node.js:
+3. Find where the program reads its settings, and where it asks for the name of the environment. These searches for Node.js print only the names, and not the rest of the line, because a secret can be next to them:
 
    ```sh
-   git grep -nE 'process\.env|import\.meta\.env|dotenv' -- '*.js' '*.mjs' '*.ts' '*.tsx' package.json
-   git grep -nE 'NODE_ENV|APP_ENV|isProd|build:(staging|production)'
+   git grep --untracked -noE 'process\.env(\.[A-Za-z0-9_]+|\[[^]]*\])?|import\.meta\.env(\.[A-Za-z0-9_]+)?|dotenv' -- '*.[jt]s' '*.[cm][jt]s' '*.[jt]sx' package.json
+   git grep --untracked -noE 'NODE_ENV|APP_ENV|isProd|build:(staging|production)'
    ```
 
    Look for addresses, limits and keys that are written in the code too. If a real secret is there, it has leaked to everyone who can read the project: say so first, without its value, and use the `replace-leaked-secret` skill if there is one.
 
-4. Find where each variable is set or listed: `.env.example`, the documentation, the workflows, the `Dockerfile` and the files of the servers. Never open an `.env` file or print a variable. Read only the names:
+4. Find where each variable is set or listed: `.env.example`, the documentation, the workflows, the `Dockerfile` and the files of the servers. Never open an `.env` file or print a variable. Read only the names, with a program that knows the format: a secret of several lines can have a line that looks like a name. For Node.js:
 
    ```sh
-   grep -oE '^(export )?[A-Za-z_][A-Za-z0-9_]*=' .env
+   node -e "console.log(Object.keys(require('node:util').parseEnv(require('node:fs').readFileSync('.env', 'utf8'))).join('\n'))"
    ```
 
 5. Make a list of the settings: name, type, limits, if it is a secret, if it is needed, and its default. A default that is in the code today, such as `?? 'dev-token'`, tells you what is a secret without one tomorrow. If you cannot tell if a setting is needed, or what a wrong value should do, ask the user.
