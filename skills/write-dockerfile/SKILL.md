@@ -3,7 +3,7 @@ name: write-dockerfile
 description: Writes a Dockerfile and a .dockerignore that give a small image, without secrets, which does not run as root, or corrects the ones of a project, and then builds and starts the image to check it. Use when the user asks to containerize or dockerize an app, to write, check or fix a Dockerfile, or because an image is too large, builds slowly, uses latest, runs as root, has a secret inside or takes ten seconds to stop. Not for a workflow that builds or publishes the image, or for only a Docker Compose file.
 license: MIT
 compatibility: Needs Docker with BuildKit, or Podman, to check the image. Hadolint and Trivy are optional.
-allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
+allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**) Read(/${CLAUDE_PLUGIN_ROOT}/skills/write-dockerfile/assets/**)
 ---
 
 # Write a Dockerfile
@@ -19,7 +19,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
    - If it does not, read `${CLAUDE_PLUGIN_ROOT}/standards/containers.md`. It is in the plugin: the `standards/` folder is two levels above the folder of this skill.
    - If the project has `docs/standards/containers.local.md`, read it too. It has the changes of the project, and wins where the two differ.
 
-3. Read how the program is built and started: its instructions, such as `AGENTS.md`, its scripts, its package manager and the exact versions, the port, the files that it writes, and the variables that it needs. Read the `Dockerfile` and the `.dockerignore` that exist, and correct them instead of starting again. Build and start the program without a container first: if it fails there, it fails in the image too.
+3. Read how the program is built and started: its instructions, such as `AGENTS.md`, its scripts, its package manager and the exact versions, the port, the files that it writes, and the variables that it needs. Read the `Dockerfile` and the `.dockerignore` that exist, and correct them instead of starting again. If its tools are on this computer, build and start the program without a container first, so that you know its problems before you write the image. If they are missing or have another version, go on: the image brings its own.
 
 4. If a secret is in the `Dockerfile`, or in an image that was published, say so first, without its value. A new `Dockerfile` does not take it out of the old images: a new secret must replace it, with the `replace-leaked-secret` skill if there is one.
 
@@ -47,17 +47,17 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
 8. See that the program stops when it is asked to. In a container it is process 1, and the system then ignores `SIGTERM` if the program does not handle it. Look for a handler, such as `process.on('SIGTERM', ...)`. If there is none, tell the user, and add one only if they agree: it is a change in the program. `docker run --init` helps until then.
 
-9. Build the image, start it with fake values for its variables, and check it:
+9. Build the image, start it with fake values for its variables, and check it. Choose a number for `<id>`, such as the output of `date +%s`, and use the same one everywhere, so that you never touch an image or a container of someone else. Run the commands one at a time. If `docker run` says that the name is in use, choose another number:
 
    ```sh
-   docker build -t app:check .
-   docker run -d --name app-check -p 127.0.0.1:3000:3000 app:check
-   docker logs app-check
+   docker build -t app-check:<id> .
+   docker run -d --name app-check-<id> -p 127.0.0.1:3000:3000 app-check:<id>
+   docker logs app-check-<id>
    curl -si http://127.0.0.1:3000/
-   docker top app-check
-   time docker stop app-check
-   docker inspect app-check --format '{{.State.ExitCode}}'
-   docker image ls app:check
+   docker top app-check-<id>
+   time docker stop app-check-<id>
+   docker inspect app-check-<id> --format '{{.State.ExitCode}}'
+   docker image ls app-check:<id>
    ```
 
    The program answers, it does not run as `root`, and it stops in less than ten seconds, with an exit code that is not 137.
@@ -65,19 +65,19 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 10. Look for secrets and for files that do not belong there, in the files and in the layers. The last command must print nothing that you cannot explain:
 
     ```sh
-    docker history --no-trunc app:check
-    docker export app-check | tar -t | grep -E '(^|/)(\.env|\.git/|\.npmrc|.*\.(pem|key)$)|^app/(src|tests?)/'
+    docker history --no-trunc app-check:<id>
+    docker export app-check-<id> | tar -t | grep -E '(^|/)(\.env|\.git/|\.npmrc|.*\.(pem|key)$)|^app/(src|tests?)/'
     ```
 
     Then run the tools that are installed. Do not install one without asking:
 
     ```sh
     hadolint Dockerfile
-    trivy image --severity HIGH,CRITICAL --scanners vuln,secret app:check
+    trivy image --severity HIGH,CRITICAL --scanners vuln,secret app-check:<id>
     ```
 
     A problem in the base image needs a newer one. If there is none yet, tell the user.
 
-11. Remove only what you created: `docker rm -f app-check` and `docker rmi app:check`. Never use `docker system prune`, which deletes the work of others.
+11. Remove only what you created: `docker rm -f app-check-<id>` and `docker rmi app-check:<id>`. Never use `docker system prune`, which deletes the work of others.
 
 12. Tell the user the size of the image, how to build and start it, which variables it needs, and what each check found. If Docker is not there or does not answer, say that nobody has built the image yet. Do not publish the image, and do not commit, unless the user asked for it.
