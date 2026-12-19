@@ -46,38 +46,31 @@ const sameMajor = { allowMajor: false };
 const anyMajor = { allowMajor: true };
 
 /**
- * Writes a `package.json` with a package manager.
+ * Writes `package.json` in the current folder with a package manager.
  *
- * @param folder - The folder of the project.
  * @param packageManager - The value of the field.
  */
-function writeManifest(folder: string, packageManager?: string): void {
-  writeFileSync(
-    path.join(folder, 'package.json'),
-    JSON.stringify({ name: 'x', packageManager }),
-  );
+function writeManifest(packageManager?: string): void {
+  writeFileSync('package.json', JSON.stringify({ name: 'x', packageManager }));
 }
 
 /**
  * Runs the script without pnpm.
  *
- * @param root - The folder of the project.
  * @param args - The arguments of the command line.
  * @param update - What to do instead of `pnpm self-update`.
  * @returns The exit code.
  */
 function runScript(
-  root: string,
   args: readonly string[],
-  update = (folder: string, version: string): void => {
-    writeManifest(folder, `pnpm@${version}`);
+  update = (version: string): void => {
+    writeManifest(`pnpm@${version}`);
   },
 ): number {
   return run({
     args,
-    loadRunning: readPnpmVersion,
+    loadRunning: () => readPnpmVersion() ?? '12.29.0',
     loadTags: () => tags,
-    root,
     update,
   });
 }
@@ -85,6 +78,13 @@ function runScript(
 describe('planPnpmVersion', () => {
   it('finds the latest release of the same major', () => {
     expect(planPnpmVersion('12.9.0', tags, sameMajor)).toEqual({
+      expected: '12.29.0',
+      newerMajor: undefined,
+    });
+  });
+
+  it('picks the latest release when packageManager is missing', () => {
+    expect(planPnpmVersion(undefined, tags, sameMajor)).toEqual({
       expected: '12.29.0',
       newerMajor: undefined,
     });
@@ -153,29 +153,46 @@ describe('parseDistTags', () => {
 });
 
 describe('the files of a project', () => {
+  const originalCwd = process.cwd();
   let root: string;
 
   beforeEach(() => {
     root = mkdtempSync(path.join(tmpdir(), 'sync-pnpm-version-'));
-    writeManifest(root, 'pnpm@11.0.0');
+    process.chdir(root);
+    writeManifest('pnpm@11.0.0');
   });
 
   afterEach(() => {
+    process.chdir(originalCwd);
     rmSync(root, { recursive: true });
   });
 
   it('reads the version, without its hash', () => {
-    writeManifest(root, 'pnpm@12.28.0+sha512.abc');
+    writeManifest('pnpm@12.28.0+sha512.abc');
 
-    expect(readPnpmVersion(root)).toBe('12.28.0');
+    expect(readPnpmVersion()).toBe('12.28.0');
   });
 
-  it.each([undefined, 'npm@12.0.0', 'pnpm'])(
+  it('returns undefined when packageManager is missing', () => {
+    writeManifest();
+
+    expect(readPnpmVersion()).toBeUndefined();
+  });
+
+  it('fails when package.json is missing', () => {
+    rmSync('package.json');
+
+    expect(() => readPnpmVersion()).toThrow(
+      'package.json does not exist in the current folder.',
+    );
+  });
+
+  it.each(['', 'npm@12.0.0', 'pnpm'])(
     'refuses %s as the package manager',
     (packageManager) => {
-      writeManifest(root, packageManager);
+      writeManifest(packageManager);
 
-      expect(() => readPnpmVersion(root)).toThrow('must be pnpm');
+      expect(() => readPnpmVersion()).toThrow('must be pnpm');
     },
   );
 
@@ -191,11 +208,10 @@ describe('the files of a project', () => {
     });
 
     it('changes nothing without --fix, and says how to fix', () => {
-      const file = path.join(root, 'package.json');
-      const manifest = readFileSync(file, 'utf8');
+      const manifest = readFileSync('package.json', 'utf8');
 
-      expect(runScript(root, [])).toBe(1);
-      expect(readFileSync(file, 'utf8')).toBe(manifest);
+      expect(runScript([])).toBe(1);
+      expect(readFileSync('package.json', 'utf8')).toBe(manifest);
       expect(error.mock.calls).toEqual([
         ['Outdated:\n  packageManager: pnpm@11.0.0 -> pnpm@11.29.1'],
         ['Run this script again with --fix to update.'],
@@ -203,40 +219,58 @@ describe('the files of a project', () => {
     });
 
     it('updates within the same major with --fix', () => {
-      expect(runScript(root, ['--fix'])).toBe(0);
-      expect(readPnpmVersion(root)).toBe('11.29.1');
+      expect(runScript(['--fix'])).toBe(0);
+      expect(readPnpmVersion()).toBe('11.29.1');
       expect(warn).toHaveBeenCalledWith(
         expect.stringContaining('pnpm 12 is available.'),
       );
     });
 
+    it('reports missing packageManager without --fix, and adds it with --fix in a subfolder', () => {
+      const pkgDir = path.join(root, 'packages', 'pkg-a');
+      mkdirSync(pkgDir, { recursive: true });
+      process.chdir(pkgDir);
+      writeManifest();
+
+      expect(runScript([])).toBe(1);
+      expect(readPnpmVersion()).toBeUndefined();
+      expect(error.mock.calls).toEqual([
+        ['Outdated:\n  packageManager: missing -> pnpm@12.29.0'],
+        ['Run this script again with --fix to update.'],
+      ]);
+
+      expect(runScript(['--fix'])).toBe(0);
+      expect(readPnpmVersion()).toBe('12.29.0');
+    });
+
     it('moves to a newer major only with --allow-major', () => {
-      expect(runScript(root, ['--fix', '--allow-major'])).toBe(0);
-      expect(readPnpmVersion(root)).toBe('12.29.0');
+      expect(runScript(['--fix', '--allow-major'])).toBe(0);
+      expect(readPnpmVersion()).toBe('12.29.0');
       expect(warn).not.toHaveBeenCalled();
     });
 
     it('passes when the version is up to date', () => {
-      writeManifest(root, 'pnpm@12.29.0');
+      writeManifest('pnpm@12.29.0');
 
-      expect(runScript(root, [])).toBe(0);
+      expect(runScript([])).toBe(0);
       expect(log).toHaveBeenCalledWith('pnpm 12.29.0 is up to date.');
     });
 
     it('fails when the update leaves the old version', () => {
-      expect(() => runScript(root, ['--fix'], () => {})).toThrow(
+      expect(() => runScript(['--fix'], () => {})).toThrow(
         'left pnpm@11.0.0 in packageManager',
       );
     });
 
     it('prints the running version, and warns when it is another one', () => {
-      writeManifest(root, 'pnpm@12.29.0');
+      writeManifest('pnpm@12.29.0');
       const exitCode = run({
         args: [],
         loadRunning: () => '12.26.0',
         loadTags: () => tags,
-        root,
-        update: writeManifest,
+        update: (version) => {
+          writeManifest(`pnpm@${version}`);
+        },
       });
 
       expect(exitCode).toBe(0);
@@ -247,7 +281,7 @@ describe('the files of a project', () => {
     });
 
     it('refuses an unknown flag', () => {
-      expect(() => runScript(root, ['--lts'])).toThrow('--lts');
+      expect(() => runScript(['--lts'])).toThrow('--lts');
     });
   });
 });
@@ -276,9 +310,9 @@ describe('readRunningVersion', () => {
   });
 
   it('runs pnpm --version outside a temporary project without editing its lockfile', () => {
+    const repoPnpm = readPnpmVersion();
     const root = mkdtempSync(path.join(tmpdir(), 'sync-pnpm-version-ro-'));
     try {
-      const repoPnpm = readPnpmVersion(process.cwd());
       const manifest = JSON.stringify({
         name: 'x',
         packageManager: `pnpm@${repoPnpm}`,

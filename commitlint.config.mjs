@@ -15,8 +15,6 @@ export const scopes = [
 ];
 
 /**
- * Note that `@commitlint/types` must be installed into your devDependencies for this to work.
- *
  * @type {import('@commitlint/types').UserConfig}
  */
 export default {
