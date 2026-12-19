@@ -35,6 +35,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                                |
 | `standards/`                              | The standards, and how to write one                                                                                                    |
 | `skills/`                                 | The agent skills, one folder for each                                                                                                  |
+| `assets/`                                 | The logo, which the README shows                                                                                                       |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                    |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests |
 | `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it                         |
