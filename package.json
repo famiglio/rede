@@ -38,6 +38,7 @@
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "hooks/check-git-command.mjs",
     "hooks/hooks.json",
     "hooks/session-start.mjs",
     "opencode/server.ts",

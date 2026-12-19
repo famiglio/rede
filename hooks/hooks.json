@@ -1,6 +1,19 @@
 {
-  "description": "Tells the agent where the standards of the project are. Set REDE_HOOKS=off to stop the hooks of rede.",
+  "description": "Points the agent to the standards of the project, and refuses Git commands that skip the hooks or force a push. Set REDE_HOOKS=off to stop the hooks of rede.",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check-git-command.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "matcher": "startup|clear|compact",
