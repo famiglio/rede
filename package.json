@@ -41,7 +41,8 @@
     "opencode/server.ts",
     "plugin.json",
     "skills",
-    "standards"
+    "standards",
+    "!**/node_modules"
   ],
   "scripts": {
     ".cmd:changeset": "pnpm exec changeset",
