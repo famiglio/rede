@@ -131,17 +131,17 @@
   },
   "rust-analyzer.check.command": "clippy",
 
-  // Python (Ruff formats and lints: 4 spaces, 88 columns)
-  "[python]": {
-    "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.tabSize": 4,
-    "editor.rulers": [88],
-    "editor.codeActionsOnSave": {
-      "source.fixAll.ruff": "explicit",
-      "source.organizeImports.ruff": "explicit",
-    },
-  },
-  "python.analysis.typeCheckingMode": "standard",
+  // // Python (Ruff formats and lints: 4 spaces, 88 columns)
+  // "[python]": {
+  //   "editor.defaultFormatter": "charliermarsh.ruff",
+  //   "editor.tabSize": 4,
+  //   "editor.rulers": [88],
+  //   "editor.codeActionsOnSave": {
+  //     "source.fixAll.ruff": "explicit",
+  //     "source.organizeImports.ruff": "explicit",
+  //   },
+  // },
+  // "python.analysis.typeCheckingMode": "standard",
 
   // // Go (golang.go formats with gofmt and organizes imports on save)
   // "[go]": {
