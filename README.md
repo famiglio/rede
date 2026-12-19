@@ -198,11 +198,16 @@ To change a rule, do not edit the copy: write the change in `docs/standards/<sta
 
 ### What runs on your computer
 
-The plugin has one hook, a small program that the agent starts by itself. When a session starts, it looks for `docs/standards/` in your project, and tells the agent to read the right standard before it edits a file. Without that folder it says nothing. It does not change files or use the network, and you can read it in [`hooks/`](hooks).
+The plugin has two hooks, small programs that the agent starts by itself. They do not change files or use the network, and you can read them in [`hooks/`](hooks):
 
-It works in Claude Code, and needs [Node.js](https://nodejs.org/). Antigravity does not load it, and neither do Pi and OpenCode. Other agents can run it, but nobody has checked yet that the message reaches the model.
+- **When a session starts**, one looks for `docs/standards/` in your project, and tells the agent to read the right standard before it edits a file. Without that folder it says nothing.
+- **Before each shell command**, the other refuses `git commit` and `git push` with `--no-verify`, and `git push` with `--force`. The agent gets the reason, and must ask you. `--force-with-lease` still works.
 
-To stop it, set the environment variable `REDE_HOOKS` to `off`. In Claude Code, add it to `~/.claude/settings.json`:
+The second hook is a net for mistakes, and not a security boundary: an unusual command, such as one inside a script, can pass. To allow a command that it refuses, run it yourself.
+
+They work in Claude Code, and need [Node.js](https://nodejs.org/). Antigravity does not load them, and neither do Pi and OpenCode. Other agents can run them, but nobody has checked yet what they do there.
+
+To stop both, set the environment variable `REDE_HOOKS` to `off`. In Claude Code, add it to `~/.claude/settings.json`:
 
 ```json
 {
