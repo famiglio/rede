@@ -38,6 +38,8 @@
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "hooks/hooks.json",
+    "hooks/session-start.mjs",
     "opencode/server.ts",
     "plugin.json",
     "skills",
