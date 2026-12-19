@@ -10,6 +10,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -82,6 +83,18 @@ describe('readSkills', () => {
     writeFileSync(path.join(folder, 'skills', 'README.md'), '# Skills\n');
 
     expect(readSkills(folder).map(({ id }) => id)).toEqual(['write-tests']);
+  });
+
+  it('refuses a skill that links to a file outside the plugin', () => {
+    const other = createPlugin('---\ndescription: Is elsewhere.\n---\n');
+    const folder = createPlugin('');
+    const file = path.join(folder, 'skills', 'write-tests', 'SKILL.md');
+    rmSync(file);
+    symlinkSync(path.join(other, 'skills', 'write-tests', 'SKILL.md'), file);
+
+    expect(() => readSkills(folder)).toThrow(
+      /SKILL\.md must stay inside the folder of the plugin/u,
+    );
   });
 
   it.each([

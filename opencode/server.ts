@@ -5,7 +5,7 @@
  * @see {@link https://opencode.ai/docs/build/plugins/server/ | Server plugins}
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
 /**
@@ -36,6 +36,29 @@ export interface Context {
 const PLUGIN_ROOT = path.dirname(import.meta.dirname);
 
 /**
+ * Reads a file of the plugin, after checking that it is not a link to a file
+ * outside it.
+ *
+ * @param root - The folder of the plugin.
+ * @param file - The path of the file.
+ * @returns The text of the file.
+ */
+function readInside(root: string, file: string): string {
+  const base = realpathSync(root);
+  const resolved = realpathSync(file);
+  const relative = path.relative(base, resolved);
+  if (
+    relative === '' ||
+    relative.startsWith('..') ||
+    path.isAbsolute(relative) ||
+    !resolved.startsWith(base + path.sep)
+  ) {
+    throw new Error(`${file} must stay inside the folder of the plugin.`);
+  }
+  return readFileSync(resolved, 'utf8');
+}
+
+/**
  * Reads one skill. Its text gets the real folder of the plugin in place of
  * `${CLAUDE_PLUGIN_ROOT}`, which OpenCode does not replace.
  *
@@ -45,7 +68,7 @@ const PLUGIN_ROOT = path.dirname(import.meta.dirname);
  */
 function readSkill(root: string, id: string): Skill {
   const file = path.join(root, 'skills', id, 'SKILL.md');
-  const text = readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+  const text = readInside(root, file).replaceAll('\r\n', '\n');
   const groups = /^---\n(?<fields>.*?)\n---\n(?<content>.*)$/su.exec(
     text,
   )?.groups;
