@@ -108,7 +108,7 @@ First, install the plugin:
 - **Pi**: run this command in a terminal:
 
   ```sh
-  pi install git:github.com/famiglio/rede
+  pi install npm:@famiglio/rede
   ```
 
   To update it later, run `pi update --extensions`, which updates your other Pi packages too.
