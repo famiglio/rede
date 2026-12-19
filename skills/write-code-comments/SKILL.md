@@ -28,17 +28,17 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
    git diff
    ```
 
-5. Find what to comment. Use the files that the user named, or the ones that the linter reports. If that is the whole of a large project, say how many files there are, and ask where to start. Leave out the generated files and the code of others.
+5. Find what to comment. If the user named a function or a type, comment only that one, and leave the rest of its file as it is. Otherwise use the files that the user named, or the ones that the linter reports. If that is the whole of a large project, say how many files there are, and ask where to start. Leave out the generated files and the code of others.
 
 6. Read each file and who uses it, before you write about it. A comment says what the code does today. If the name, an old comment and the code do not agree, do not choose one in silence: tell the user, because it can be a bug.
 
-7. Write the header of each file: why it exists, in a sentence that its name does not already say. Then add only what a reader cannot see and must know:
+7. If you comment whole files, write the header of each one: why it exists, in a sentence that its name does not already say. Then add only what a reader cannot see and must know:
    - what happens when the file is imported or run, such as a connection that opens or a file that changes;
    - the environment variables that it reads, and which ones it needs.
 
    The header comes after a shebang, which must stay on the first line. In Python it is the docstring of the module.
 
-8. Write the comment of each function, class and type that the standard asks for, in the form of its language:
+8. Write the comment of what you chose in step 5. In a whole file, that is each function, class and type that the standard asks for. Write it in the form of its language:
 
    | Language               | Form                                                                   |
    | ---------------------- | ---------------------------------------------------------------------- |
@@ -53,13 +53,13 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
 10. Do not touch the comments that tools read, such as `eslint-disable`, `@ts-expect-error`, `# type: ignore`, `//go:build`, `# noqa` and the notices of a license.
 
-11. Check that only comments changed. This prints the changed lines that do not look like one:
+11. Check that only comments changed. Read the whole diff, and not a filtered one: a line that starts with `*` can be a comment, or a part of a calculation.
 
     ```sh
-    git diff -U0 | grep -E '^[-+]' | grep -vE '^(---|\+\+\+) |^[-+][[:space:]]*(//|/?\*|#|$)'
+    git diff
     ```
 
-    Read each line that it prints: the text of a docstring, a comment at the end of a line and the earlier changes of the user are fine, and nothing else is. `git diff` does not show new files.
+    Each line that changed must be inside a comment or a docstring, or be one of the earlier changes of the user. Leave each line of code as it was, its spaces included. `git diff` does not show new files.
 
     If a comment is hard to write because the code is confusing, do not change the code. Put it in your last message.
 

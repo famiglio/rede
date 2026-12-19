@@ -33,30 +33,31 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 6. Scan each state of step 4 with axe. Use the test tool that the project has. If it has none, ask the user before you add `@playwright/test` and `@axe-core/playwright`. Without a scan, continue, and say so at the end:
 
    ```ts
-   const { violations } = await new AxeBuilder({ page })
+   const { incomplete, violations } = await new AxeBuilder({ page })
      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
      .analyze();
 
-   expect(violations).toEqual([]);
+   console.log(JSON.stringify({ incomplete, violations }, null, 2));
    ```
 
    Read `incomplete` too: it has what axe could not decide, such as the contrast of text over an image.
 
-7. Show the user what you found, with the worst first: what stops someone from finishing a task, then what makes it hard. If the user asked only for a check, stop here.
-
-8. Fix the barriers, one kind at a time:
-   - Change the element before you add ARIA. When a `<div>` becomes a `<button>`, set its `type`, and correct the styles that the browser adds.
-   - Ask before you change how the interface looks, such as a color of the brand. Offer the nearest color that has enough contrast, with the number.
-   - Do not invent the text for an image that you cannot see or understand: ask what it says. Write names and messages in the language of the page.
-   - Never hide a problem from the scan, with a rule turned off or `aria-hidden` on something that people can use.
-
-9. Check each page again:
-   - **Scan**: each state has no violations.
+7. Check what a scan cannot see, on each page:
    - **Keyboard**: in a browser that you control, press `Tab` through the page, and write down which element has the focus each time. The order makes sense, the focus is visible, `Enter` and `Space` work, and `Escape` closes a dialog and gives the focus back to the control that opened it.
    - **Contrast**: calculate the colors that the scan left as `incomplete`.
    - **Zoom**: in a window 320 pixels wide, which is the same as a zoom of 400% on a common screen, nothing is cut off, and the page does not move sideways.
    - **Motion**: with less motion in the settings of the browser, the animations that are not necessary stop.
 
-10. Add the scan and the keyboard path to the tests of the project, if it has tests in a browser, and see each test fail without your fix. Then run the checks of the project.
+8. Show the user what you found, with the worst first: what stops someone from finishing a task, then what makes it hard. If the user asked only for a check, go to step 12.
 
-11. Tell the user what you fixed, and what each check of step 9 found. Say which ones did not run. A person must try the main tasks with a screen reader, such as NVDA, VoiceOver or TalkBack: give them the steps, and never say that it passed, or that the page follows WCAG, because a scan found nothing. Do not commit, unless the user asked for it.
+9. Fix the barriers, one kind at a time:
+   - Change the element before you add ARIA. When a `<div>` becomes a `<button>`, set its `type`, and correct the styles that the browser adds.
+   - Ask before you change how the interface looks, such as a color of the brand. Offer the nearest color that has enough contrast, with the number.
+   - Do not invent the text for an image that you cannot see or understand: ask what it says. Write names and messages in the language of the page.
+   - Never hide a problem from the scan, with a rule turned off or `aria-hidden` on something that people can use.
+
+10. Do the checks of steps 6 and 7 again. Each state must have no violations.
+
+11. Add the scan, with `expect(violations).toEqual([])`, and the keyboard path to the tests of the project, if it has tests in a browser, and see each test fail without your fix. Then run the checks of the project.
+
+12. Tell the user what you found and fixed, and what each check of steps 6 and 7 says now. Say which ones did not run. A person must try the main tasks with a screen reader, such as NVDA, VoiceOver or TalkBack: give them the steps, and never say that it passed, or that the page follows WCAG, because a scan found nothing. Do not commit, unless the user asked for it.
