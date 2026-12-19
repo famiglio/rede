@@ -21,14 +21,14 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 
 3. See if the program is a service. A command that people run, or a build script, writes plain text for them: do not give it a logger. If the project has both, change only the service.
 
-4. Read how the service logs now: its logger and settings, the calls, and what its framework and its libraries log by themselves. Read the instructions of the project too, such as `AGENTS.md`. For Node.js:
+4. Read how the service logs now: its logger and settings, the calls, and what its framework and its libraries log by themselves. Read the instructions of the project too, such as `AGENTS.md`. Search for the names of the files first, because a log call can have a secret in it. For Node.js:
 
    ```sh
-   git grep -nE 'console\.(log|info|warn|error|debug)\(|process\.std(out|err)\.write' -- '*.js' '*.mjs' '*.ts' '*.tsx'
-   git grep -nE 'pino|winston|bunyan|morgan|logger' -- '*.js' '*.mjs' '*.ts' '*.tsx' package.json
+   git grep --untracked -lE 'console\.(log|info|warn|error|debug)\(|process\.std(out|err)\.write' -- '*.[jt]s' '*.[cm][jt]s' '*.[jt]sx'
+   git grep --untracked -lE 'pino|winston|bunyan|morgan|logger' -- '*.[jt]s' '*.[cm][jt]s' '*.[jt]sx' package.json
    ```
 
-   If real secrets are already in logs that were stored or shared, say so first: the code cannot take them back. New ones must replace them, with the `replace-leaked-secret` skill if there is one. Never repeat the value.
+   Then open only the files that you will change. If a real secret is in the code, or in logs that were stored or shared, say so first: a change in the code cannot take it back. A new one must replace it, with the `replace-leaked-secret` skill if there is one. Never repeat the value.
 
 5. Use the logger that the project has. If it has none, use pino in Node.js, or the usual structured logger of another language, and ask the user before you add the dependency. If the framework has its own logger, such as Fastify with pino, give it the same one, so that there are not two.
 
@@ -59,7 +59,7 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
    });
    ```
 
-   In `redact`, each `*` is exactly one level: `*.password` finds neither `password` at the top nor `a.b.password`. The names must match the case too, such as `accessToken` and `set-cookie`, which needs `["set-cookie"]`. Replace the list with the private fields of this project, from its types, its database and its requests.
+   In `redact`, each `*` is exactly one level: `*.password` finds neither `password` at the top nor `a.b.password`. The names must match the case too, such as `accessToken` and `set-cookie`, which needs `["set-cookie"]`. Three levels are only an example. Find the private fields of this project in its types, its database and its requests, and how deep each one is in the objects that the service logs. Then write a path for each depth that you find, or log only the fields that you need, so that the object is flat.
 
 7. Give each request a child logger with its `trace_id`, and use that one in the handler. Take the ID from the `traceparent` header when it is valid, and create one when it is not: the header comes from outside.
 
@@ -74,11 +74,12 @@ allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
 10. Check the real output. Start the service, and send it a request that works and one that fails, with a fake secret in each private place, such as the header, the body and the query:
 
     ```sh
-    curl -s -H 'Authorization: Bearer fake-secret-123' 'http://localhost:3000/orders?token=fake-secret-123'
+    fake=fake-secret-123
+    curl -s -H "Authorization: Bearer $fake" "http://localhost:3000/orders?token=$fake"
     ```
 
     In the output, each line must be one JSON object with the shared fields, the two requests must have different `trace_id` values, the error must appear once, with its stack and its cause, and `fake-secret-123` must not appear. Stop the service at the end.
 
-11. Write a test that logs a fake secret and checks that it is not in the output, if the project has tests. Then run the checks of the project, and the search of step 4 again: nothing must be left, except what you can explain.
+11. If the project has tests, write one that logs a fake secret in each private field, at the deepest level where the service has it, and checks that it is not in the output. Then run the checks of the project, and the search of step 4 again: nothing must be left, except what you can explain.
 
 12. Tell the user which module has the logger, which fields it hides, what you changed, and what you did not check. Do not commit, unless the user asked for it.
