@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.28.0
+
+### Minor Changes
+
+- [#169](https://github.com/famiglio/rede/pull/169) [`a60c929`](https://github.com/famiglio/rede/commit/a60c929692b6de9aecebf4a47b3a2c54ced3883e) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `write-input-validation` skill, which applies the `input-validation` standard to requests, forms, query parameters, webhooks, file uploads, configuration files and command-line flags.
+
 ## 0.27.1
 
 ### Patch Changes
