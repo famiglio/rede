@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Only Claude Code can install the plugin from a marketplace.
+The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Codex reads `plugin.json`. Claude Code and Codex install the plugin from the marketplace.
 
 ## Parts
 
@@ -38,7 +38,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `assets/`                                 | The logo, which the README shows                                                                                                       |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                    |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests |
-| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it                         |
+| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code and other agents install the plugin. It has no version: the manifest has it         |
 | `plugin.json`                             | The Agent Plugins manifest at the root of the repository, for clients that follow the Agent Plugins format                             |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                                    |
 | `.github/workflows/`                      | The CI workflows                                                                                                                       |
