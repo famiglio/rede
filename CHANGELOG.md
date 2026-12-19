@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.27.1
+
+### Patch Changes
+
+- [#166](https://github.com/famiglio/rede/pull/166) [`49d6995`](https://github.com/famiglio/rede/commit/49d69959f149556834cc6164e4666b5af38c6b5f) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Merge the build and prune `RUN` instructions in the `write-dockerfile` Node.js template so Hadolint no longer reports `DL3059`.
+
 ## 0.27.0
 
 ### Minor Changes
