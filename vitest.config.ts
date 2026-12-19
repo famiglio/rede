@@ -11,8 +11,8 @@ export default defineConfig({
     include: ['**/*.test.ts'],
     coverage: {
       provider: 'v8',
-      // Count every script, also the ones that no test imports.
-      include: ['scripts/**/*.ts'],
+      // Count every file, also the ones that no test imports.
+      include: ['opencode/**/*.ts', 'scripts/**/*.ts'],
       reporter: ['text'],
     },
   },

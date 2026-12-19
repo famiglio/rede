@@ -13,6 +13,7 @@
     "conventions",
     "developer-experience",
     "famiglio",
+    "pi-package",
     "rules",
     "skills",
     "standards"
@@ -32,9 +33,13 @@
     "url": "https://dcdavidev.me"
   },
   "type": "module",
+  "exports": {
+    "./server": "./opencode/server.ts"
+  },
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "opencode/server.ts",
     "plugin.json",
     "skills",
     "standards"
@@ -75,7 +80,6 @@
     "lint+fmt:check": "pnpm run lint && pnpm run fmt",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "note:change": "pnpm run .cmd:changeset",
-    "prepare": "pnpm run .cmd:lefthook install",
     "sync:fix:version": "pnpm run --sequential \"/^sync:fix:version:(?!plugin$)/\"",
     "sync:fix:version:node": "pnpm run .script:sync-node-version --fix",
     "sync:fix:version:plugin": "pnpm run .script:sync-plugin-version --fix",
@@ -91,7 +95,12 @@
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
     "validate:plugin:agy": "pnpm run .script:validate-plugin --agent agy",
+    "validate:plugin:auggie": "pnpm run .script:validate-plugin --agent auggie",
     "validate:plugin:claude": "pnpm run .script:validate-plugin --agent claude",
+    "validate:plugin:codex": "pnpm run .script:validate-plugin --agent codex",
+    "validate:plugin:copilot": "pnpm run .script:validate-plugin --agent copilot",
+    "validate:plugin:grok": "pnpm run .script:validate-plugin --agent grok",
+    "validate:plugin:pi": "pnpm run .script:validate-plugin --agent pi",
     "validate:plugins": "pnpm run .script:validate-plugin",
     "validate:skills": "pnpm run .script:validate-skills \"skills/**\" --include-gitignore",
     "validate:standards": "pnpm run .script:validate-standards"

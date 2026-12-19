@@ -51,7 +51,7 @@ git pull --ff-only upstream main
 pnpm install
 ```
 
-This also installs the Git hooks. They reinstall the dependencies for you when a merge or a change of branch updates `pnpm-lock.yaml`.
+This also installs the Git hooks: the install script of Lefthook does it. Do not add a `prepare` script for them, because agents such as OpenCode and Pi would run it when they install the plugin from Git. The hooks reinstall the dependencies for you when a merge or a change of branch updates `pnpm-lock.yaml`.
 
 ### Step 5: Run the checks
 
@@ -110,33 +110,34 @@ The workflow needs a `release` environment on GitHub, which only `main` can use,
 
 Run a script with `pnpm <script>`:
 
-| Script                    | What it does                                                                                                              | Changes files |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `lint+fmt:check`          | Runs `lint`, then `fmt`                                                                                                   | No            |
-| `lint+fmt:fix`            | Runs `lint:fix`, then `fmt:fix`                                                                                           | Yes           |
-| `lint`                    | Checks every file that ESLint supports                                                                                    | No            |
-| `lint:fix`                | Fixes what ESLint can fix                                                                                                 | Yes           |
-| `fmt`                     | Checks the format with Prettier                                                                                           | No            |
-| `fmt:fix`                 | Formats every file with Prettier                                                                                          | Yes           |
-| `lint:types`              | Checks the types of every TypeScript file, tests included                                                                 | No            |
-| `validate:configs`        | Checks that the configuration files of the tools are valid (`.coderabbit.yaml`, `lefthook.yml`, `.github/renovate.json5`) | No            |
-| `validate:plugins`        | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed                            | No            |
-| `validate:skills`         | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)                                   | No            |
-| `validate:standards`      | Checks the format of the [standards](standards/README.md), and that the rules that other files name exist                 | No            |
-| `sync:version`            | Runs every `sync:version:<target>` script except `sync:version:plugin`                                                    | No            |
-| `sync:fix:version`        | Runs every `sync:fix:version:<target>` script except `sync:fix:version:plugin`, one at a time                             | Yes           |
-| `sync:version:node`       | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major                                    | No            |
-| `sync:fix:version:node`   | Updates both, within the same major                                                                                       | Yes           |
-| `sync:version:plugin`     | Checks that the plugin manifests have the version of `package.json`                                                       | No            |
-| `sync:fix:version:plugin` | Writes that version in the manifests                                                                                      | Yes           |
-| `sync:version:pnpm`       | Checks that `packageManager` has the latest release of its pnpm major                                                     | No            |
-| `sync:fix:version:pnpm`   | Updates it with `pnpm self-update`, within the same major                                                                 | Yes           |
-| `test`                    | Runs the tests                                                                                                            | No            |
-| `test:coverage`           | Runs the tests, and shows how much of the scripts they cover                                                              | No            |
-| `lint:commit`             | Checks the messages of the commits that are not in `origin/main` yet                                                      | No            |
-| `commit`                  | Asks questions, writes the commit message, and commits the staged files                                                   | No            |
-| `note:change`             | Asks questions, and writes a changeset                                                                                    | Yes           |
-| `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                         | Yes           |
+| Script                    | What it does                                                                                                                                                          | Changes files |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `lint+fmt:check`          | Runs `lint`, then `fmt`                                                                                                                                               | No            |
+| `lint+fmt:fix`            | Runs `lint:fix`, then `fmt:fix`                                                                                                                                       | Yes           |
+| `lint`                    | Checks every file that ESLint supports                                                                                                                                | No            |
+| `lint:fix`                | Fixes what ESLint can fix                                                                                                                                             | Yes           |
+| `fmt`                     | Checks the format with Prettier                                                                                                                                       | No            |
+| `fmt:fix`                 | Formats every file with Prettier                                                                                                                                      | Yes           |
+| `lint:types`              | Checks the types of every TypeScript file, tests included                                                                                                             | No            |
+| `validate:configs`        | Checks that the configuration files of the tools are valid (`.coderabbit.yaml`, `lefthook.yml`, `.github/renovate.json5`)                                             | No            |
+| `validate:plugins`        | Checks the plugin with every agent that is installed: Antigravity, Auggie, Claude Code, Codex, GitHub Copilot CLI, Grok Build and Pi. It names the ones that it skips | No            |
+| `validate:plugin:<agent>` | Checks the plugin with one agent, such as `codex`, which must be installed                                                                                            | No            |
+| `validate:skills`         | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)                                                                               | No            |
+| `validate:standards`      | Checks the format of the [standards](standards/README.md), and that the rules that other files name exist                                                             | No            |
+| `sync:version`            | Runs every `sync:version:<target>` script except `sync:version:plugin`                                                                                                | No            |
+| `sync:fix:version`        | Runs every `sync:fix:version:<target>` script except `sync:fix:version:plugin`, one at a time                                                                         | Yes           |
+| `sync:version:node`       | Checks that `.nvmrc` and `engines.node` have the latest release of their Node.js major                                                                                | No            |
+| `sync:fix:version:node`   | Updates both, within the same major                                                                                                                                   | Yes           |
+| `sync:version:plugin`     | Checks that the plugin manifests have the version of `package.json`                                                                                                   | No            |
+| `sync:fix:version:plugin` | Writes that version in the manifests                                                                                                                                  | Yes           |
+| `sync:version:pnpm`       | Checks that `packageManager` has the latest release of its pnpm major                                                                                                 | No            |
+| `sync:fix:version:pnpm`   | Updates it with `pnpm self-update`, within the same major                                                                                                             | Yes           |
+| `test`                    | Runs the tests                                                                                                                                                        | No            |
+| `test:coverage`           | Runs the tests, and shows how much of the scripts they cover                                                                                                          | No            |
+| `lint:commit`             | Checks the messages of the commits that are not in `origin/main` yet                                                                                                  | No            |
+| `commit`                  | Asks questions, writes the commit message, and commits the staged files                                                                                               | No            |
+| `note:change`             | Asks questions, and writes a changeset                                                                                                                                | Yes           |
+| `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                                                                     | Yes           |
 
 `validate:configs` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
 

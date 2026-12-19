@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Only Claude Code can install the plugin from a marketplace.
+The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Codex, GitHub Copilot CLI and Grok Build read `plugin.json`. Auggie reads `.claude-plugin/`. Pi needs no manifest, and finds `skills/` by itself. OpenCode loads `opencode/server.ts`, which registers the skills. Claude Code, Codex, GitHub Copilot CLI and Auggie install the plugin from the marketplace.
 
 ## Parts
 
@@ -38,8 +38,9 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `assets/`                                 | The logo, which the README shows                                                                                                       |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                    |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests |
-| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code installs the plugin. It has no version: the manifest has it                         |
+| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code and other agents install the plugin. It has no version: the manifest has it         |
 | `plugin.json`                             | The Agent Plugins manifest at the root of the repository, for clients that follow the Agent Plugins format                             |
+| `opencode/`                               | The OpenCode plugin, which registers the skills, and its tests. `exports` in `package.json` points to it                               |
 | `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                                    |
 | `.github/workflows/`                      | The CI workflows                                                                                                                       |
 | `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                                      |
@@ -61,15 +62,15 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 The same tools run at two points:
 
-| When        | What runs                                                                                                                                        | Defined in                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                                                                          | `lefthook.yml`                             |
-| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                                                                         | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm test:coverage`                                                                                                                             | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                       | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | actionlint and zizmor, on the workflows                                                                                                          | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                           | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
+| When        | What runs                                                                                                                                                                     | Defined in                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                                                                                                       | `lefthook.yml`                             |
+| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                                                                                                      | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm test:coverage`                                                                                                                                                          | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                                                    | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | actionlint and zizmor, on the workflows                                                                                                                                       | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                                                        | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:<agent>` for `claude`, `agy`, `codex`, `copilot`, `auggie` and `pi` | `.github/workflows/validate-plugin.yml`    |
 
 After each push to `main`, `.github/workflows/release-plugin.yml` opens the version pull request, or tags the version that was merged. [Contributing](CONTRIBUTING.md#release-a-new-version) has the steps.
 

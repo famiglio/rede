@@ -5,6 +5,7 @@
 
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -19,19 +20,20 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { selectAgents } from './validate-plugin.ts';
 
 const script = path.join(import.meta.dirname, 'validate-plugin.ts');
+const AGENTS = ['agy', 'auggie', 'claude', 'codex', 'copilot', 'grok', 'pi'];
 
 describe('selectAgents', () => {
   it('takes every agent without --agent', () => {
-    expect(selectAgents([])).toEqual(['agy', 'claude']);
+    expect(selectAgents([])).toEqual(AGENTS);
   });
 
-  it.each(['agy', 'claude'])('takes only %s with --agent', (agent) => {
+  it.each(AGENTS)('takes only %s with --agent', (agent) => {
     expect(selectAgents(['--agent', agent])).toEqual([agent]);
   });
 
-  it.each(['', 'codex', 'toString'])('refuses the agent "%s"', (agent) => {
+  it.each(['', 'opencode', 'toString'])('refuses the agent "%s"', (agent) => {
     expect(() => selectAgents([`--agent=${agent}`])).toThrow(
-      `--agent must be agy or claude, not "${agent}".`,
+      `--agent must be one of ${AGENTS.join(', ')}, not "${agent}".`,
     );
   });
 
@@ -59,16 +61,17 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
   });
 
   /**
-   * Installs a command that prints its name and its arguments.
+   * Installs a command that prints its name, its arguments and its home
+   * folder.
    *
    * @param name - The name of the command.
    * @param exitCode - How it ends.
+   * @param output - What else it prints.
    */
-  const install = (name: 'agy' | 'claude', exitCode: number): void => {
-    const target = path.join(bin, name === 'agy' ? 'agy' : 'claude');
+  const install = (name: string, exitCode: number, output = ''): void => {
     writeFileSync(
-      target,
-      `#!/bin/sh\necho "ran ${name} $*"\nexit ${exitCode}\n`,
+      path.join(bin, name),
+      `#!/bin/sh\necho "ran ${name} $*"\necho "home $HOME $CODEX_HOME"\necho '${output}'\nexit ${exitCode}\n`,
       { mode: 0o755 },
     );
   };
@@ -83,7 +86,7 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
     spawnSync(process.execPath, [script, ...args], {
       cwd: plugin,
       encoding: 'utf8',
-      env: { PATH: bin },
+      env: { CODEX_HOME: '/real/codex', HOME: '/real/home', PATH: bin },
     });
 
   it('passes when every agent accepts the plugin, and changes nothing', () => {
@@ -94,7 +97,7 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
     expect(status).toBe(0);
     expect(stdout).toContain('ran agy plugin validate .');
     expect(stdout).toContain('ran claude plugin validate .');
-    expect(stdout).toContain('The plugin is valid for agy and claude.');
+    expect(stdout).toContain('The plugin is valid for agy, claude.');
     expect(readdirSync(plugin)).toEqual([]);
   });
 
@@ -108,13 +111,69 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
     expect(stderr).toContain('The plugin is not valid for agy.');
   });
 
-  it('runs no agent when one is not installed', () => {
+  it('skips the agents that are not installed, and names them', () => {
     install('agy', 0);
     const { status, stderr, stdout } = runScript();
 
+    expect(status).toBe(0);
+    expect(stdout).toContain('The plugin is valid for agy.');
+    expect(stderr).toContain(
+      'Not installed, so not checked: auggie, claude, codex, copilot, grok, pi.',
+    );
+  });
+
+  it.each([[[]], [['--agent', 'codex']]])(
+    'fails when no agent is installed, with the arguments %j',
+    (args) => {
+      const { status, stderr } = runScript(...args);
+
+      expect(status).toBe(1);
+      expect(stderr).toContain('is not installed');
+    },
+  );
+
+  it('fails when the agent of --agent is missing, even if others exist', () => {
+    install('claude', 0);
+    const { status, stderr } = runScript('--agent', 'codex');
+
     expect(status).toBe(1);
-    expect(stdout).toBe('');
-    expect(stderr).toContain('The command "claude" is not installed');
+    expect(stderr).toContain('The command "codex" is not installed');
+  });
+
+  it('gives the agent a temporary home folder, and removes it', () => {
+    install('codex', 0);
+    const { stdout } = runScript('--agent', 'codex');
+    const home = /^home (?<folder>\S+) $/mu.exec(stdout)?.groups?.['folder'];
+
+    expect(stdout).not.toContain('/real/');
+    expect(home).toContain('validate-plugin-home-');
+    expect(existsSync(home ?? '')).toBe(false);
+  });
+
+  it('stops at the first command of an agent that fails', () => {
+    install('codex', 1);
+    const { status, stdout } = runScript('--agent', 'codex');
+
+    expect(status).toBe(1);
+    expect(stdout).toContain('ran codex plugin marketplace add ./');
+    expect(stdout).not.toContain('ran codex plugin add');
+  });
+
+  it('passes when the agent lists every skill', () => {
+    mkdirSync(path.join(plugin, 'skills', 'write-tests'), { recursive: true });
+    install('pi', 0, '{"name":"skill:write-tests"}');
+
+    expect(runScript('--agent', 'pi').status).toBe(0);
+  });
+
+  it('fails when the agent does not list a skill, and names it', () => {
+    mkdirSync(path.join(plugin, 'skills', 'write-tests'), { recursive: true });
+    mkdirSync(path.join(plugin, 'skills', 'write-adr'));
+    install('pi', 0, '{"name":"skill:write-tests"}');
+    const { status, stdout } = runScript('--agent', 'pi');
+
+    expect(status).toBe(1);
+    expect(stdout).toContain('It does not list these skills: write-adr.');
   });
 
   it('needs only the agent of --agent', () => {

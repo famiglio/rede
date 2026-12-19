@@ -62,7 +62,7 @@ When you change the structure, the checks or the public scripts, update [Archite
 ## Before you finish
 
 1. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `lefthook.yml` or `.github/renovate.json5` (`validate:config:coderabbit` needs `coderabbit`), and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. Run `pnpm validate:plugins` if you changed a plugin manifest: it needs `claude` and `agy`.
+2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `lefthook.yml` or `.github/renovate.json5` (`validate:config:coderabbit` needs `coderabbit`), and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. Run `pnpm validate:plugins` if you changed a plugin manifest or `opencode/`: it uses the agents that are installed, and names the ones that it skips.
 3. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 4. Report what you ran and what failed. Never say that a check passed if you did not run it.
 

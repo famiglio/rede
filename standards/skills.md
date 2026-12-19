@@ -258,7 +258,7 @@ A skill that applies a standard **must** tell the agent to read it, and **must n
 
 The skill must also say in words where the folder of the plugin is, and let the agent read it with `allowed-tools`.
 
-**Why:** a project can change a rule, and its choice wins. A copy inside the skill becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin. Antigravity does not, and finds the folder from the words.
+**Why:** a project can change a rule, and its choice wins. A copy inside the skill becomes wrong when the standard changes. Claude Code replaces the variable with the folder of the plugin. Other agents, such as Antigravity and Codex, do not, and find the folder from the words.
 
 Good:
 
