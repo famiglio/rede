@@ -72,8 +72,7 @@ export function resolveConfigArgs(
   if (positionals.length > 1) {
     throw new Error('Pass at most one configuration file to validate.');
   }
-  const [file] = positionals;
-  const targetName = file ?? CODERABBIT_FILE;
+  const [targetName = CODERABBIT_FILE] = positionals;
 
   let resolved: string;
   try {
@@ -91,8 +90,9 @@ export function resolveConfigArgs(
   if (!statSync(resolved).isFile()) {
     throw new Error(`"${targetName}" is not a file that exists.`);
   }
-  if (file === undefined) return ['config', 'validate'];
 
+  // Always pass the path: without one, the CLI validates the file in the root
+  // of the repository, which is not the checked file in a nested folder.
   const rawRelative = path.relative(realpathSync(process.cwd()), resolved);
   const relativePath =
     platform === 'win32' ? rawRelative.replaceAll('\\', '/') : rawRelative;

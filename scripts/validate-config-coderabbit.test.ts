@@ -92,10 +92,14 @@ describe('validate-config-coderabbit', () => {
     });
 
   describe('resolveConfigArgs', () => {
-    it('uses the default config validate arguments for .coderabbit.yaml', () => {
+    it('passes the path of .coderabbit.yaml by default', () => {
       writeFileSync(path.join(root, CODERABBIT_FILE), configContent);
 
-      expect(resolveConfigArgs([])).toEqual(['config', 'validate']);
+      expect(resolveConfigArgs([])).toEqual([
+        'config',
+        'validate',
+        CODERABBIT_FILE,
+      ]);
     });
 
     it('passes a custom configuration file path', () => {
@@ -257,7 +261,11 @@ describe('validate-config-coderabbit', () => {
       const runValidator = vi.fn().mockReturnValue(0);
 
       expect(run({ args: [], runValidator })).toBe(0);
-      expect(runValidator).toHaveBeenCalledWith(['config', 'validate']);
+      expect(runValidator).toHaveBeenCalledWith([
+        'config',
+        'validate',
+        CODERABBIT_FILE,
+      ]);
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
@@ -312,7 +320,9 @@ describe('validate-config-coderabbit', () => {
       );
 
       expect(status).toBe(0);
-      expect(stdout.trim()).toBe('ran coderabbit [config] [validate]');
+      expect(stdout.trim()).toBe(
+        'ran coderabbit [config] [validate] [.coderabbit.yaml]',
+      );
       expect(readFileSync(configPath, 'utf8')).toBe(configContent);
     });
 
