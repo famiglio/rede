@@ -1,5 +1,9 @@
 # Famiglio Rede
 
+<p align="center">
+  <img src="assets/rede-logo.jpeg" alt="The Famiglio Rede logo: a cat in front of a crescent moon and an open book with circuit lines" width="320" />
+</p>
+
 > Counsel for humans and agents.
 
 ## Philosophy
