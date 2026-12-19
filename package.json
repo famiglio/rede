@@ -33,9 +33,13 @@
     "url": "https://dcdavidev.me"
   },
   "type": "module",
+  "exports": {
+    "./server": "./opencode/server.ts"
+  },
   "files": [
     ".antigravity-plugin",
     ".claude-plugin",
+    "opencode/server.ts",
     "plugin.json",
     "skills",
     "standards"
