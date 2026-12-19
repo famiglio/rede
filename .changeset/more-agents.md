@@ -2,4 +2,4 @@
 '@famiglio/rede': minor
 ---
 
-Say how to install rede in Codex, GitHub Copilot CLI, Grok Build, Auggie and Pi.
+Add an OpenCode plugin, and say how to install rede in Codex, GitHub Copilot CLI, Grok Build, Auggie, Pi and OpenCode.
