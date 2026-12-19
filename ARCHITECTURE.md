@@ -4,7 +4,7 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 ## Status
 
-The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Codex reads `plugin.json`. Claude Code and Codex install the plugin from the marketplace.
+The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Codex and GitHub Copilot CLI read `plugin.json`. Claude Code, Codex and GitHub Copilot CLI install the plugin from the marketplace.
 
 ## Parts
 

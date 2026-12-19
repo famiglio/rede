@@ -21,7 +21,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-This repository is also a plugin for Claude Code, Antigravity, Codex and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
+This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Copilot CLI and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
 
 ## Read the standards
 
@@ -69,6 +69,15 @@ First, install the plugin:
   ```
 
   Or name the skill yourself, such as `$rede:write-commit`. To update the plugin later, run `codex plugin marketplace upgrade famiglio`, then `codex plugin add rede@famiglio`.
+
+- **GitHub Copilot CLI**: run these commands in a terminal:
+
+  ```sh
+  copilot plugin marketplace add famiglio/rede
+  copilot plugin install rede@famiglio
+  ```
+
+  To update it later, run `copilot plugin marketplace update famiglio`, then `copilot plugin update rede@famiglio`.
 
 Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
