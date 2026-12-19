@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.31.0
+
+### Minor Changes
+
+- [#189](https://github.com/famiglio/rede/pull/189) [`0ea9266`](https://github.com/famiglio/rede/commit/0ea926602235a68e9572abc110c42d2f28e4675c) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Publish the plugin on npm, as `@famiglio/rede`. Pi can install it from there, without the development dependencies.
+
 ## 0.30.0
 
 ### Minor Changes
