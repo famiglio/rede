@@ -17,7 +17,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-This repository is also a plugin for Claude Code, Antigravity and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards. The skills are being written, one at a time.
+This repository is also a plugin for Claude Code, Antigravity and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
 
 ## Read the standards
 
