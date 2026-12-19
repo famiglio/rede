@@ -119,8 +119,8 @@ Run a script with `pnpm <script>`:
 | `fmt`                     | Checks the format with Prettier                                                                                           | No            |
 | `fmt:fix`                 | Formats every file with Prettier                                                                                          | Yes           |
 | `lint:types`              | Checks the types of every TypeScript file, tests included                                                                 | No            |
-| `validate:config`         | Checks that the configuration files of the tools are valid (`.coderabbit.yaml`, `lefthook.yml`, `.github/renovate.json5`) | No            |
-| `validate:plugin`         | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed                            | No            |
+| `validate:configs`        | Checks that the configuration files of the tools are valid (`.coderabbit.yaml`, `lefthook.yml`, `.github/renovate.json5`) | No            |
+| `validate:plugins`        | Checks the plugin with Claude Code (`claude`) and Antigravity (`agy`), which must be installed                            | No            |
 | `validate:skills`         | Checks every `SKILL.md` in `skills/` against the [skills standard](standards/skills.md)                                   | No            |
 | `validate:standards`      | Checks the format of the [standards](standards/README.md), and that the rules that other files name exist                 | No            |
 | `sync:version`            | Runs every `sync:version:<target>` script except `sync:version:plugin`                                                    | No            |
@@ -138,7 +138,7 @@ Run a script with `pnpm <script>`:
 | `note:change`             | Asks questions, and writes a changeset                                                                                    | Yes           |
 | `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                         | Yes           |
 
-`validate:config` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
+`validate:configs` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
 
 `sync:version:node` and `sync:fix:version:node` look only at LTS releases. Add `--allow-major` to move to the newest LTS major. `engines.node` holds only the major, such as `>=26`; `.nvmrc` holds the exact version.
 
