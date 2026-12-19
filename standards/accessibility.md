@@ -28,26 +28,60 @@ Bad:
 <div class="button" onclick="save()">Save</div>
 ```
 
+### `single-main-heading`
+
+A page **must** have one `<h1>`, which names the page.
+
+**Why:** people who use a screen reader jump to `<h1>` to know where they are.
+
+Good:
+
+```html
+<h1>Settings</h1>
+```
+
+Bad: two `<h1>` elements on the same page, or none.
+
 ### `ordered-headings`
 
-A page **must** have one `<h1>`, headings that do not skip a level, and its content in `<main>`.
+Headings **must not** skip a level.
 
 **Why:** people who use a screen reader move from heading to heading, as others scan the page.
 
 Good:
 
 ```html
+<h1>Settings</h1>
+<h2>Theme</h2>
+```
+
+Bad:
+
+```html
+<h1>Settings</h1>
+<h3>Theme</h3>
+```
+
+### `main-landmark`
+
+A page **must** put its main content inside `<main>`.
+
+**Why:** people who use a screen reader can jump straight past the navigation to the content.
+
+Good:
+
+```html
 <main>
   <h1>Settings</h1>
-  <h2>Theme</h2>
 </main>
 ```
 
 Bad:
 
 ```html
-<h3>Settings</h3>
-<h1>Theme</h1>
+<div class="content">
+  <h1>Settings</h1>
+</div>
 ```
 
 ### `keyboard-access`

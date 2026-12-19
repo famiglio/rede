@@ -36,12 +36,8 @@ Each log **must** be one JSON object on one line of `stdout`.
 
 Good:
 
-```json
-{
-  "level": "info",
-  "time": "2026-01-31T10:15:00.000Z",
-  "message": "server started"
-}
+```text
+{"level":"info","message":"server started","service":"orders","time":"2026-01-31T10:15:00.000Z"}
 ```
 
 Bad:
@@ -58,14 +54,8 @@ Each log **must** have `time` in UTC, `level`, `message` and `service`, and `tra
 
 Good:
 
-```json
-{
-  "level": "info",
-  "message": "order created",
-  "service": "orders",
-  "time": "2026-01-31T10:15:00.000Z",
-  "trace_id": "4bf92f35"
-}
+```text
+{"level":"info","message":"order created","service":"orders","time":"2026-01-31T10:15:00.000Z","trace_id":"4bf92f35"}
 ```
 
 Bad:
@@ -138,7 +128,7 @@ logger.error(error.message);
 
 ### `hidden-private-data`
 
-The logger **must** remove passwords, tokens, cookies and personal data, with its own settings.
+The logger **must** remove passwords, tokens, cookies and personal data, with its own settings, listing paths for every sensitive field the service handles.
 
 **Why:** nobody has to remember it for each log. Logs are copied and kept for months.
 
@@ -146,7 +136,13 @@ Good:
 
 ```ts
 const logger = pino({
-  redact: ['req.headers.authorization', 'req.headers.cookie', '*.password'],
+  redact: [
+    'req.headers.authorization',
+    'req.headers.cookie',
+    '*.password',
+    '*.token',
+    '*.email',
+  ],
 });
 ```
 

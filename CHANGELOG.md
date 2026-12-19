@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.29.0
+
+### Minor Changes
+
+- [#173](https://github.com/famiglio/rede/pull/173) [`8274248`](https://github.com/famiglio/rede/commit/827424801318948e94db4e0e187915579864a442) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Fix contradictions and outdated examples across the standards, and split `accessibility/ordered-headings` into `single-main-heading`, `ordered-headings` and `main-landmark`.
+
 ## 0.28.0
 
 ### Minor Changes

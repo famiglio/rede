@@ -10,7 +10,7 @@ Tools can find most mistakes before a person does. These rules are about when th
 
 ### `single-check-command`
 
-One command **must** run all the checks of the code and of the format, and change nothing.
+One command **must** run the lint and format checks together, and change nothing.
 
 **Why:** people can ask "is everything fine?" without knowing each tool.
 
@@ -138,6 +138,10 @@ Good:
 ```yaml
 - name: Lint
   run: pnpm lint
+- name: Types
+  run: pnpm lint:types
+- name: Format
+  run: pnpm fmt
 - name: Test
   run: pnpm test
 ```
