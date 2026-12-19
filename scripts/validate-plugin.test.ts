@@ -61,8 +61,9 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
   });
 
   /**
-   * Installs a command that prints its name, its arguments and its home
-   * folder.
+   * Installs a command that reads its whole input, then prints its name, its
+   * arguments and its home folder. If it ended before it read the input, the
+   * script could fail with EPIPE.
    *
    * @param name - The name of the command.
    * @param exitCode - How it ends.
@@ -71,7 +72,7 @@ describe.skipIf(process.platform === 'win32')('the script', () => {
   const install = (name: string, exitCode: number, output = ''): void => {
     writeFileSync(
       path.join(bin, name),
-      `#!/bin/sh\necho "ran ${name} $*"\necho "home $HOME $CODEX_HOME"\necho '${output}'\nexit ${exitCode}\n`,
+      `#!/bin/sh\nwhile read -r _; do :; done\necho "ran ${name} $*"\necho "home $HOME $CODEX_HOME"\necho '${output}'\nexit ${exitCode}\n`,
       { mode: 0o755 },
     );
   };
