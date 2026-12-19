@@ -1,0 +1,18 @@
+{
+  "description": "Tells the agent where the standards of the project are. Set REDE_HOOKS=off to stop the hooks of rede.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
