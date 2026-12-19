@@ -6,6 +6,8 @@ How rede is built: what it holds, how the parts fit together, and which checks k
 
 The repository holds its tooling, the [standards](standards/README.md) and the [skills](skills) that apply them. Claude Code, Antigravity and Agent Plugins (`plugin.json`) have a plugin manifest. Codex, GitHub Copilot CLI and Grok Build read `plugin.json`. Auggie reads `.claude-plugin/`. Pi needs no manifest, and finds `skills/` by itself. OpenCode loads `opencode/server.ts`, which registers the skills. Claude Code, Codex, GitHub Copilot CLI and Auggie install the plugin from the marketplace.
 
+The plugin has one hook, in the format of Claude Code. Antigravity reads only the hooks in the Agent Plugins format, which needs version 1.1.0 of its schema. `plugin.json` stays at 1.0.0, because Codex refuses 1.1.0.
+
 ## Parts
 
 Rede packages the Famiglio conventions as an agent plugin. Each part has one reader:
@@ -15,6 +17,7 @@ Rede packages the Famiglio conventions as an agent plugin. Each part has one rea
 | Standards | People | What Famiglio decided and why. The only source of rules |
 | Skills    | Agents | The steps of one task, which apply a standard           |
 | Manifests | Tools  | What an agent reads to load the plugin                  |
+| Hooks     | Agents | What must not depend on what the agent remembers        |
 
 Rules flow one way, from a standard to the skills that apply it:
 
@@ -30,33 +33,34 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 ## Repository layout
 
-| Path                                      | What it holds                                                                                                                          |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                                |
-| `standards/`                              | The standards, and how to write one                                                                                                    |
-| `skills/`                                 | The agent skills, one folder for each                                                                                                  |
-| `assets/`                                 | The logo, which the README shows                                                                                                       |
-| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                    |
-| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests |
-| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code and other agents install the plugin. It has no version: the manifest has it         |
-| `plugin.json`                             | The Agent Plugins manifest at the root of the repository, for clients that follow the Agent Plugins format                             |
-| `opencode/`                               | The OpenCode plugin, which registers the skills, and its tests. `exports` in `package.json` points to it                               |
-| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                                    |
-| `.github/workflows/`                      | The CI workflows                                                                                                                       |
-| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                                      |
-| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                                 |
-| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                                 |
-| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                                   |
-| `.changeset/`                             | The Changesets settings, and the changes that the next release will have                                                               |
-| `.vscode/`                                | The shared editor settings and recommended extensions                                                                                  |
-| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm sync:fix:version:pnpm`                   |
-| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                          |
-| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm sync:fix:version:node`                                                 |
-| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                                              |
-| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                                              |
-| `vitest.config.ts`                        | The test configuration                                                                                                                 |
-| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                                             |
-| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                                             |
+| Path                                      | What it holds                                                                                                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                                                        |
+| `standards/`                              | The standards, and how to write one                                                                                                                            |
+| `skills/`                                 | The agent skills, one folder for each                                                                                                                          |
+| `hooks/`                                  | The hooks of the plugin: `hooks.json` says when each one runs, and the scripts next to it have no dependencies. Add each new file to `files` in `package.json` |
+| `assets/`                                 | The logo, which the README shows                                                                                                                               |
+| `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                                            |
+| `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests                         |
+| `.claude-plugin/marketplace.json`         | The `famiglio` marketplace, from which Claude Code and other agents install the plugin. It has no version: the manifest has it                                 |
+| `plugin.json`                             | The Agent Plugins manifest at the root of the repository, for clients that follow the Agent Plugins format                                                     |
+| `opencode/`                               | The OpenCode plugin, which registers the skills, and its tests. `exports` in `package.json` points to it                                                       |
+| `scripts/`                                | The scripts that automate the work on rede, and their tests. `lib/` has the helpers that they share                                                            |
+| `.github/workflows/`                      | The CI workflows                                                                                                                                               |
+| `.github/ISSUE_TEMPLATE/`                 | The issue forms. The pull request template is next to this folder                                                                                              |
+| `.github/rulesets/`                       | The rules that protect `main`. An administrator applies them to GitHub                                                                                         |
+| `.github/renovate.json5`                  | The Renovate settings, which propose the dependency updates every week                                                                                         |
+| `.coderabbit.yaml`                        | The CodeRabbit settings, and the documents its reviews check against                                                                                           |
+| `.changeset/`                             | The Changesets settings, and the changes that the next release will have                                                                                       |
+| `.vscode/`                                | The shared editor settings and recommended extensions                                                                                                          |
+| `package.json`                            | The scripts, the development dependencies and the pnpm version. Update the version with `pnpm sync:fix:version:pnpm`                                           |
+| `pnpm-workspace.yaml`                     | The pnpm settings, such as the packages allowed to run builds                                                                                                  |
+| `.nvmrc`                                  | The Node.js version, for computers and CI. Update it with `pnpm sync:fix:version:node`                                                                         |
+| `eslint.config.js`, `prettier.config.mjs` | The lint and format rules                                                                                                                                      |
+| `tsconfig.json`                           | The type rules, for every TypeScript file, tests included                                                                                                      |
+| `vitest.config.ts`                        | The test configuration                                                                                                                                         |
+| `cz.config.mjs`                           | The questions of `pnpm commit`, with the scopes of `commitlint.config.mjs`                                                                                     |
+| `commitlint.config.mjs`, `lefthook.yml`   | The commit message rules and the Git hooks                                                                                                                     |
 
 ## Checks
 

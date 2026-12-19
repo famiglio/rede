@@ -23,6 +23,7 @@
   - [Check that it works](#check-that-it-works)
   - [What you can ask](#what-you-can-ask)
   - [Add the standards](#add-the-standards)
+  - [What runs on your computer](#what-runs-on-your-computer)
 - [Work on rede](#work-on-rede)
 - [License](#license)
 
@@ -194,6 +195,22 @@ This step is optional: without it, the skills use the standards of the plugin. A
 Start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
 To change a rule, do not edit the copy: write the change in `docs/standards/<standard>.local.md`. It wins over the standard, and an update never touches it.
+
+### What runs on your computer
+
+The plugin has one hook, a small program that the agent starts by itself. When a session starts, it looks for `docs/standards/` in your project, and tells the agent to read the right standard before it edits a file. Without that folder it says nothing. It does not change files or use the network, and you can read it in [`hooks/`](hooks).
+
+It works in Claude Code, and needs [Node.js](https://nodejs.org/). Antigravity does not load it, and neither do Pi and OpenCode. Other agents can run it, but nobody has checked yet that the message reaches the model.
+
+To stop it, set the environment variable `REDE_HOOKS` to `off`. In Claude Code, add it to `~/.claude/settings.json`:
+
+```json
+{
+  "env": {
+    "REDE_HOOKS": "off"
+  }
+}
+```
 
 ## Work on rede
 
