@@ -26,7 +26,8 @@ RUN npm run build
 
 FROM node:26-slim@sha256:<digest>
 WORKDIR /app
-COPY --from=builder /app/dist ./dist
+COPY --from=builder --chown=node:node /app/dist ./dist
+USER node
 CMD ["node", "dist/index.js"]
 ```
 

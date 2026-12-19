@@ -12,7 +12,7 @@ The rules about responses are for every HTTP API.
 
 ### `error-objects`
 
-Code **must** throw an `Error`, or a class that extends it.
+JavaScript and TypeScript code **must** throw an `Error`, or a class that extends it.
 
 **Why:** only these have a stack, which says where the problem started.
 
@@ -30,7 +30,7 @@ throw 'bad port';
 
 ### `helpful-messages`
 
-The message of an error **must** say what went wrong, with the value or the file, and what to do when we know it.
+The message of an error **must** say what went wrong, with the value or the file, and what to do when we know it, without printing a secret value: see [Secrets](secrets.md#no-printed-secrets).
 
 **Why:** the person who reads it can fix the problem without reading the code.
 
@@ -76,7 +76,7 @@ try {
 
 ### `kept-cause`
 
-An error that replaces another one **must** keep it in `cause`.
+An error that replaces another one **must** keep the original error as its cause: `cause` in JavaScript and TypeScript, `%w` in [Go](go.md#wrapped-errors), or a source in [Rust](rust.md#kept-error-sources).
 
 **Why:** the new message helps people, and the old one helps to find the bug.
 

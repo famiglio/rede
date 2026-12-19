@@ -109,11 +109,11 @@ Bad: someone changes a setting on the website, and nobody else knows.
 
 ### `ruleset-before-job`
 
-Before you rename or delete a required job, you **must** remove its name from the ruleset on GitHub. Add the new name after the merge.
+Before you rename or delete a required job, you **must** remove its name from the ruleset file, get that change reviewed and applied on GitHub, and add the new name in the same way after the workflow merges.
 
-**Why:** otherwise every pull request waits for a job that no longer exists.
+**Why:** otherwise every pull request waits for a job that no longer exists, or GitHub drifts from the file in Git.
 
-Good: the ruleset stops requiring "Lint", the workflow changes, and the ruleset requires "Code quality".
+Good: a reviewed pull request removes "Lint" from the ruleset file and an administrator applies it, the workflow changes to "Code quality", and a second reviewed pull request adds "Code quality" to the ruleset file and is applied.
 
 Bad: the workflow changes first, and nobody can merge.
 

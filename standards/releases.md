@@ -93,7 +93,7 @@ Bad: an agent creates the tag and publishes, because the tests passed.
 
 ### `matching-tag`
 
-Each release **must** have a Git tag on its commit on `main`, with a `v` before the version.
+Each release **must** have a Git tag on its commit on `main`: `v<version>` for a single-package repository, or `<package>@<version>` in a monorepo where packages have their own versions.
 
 **Why:** everyone can find the code of the version that they use.
 
@@ -101,6 +101,7 @@ Good:
 
 ```text
 v1.4.0
+@famiglio/button@1.4.0
 ```
 
 Bad:
