@@ -2,4 +2,4 @@
 '@famiglio/rede': minor
 ---
 
-Say how to install rede in Codex and GitHub Copilot CLI.
+Say how to install rede in Codex, GitHub Copilot CLI and Grok Build.

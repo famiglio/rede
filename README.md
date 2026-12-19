@@ -21,7 +21,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Copilot CLI and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
+This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Copilot CLI, Grok Build and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
 
 ## Read the standards
 
@@ -78,6 +78,14 @@ First, install the plugin:
   ```
 
   To update it later, run `copilot plugin marketplace update famiglio`, then `copilot plugin update rede@famiglio`.
+
+- **Grok Build**, which was Cursor: run this command in a terminal. `--trust` confirms that you trust the plugin:
+
+  ```sh
+  grok plugin install famiglio/rede --trust
+  ```
+
+  To update it later, run `grok plugin update rede`. If you have rede in Claude Code, skip the install: Grok Build reads the plugins of Claude Code too.
 
 Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
