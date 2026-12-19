@@ -6,6 +6,24 @@
 
 > Counsel for humans and agents.
 
+## Contents
+
+- [Philosophy](#philosophy)
+- [What rede is](#what-rede-is)
+- [Read the standards](#read-the-standards)
+- [Use them in your project](#use-them-in-your-project)
+  - [Claude Code](#claude-code)
+  - [Antigravity](#antigravity)
+  - [Codex](#codex)
+  - [GitHub Copilot CLI](#github-copilot-cli)
+  - [Grok Build](#grok-build)
+  - [Auggie](#auggie)
+  - [Pi](#pi)
+  - [OpenCode](#opencode)
+  - [Add the standards](#add-the-standards)
+- [Work on rede](#work-on-rede)
+- [License](#license)
+
 ## Philosophy
 
 Famiglio's projects take their names from witchcraft. In folklore, a witch's **familiar**, _famiglio_ in Italian, is a spirit that helps the witch and acts for them: what an AI agent is to a developer. Famiglio's rede teaches these familiars their craft, and [spellbook](https://github.com/famiglio/spellbook) holds the packages they work with.
@@ -29,99 +47,125 @@ Start from the [list of the standards](standards/README.md), which groups them b
 
 ## Use them in your project
 
-First, install the plugin:
+First, install the plugin for your agent. Then [add the standards](#add-the-standards) to your project.
 
-- **Claude Code**: run this command in a terminal. It also adds the `famiglio` marketplace, which this repository holds:
+### Claude Code
 
-  ```sh
-  claude plugin install rede --marketplace famiglio/rede
-  ```
+Run this command in a terminal. It also adds the `famiglio` marketplace, which this repository holds:
 
-  To update it later, run `claude plugin marketplace update famiglio`, then `claude plugin update rede@famiglio`.
+```sh
+claude plugin install rede --marketplace famiglio/rede
+```
 
-- **Antigravity**: run this command in a terminal. It installs the plugin in `~/.gemini/config/plugins/rede/`, across the Antigravity CLI, App and IDE:
+To update it later, run `claude plugin marketplace update famiglio`, then `claude plugin update rede@famiglio`.
 
-  ```sh
-  agy plugin install https://github.com/famiglio/rede
-  ```
+### Antigravity
 
-  To install from a local clone instead (pass `--branch` to `git clone` for a specific branch or tag):
+Run this command in a terminal. It installs the plugin in `~/.gemini/config/plugins/rede/`, across the Antigravity CLI, App and IDE:
 
-  ```sh
-  git clone --depth 1 https://github.com/famiglio/rede.git
-  agy plugin install ./rede
-  ```
+```sh
+agy plugin install https://github.com/famiglio/rede
+```
 
-  Run `agy plugin list` to check that it is active. To check the plugin manifest and files, run `agy plugin validate https://github.com/famiglio/rede`, or `agy plugin validate ./rede` for a local clone. To install it for one project only, place the folder in `.agents/plugins/rede/` of that project instead, and do not commit it.
+To install from a local clone instead (pass `--branch` to `git clone` for a specific branch or tag):
 
-- **Codex**: run these commands in a terminal:
+```sh
+git clone --depth 1 https://github.com/famiglio/rede.git
+agy plugin install ./rede
+```
 
-  ```sh
-  codex plugin marketplace add famiglio/rede
-  codex plugin add rede@famiglio
-  ```
+Run `agy plugin list` to check that it is active.
 
-  Codex shows only the names of the skills to the model, so it can miss the right one. To let it read their descriptions too, add these lines to `~/.codex/config.toml`, and start Codex again:
+To check the plugin manifest and files, run `agy plugin validate https://github.com/famiglio/rede`, or `agy plugin validate ./rede` for a local clone.
 
-  ```toml
-  [features]
-  omit_skill_descriptions = false
-  ```
+To install it for one project only, place the folder in `.agents/plugins/rede/` of that project instead, and do not commit it.
 
-  Or name the skill yourself, such as `$rede:write-commit`. To update the plugin later, run `codex plugin marketplace upgrade famiglio`, then `codex plugin add rede@famiglio`.
+### Codex
 
-- **GitHub Copilot CLI**: run these commands in a terminal:
+Run these commands in a terminal:
 
-  ```sh
-  copilot plugin marketplace add famiglio/rede
-  copilot plugin install rede@famiglio
-  ```
+```sh
+codex plugin marketplace add famiglio/rede
+codex plugin add rede@famiglio
+```
 
-  To update it later, run `copilot plugin marketplace update famiglio`, then `copilot plugin update rede@famiglio`.
+Codex shows only the names of the skills to the model, so it can miss the right one. To let it read their descriptions too, add these lines to `~/.codex/config.toml`, and start Codex again:
 
-- **Grok Build**, which was Cursor: run this command in a terminal. `--trust` confirms that you trust the plugin:
+```toml
+[features]
+omit_skill_descriptions = false
+```
 
-  ```sh
-  grok plugin install famiglio/rede --trust
-  ```
+Or name the skill yourself, such as `$rede:write-commit`.
 
-  To update it later, run `grok plugin update rede`. If you have rede in Claude Code, skip the install: Grok Build reads the plugins of Claude Code too.
+To update the plugin later, run `codex plugin marketplace upgrade famiglio`, then `codex plugin add rede@famiglio`.
 
-- **Auggie**: run this command in a terminal:
+### GitHub Copilot CLI
 
-  ```sh
-  auggie plugin marketplace add famiglio/rede
-  ```
+Run these commands in a terminal:
 
-  Then start `auggie`, type `/plugins`, choose rede and press Space to enable it. Or add it to `enabledPlugins` in `~/.augment/settings.json`:
+```sh
+copilot plugin marketplace add famiglio/rede
+copilot plugin install rede@famiglio
+```
 
-  ```json
-  {
-    "enabledPlugins": {
-      "rede@famiglio": true
-    }
+To update it later, run `copilot plugin marketplace update famiglio`, then `copilot plugin update rede@famiglio`.
+
+### Grok Build
+
+Grok Build was Cursor. Run this command in a terminal. `--trust` confirms that you trust the plugin:
+
+```sh
+grok plugin install famiglio/rede --trust
+```
+
+To update it later, run `grok plugin update rede`.
+
+If you have rede in Claude Code, skip the install: Grok Build reads the plugins of Claude Code too.
+
+### Auggie
+
+Run this command in a terminal:
+
+```sh
+auggie plugin marketplace add famiglio/rede
+```
+
+Then start `auggie`, type `/plugins`, choose rede and press Space to enable it. Or add it to `enabledPlugins` in `~/.augment/settings.json`:
+
+```json
+{
+  "enabledPlugins": {
+    "rede@famiglio": true
   }
-  ```
+}
+```
 
-  To update it later, run `git -C ~/.augment/plugins/marketplaces/famiglio pull`.
+To update it later, run `git -C ~/.augment/plugins/marketplaces/famiglio pull`.
 
-- **Pi**: run this command in a terminal:
+### Pi
 
-  ```sh
-  pi install npm:@famiglio/rede
-  ```
+Run this command in a terminal:
 
-  To update it later, run `pi update --extensions`, which updates your other Pi packages too.
+```sh
+pi install npm:@famiglio/rede
+```
 
-- **OpenCode** 2 or later: run this command in a terminal:
+To update it later, run `pi update --extensions`, which updates your other Pi packages too.
 
-  ```sh
-  opencode plugin add github:famiglio/rede
-  ```
+### OpenCode
 
-  To update it later, run `opencode plugin update`, which updates your other OpenCode plugins too.
+You need OpenCode 2 or later. Run this command in a terminal:
 
-Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
+```sh
+opencode plugin add github:famiglio/rede
+```
+
+To update it later, run `opencode plugin update`, which updates your other OpenCode plugins too.
+
+### Add the standards
+
+Start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
 To change a rule, do not edit the copy: write the change in `docs/standards/<standard>.local.md`. It wins over the standard, and an update never touches it.
 
