@@ -69,7 +69,7 @@ function readSkill(root: string, id: string): Skill {
  * Reads every skill of the plugin.
  *
  * @param root - The folder of the plugin.
- * @returns The skills.
+ * @returns One entry for each folder of `skills/`.
  */
 export function readSkills(root: string): Skill[] {
   return readdirSync(path.join(root, 'skills'), { withFileTypes: true })
