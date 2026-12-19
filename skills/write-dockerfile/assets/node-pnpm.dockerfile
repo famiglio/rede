@@ -8,8 +8,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY tsconfig.json ./
 COPY src ./src
-RUN pnpm run build
-RUN pnpm prune --prod
+RUN pnpm run build && pnpm prune --prod
 
 # Has only what the program needs to run.
 FROM node:<version>-slim@sha256:<digest>
