@@ -62,15 +62,15 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 
 The same tools run at two points:
 
-| When        | What runs                                                                                                                                        | Defined in                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
-| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                                                                          | `lefthook.yml`                             |
-| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                                                                         | `.github/workflows/check-code-quality.yml` |
-| On GitHub   | `pnpm test:coverage`                                                                                                                             | `.github/workflows/test-coverage.yml`      |
-| On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                       | `.github/workflows/check-pr-title.yml`     |
-| On GitHub   | actionlint and zizmor, on the workflows                                                                                                          | `.github/workflows/check-workflows.yml`    |
-| On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                           | `.github/workflows/validate-configs.yml`   |
-| On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:claude` and `pnpm validate:plugin:agy` | `.github/workflows/validate-plugin.yml`    |
+| When        | What runs                                                                                                                                                                     | Defined in                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| On a commit | ESLint and Prettier fix the staged files; Commitlint checks the message                                                                                                       | `lefthook.yml`                             |
+| On GitHub   | `pnpm lint`, `pnpm lint:types`, then `pnpm fmt`, on the whole repository                                                                                                      | `.github/workflows/check-code-quality.yml` |
+| On GitHub   | `pnpm test:coverage`                                                                                                                                                          | `.github/workflows/test-coverage.yml`      |
+| On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                                                    | `.github/workflows/check-pr-title.yml`     |
+| On GitHub   | actionlint and zizmor, on the workflows                                                                                                                                       | `.github/workflows/check-workflows.yml`    |
+| On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                                                        | `.github/workflows/validate-configs.yml`   |
+| On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:<agent>` for `claude`, `agy`, `codex`, `copilot`, `auggie` and `pi` | `.github/workflows/validate-plugin.yml`    |
 
 After each push to `main`, `.github/workflows/release-plugin.yml` opens the version pull request, or tags the version that was merged. [Contributing](CONTRIBUTING.md#release-a-new-version) has the steps.
 
