@@ -21,7 +21,7 @@ The standards of the Famiglio projects: what every project does, and why. They a
 
 Each standard is a short page of rules. Each rule has a name, such as `commit-messages/short-lines`, a reason, and a good and a bad example.
 
-This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Copilot CLI, Grok Build, Auggie and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
+This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Copilot CLI, Grok Build, Auggie, Pi and clients that support [Agent Plugins](https://agent-plugins.org/), with [skills](skills) that apply the standards.
 
 ## Read the standards
 
@@ -104,6 +104,14 @@ First, install the plugin:
   ```
 
   To update it later, run `git -C ~/.augment/plugins/marketplaces/famiglio pull`.
+
+- **Pi**: run this command in a terminal:
+
+  ```sh
+  pi install git:github.com/famiglio/rede
+  ```
+
+  To update it later, run `pi update --extensions`, which updates your other Pi packages too.
 
 Then start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
