@@ -20,6 +20,8 @@
   - [Auggie](#auggie)
   - [Pi](#pi)
   - [OpenCode](#opencode)
+  - [Check that it works](#check-that-it-works)
+  - [What you can ask](#what-you-can-ask)
   - [Add the standards](#add-the-standards)
 - [Work on rede](#work-on-rede)
 - [License](#license)
@@ -47,7 +49,9 @@ Start from the [list of the standards](standards/README.md), which groups them b
 
 ## Use them in your project
 
-First, install the plugin for your agent. Then [add the standards](#add-the-standards) to your project.
+Install the plugin for your agent, then [check that it works](#check-that-it-works). You can use the skills from that moment.
+
+The skills that work with GitHub, such as the ones for pull requests and plans, also need the [GitHub CLI](https://cli.github.com/). Install it, and sign in with `gh auth login`.
 
 ### Claude Code
 
@@ -163,7 +167,29 @@ opencode plugin add github:famiglio/rede
 
 To update it later, run `opencode plugin update`, which updates your other OpenCode plugins too.
 
+### Check that it works
+
+Start the agent in the folder of a project, and ask "Which rede skills do you have?". It answers with names such as `write-commit` and `review-pull-request`. If it finds none, start the agent again.
+
+### What you can ask
+
+Ask in your own words. The agent chooses the skill:
+
+| To                       | Ask, for example                                                     |
+| ------------------------ | -------------------------------------------------------------------- |
+| Start a project          | "Create a new Node.js project", "Set up a monorepo"                  |
+| Write better code        | "Write tests for this function", "Fix the error handling of the API" |
+| Work with Git and GitHub | "Commit my changes", "Review this pull request"                      |
+| Split and continue work  | "Plan this feature", "Continue the plan"                             |
+| Set up the tools         | "Add Git hooks", "Set up Renovate"                                   |
+| Check a whole project    | "Audit this repository", "Is the documentation still true?"          |
+| Release a new version    | "Prepare a release", "Publish this package to npm"                   |
+
+The [`skills`](skills) folder has all of them. If the agent does not choose the right one, name it, such as "use the `write-tests` skill".
+
 ### Add the standards
+
+This step is optional: without it, the skills use the standards of the plugin. Add them to your project to let everyone read them there, to keep the same version until you update them, or to change a rule.
 
 Start the agent in the folder of your project, and ask it to "install the rede standards". You choose which ones, and it copies them to `docs/standards/` of your project.
 
@@ -192,6 +218,8 @@ You need [Git](https://git-scm.com/downloads), [pnpm](https://pnpm.io/installati
 Then read:
 
 - [Contributing](CONTRIBUTING.md), to set up each step in detail, see all the scripts, report a problem or send a change.
+- [Architecture](ARCHITECTURE.md), to see how rede is built.
+- [Changelog](CHANGELOG.md), to see what changed in each version.
 - [Security](SECURITY.md), to report a vulnerability in private.
 
 ## License
