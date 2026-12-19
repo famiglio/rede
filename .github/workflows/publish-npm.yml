@@ -1,0 +1,62 @@
+name: Publish npm
+
+# Starts from the tag of a release, such as v1.4.0, which release-plugin.yml
+# creates. It waits for the approval of a person in the "npm" environment.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Never stop a publish that has started.
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@famiglio/rede
+    permissions:
+      contents: read
+      # npm trusts this workflow, so there is no token to store.
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Installs the pnpm version of packageManager in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No cache: this job uses no file that another workflow has saved.
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Check that the tag is the version of the package
+        run: test "$GITHUB_REF_NAME" = "v$(jq --raw-output .version package.json)"
+
+      # The package has no build and no dependencies, so nothing is installed:
+      # no other code runs in the job that npm trusts.
+      - name: Show the files of the package
+        run: pnpm pack --dry-run
+
+      # A version such as 1.5.0-beta.1 gets the tag "next", and never "latest".
+      - name: Publish
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) tag=next ;;
+            *) tag=latest ;;
+          esac
+          pnpm publish --provenance --no-git-checks --tag "$tag"
