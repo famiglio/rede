@@ -100,7 +100,7 @@ A bot comments on the pull requests without a changeset. Ignore it for tests, CI
 
 A workflow prepares each release, and a person approves it:
 
-1. When `main` has changesets, the `famiglio-herald` app opens a pull request with the new version and the changelog, and updates it after each push.
+1. Every Wednesday at 4:00, Italian time, the `famiglio-herald` app opens a pull request with the new version and the changelog, if `main` has changesets. GitHub can start it later. While the pull request is open, the app updates it after each push. To have it on another day, [start the release by hand](#start-a-release-by-hand).
 2. Read its changelog, then merge it. The merge is the release: Claude Code installs the plugin from `main`.
 3. The workflow creates the tag and the GitHub release. If it fails, run it again.
 4. The tag starts a second workflow, `publish-npm.yml`. Read the files of the package in its job **Check the package**, then approve it in the `npm` environment. It publishes the package to npm, with its provenance.
@@ -108,6 +108,34 @@ A workflow prepares each release, and a person approves it:
 The first workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
 
 The second workflow needs an `npm` environment on GitHub, which only tags with the form `v*` can use, with a person who approves. It stores no token: on npm, the package has a trusted publisher with the repository `famiglio/rede`, the workflow `publish-npm.yml`, the environment `npm` and the allowed action `npm publish`.
+
+### Start a release by hand
+
+When a release cannot wait until Wednesday, start the workflow yourself. You need write access to the repository.
+
+1. Check that `main` has changesets: without them, the workflow opens no pull request. This command lists them, next to the `README.md` and the `config.json` that are always there:
+
+   ```sh
+   git switch main && git pull
+   ls .changeset
+   ```
+
+2. Start the workflow. You can also do it on GitHub: in the **Actions** tab, choose **Release Plugin**, then **Run workflow**, on `main`.
+
+   ```sh
+   gh workflow run release-plugin.yml --ref main
+   ```
+
+3. Wait until the run ends, then find the pull request:
+
+   ```sh
+   gh run list --workflow release-plugin.yml --limit 1
+   gh pr list --head changeset-release/main
+   ```
+
+4. Continue from step 2 of [Release a new version](#release-a-new-version): the merge, the tag and the approval for npm are the same.
+
+Only the start is by hand. Do not change the version, create the tag or run `npm publish` yourself: [Releases](standards/releases.md) says why.
 
 ## Scripts
 
