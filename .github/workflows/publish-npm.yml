@@ -1,0 +1,93 @@
+name: Publish npm
+
+# Starts from the tag of a release, such as v1.4.0, which release-plugin.yml
+# creates. It checks the package and shows its files, then waits for the
+# approval of a person in the "npm" environment.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Never stop a publish that has started.
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history, to look for the commit on main.
+          fetch-depth: 0
+
+      # Installs the pnpm version of packageManager in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No cache: this job uses no file that another workflow has saved.
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Check that the tag is the version of the package
+        run: test "$GITHUB_REF_NAME" = "v$(jq --raw-output .version package.json)"
+
+      - name: Check that the commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      # The person who approves reads this list first.
+      - name: Show the files of the package
+        run: pnpm pack --dry-run
+
+  publish:
+    name: Publish to npm
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@famiglio/rede
+    permissions:
+      contents: read
+      # npm trusts this workflow, so there is no token to store.
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Installs the pnpm version of packageManager in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # No cache: this job uses no file that another workflow has saved.
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      # The package has no build and no dependencies, so nothing is installed:
+      # no other code runs in the job that npm trusts.
+      #
+      # A version such as 1.5.0-beta.1 gets the tag "next", and never "latest".
+      - name: Publish
+        run: |
+          case "$GITHUB_REF_NAME" in
+            *-*) tag=next ;;
+            *) tag=latest ;;
+          esac
+          pnpm publish --provenance --no-git-checks --tag "$tag"
