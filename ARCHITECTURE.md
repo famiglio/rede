@@ -10,6 +10,8 @@ The plugin has two hooks, in the format of Claude Code. Antigravity reads only t
 
 The plugin has two subagents, in the format of Claude Code. Each one loads skills with the `Skill` tool rather than the `skills` field, because preloaded skills do not apply `allowed-tools`, and adds only what changes when nobody can answer: it reads, reports, and asks nothing.
 
+The plugin has two color themes, in the format of Claude Code, which finds `themes/` without a field in the manifest. Plugin themes are still experimental there, so their format can change.
+
 ## Parts
 
 Rede packages the Famiglio conventions as an agent plugin. Each part has one reader:
@@ -21,6 +23,7 @@ Rede packages the Famiglio conventions as an agent plugin. Each part has one rea
 | Manifests | Tools  | What an agent reads to load the plugin                  |
 | Subagents | Agents | Which skills to run in a context of their own           |
 | Hooks     | Agents | What must not depend on what the agent remembers        |
+| Themes    | People | The colors of the logo, for the terminal                |
 
 Rules flow one way, from a standard to the skills that apply it:
 
@@ -43,6 +46,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `skills/`                                 | The agent skills, one folder for each                                                                                                                          |
 | `agents/`                                 | The subagents of the plugin, one file for each, and their tests. Claude Code loads every `.md` file here, so do not add a README                               |
 | `hooks/`                                  | The hooks of the plugin: `hooks.json` says when each one runs, and the scripts next to it have no dependencies. Add each new file to `files` in `package.json` |
+| `themes/`                                 | The color themes of the plugin, one file for each, and the tests of their contrast                                                                             |
 | `assets/`                                 | The logo, which the README shows                                                                                                                               |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                                            |
 | `.claude-plugin/plugin.json`              | The manifest that makes this repository a Claude Code plugin. `pnpm sync:fix:version:plugin` writes the version of all three manifests                         |

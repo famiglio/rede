@@ -23,6 +23,7 @@
   - [Check that it works](#check-that-it-works)
   - [What you can ask](#what-you-can-ask)
   - [Use the subagents](#use-the-subagents)
+  - [Use the themes](#use-the-themes)
   - [Add the standards](#add-the-standards)
   - [What runs on your computer](#what-runs-on-your-computer)
 - [Work on rede](#work-on-rede)
@@ -199,6 +200,12 @@ In Claude Code, rede also has two subagents. Each one works in its own context a
 | `rede:auditor`  | Compares the repository, its documentation or its workflows with the standards | "Audit the documentation with the rede auditor" |
 
 They only report: ask the main conversation to fix what they find. They have no tools that edit files, but they can run shell commands, because they need `git` and `gh`.
+
+### Use the themes
+
+In Claude Code, rede also has two color themes, with the violet and the cyan of the logo: **Rede Dark**, for a terminal with a dark background, and **Rede Light**, for a light one. Run `/theme` and choose one. Nothing changes until you do.
+
+They keep the colors of Claude Code for the diffs, the errors and the warnings.
 
 ### Add the standards
 

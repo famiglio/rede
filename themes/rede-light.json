@@ -1,0 +1,25 @@
+{
+  "name": "Rede Light",
+  "base": "light",
+  "overrides": {
+    "text": "#0d1019",
+    "inverseText": "#ffffff",
+    "claude": "#783ede",
+    "claudeShimmer": "#8450e2",
+    "briefLabelClaude": "#783ede",
+    "permission": "#783ede",
+    "permissionShimmer": "#8450e2",
+    "merged": "#783ede",
+    "suggestion": "#0b6a94",
+    "remember": "#0b6a94",
+    "planMode": "#0b6a94",
+    "ide": "#0b6a94",
+    "briefLabelYou": "#0b6a94",
+    "promptBorder": "#783ede",
+    "promptBorderShimmer": "#8450e2",
+    "rate_limit_fill": "#783ede",
+    "userMessageBackground": "#efe9fc",
+    "userMessageBackgroundHover": "#e4dafa",
+    "selectionBg": "#d6c8f7"
+  }
+}

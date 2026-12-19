@@ -1,0 +1,25 @@
+{
+  "name": "Rede Dark",
+  "base": "dark",
+  "overrides": {
+    "text": "#dce5ec",
+    "inverseText": "#0d1019",
+    "claude": "#a487f0",
+    "claudeShimmer": "#c4b0fa",
+    "briefLabelClaude": "#a487f0",
+    "permission": "#a487f0",
+    "permissionShimmer": "#c4b0fa",
+    "merged": "#a487f0",
+    "suggestion": "#3dbcf1",
+    "remember": "#3dbcf1",
+    "planMode": "#3dbcf1",
+    "ide": "#3dbcf1",
+    "briefLabelYou": "#3dbcf1",
+    "promptBorder": "#a487f0",
+    "promptBorderShimmer": "#c4b0fa",
+    "rate_limit_fill": "#a487f0",
+    "userMessageBackground": "#2a2440",
+    "userMessageBackgroundHover": "#352d52",
+    "selectionBg": "#3f3566"
+  }
+}

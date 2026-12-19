@@ -46,6 +46,7 @@
     "plugin.json",
     "skills",
     "standards",
+    "themes/*.json",
     "!**/node_modules"
   ],
   "scripts": {
