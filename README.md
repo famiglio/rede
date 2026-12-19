@@ -22,6 +22,7 @@
   - [OpenCode](#opencode)
   - [Check that it works](#check-that-it-works)
   - [What you can ask](#what-you-can-ask)
+  - [Use the subagents](#use-the-subagents)
   - [Add the standards](#add-the-standards)
   - [What runs on your computer](#what-runs-on-your-computer)
 - [Work on rede](#work-on-rede)
@@ -187,6 +188,17 @@ Ask in your own words. The agent chooses the skill:
 | Release a new version    | "Prepare a release", "Publish this package to npm"                   |
 
 The [`skills`](skills) folder has all of them. If the agent does not choose the right one, name it, such as "use the `write-tests` skill".
+
+### Use the subagents
+
+In Claude Code, rede also has two subagents. Each one works in its own context and gives back only the result, so that the files that it reads do not fill your conversation:
+
+| Subagent        | What it does                                                                   | Ask, for example                                |
+| --------------- | ------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `rede:reviewer` | Reviews a pull request or a branch, without knowing how you wrote it           | "Review pull request 7 with the rede reviewer"  |
+| `rede:auditor`  | Compares the repository, its documentation or its workflows with the standards | "Audit the documentation with the rede auditor" |
+
+They only report: ask the main conversation to fix what they find. They have no tools that edit files, but they can run shell commands, because they need `git` and `gh`.
 
 ### Add the standards
 
