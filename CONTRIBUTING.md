@@ -100,7 +100,7 @@ A bot comments on the pull requests without a changeset. Ignore it for tests, CI
 
 A workflow prepares each release, and a person approves it:
 
-1. When `main` has changesets, the `famiglio-herald` app opens a pull request with the new version and the changelog, and updates it after each push.
+1. Every Wednesday at 4:00, Italian time, the `famiglio-herald` app opens a pull request with the new version and the changelog, if `main` has changesets. GitHub can start it later. While the pull request is open, the app updates it after each push. To open it on another day, run `gh workflow run release-plugin.yml`.
 2. Read its changelog, then merge it. The merge is the release: Claude Code installs the plugin from `main`.
 3. The workflow creates the tag and the GitHub release. If it fails, run it again.
 4. The tag starts a second workflow, `publish-npm.yml`. Read the files of the package in its job **Check the package**, then approve it in the `npm` environment. It publishes the package to npm, with its provenance.
