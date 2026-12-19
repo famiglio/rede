@@ -8,6 +8,8 @@ The repository holds its tooling, the [standards](standards/README.md) and the [
 
 The plugin has two hooks, in the format of Claude Code. Antigravity reads only the hooks in the Agent Plugins format, which needs version 1.1.0 of its schema. `plugin.json` stays at 1.0.0, because Codex refuses 1.1.0.
 
+The plugin has two subagents, in the format of Claude Code. Each one loads skills with the `Skill` tool rather than the `skills` field, because preloaded skills do not apply `allowed-tools`, and adds only what changes when nobody can answer: it reads, reports, and asks nothing.
+
 ## Parts
 
 Rede packages the Famiglio conventions as an agent plugin. Each part has one reader:
@@ -17,6 +19,7 @@ Rede packages the Famiglio conventions as an agent plugin. Each part has one rea
 | Standards | People | What Famiglio decided and why. The only source of rules |
 | Skills    | Agents | The steps of one task, which apply a standard           |
 | Manifests | Tools  | What an agent reads to load the plugin                  |
+| Subagents | Agents | Which skills to run in a context of their own           |
 | Hooks     | Agents | What must not depend on what the agent remembers        |
 
 Rules flow one way, from a standard to the skills that apply it:
@@ -38,6 +41,7 @@ Skills do not copy the rules. Each one tells the agent which standards to read: 
 | `CONTRIBUTING.md`                         | How to set up rede, its scripts and Git hooks, and how to send a change                                                                                        |
 | `standards/`                              | The standards, and how to write one                                                                                                                            |
 | `skills/`                                 | The agent skills, one folder for each                                                                                                                          |
+| `agents/`                                 | The subagents of the plugin, one file for each, and their tests. Claude Code loads every `.md` file here, so do not add a README                               |
 | `hooks/`                                  | The hooks of the plugin: `hooks.json` says when each one runs, and the scripts next to it have no dependencies. Add each new file to `files` in `package.json` |
 | `assets/`                                 | The logo, which the README shows                                                                                                                               |
 | `.antigravity-plugin/plugin.json`         | The manifest that makes this repository an Antigravity plugin, with the same fields                                                                            |
