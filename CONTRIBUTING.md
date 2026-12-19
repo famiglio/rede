@@ -51,7 +51,7 @@ git pull --ff-only upstream main
 pnpm install
 ```
 
-This also installs the Git hooks. They reinstall the dependencies for you when a merge or a change of branch updates `pnpm-lock.yaml`.
+This also installs the Git hooks: the install script of Lefthook does it. Do not add a `prepare` script for them, because agents such as OpenCode and Pi would run it when they install the plugin from Git. They reinstall the dependencies for you when a merge or a change of branch updates `pnpm-lock.yaml`.
 
 ### Step 5: Run the checks
 

@@ -76,7 +76,6 @@
     "lint+fmt:check": "pnpm run lint && pnpm run fmt",
     "lint+fmt:fix": "pnpm run lint:fix && pnpm run fmt:fix",
     "note:change": "pnpm run .cmd:changeset",
-    "prepare": "pnpm run .cmd:lefthook install",
     "sync:fix:version": "pnpm run --sequential \"/^sync:fix:version:(?!plugin$)/\"",
     "sync:fix:version:node": "pnpm run .script:sync-node-version --fix",
     "sync:fix:version:plugin": "pnpm run .script:sync-plugin-version --fix",
