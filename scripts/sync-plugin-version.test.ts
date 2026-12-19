@@ -23,7 +23,7 @@ import {
 } from './sync-plugin-version.ts';
 
 const [antigravity, claude, agentPlugins] = MANIFESTS;
-const SCHEMA = 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json';
+const SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
 
 describe('setVersion', () => {
   it('adds the version right after the name', () => {
