@@ -8,5 +8,6 @@
   },
   "homepage": "https://github.com/famiglio/rede#readme",
   "repository": "https://github.com/famiglio/rede",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./assets/rede-icon.jpeg"
 }
