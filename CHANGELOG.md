@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.33.1
+
+### Patch Changes
+
+- [#210](https://github.com/famiglio/rede/pull/210) [`b2d01d1`](https://github.com/famiglio/rede/commit/b2d01d19a92d40b826e91e6dfeb93a3292317024) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add an icon to the plugin for Claude Code: the cat, the moon and the book of the logo.
+
 ## 0.33.0
 
 ### Minor Changes
