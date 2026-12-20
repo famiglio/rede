@@ -111,29 +111,19 @@ The second workflow needs an `npm` environment on GitHub, which only tags with t
 
 ### Start a release by hand
 
-When a release cannot wait until Wednesday, start the workflow yourself. You need write access to the repository.
+When a release cannot wait until Wednesday, start the workflow yourself. You need write access to the repository, and the [GitHub CLI](https://cli.github.com/), signed in with `gh auth login`.
 
-1. Check that `main` has changesets: without them, the workflow opens no pull request. This command lists them, next to the `README.md` and the `config.json` that are always there:
-
-   ```sh
-   git switch main && git pull
-   ls .changeset
-   ```
-
-2. Start the workflow. You can also do it on GitHub: in the **Actions** tab, choose **Release Plugin**, then **Run workflow**, on `main`.
+1. Run this command, from any branch:
 
    ```sh
-   gh workflow run release-plugin.yml --ref main
+   pnpm start:release
    ```
 
-3. Wait until the run ends, then find the pull request:
+   It lists the changesets of `main` on GitHub, and stops if there are none, because the workflow would open no pull request. Then it starts the workflow, waits until it ends, and prints the link of the pull request.
 
-   ```sh
-   gh run list --workflow release-plugin.yml --limit 1
-   gh pr list --head changeset-release/main
-   ```
+2. Continue from step 2 of [Release a new version](#release-a-new-version): the merge, the tag and the approval for npm are the same.
 
-4. Continue from step 2 of [Release a new version](#release-a-new-version): the merge, the tag and the approval for npm are the same.
+You can also start it on GitHub: in the **Actions** tab, choose **Release Plugin**, then **Run workflow**, on `main`.
 
 Only the start is by hand. Do not change the version, create the tag or run `npm publish` yourself: [Releases](standards/releases.md) says why.
 
@@ -169,6 +159,7 @@ Run a script with `pnpm <script>`:
 | `commit`                  | Asks questions, writes the commit message, and commits the staged files                                                                                               | No            |
 | `note:change`             | Asks questions, and writes a changeset                                                                                                                                | Yes           |
 | `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                                                                     | Yes           |
+| `start:release`           | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand)                   | No            |
 
 `validate:configs` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
 
