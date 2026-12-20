@@ -1,5 +1,13 @@
 # @famiglio/rede
 
+## 0.33.0
+
+### Minor Changes
+
+- [#204](https://github.com/famiglio/rede/pull/204) [`040edbb`](https://github.com/famiglio/rede/commit/040edbb7deba2c5d02cb6dd9952620a7eb1a73e7) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add two subagents for Claude Code: `rede:reviewer` reviews a pull request or a branch, and `rede:auditor` compares a repository, its documentation or its workflows with the standards. They work in their own context, and only report.
+
+- [#205](https://github.com/famiglio/rede/pull/205) [`0149564`](https://github.com/famiglio/rede/commit/0149564da3764b8044ec23525cc2f7438e2b1820) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add two color themes for Claude Code, Rede Dark and Rede Light, with the violet and the cyan of the logo. Choose one with `/theme`: nothing changes until you do.
+
 ## 0.32.0
 
 ### Minor Changes
