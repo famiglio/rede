@@ -39,6 +39,7 @@
     ".antigravity-plugin",
     ".claude-plugin",
     "agents/*.md",
+    "assets/rede-logo.jpeg",
     "hooks/check-git-command.mjs",
     "hooks/hooks.json",
     "hooks/session-start.mjs",
