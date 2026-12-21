@@ -1,0 +1,81 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1280 320"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">Famiglio Rede</title>
+  <defs>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#783ede" />
+      <stop offset="1" stop-color="#3dbcf1" />
+    </linearGradient>
+    <clipPath id="page">
+      <rect width="1280" height="270" />
+    </clipPath>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="#1b1233" />
+  <circle
+    cx="940"
+    cy="127.4"
+    r="71.4"
+    fill="none"
+    stroke="url(#moon)"
+    stroke-width="27.2"
+  />
+  <g clip-path="url(#page)">
+    <g transform="translate(831.2 39) scale(3.4)">
+      <path
+        fill="#1b1233"
+        stroke="#dce5ec"
+        stroke-width="4.5"
+        stroke-linejoin="round"
+        d="M18.5 15L26.5 23Q32 21.5 37.5 23L45.5 15L47 30L45.5 36.5L40 42.5Q47.5 50 48 70H16Q16.5 50 24 42.5L18.5 36.5L17 30Z"
+      />
+      <path
+        fill="#3dbcf1"
+        d="M21.5 29.5Q28.5 29 30.5 35Q24 36 21.5 29.5ZM42.5 29.5Q35.5 29 33.5 35Q40 36 42.5 29.5Z"
+      />
+    </g>
+  </g>
+  <g
+    fill="none"
+    stroke="#dce5ec"
+    stroke-width="17"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    transform="translate(21.7 69.8) scale(0.95)"
+  >
+    <path
+      d="M714 168L737 199.4A24 24 0 0 0 757 211.3H996C1034 208 1077 212.5 1096 229.3C1115 212.5 1158 208 1196 211.3V119.3C1158 116 1115 120.5 1096 137.3C1077 120.5 1034 116 996 119.3V211.3M1096 137.3V229.3"
+    />
+  </g>
+  <path
+    fill="#3dbcf1"
+    d="M1085 98C1087 112 1093 118 1107 120C1093 122 1087 128 1085 142C1083 128 1077 122 1063 120C1077 118 1083 112 1085 98Z"
+  />
+  <g
+    fill="none"
+    stroke="#dce5ec"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    transform="translate(84 129.6) scale(1.15)"
+  >
+    <path d="M0 96V0M0 42A42 42 0 0 1 42 0H46" />
+    <path d="M0 48H96A48 48 0 1 0 81.9 81.9" transform="translate(84)" />
+    <path
+      d="M96 96V-60M96 48A48 48 0 1 0 0 48A48 48 0 1 0 96 48"
+      transform="translate(204)"
+    />
+    <path d="M0 48H96A48 48 0 1 0 81.9 81.9" transform="translate(340)" />
+  </g>
+  <path
+    fill="none"
+    stroke="#dce5ec"
+    stroke-width="27.6"
+    stroke-linecap="round"
+    d="M569.2 223.8C615 224 660 228 700 230"
+  />
+  <circle cx="700" cy="230" r="13" fill="#3dbcf1" />
+</svg>
