@@ -1,5 +1,7 @@
 # Famiglio Rede
 
+![The word rede, which ends in a line that flows into an open book, where a cat with cyan eyes sits in front of the moon.](assets/rede-banner.svg)
+
 <p align="center">
   <img src="assets/rede-logo.jpeg" alt="The Famiglio Rede logo: a cat in front of a crescent moon and an open book with circuit lines" width="320" />
 </p>
