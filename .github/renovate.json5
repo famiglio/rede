@@ -56,7 +56,7 @@
       semanticCommitScope: null,
     },
     {
-      description: 'Keep engines.node: it holds only the major, and scripts/sync-node-version.ts updates it.',
+      description: 'Keep engines.node: it holds only the major, and pnpm sync:fix:version:node updates it.',
       matchDepTypes: ['engines'],
       enabled: false,
     },
