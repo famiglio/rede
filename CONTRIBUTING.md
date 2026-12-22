@@ -105,7 +105,7 @@ A workflow prepares each release, and a person approves it:
 3. The workflow creates the tag and the GitHub release. If it fails, run it again.
 4. The tag starts a second workflow, `publish-npm.yml`. Read the files of the package in its job **Check the package**, then approve it in the `npm` environment. It publishes the package to npm, with its provenance.
 
-The first workflow needs a `release` environment on GitHub, which only `main` can use, with the client ID of the app in the variable `RELEASE_APP_CLIENT_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`.
+The first workflow needs a `release` environment on GitHub, which only `main` can use. Its jobs get a token of the app from [Herald](https://github.com/famiglio/herald), with the [`create-herald-token`](https://github.com/famiglio/cantrips/tree/main/actions/create-herald-token) action, so the repository has no private key. The `famiglio-herald` app must be installed on the repository.
 
 The second workflow needs an `npm` environment on GitHub, which only tags with the form `v*` can use, with a person who approves. It stores no token: on npm, the package has a trusted publisher with the repository `famiglio/rede`, the workflow `publish-npm.yml`, the environment `npm` and the allowed action `npm publish`.
 
