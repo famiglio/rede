@@ -89,7 +89,7 @@ describe('start-release', () => {
     run(['--start'], gh);
 
     expect(calls.slice(1)).toEqual([
-      'workflow run release-plugin.yml --ref main',
+      'workflow run release-packages.yml --ref main',
       'run watch 42 --compact --exit-status',
       'pr list --state open --base main --head changeset-release/main --json isCrossRepository,url',
     ]);
