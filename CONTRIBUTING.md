@@ -161,7 +161,7 @@ Run a script with `pnpm <script>`:
 | `bump:version`            | Writes the version, the plugin manifests and `CHANGELOG.md` from the changesets, and deletes them                                                                     | Yes           |
 | `start:release`           | Starts the workflow that opens the version pull request, waits for it, and prints the link. See [Start a release by hand](#start-a-release-by-hand)                   | No            |
 
-The `sync:version:node`, `sync:version:pnpm`, `validate:config:coderabbit`, `validate:skills` and `start:release` scripts, and their `fix` forms, run the commands of [rites](https://github.com/famiglio/rites), the shared tool of the Famiglio repositories. Its [guides](https://github.com/famiglio/rites/tree/main/docs/rites) explain each command.
+The `sync:version:node`, `sync:version:pnpm`, `validate:config:<tool>`, `validate:skills` and `start:release` scripts, and their `fix` forms, run the commands of [rites](https://github.com/famiglio/rites), the shared tool of the Famiglio repositories. Its [guides](https://github.com/famiglio/rites/tree/main/docs/rites) explain each command.
 
 `validate:configs` requires the [CodeRabbit CLI](https://docs.coderabbit.ai/cli) (`coderabbit`) for `.coderabbit.yaml`, and lets Renovate's validator run install scripts for `core-js-pure`, `dtrace-provider`, `protobufjs`, and `re2`. Renovate reads regular expressions with `re2`: without it, the check accepts some that Renovate then refuses.
 
