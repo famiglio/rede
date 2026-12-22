@@ -1,6 +1,6 @@
 name: Publish npm
 
-# Starts from the tag of a release, such as v1.4.0, which release-plugin.yml
+# Starts from the tag of a release, such as v1.4.0, which release-packages.yml
 # creates. It checks the package and shows its files, then waits for the
 # approval of a person in the "npm" environment.
 on:

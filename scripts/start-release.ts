@@ -13,7 +13,7 @@ import { requireCommand } from './lib/require-command.ts';
 
 const BASE_BRANCH = 'main';
 const VERSION_BRANCH = 'changeset-release/main';
-const WORKFLOW = 'release-plugin.yml';
+const WORKFLOW = 'release-packages.yml';
 
 /**
  * The GitHub CLI, as the script uses it. Tests use a fake one.
