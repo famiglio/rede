@@ -1,5 +1,13 @@
 # @famiglio/rede
 
+## 0.34.0
+
+### Minor Changes
+
+- [#220](https://github.com/famiglio/rede/pull/220) [`bdd2336`](https://github.com/famiglio/rede/commit/bdd2336529803f4fc9fe60054a7b6bb21455747b) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the release convention to the Releases standard, for the projects that release with Changesets: the changesets are in `.changeset/`, the release workflow is `.github/workflows/release-packages.yml` and can start by hand, the version pull request comes from `changeset-release/main`, and its merge by a person makes the release.
+
+- [#221](https://github.com/famiglio/rede/pull/221) [`8b3c404`](https://github.com/famiglio/rede/commit/8b3c40441e89b495903ab01c649058a9f734f37b) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Ask for the name of the project at the start of the name of a skill that people install outside a plugin, such as `rites-validate-skills`, with the new `project-prefix` rule of the Skills standard. The verb and its object come after it. The skills of a plugin keep their names without a prefix.
+
 ## 0.33.1
 
 ### Patch Changes
