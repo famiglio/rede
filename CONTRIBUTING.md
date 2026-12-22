@@ -123,7 +123,7 @@ When a release cannot wait until Wednesday, start the workflow yourself. You nee
 
 2. Continue from step 2 of [Release a new version](#release-a-new-version): the merge, the tag and the approval for npm are the same.
 
-You can also start it on GitHub: in the **Actions** tab, choose **Release Plugin**, then **Run workflow**, on `main`.
+You can also start it on GitHub: in the **Actions** tab, choose **Release Packages**, then **Run workflow**, on `main`.
 
 Only the start is by hand. Do not change the version, create the tag or run `npm publish` yourself: [Releases](standards/releases.md) says why.
 

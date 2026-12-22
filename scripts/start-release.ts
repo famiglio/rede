@@ -1,6 +1,6 @@
 /**
  * @file Starts a release without waiting until Wednesday: checks that `main`
- * has changesets on GitHub, starts the Release Plugin workflow, waits for it,
+ * has changesets on GitHub, starts the Release Packages workflow, waits for it,
  * and shows the version pull request. Without `--start` it only checks. Uses
  * the GitHub CLI, and changes no files. The version, the merge, the tag and
  * the publish are not its work: the workflows and a person do them.
@@ -13,7 +13,7 @@ import { requireCommand } from './lib/require-command.ts';
 
 const BASE_BRANCH = 'main';
 const VERSION_BRANCH = 'changeset-release/main';
-const WORKFLOW = 'release-plugin.yml';
+const WORKFLOW = 'release-packages.yml';
 
 /**
  * The GitHub CLI, as the script uses it. Tests use a fake one.
