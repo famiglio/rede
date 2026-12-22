@@ -5,4 +5,4 @@ allowBuilds:
   lefthook: true # It installs the Git hooks.
 
 minimumReleaseAgeExclude:
-  - '@famiglio/rites@0.8.0' # Famiglio publishes it too. Remove after 2026-12-23.
+  - '@famiglio/rites@0.9.0' # Famiglio publishes it too. Remove after 2026-12-24.

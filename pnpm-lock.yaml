@@ -213,8 +213,8 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
       '@famiglio/rites':
-        specifier: ^0.8.0
-        version: 0.8.0
+        specifier: ^0.9.0
+        version: 0.9.0
       '@prettier/plugin-xml':
         specifier: ^3.4.2
         version: 3.4.2(prettier@3.10.3)
@@ -562,8 +562,8 @@ packages:
     resolution: {integrity: sha512-uEOA78d6qBJWQQrhLNcHHIpT0fs0PvTHH0aFO3I7RkHERNIgNk23BExv6xELlrEiUqWbgX1JlzOPxZxywTs3wg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@famiglio/rites@0.8.0':
-    resolution: {integrity: sha512-J4znyW2DnDJMmqMDSdFDpSfBsMfXP19+mC5nLzra0071REcC2PKNy5/IeQjoT0bTorRfmUo+MMWPK1pvRIMHGA==}
+  '@famiglio/rites@0.9.0':
+    resolution: {integrity: sha512-vQKh34BhVma1fm0m1Wsz9yM8RL+5iwz8D0OmrmHmNtqckh5EbxcE0wFqvaIEi62rGwYm8NAlLzaa+kNuw9RtEA==}
     engines: {node: '>=26'}
     hasBin: true
 
@@ -3001,7 +3001,7 @@ snapshots:
       '@eslint/plugin-kit': 0.7.3
       mvdan-sh: 0.10.1
 
-  '@famiglio/rites@0.8.0':
+  '@famiglio/rites@0.9.0':
     dependencies:
       figlet: 1.13.0
       yaml: 2.9.1
