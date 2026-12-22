@@ -1,6 +1,6 @@
 /**
  * @file Starts a release without waiting until Wednesday: checks that `main`
- * has changesets on GitHub, starts the Release Packages workflow, waits for it,
+ * has changesets on GitHub, starts the Release Plugin workflow, waits for it,
  * and shows the version pull request. Without `--start` it only checks. Uses
  * the GitHub CLI, and changes no files. The version, the merge, the tag and
  * the publish are not its work: the workflows and a person do them.

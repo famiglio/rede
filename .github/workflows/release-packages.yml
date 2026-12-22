@@ -1,4 +1,4 @@
-name: Release Packages
+name: Release Plugin
 
 # 1. Every Wednesday, or when a person starts it, famiglio-herald opens the
 #    version pull request, if .changeset/ has changesets.
