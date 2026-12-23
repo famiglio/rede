@@ -1,6 +1,6 @@
 ---
 name: continue-plan
-description: Continues a plan that is open in GitHub issues, one step at a time. It chooses the next free step, claims it, finishes it, and leaves a note when the work stops. Use when the user asks to continue or resume work, to do the next step or a step of a plan, to pick up an issue, to ask what comes next or who works on what, or to stop and hand the work over. Not for writing a new plan.
+description: Continues a plan that is open in GitHub issues, one step at a time. It chooses the next free step, claims it, finishes it, and leaves a note when the work stops. Use when the user asks to continue or resume work, to do the next step or a step of a plan, to pick up an issue, to ask what comes next or who works on what, or to stop and hand the work over. Not for writing a new plan, or for only claiming an issue without starting it.
 license: MIT
 compatibility: Needs Git and the GitHub CLI (gh), signed in.
 allowed-tools: Read(/${CLAUDE_PLUGIN_ROOT}/standards/**)
