@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.35.0
+
+### Minor Changes
+
+- [#230](https://github.com/famiglio/rede/pull/230) [`4993c45`](https://github.com/famiglio/rede/commit/4993c454ca97d229c445515eb2493a99ab0e4c0d) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `claim-issue` skill. Give it the number of an issue, such as `[#12](https://github.com/famiglio/rede/issues/12)`: it checks that nobody else has the issue, says in a comment when you expect to finish, and assigns it to you. It does not start the work, which `continue-plan` does.
+
 ## 0.34.0
 
 ### Minor Changes
