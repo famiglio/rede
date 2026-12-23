@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "cantrips-configure-check-workflows": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "6a7f0dfdcf738c08a71e28ebaf745b63166accb9adfab3523c301f2409e825d2",
+      "skillPath": "skills/cantrips-configure-check-workflows/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-create-herald-token": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "6bee87ac9e90507f8e15dc2fc0260a05ae837192f14f590513c356f2ef2821fb",
+      "skillPath": "skills/cantrips-configure-create-herald-token/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-create-release": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "90be6d301a83f0f69f2eb2953d0081a63a6021f83ec2aa633887a128ab8a6719",
+      "skillPath": "skills/cantrips-configure-create-release/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-install-coderabbit-cli": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "e46b72fb3703cf5b198b5749fb718987eb35130e2dc47f6e25fd6dcf9106d0aa",
+      "skillPath": "skills/cantrips-configure-install-coderabbit-cli/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-open-version-pr": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "30df74ae002b7bb881a447943214069715ef532c2cd4206aa27e4456310df780",
+      "skillPath": "skills/cantrips-configure-open-version-pr/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    },
+    "cantrips-configure-setup-pnpm": {
+      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
+      "computedHash": "923a9872d8cf546bf17a50a46b8e0d543c99a23f87eba20804eb92c35187361d",
+      "skillPath": "skills/cantrips-configure-setup-pnpm/SKILL.md",
+      "source": "famiglio/cantrips",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
