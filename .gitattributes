@@ -2,20 +2,20 @@
 # on every platform, whatever the contributor's core.autocrlf setting.
 * text=auto eol=lf
 
-# Windows-only scripts need CRLF to run correctly under cmd.exe.
-*.bat text eol=crlf
-*.cmd text eol=crlf
+# Windows-only scripts need CRLF for cmd.exe: commit them with CRLF, and Git keeps the bytes as they are.
+*.bat -text
+*.cmd -text
 
 # Language-aware diff hunks (better function/section headers in `git diff`).
-*.py text diff=python
-*.md text diff=markdown
-*.css text diff=css
-*.scss text diff=css
-*.html text diff=html
+*.py text eol=lf diff=python
+*.md text eol=lf diff=markdown
+*.css text eol=lf diff=css
+*.scss text eol=lf diff=css
+*.html text eol=lf diff=html
 *.sh text eol=lf diff=bash
 
 # SVG is XML text: keep it diffable and normalized.
-*.svg text
+*.svg text eol=lf
 
 # Images
 *.ico binary
