@@ -24,7 +24,7 @@ env:
   # renovate: datasource=npm depName=@augmentcode/auggie
   AUGGIE_VERSION: 1.3.0
   # renovate: datasource=npm depName=@anthropic-ai/claude-code
-  CLAUDE_CODE_VERSION: 2.1.337
+  CLAUDE_CODE_VERSION: 2.1.353
   # renovate: datasource=npm depName=@openai/codex
   CODEX_VERSION: 0.179.0
   # renovate: datasource=npm depName=@github/copilot
