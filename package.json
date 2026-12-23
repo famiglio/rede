@@ -1,6 +1,6 @@
 {
   "name": "@famiglio/rede",
-  "version": "0.34.0",
+  "version": "0.35.0",
   "description": "Counsel for humans and agents: the standards of the Famiglio projects, and the reasons behind them.",
   "keywords": [
     "agent-plugins",
