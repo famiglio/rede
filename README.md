@@ -48,6 +48,8 @@ This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Cop
 
 Start from the [list of the standards](standards/README.md), which groups them by topic.
 
+A tool can read [`standards/index.json`](standards/index.json) instead. It has the version of rede, and the name, the path and the SHA-256 hash of each standard. Read it from the npm package or from the tag of a release: on `main`, the standards can be newer than the version.
+
 ## Use them in your project
 
 Install the plugin for your agent, then [check that it works](#check-that-it-works). You can use the skills from that moment.

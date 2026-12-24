@@ -83,6 +83,8 @@ It has these parts, in this order:
 
 Add it to one of the tables above. If it covers some kinds of files, add it to `code_guidelines` in [`.coderabbit.yaml`](../.coderabbit.yaml) too, so that the reviews check them.
 
+After you add or change a standard, run `pnpm sync:fix:standards-index`, and commit `index.json` with it: other tools read the hash of each standard there.
+
 ### Write a rule
 
 ````md
