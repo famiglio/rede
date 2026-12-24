@@ -18,9 +18,6 @@ body:
     id: steps
     attributes:
       label: Steps
-      description: One line for each issue, in order. Tick a step when its change is pushed.
-      value: |
-        - [ ] #
-        - [ ] #
+      description: What each step does, in order. Then open an issue for each one, as a sub-issue of this plan, and replace this list with "The steps are the sub-issues of this plan."
     validations:
       required: true
