@@ -39,6 +39,7 @@ Read the standard that covers the files you change. Names of files follow the [f
 | --------------------------------------------- | --------------------------------------------------------------- |
 | JavaScript, TypeScript                        | [JavaScript](standards/javascript.md)                           |
 | TypeScript                                    | [TypeScript](standards/typescript.md)                           |
+| Source code in JavaScript or TypeScript       | [Code structure](standards/code-structure.md)                   |
 | Code and its tests                            | [Testing](standards/testing.md)                                 |
 | Errors                                        | [Error handling](standards/error-handling.md)                   |
 | Data from outside                             | [Input validation](standards/input-validation.md)               |
