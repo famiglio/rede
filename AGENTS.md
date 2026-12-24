@@ -70,7 +70,7 @@ When you change the structure, the checks or the public scripts, update [Archite
 
 ## Git and GitHub
 
-Read [Work on an issue](standards/work-on-issue.md) before you plan, and [Pull requests](standards/pull-requests.md) before you create a branch. In short:
+Read [Work on an issue](standards/work-on-issue.md) and [Planning](standards/planning.md) before you plan, and [Pull requests](standards/pull-requests.md) before you create a branch. In short:
 
 - Work on a branch named `<type>/<issue>-<slug>`, or `<type>/<slug>` without an issue, never on `main`.
 - Follow [Git commits](standards/git-commits.md): one logical change in each commit. Stage files by name, and read `git diff --cached` first.

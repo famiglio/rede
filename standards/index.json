@@ -146,6 +146,14 @@
       "sha256": "0852d6c317e2d2b29d5085b3d48efb3a517b74862394ec01044756cbdae9ac97"
     },
     {
+      "name": "planning",
+      "path": "standards/planning.md",
+      "title": "Planning",
+      "group": "Work together",
+      "appliesTo": ["all"],
+      "sha256": "2a6bede8d30ea29536dca46b1aa219a1facb52944b91f507332b0af5fe58e781"
+    },
+    {
       "name": "pull-requests",
       "path": "standards/pull-requests.md",
       "title": "Pull requests",
@@ -255,7 +263,7 @@
       "title": "Work on an issue",
       "group": "Work together",
       "appliesTo": ["all"],
-      "sha256": "f14ea5117820d0dd201153a91f546c425db70e50f27c14897ed9d97cb8b6b2ea"
+      "sha256": "be703a8789c32ac06614279991ce1cef27cc50b673232ec1897b2c5a1d73ba3e"
     },
     {
       "name": "workflows",

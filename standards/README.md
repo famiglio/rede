@@ -4,14 +4,15 @@ What every Famiglio project does, and why. People read the standards, and the sk
 
 ## Work together
 
-| Standard                              | Summary                                                                                                                             |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| [Work on an issue](work-on-issue.md)  | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.           |
-| [Git commits](git-commits.md)         | A commit holds one change, chosen and read before it is saved, so that the history is safe and easy to follow.                      |
-| [Commit messages](commit-messages.md) | Every commit message follows Conventional Commits, so that people and tools can read the history.                                   |
-| [Pull requests](pull-requests.md)     | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                  |
-| [Documentation](documentation.md)     | Documentation is written in plain English, says only what is true, and changes together with the code, so that people can trust it. |
-| [AI agents](ai-agents.md)             | AI agents read the same short instructions, tell the truth about their work, and leave the decisions that matter to people.         |
+| Standard                              | Summary                                                                                                                                          |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Work on an issue](work-on-issue.md)  | The plan and the progress of the work live in GitHub issues, so that another person or agent can continue it at any time.                        |
+| [Planning](planning.md)               | The steps of a plan say what blocks them in one place, and stay in one plan even across repositories, so that anyone can see what can start now. |
+| [Git commits](git-commits.md)         | A commit holds one change, chosen and read before it is saved, so that the history is safe and easy to follow.                                   |
+| [Commit messages](commit-messages.md) | Every commit message follows Conventional Commits, so that people and tools can read the history.                                                |
+| [Pull requests](pull-requests.md)     | Pull requests have one purpose, tell the truth about their checks, and get reviews that say what blocks the merge.                               |
+| [Documentation](documentation.md)     | Documentation is written in plain English, says only what is true, and changes together with the code, so that people can trust it.              |
+| [AI agents](ai-agents.md)             | AI agents read the same short instructions, tell the truth about their work, and leave the decisions that matter to people.                      |
 
 ## Set up a repository
 
@@ -64,7 +65,7 @@ What every Famiglio project does, and why. People read the standards, and the sk
 
 A project can be of several kinds, such as `node` and `web`. It needs the standards of each one, and the ones of `all`:
 
-- **`all`**, every project: [Work on an issue](work-on-issue.md), [Git commits](git-commits.md), [Commit messages](commit-messages.md), [Pull requests](pull-requests.md), [Documentation](documentation.md), [AI agents](ai-agents.md), [Repository](repository.md), [Development environment](development-environment.md), [Branch protection](branch-protection.md), [Workflows](workflows.md), [Quality checks](quality-checks.md), [Dependencies](dependencies.md), [File names](filenames.md), [Secrets](secrets.md), [Vulnerabilities](vulnerabilities.md)
+- **`all`**, every project: [Work on an issue](work-on-issue.md), [Planning](planning.md), [Git commits](git-commits.md), [Commit messages](commit-messages.md), [Pull requests](pull-requests.md), [Documentation](documentation.md), [AI agents](ai-agents.md), [Repository](repository.md), [Development environment](development-environment.md), [Branch protection](branch-protection.md), [Workflows](workflows.md), [Quality checks](quality-checks.md), [Dependencies](dependencies.md), [File names](filenames.md), [Secrets](secrets.md), [Vulnerabilities](vulnerabilities.md)
 - **`node`**, a project in JavaScript or TypeScript: [Node.js](nodejs.md), [package.json](packagejson.md), [Scripts](scripts.md), [JavaScript](javascript.md), [TypeScript](typescript.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
 - **`python`**, a project in Python: [Python](python.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
 - **`go`**, a project in Go: [Go](go.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
