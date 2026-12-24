@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.38.0
+
+### Minor Changes
+
+- [#254](https://github.com/famiglio/rede/pull/254) [`aa511f9`](https://github.com/famiglio/rede/commit/aa511f953da84adde5684a5bf5af3f48e39dd661) Thanks [@dcdavidev](https://github.com/dcdavidev)! - The Repository standard has a new rule, `readme-contents`: the README in the main folder must have a table of contents. `create-repository` adds one.
+
 ## 0.37.0
 
 ### Minor Changes
