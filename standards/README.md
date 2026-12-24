@@ -60,6 +60,21 @@ What every Famiglio project does, and why. People read the standards, and the sk
 | [Vulnerabilities](vulnerabilities.md)             | People can report a vulnerability in private, get an answer on time, and hear about it in public only when the fix is ready. |
 | [Runtime configuration](runtime-configuration.md) | A program is built once, and reads its settings from the environment when it starts, where it checks them all.               |
 
+## Choose the standards for a project
+
+A project can be of several kinds, such as `node` and `web`. It needs the standards of each one, and the ones of `all`:
+
+- **`all`**, every project: [Work on an issue](work-on-issue.md), [Git commits](git-commits.md), [Commit messages](commit-messages.md), [Pull requests](pull-requests.md), [Documentation](documentation.md), [AI agents](ai-agents.md), [Repository](repository.md), [Development environment](development-environment.md), [Branch protection](branch-protection.md), [Workflows](workflows.md), [Quality checks](quality-checks.md), [Dependencies](dependencies.md), [File names](filenames.md), [Secrets](secrets.md), [Vulnerabilities](vulnerabilities.md)
+- **`node`**, a project in JavaScript or TypeScript: [Node.js](nodejs.md), [package.json](packagejson.md), [Scripts](scripts.md), [JavaScript](javascript.md), [TypeScript](typescript.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
+- **`python`**, a project in Python: [Python](python.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
+- **`go`**, a project in Go: [Go](go.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
+- **`rust`**, a project in Rust: [Rust](rust.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
+- **`monorepo`**, a repository with several packages: [Monorepos](monorepos.md)
+- **`package`**, a project that publishes a package: [Releases](releases.md)
+- **`web`**, a project with a web interface: [Accessibility](accessibility.md)
+- **`service`**, a program that runs on a server: [Logging](logging.md), [Containers](containers.md)
+- **`skills`**, a repository with agent skills: [Skills](skills.md)
+
 ## Refer to a rule
 
 Each rule has a name that says what it asks. Its full ID is the name of the file and the name of the rule:
@@ -81,9 +96,9 @@ It has these parts, in this order:
 3. **Rules.**
 4. **Exceptions,** only if there are any.
 
-Add it to one of the tables above. If it covers some kinds of files, add it to `code_guidelines` in [`.coderabbit.yaml`](../.coderabbit.yaml) too, so that the reviews check them.
+Add it to one of the tables above, and to each kind of project that needs it in [Choose the standards for a project](#choose-the-standards-for-a-project). `index.json` takes the title, the group and the kinds from there. If it covers some kinds of files, add it to `code_guidelines` in [`.coderabbit.yaml`](../.coderabbit.yaml) too, so that the reviews check them.
 
-After you add or change a standard, run `pnpm sync:fix:standards-index`, and commit `index.json` with it: other tools read the hash of each standard there.
+After you add or change a standard, or change its title, its group or its kinds here, run `pnpm sync:fix:standards-index`, and commit `index.json` with it: other tools read the hash of each standard there.
 
 ### Write a rule
 
