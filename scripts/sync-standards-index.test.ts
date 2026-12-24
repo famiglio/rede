@@ -27,15 +27,48 @@ const ABC_HASH =
 const EMPTY_HASH =
   'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
 
+const README = [
+  '# Standards',
+  '',
+  '## Work together',
+  '',
+  '| Standard                      | Summary    |',
+  '| ----------------------------- | ---------- |',
+  '| [Git commits](git-commits.md) | One change |',
+  '',
+  '## Write code',
+  '',
+  '| Standard              | Summary |',
+  '| --------------------- | ------- |',
+  '| [Testing](testing.md) | Tests   |',
+  '',
+  '## Choose the standards for a project',
+  '',
+  '- **`all`**, every project: [Git commits](git-commits.md)',
+  '- **`node`**, Node.js: [Testing](testing.md)',
+  '- **`python`**, Python: [Testing](testing.md)',
+  '',
+].join('\n');
+
 const EXPECTED = {
   version: '1.2.3',
   standards: [
     {
       name: 'git-commits',
       path: 'standards/git-commits.md',
+      title: 'Git commits',
+      group: 'Work together',
+      appliesTo: ['all'],
       sha256: ABC_HASH,
     },
-    { name: 'testing', path: 'standards/testing.md', sha256: EMPTY_HASH },
+    {
+      name: 'testing',
+      path: 'standards/testing.md',
+      title: 'Testing',
+      group: 'Write code',
+      appliesTo: ['node', 'python'],
+      sha256: EMPTY_HASH,
+    },
   ],
 };
 
@@ -73,7 +106,7 @@ describe('sync-standards-index', () => {
     write('package.json', '{ "version": "1.2.3" }');
     write('standards/testing.md', '');
     write('standards/git-commits.md', 'abc');
-    write('standards/README.md', '# Standards');
+    write('standards/README.md', README);
   });
 
   afterEach(() => {
@@ -89,6 +122,45 @@ describe('sync-standards-index', () => {
       mkdirSync(path.join(root, 'standards', 'old.md'));
       write('standards/index.json', '{}');
       expect(buildIndex(root)).toEqual(EXPECTED);
+    });
+
+    it('gives the same hash to a file with CRLF line endings', () => {
+      write('standards/testing.md', 'a\nb\n');
+      const before = buildIndex(root);
+      write('standards/testing.md', 'a\r\nb\r\n');
+      write('standards/README.md', README.replaceAll('\n', '\r\n'));
+      expect(buildIndex(root)).toEqual(before);
+    });
+
+    it.each([
+      [
+        'is not in a table',
+        README.replace('| [Testing](testing.md) | Tests   |\n', ''),
+        'Add standards/testing.md to one of the tables',
+      ],
+      [
+        'has no kind',
+        README.replaceAll(/^- .*Testing.*\n/gm, ''),
+        'Add standards/testing.md to the kinds of project',
+      ],
+      [
+        'is in two rows',
+        `${README}\n| [Tests](testing.md) | Again |\n`,
+        'testing.md in two rows',
+      ],
+      [
+        'is twice in a kind',
+        `${README}- **\`node\`**, again: [Testing](testing.md)\n`,
+        'testing.md twice in the kind "node"',
+      ],
+      [
+        'is in all and in another kind',
+        `${README}- **\`go\`**, Go: [Git commits](git-commits.md)\n`,
+        'git-commits.md in "all" and in other kinds',
+      ],
+    ])('refuses a standard that %s', (_, readme, message) => {
+      write('standards/README.md', readme);
+      expect(() => buildIndex(root)).toThrow(message);
     });
 
     it('refuses a folder without standards', () => {
@@ -123,7 +195,21 @@ describe('sync-standards-index', () => {
 
     it.each([
       ['a standard changes', 'standards/testing.md', 'new'],
-      ['a standard is added', 'standards/secrets.md', 'new'],
+      [
+        'a title changes',
+        'standards/README.md',
+        README.replace('| [Testing]', '| [Tests]'),
+      ],
+      [
+        'a group changes',
+        'standards/README.md',
+        README.replace('## Write code', '## Code'),
+      ],
+      [
+        'a kind changes',
+        'standards/README.md',
+        README.replace('`python`', '`go`'),
+      ],
       ['the version changes', 'package.json', '{ "version": "1.3.0" }'],
     ])('fails without flags when %s, and changes nothing', (_, file, text) => {
       run('--fix');
@@ -137,6 +223,14 @@ describe('sync-standards-index', () => {
 
       expect(run('--fix').status).toBe(0);
       expect(run().status).toBe(0);
+    });
+
+    it('fails when a standard is added without a row in the README', () => {
+      run('--fix');
+      write('standards/secrets.md', 'new');
+      const { status, stderr } = run('--fix');
+      expect(status).toBe(1);
+      expect(stderr).toContain('Add standards/secrets.md to one of the tables');
     });
 
     it('fails when a standard is removed', () => {

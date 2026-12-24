@@ -48,7 +48,14 @@ This repository is also a plugin for Claude Code, Antigravity, Codex, GitHub Cop
 
 Start from the [list of the standards](standards/README.md), which groups them by topic.
 
-A tool can read [`standards/index.json`](standards/index.json) instead. It has the version of rede, and the name, the path and the SHA-256 hash of each standard. Read it from the npm package or from the tag of a release: on `main`, the standards can be newer than the version.
+A tool can read [`standards/index.json`](standards/index.json) instead. It has the version of rede, and for each standard:
+
+- `name` and `path`: the file.
+- `title` and `group`: the name for people, and its section in the [list](standards/README.md).
+- `appliesTo`: the [kinds of project](standards/README.md#choose-the-standards-for-a-project) that need it, such as `["node"]`, or `["all"]`.
+- `sha256`: the hash of the file with LF line endings, as Git stores it. If your copy has CRLF line endings, as on Windows with `core.autocrlf`, change them to LF before you compare the hash.
+
+Read it from the npm package or from the tag of a release: on `main`, the standards can be newer than the version.
 
 ## Use them in your project
 
