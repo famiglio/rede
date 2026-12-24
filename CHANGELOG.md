@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.36.0
+
+### Minor Changes
+
+- [#240](https://github.com/famiglio/rede/pull/240) [`b4dda88`](https://github.com/famiglio/rede/commit/b4dda8878474751d8a98ea43c1b678d66bf47338) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add `standards/index.json`, a list of the standards for other tools. It has the version of rede, and the name, the path and the SHA-256 hash of each standard, so that a tool can tell an old copy from an edited one.
+
 ## 0.35.0
 
 ### Minor Changes
