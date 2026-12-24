@@ -1,5 +1,21 @@
 # @famiglio/rede
 
+## 0.37.0
+
+### Minor Changes
+
+- [#252](https://github.com/famiglio/rede/pull/252) [`e556ad7`](https://github.com/famiglio/rede/commit/e556ad7e0b9afd0c3d3db62f378f57f75db64706) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `continue-plan` and `claim-issue` read what blocks an issue, leave the ones that cannot start yet, and say why. `continue-plan` takes the steps from the sub-issues of the plan, also in other repositories, and ticks a box only in an older plan that still has them.
+
+- [#251](https://github.com/famiglio/rede/pull/251) [`6d86ef5`](https://github.com/famiglio/rede/commit/6d86ef5163e7833b8da6702a35b1e8f6ce4e7762) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `plan-work` opens the steps of a plan as its sub-issues, in the repository that each one changes, sets what blocks them with the "Blocked by" relation, and adds them to the GitHub Project when there is one.
+
+- [#250](https://github.com/famiglio/rede/pull/250) [`bf03dc0`](https://github.com/famiglio/rede/commit/bf03dc0b117d96980ae25037d97f1eec65a3cc8e) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `planning` standard, about what blocks an issue, and about plans across repositories and their GitHub Project. In `work-on-issue`, the steps of a plan are now its sub-issues: the rule `plan-with-sub-issues` replaces `plan-issue`, and nobody ticks boxes any more. The label `blocked` is new.
+
+- [#243](https://github.com/famiglio/rede/pull/243) [`b4b8847`](https://github.com/famiglio/rede/commit/b4b8847eed3725d8c8adbd4fd85311c85cde1fc1) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add `title`, `group` and `appliesTo` to each standard in `standards/index.json`, so that a tool can choose the standards that fit a project, and list them. `standards/README.md` now says which kinds of project need each standard. The hash is always over the file with LF line endings.
+
+### Patch Changes
+
+- [#244](https://github.com/famiglio/rede/pull/244) [`f90c4db`](https://github.com/famiglio/rede/commit/f90c4db980837fa1495ef35ea3e896f155aeecef) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Say how to install rede in the Agents Window of Grok Build, and how to update it.
+
 ## 0.36.0
 
 ### Minor Changes
