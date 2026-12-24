@@ -127,7 +127,9 @@ To update it later, run `copilot plugin marketplace update famiglio`, then `copi
 
 ### Grok Build
 
-Grok Build was Cursor. Run this command in a terminal. `--trust` confirms that you trust the plugin:
+Grok Build was Cursor. The Terminal UI, which is the `grok` command, and the Agents Window, which is in the desktop app, keep their plugins in different places. Install rede in each one that you use.
+
+**In the Terminal UI,** run this command in a terminal. `--trust` confirms that you trust the plugin:
 
 ```sh
 grok plugin install famiglio/rede --trust
@@ -135,7 +137,17 @@ grok plugin install famiglio/rede --trust
 
 To update it later, run `grok plugin update rede`.
 
-If you have rede in Claude Code, skip the install: Grok Build reads the plugins of Claude Code too.
+If you have rede in Claude Code, skip this install: the Terminal UI reads the plugins of Claude Code too.
+
+**In the Agents Window,** copy rede into the folder of the local plugins. This command works in a terminal on macOS and Linux, and in PowerShell on Windows:
+
+```sh
+git clone https://github.com/famiglio/rede "$HOME/.cursor/plugins/local/rede"
+```
+
+Then start the app again, open **Customize** and search for `rede`. On Windows, do not run the command in WSL, which has another home folder.
+
+To update it later, run `git -C "$HOME/.cursor/plugins/local/rede" pull`, and start the app again.
 
 ### Auggie
 
