@@ -191,7 +191,7 @@
       "title": "Repository",
       "group": "Set up a repository",
       "appliesTo": ["all"],
-      "sha256": "c90c361363a3c3f7ff0e1ac9289360b7a0333e59a2acafd2c1859868571119cb"
+      "sha256": "514b7157b1f214ffbc6113cc9e8fac29196d680356584a0e72db65230703e9e5"
     },
     {
       "name": "runtime-configuration",
