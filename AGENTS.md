@@ -12,19 +12,21 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Commands
 
-| Task                  | Command                                     | Changes files |
-| --------------------- | ------------------------------------------- | ------------- |
-| Install               | `pnpm install`                              | Yes           |
-| Check lint and format | `pnpm lint+fmt:check`                       | No            |
-| Fix lint and format   | `pnpm lint+fmt:fix`                         | Yes           |
-| Check types           | `pnpm lint:types`                           | No            |
-| Run all the tests     | `pnpm test`                                 | No            |
-| Run one test file     | `pnpm test scripts/validate-plugin.test.ts` | No            |
-| Check tool settings   | `pnpm validate:configs`                     | No            |
-| Check the skills      | `pnpm validate:skills`                      | No            |
-| Check the standards   | `pnpm validate:standards`                   | No            |
-| Check the plugin      | `pnpm validate:plugins`                     | No            |
-| Check commit messages | `pnpm lint:commit`                          | No            |
+| Task                              | Command                                     | Changes files |
+| --------------------------------- | ------------------------------------------- | ------------- |
+| Install                           | `pnpm install`                              | Yes           |
+| Check lint and format             | `pnpm lint+fmt:check`                       | No            |
+| Fix lint and format               | `pnpm lint+fmt:fix`                         | Yes           |
+| Check types                       | `pnpm lint:types`                           | No            |
+| Run all the tests                 | `pnpm test`                                 | No            |
+| Run one test file                 | `pnpm test scripts/validate-plugin.test.ts` | No            |
+| Check tool settings               | `pnpm validate:configs`                     | No            |
+| Check the skills                  | `pnpm validate:skills`                      | No            |
+| Check the standards               | `pnpm validate:standards`                   | No            |
+| Check the index of the standards  | `pnpm sync:standards-index`                 | No            |
+| Update the index of the standards | `pnpm sync:fix:standards-index`             | Yes           |
+| Check the plugin                  | `pnpm validate:plugins`                     | No            |
+| Check commit messages             | `pnpm lint:commit`                          | No            |
 
 - Use pnpm, never npm or yarn.
 - `pnpm commit` asks questions, so it needs a person. Use `git commit -m` instead.
@@ -62,7 +64,7 @@ When you change the structure, the checks or the public scripts, update [Archite
 ## Before you finish
 
 1. Run `pnpm lint+fmt:fix`, and read the diff: it can change files that you did not edit.
-2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `lefthook.yml` or `.github/renovate.json5` (`validate:config:coderabbit` needs `coderabbit`), and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. Run `pnpm validate:plugins` if you changed a plugin manifest, `agents/`, `hooks/`, `opencode/` or `themes/`: it uses the agents that are installed, and names the ones that it skips.
+2. Run `pnpm lint+fmt:check`, `pnpm lint:types` and `pnpm test`. Run `pnpm validate:configs` too if you changed `.coderabbit.yaml`, `lefthook.yml` or `.github/renovate.json5` (`validate:config:coderabbit` needs `coderabbit`), and `pnpm validate:skills` if you changed `skills/`. Run `pnpm validate:standards` if you changed `standards/`, or a document or a skill that names a rule. If you changed a standard, run `pnpm sync:fix:standards-index` after the format, and commit `standards/index.json` with it. Run `pnpm validate:plugins` if you changed a plugin manifest, `agents/`, `hooks/`, `opencode/` or `themes/`: it uses the agents that are installed, and names the ones that it skips.
 3. Fix each failure at its cause. Do not turn off a rule, or change a test, only to make a check pass.
 4. Report what you ran and what failed. Never say that a check passed if you did not run it.
 

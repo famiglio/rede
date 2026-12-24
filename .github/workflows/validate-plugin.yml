@@ -80,6 +80,9 @@ jobs:
       - name: Validate the standards
         run: pnpm validate:standards
 
+      - name: Check the index of the standards
+        run: pnpm sync:standards-index
+
       - name: Check the version of the manifests
         run: pnpm sync:version:plugin
 
