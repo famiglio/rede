@@ -118,7 +118,7 @@
     "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.0.0",
     "@eslint/shell": "^0.2.0",
-    "@famiglio/rites": "^0.9.0",
+    "@famiglio/rites": "^0.10.0",
     "@prettier/plugin-xml": "^3.4.2",
     "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
