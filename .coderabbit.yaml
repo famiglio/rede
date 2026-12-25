@@ -24,6 +24,8 @@ reviews:
           applyTo: '**/*.js,**/*.mjs,**/*.cjs,**/*.ts,**/*.mts,**/*.cts'
         - files: 'standards/typescript.md'
           applyTo: '**/*.ts,**/*.mts,**/*.cts,**/tsconfig*.json'
+        - files: 'standards/code-structure.md'
+          applyTo: '**/*.js,**/*.mjs,**/*.cjs,**/*.ts,**/*.mts,**/*.cts'
         - files: 'standards/testing.md'
           applyTo: '**/*.js,**/*.mjs,**/*.cjs,**/*.ts,**/*.mts,**/*.cts'
         - files: 'standards/error-handling.md'

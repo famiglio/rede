@@ -32,16 +32,17 @@ What every Famiglio project does, and why. People read the standards, and the sk
 
 ## Write code
 
-| Standard                                | Summary                                                                                                                                      |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [File names](filenames.md)              | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                |
-| [JavaScript](javascript.md)             | JavaScript and TypeScript files are ES modules with clear comments, so that they run everywhere and explain themselves.                      |
-| [TypeScript](typescript.md)             | TypeScript files have strict types and only syntax that Node.js can remove, so that they run without a build and the checker finds mistakes. |
-| [Testing](testing.md)                   | Tests check what the code does, and give the same result alone, in any order and on every computer, so that people trust them.               |
-| [Error handling](error-handling.md)     | Errors keep their cause, are handled or passed on, and tell people what to do, so that problems are found quickly.                           |
-| [Input validation](input-validation.md) | Data from outside is checked once, where it enters, so that the rest of the code can trust it.                                               |
-| [Logging](logging.md)                   | Services write logs that tools can search, with the same fields everywhere and no private data, so that we can find out what happened.       |
-| [Accessibility](accessibility.md)       | Everyone can use our interfaces, with a keyboard, a screen reader or low vision, because they follow WCAG 2.2 at level AA.                   |
+| Standard                                | Summary                                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [File names](filenames.md)              | Files and folders have lowercase names with hyphens, so that they work on every system and are easy to guess.                                                   |
+| [JavaScript](javascript.md)             | JavaScript and TypeScript files are ES modules with clear comments, so that they run everywhere and explain themselves.                                         |
+| [TypeScript](typescript.md)             | TypeScript files have strict types and only syntax that Node.js can remove, so that they run without a build and the checker finds mistakes.                    |
+| [Code structure](code-structure.md)     | JavaScript and TypeScript code lives in small files with one function each, in folders by topic, with comments on the steps, so that people find and follow it. |
+| [Testing](testing.md)                   | Tests check what the code does, and give the same result alone, in any order and on every computer, so that people trust them.                                  |
+| [Error handling](error-handling.md)     | Errors keep their cause, are handled or passed on, and tell people what to do, so that problems are found quickly.                                              |
+| [Input validation](input-validation.md) | Data from outside is checked once, where it enters, so that the rest of the code can trust it.                                                                  |
+| [Logging](logging.md)                   | Services write logs that tools can search, with the same fields everywhere and no private data, so that we can find out what happened.                          |
+| [Accessibility](accessibility.md)       | Everyone can use our interfaces, with a keyboard, a screen reader or low vision, because they follow WCAG 2.2 at level AA.                                      |
 
 ## Use a language or a tool
 
@@ -66,7 +67,7 @@ What every Famiglio project does, and why. People read the standards, and the sk
 A project can be of several kinds, such as `node` and `web`. It needs the standards of each one, and the ones of `all`:
 
 - **`all`**, every project: [Work on an issue](work-on-issue.md), [Planning](planning.md), [Git commits](git-commits.md), [Commit messages](commit-messages.md), [Pull requests](pull-requests.md), [Documentation](documentation.md), [AI agents](ai-agents.md), [Repository](repository.md), [Development environment](development-environment.md), [Branch protection](branch-protection.md), [Workflows](workflows.md), [Quality checks](quality-checks.md), [Dependencies](dependencies.md), [File names](filenames.md), [Secrets](secrets.md), [Vulnerabilities](vulnerabilities.md)
-- **`node`**, a project in JavaScript or TypeScript: [Node.js](nodejs.md), [package.json](packagejson.md), [Scripts](scripts.md), [JavaScript](javascript.md), [TypeScript](typescript.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
+- **`node`**, a project in JavaScript or TypeScript: [Node.js](nodejs.md), [package.json](packagejson.md), [Scripts](scripts.md), [JavaScript](javascript.md), [TypeScript](typescript.md), [Code structure](code-structure.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
 - **`python`**, a project in Python: [Python](python.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
 - **`go`**, a project in Go: [Go](go.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)
 - **`rust`**, a project in Rust: [Rust](rust.md), [Testing](testing.md), [Error handling](error-handling.md), [Input validation](input-validation.md), [Runtime configuration](runtime-configuration.md)

@@ -26,6 +26,14 @@
       "sha256": "f164fb4a191a665a8bdd91497f37e1bf2fc062f46e8a3341a2ea005b571c84b0"
     },
     {
+      "name": "code-structure",
+      "path": "standards/code-structure.md",
+      "title": "Code structure",
+      "group": "Write code",
+      "appliesTo": ["node"],
+      "sha256": "e53fb4a6383ab8e5f8bc3db747a0bc490502038b25ce7c4b3f98942c1640cf2f"
+    },
+    {
       "name": "commit-messages",
       "path": "standards/commit-messages.md",
       "title": "Commit messages",
