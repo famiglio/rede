@@ -19,7 +19,9 @@ import path from 'node:path';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { parse } from 'yaml';
 
-import plugin, { readSkills, type Skill } from './server.ts';
+import { readSkills } from './read-skills.ts';
+import plugin from './server.ts';
+import type { Skill } from './skill.ts';
 
 const ROOT = path.dirname(import.meta.dirname);
 

@@ -17,9 +17,9 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { buildIndex } from './sync-standards-index.ts';
+import { buildIndex } from './build-index.ts';
 
-const script = path.join(import.meta.dirname, 'sync-standards-index.ts');
+const script = path.join(import.meta.dirname, 'index.ts');
 
 // From `printf 'abc' | sha256sum` and `printf '' | sha256sum`.
 const ABC_HASH =

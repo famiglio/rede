@@ -12,21 +12,21 @@ Rede packages the Famiglio standards, and the skills that apply them, as an agen
 
 ## Commands
 
-| Task                              | Command                                     | Changes files |
-| --------------------------------- | ------------------------------------------- | ------------- |
-| Install                           | `pnpm install`                              | Yes           |
-| Check lint and format             | `pnpm lint+fmt:check`                       | No            |
-| Fix lint and format               | `pnpm lint+fmt:fix`                         | Yes           |
-| Check types                       | `pnpm lint:types`                           | No            |
-| Run all the tests                 | `pnpm test`                                 | No            |
-| Run one test file                 | `pnpm test scripts/validate-plugin.test.ts` | No            |
-| Check tool settings               | `pnpm validate:configs`                     | No            |
-| Check the skills                  | `pnpm validate:skills`                      | No            |
-| Check the standards               | `pnpm validate:standards`                   | No            |
-| Check the index of the standards  | `pnpm sync:standards-index`                 | No            |
-| Update the index of the standards | `pnpm sync:fix:standards-index`             | Yes           |
-| Check the plugin                  | `pnpm validate:plugins`                     | No            |
-| Check commit messages             | `pnpm lint:commit`                          | No            |
+| Task                              | Command                             | Changes files |
+| --------------------------------- | ----------------------------------- | ------------- |
+| Install                           | `pnpm install`                      | Yes           |
+| Check lint and format             | `pnpm lint+fmt:check`               | No            |
+| Fix lint and format               | `pnpm lint+fmt:fix`                 | Yes           |
+| Check types                       | `pnpm lint:types`                   | No            |
+| Run all the tests                 | `pnpm test`                         | No            |
+| Run one test file                 | `pnpm test scripts/validate-plugin` | No            |
+| Check tool settings               | `pnpm validate:configs`             | No            |
+| Check the skills                  | `pnpm validate:skills`              | No            |
+| Check the standards               | `pnpm validate:standards`           | No            |
+| Check the index of the standards  | `pnpm sync:standards-index`         | No            |
+| Update the index of the standards | `pnpm sync:fix:standards-index`     | Yes           |
+| Check the plugin                  | `pnpm validate:plugins`             | No            |
+| Check commit messages             | `pnpm lint:commit`                  | No            |
 
 - Use pnpm, never npm or yarn.
 - `pnpm commit` asks questions, so it needs a person. Use `git commit -m` instead.

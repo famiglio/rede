@@ -7,67 +7,27 @@
  * @see {@link https://code.claude.com/docs/en/hooks | Claude Code hooks}
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-/**
- * Lists a folder and the ones above it, up to the root of its Git repository.
- *
- * @param {string} folder - The absolute path of the folder.
- * @returns {string[]} The nearest first, or only the folder outside Git.
- */
-function listProjectFolders(folder) {
-  const folders = [folder];
-  let current = folder;
-  while (!existsSync(path.join(current, '.git'))) {
-    const parent = path.dirname(current);
-    if (parent === current) return [folder];
-    current = parent;
-    folders.push(current);
-  }
-  return folders;
-}
-
-/**
- * Says whether a folder has `docs/standards/`, with at least one page.
- *
- * @param {string} folder - The path of the folder.
- * @returns {boolean} Whether there are standards to read.
- */
-function hasStandards(folder) {
-  const standards = path.join(folder, 'docs', 'standards');
-  return (
-    existsSync(standards) &&
-    readdirSync(standards).some((name) => name.endsWith('.md'))
-  );
-}
-
-/**
- * Reads the folder where the agent works from the input of the hook.
- *
- * @param {string} input - The JSON text that the agent sends.
- * @returns {string} The absolute path of the folder.
- */
-function readWorkingFolder(input) {
-  const cwd = JSON.parse(input)?.cwd;
-  if (typeof cwd !== 'string' || !path.isAbsolute(cwd)) {
-    throw new TypeError('The input must have the absolute path of "cwd".');
-  }
-  return cwd;
-}
+import { hasStandards } from './has-standards.mjs';
+import { listProjectFolders } from './list-project-folders.mjs';
+import { readWorkingFolder } from './read-working-folder.mjs';
 
 /**
  * Looks for the standards, and prints what the agent has to know.
  */
-function main() {
+function startSession() {
   if (process.env.REDE_HOOKS === 'off') return;
 
+  // 1. Find the nearest folder of the project that has standards.
   const cwd = readWorkingFolder(readFileSync(0, 'utf8'));
   const project = listProjectFolders(cwd).find((folder) =>
     hasStandards(folder),
   );
   if (project === undefined) return;
 
+  // 2. Tell the agent where they are, from the folder where it works.
   const standards = path
     .relative(cwd, path.join(project, 'docs', 'standards'))
     .replaceAll(path.sep, '/');
@@ -84,7 +44,7 @@ function main() {
 }
 
 try {
-  main();
+  startSession();
 } catch (error) {
   const reason = error instanceof Error ? error.message : String(error);
   console.error(`rede could not look for the standards: ${reason}`);

@@ -8,7 +8,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check-git-command.mjs"],
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check-git-command/index.mjs"],
             "timeout": 10
           }
         ]
@@ -21,7 +21,7 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"],
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/session-start/index.mjs"],
             "timeout": 10
           }
         ]

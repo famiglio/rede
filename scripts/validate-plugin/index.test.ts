@@ -17,9 +17,9 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { selectAgents } from './validate-plugin.ts';
+import { selectAgents } from './select-agents.ts';
 
-const script = path.join(import.meta.dirname, 'validate-plugin.ts');
+const script = path.join(import.meta.dirname, 'index.ts');
 const AGENTS = ['agy', 'auggie', 'claude', 'codex', 'copilot', 'grok', 'pi'];
 
 describe('selectAgents', () => {
