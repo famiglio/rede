@@ -1,5 +1,11 @@
 # @famiglio/rede
 
+## 0.39.0
+
+### Minor Changes
+
+- [#256](https://github.com/famiglio/rede/pull/256) [`ae3fd46`](https://github.com/famiglio/rede/commit/ae3fd463a4e8a93b1bcb6e6c1270bba4dcdee368) Thanks [@dcdavidev](https://github.com/dcdavidev)! - A new standard, Code structure, for JavaScript and TypeScript: one function in each file, with the same name, in folders by topic, without barrels, and with a comment before each step.
+
 ## 0.38.0
 
 ### Minor Changes
