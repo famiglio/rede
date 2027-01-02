@@ -41,6 +41,90 @@
       "skillPath": "skills/cantrips-configure-setup-pnpm/SKILL.md",
       "source": "famiglio/cantrips",
       "sourceType": "github"
+    },
+    "rites-release": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "51cb5e0531ec7e619f6e67ea8d0fea825bfdd6d0bcc2fee03ed6f33b1b98bd25",
+      "skillPath": "skills/rites-release/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "3debf63dbdf95afb494ee7f9d74b70f3142a890c980d4a241e308a9cb6cd466e",
+      "skillPath": "skills/rites-sync/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync-version-node": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "740bfd8f645caf5559743ea6ee7a6a695a476a45a32cdaf3af3b63b0efa6e018",
+      "skillPath": "skills/rites-sync-version-node/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync-version-plugin": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "984693b8c25945347531e795e0ac010e4fcc25b2d7e5c8b20c62f01adbd04cc2",
+      "skillPath": "skills/rites-sync-version-plugin/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync-version-pnpm": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "7288aa99a8ce2562b454f571957470c03cb83678d888fac0224613a91e574c45",
+      "skillPath": "skills/rites-sync-version-pnpm/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-coderabbit": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "ca74c54348de302853a4b6255d3c55264df115d1eef23ebe274a77b58be1fe08",
+      "skillPath": "skills/rites-validate-config-coderabbit/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-lefthook": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "48015e4a36394559bf514d5dffe75aa3a236713139d1e8c970cb0732a588b21d",
+      "skillPath": "skills/rites-validate-config-lefthook/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-renovate": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "73e071c34d5fc0cb0d5b2f7d1fb858e0a90bf84bcf98969cc3d0e42490ac261c",
+      "skillPath": "skills/rites-validate-config-renovate/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-configs": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "35f30eca34cf231973b904808162fd09fa241d73be00e01be58fd276e260a09b",
+      "skillPath": "skills/rites-validate-configs/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-skill-assets": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "858e125a6917c6ea773b1cda187875932130648f4cc1e2461c6a8938921160ee",
+      "skillPath": "skills/rites-validate-skill-assets/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-skills": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "8eaa95f1769ff3f3aecdeb0f28feb319756d96935c51c8dec9b82ae86df8222d",
+      "skillPath": "skills/rites-validate-skills/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-standards": {
+      "commit": "ef243ade1b66c85e215b3f3f7e32f2d3d8faf0d1",
+      "computedHash": "2beabb569da6d00ccdbdb30bc35f2f6e51174942621ea2c324065ec8802c7acc",
+      "skillPath": "skills/rites-validate-standards/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
     }
   },
   "version": 2
