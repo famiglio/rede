@@ -29,15 +29,15 @@
       "sourceType": "github"
     },
     "cantrips-configure-open-version-pr": {
-      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
-      "computedHash": "30df74ae002b7bb881a447943214069715ef532c2cd4206aa27e4456310df780",
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "4895860a4dfe39a4e0cbd1f23c65dd7e63b7d807ee7a007f3a7dc5058b15253a",
       "skillPath": "skills/cantrips-configure-open-version-pr/SKILL.md",
       "source": "famiglio/cantrips",
       "sourceType": "github"
     },
     "cantrips-configure-setup-pnpm": {
-      "commit": "3eaad73838f83beaf50be4a9664856b14fbbe53b",
-      "computedHash": "923a9872d8cf546bf17a50a46b8e0d543c99a23f87eba20804eb92c35187361d",
+      "commit": "04eff9a1ad26a85f31afe50e7fad9d66dfffb222",
+      "computedHash": "4a86676ad958f91df50256594ab2c56ce542f72d4666d7d360409d40884f7f7c",
       "skillPath": "skills/cantrips-configure-setup-pnpm/SKILL.md",
       "source": "famiglio/cantrips",
       "sourceType": "github"
