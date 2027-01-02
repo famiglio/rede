@@ -81,7 +81,7 @@ The same tools run at two points:
 | On GitHub   | `pnpm test:coverage`                                                                                                                                                                                       | `.github/workflows/test-coverage.yml`        |
 | On GitHub   | Commitlint, on the title and the commits of a pull request                                                                                                                                                 | `.github/workflows/check-pr-title.yml`       |
 | On GitHub   | actionlint and zizmor, on the workflows                                                                                                                                                                    | `.github/workflows/check-workflows.yml`      |
-| On GitHub   | Snyk Agent Scan, on each `SKILL.md` of `skills/`, with the `SNYK_TOKEN` secret. Not on the pull requests of forks and Dependabot                                                                           | `.github/workflows/check-skill-security.yml` |
+| On GitHub   | Snyk Agent Scan, on each `SKILL.md` of `skills/`, with the `SNYK_TOKEN` secret, when `skills/` or the workflow changes. Not on the pull requests of forks and Dependabot                                   | `.github/workflows/check-skill-security.yml` |
 | On GitHub   | `pnpm validate:config:coderabbit`, `pnpm validate:config:lefthook` and `pnpm validate:config:renovate`                                                                                                     | `.github/workflows/validate-configs.yml`     |
 | On GitHub   | `pnpm validate:skills`, `pnpm validate:standards`, `pnpm sync:standards-index`, `pnpm sync:version:plugin`, then `pnpm validate:plugin:<agent>` for `claude`, `agy`, `codex`, `copilot`, `auggie` and `pi` | `.github/workflows/validate-plugin.yml`      |
 
@@ -90,6 +90,6 @@ Every Wednesday at 4:00, Italian time, `.github/workflows/release-packages.yml` 
 - **ESLint** checks JavaScript, TypeScript, JSON, Markdown and shell files. It also reports Prettier differences as errors.
 - **Prettier** formats those files, and the ones ESLint does not read, such as YAML and TOML.
 
-The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the jobs on GitHub by their names: **Code quality**, **Test coverage**, **PR title**, **Workflows**, **Configs** and **Plugin**. **Skill security** is not required, because it depends on the service of Snyk. When you change the name of a job, update the ruleset, on GitHub too. Renovate updates the pinned actions, and the version in their comments.
+The [ruleset of `main`](.github/rulesets/protect-default-branch.json) requires the jobs on GitHub by their names: **Code quality**, **Test coverage**, **PR title**, **Workflows**, **Configs** and **Plugin**. **Skill security** is not required, because it depends on the service of Snyk, and runs only when a skill or its workflow changes. When you change the name of a job, update the ruleset, on GitHub too. Renovate updates the pinned actions, and the version in their comments.
 
 To run ESLint and Prettier on the whole repository, use `pnpm lint+fmt:check`, or `pnpm lint+fmt:fix` to fix what can be fixed.

@@ -1,10 +1,18 @@
 name: Check Skill Security
 
+# Only when a skill or this workflow changes, and not on every pull request as the
+# other checks: Snyk has a daily limit, and each run scans every skill. A check
+# with a path filter cannot be required, or other pull requests wait forever.
 on:
   push:
     branches: [main]
-  # Every pull request, with no path filter, so the check can be required.
+    paths:
+      - skills/**
+      - .github/workflows/check-skill-security.yml
   pull_request:
+    paths:
+      - skills/**
+      - .github/workflows/check-skill-security.yml
 
 permissions:
   contents: read
