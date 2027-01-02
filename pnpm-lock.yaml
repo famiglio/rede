@@ -213,8 +213,8 @@ importers:
         specifier: ^0.2.0
         version: 0.2.0
       '@famiglio/rites':
-        specifier: ^0.10.0
-        version: 0.10.0
+        specifier: ^0.12.0
+        version: 0.12.0
       '@prettier/plugin-xml':
         specifier: ^3.4.2
         version: 3.4.2(prettier@3.10.3)
@@ -562,8 +562,8 @@ packages:
     resolution: {integrity: sha512-uEOA78d6qBJWQQrhLNcHHIpT0fs0PvTHH0aFO3I7RkHERNIgNk23BExv6xELlrEiUqWbgX1JlzOPxZxywTs3wg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@famiglio/rites@0.10.0':
-    resolution: {integrity: sha512-LytWsVwftU5l+kDVwIiIxYEZ8ZPxPCY0BdwARxyADzKgSqjBFlKpUZiLBtCdrAyWZl90XBlle7V7JMDEOwoCvQ==}
+  '@famiglio/rites@0.12.0':
+    resolution: {integrity: sha512-ezjfVxkqhBCdaIArxfE6Mq0gSRjxPMqS12mzHz5Ugre0eVtT1ic+uE21k2hbYlVlfFppr25BWX+xjYmIzyFXhQ==}
     engines: {node: '>=26'}
     hasBin: true
 
@@ -1351,6 +1351,10 @@ packages:
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
+
+  cross-spawn@8.0.0:
+    resolution: {integrity: sha512-2/KkEzBTPqb9q9+cS43hbAmkAeD9WDSNAwXbwJz4bRbntJnMpFamzCCDfhzgGIp8HnZ8dkSmhPpcHGWTGlqd3g==}
+    engines: {node: '>=22.13.0'}
 
   czg@1.14.1:
     resolution: {integrity: sha512-En1vawZd5zeJUrVuD8d8PRMLNhbEnn1xJv3dig0CXUMT2BaWVT4+2r1/gqR8AUnNC6+K08SEKtfHoLEu9om05w==}
@@ -2166,6 +2170,10 @@ packages:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
 
+  path-key@4.0.0:
+    resolution: {integrity: sha512-haREypq7xkM7ErfgIyA0z+Bj4AGKlMSdlQE2jvJo6huWD1EdkKYV+G/T4nq0YEF2vgTT8kqMFKo1uHn950r4SQ==}
+    engines: {node: '>=12'}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -2951,8 +2959,9 @@ snapshots:
       '@eslint/plugin-kit': 0.7.3
       mvdan-sh: 0.10.1
 
-  '@famiglio/rites@0.10.0':
+  '@famiglio/rites@0.12.0':
     dependencies:
+      cross-spawn: 8.0.0
       yaml: 2.9.1
 
   '@humanfs/core@0.19.2':
@@ -3544,6 +3553,11 @@ snapshots:
       path-key: 3.1.1
       shebang-command: 2.0.0
       which: 2.0.2
+
+  cross-spawn@8.0.0:
+    dependencies:
+      path-key: 4.0.0
+      shebang-command: 2.0.0
 
   czg@1.14.1: {}
 
@@ -4487,6 +4501,8 @@ snapshots:
   path-exists@4.0.0: {}
 
   path-key@3.1.1: {}
+
+  path-key@4.0.0: {}
 
   picocolors@1.1.1: {}
 
