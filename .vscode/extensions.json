@@ -30,11 +30,11 @@
     "joshbolduc.commitlint",
 
     // Code Review
-    "coderabbit.coderabbit-vscode",
+    // "coderabbit.coderabbit-vscode",
 
     // AI Assistants
-    "Anthropic.claude-code",
-    "google.google-antigravity",
+    // "Anthropic.claude-code",
+    // "google.google-antigravity",
 
     // Security
     "AikidoSecurity.aikido",
